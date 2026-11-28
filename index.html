@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v117-custom-navigation-shortcuts-multi-study-wrong-review -->
+<!-- MANAKURU-YELLOW-BUILD: v118-accuracy-based-weak-review -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、成績・弱点分析、問題集、白紙勉強法、模擬テストをまとめた学習ツール「マナクル YELLOW」です。">
@@ -508,7 +508,20 @@ main{
 .stats-badge.weak{background:#fff0d6;color:#9a681b}
 .stats-badge.unseen{background:#e9f4ff;color:#39729b}
 .stats-badge.good{background:#e8f8ee;color:#2c8750}
+.stats-badge.difficulty-very-weak{background:#ffe7e7;color:#a33d3d}
+.stats-badge.difficulty-weak{background:#fff0df;color:#9a5d20}
+.stats-badge.difficulty-review{background:#fff8dc;color:#806719}
+.stats-badge.difficulty-good{background:#e8f8ee;color:#287647}
+.stats-difficulty-controls{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:-4px 0 12px;padding:13px 14px;border:1px solid #e0e7e5;border-radius:13px;background:#fbfdfd}
+.stats-difficulty-field{display:flex;flex-direction:column;gap:5px;min-width:min(310px,100%)}
+.stats-difficulty-field label{font-size:12px;font-weight:900;color:#5c6865}
+.stats-difficulty-field select{width:100%;padding:10px 12px;border:1px solid #cdded9;border-radius:10px;background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:800}
+.stats-difficulty-summary{flex:1;min-width:180px;padding:0 0 3px;color:#6f7977;font-size:12px;line-height:1.6}
+.stats-difficulty-legend{display:flex;gap:7px 12px;flex-wrap:wrap;margin:0 0 14px;padding:0 2px;color:#697572;font-size:11px}
+.stats-difficulty-legend-item{display:inline-flex;align-items:center;gap:4px}
+.stats-difficulty-legend-face{font-size:15px;line-height:1}
 .stats-empty{padding:24px;text-align:center;color:#7b8582;font-weight:800}
+@media(max-width:600px){.stats-difficulty-controls{align-items:stretch}.stats-difficulty-field{min-width:100%}.stats-difficulty-summary{min-width:100%}}
 .stats-note{font-size:12px;color:#7a8582;line-height:1.6;margin-top:10px}
 @media(max-width:1100px){
   .stats-overview{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -4903,6 +4916,25 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <button class="action sub" id="startUnseenBtn" type="button">未学習だけ解く</button>
         <button class="action sub" id="resetSavedStatsBtn" type="button">この問題集の成績をリセット</button>
       </div>
+      <div class="stats-difficulty-controls">
+        <div class="stats-difficulty-field">
+          <label for="statsDifficultyFilter">苦手度で表示・出題を絞り込む</label>
+          <select id="statsDifficultyFilter">
+            <option value="all">すべての問題を表示（出題は従来の弱点候補）</option>
+            <option value="20">😣 正答率20％以下（とても苦手）</option>
+            <option value="50">😟 正答率50％以下（苦手）</option>
+            <option value="80">😐 正答率80％以下（要復習）</option>
+            <option value="unseen">未学習の問題だけ</option>
+          </select>
+        </div>
+        <div class="stats-difficulty-summary" id="statsDifficultySummary" role="status" aria-live="polite">すべての問題を表示しています。</div>
+      </div>
+      <div class="stats-difficulty-legend" aria-label="苦手度の目安">
+        <span class="stats-difficulty-legend-item"><span class="stats-difficulty-legend-face" aria-hidden="true">😣</span>20％以下：とても苦手</span>
+        <span class="stats-difficulty-legend-item"><span class="stats-difficulty-legend-face" aria-hidden="true">😟</span>20％超～50％以下：苦手</span>
+        <span class="stats-difficulty-legend-item"><span class="stats-difficulty-legend-face" aria-hidden="true">😐</span>50％超～80％以下：要復習</span>
+        <span class="stats-difficulty-legend-item"><span class="stats-difficulty-legend-face" aria-hidden="true">🙂</span>80％超：安定</span>
+      </div>
       <div class="stats-table-wrap">
         <table class="stats-table">
           <thead>
@@ -6264,6 +6296,8 @@ const questionCountSelect = document.getElementById("questionCountSelect");
 const statsOverview = document.getElementById("statsOverview");
 const statsTableBody = document.getElementById("statsTableBody");
 const statsEmpty = document.getElementById("statsEmpty");
+const statsDifficultyFilter = document.getElementById("statsDifficultyFilter");
+const statsDifficultySummary = document.getElementById("statsDifficultySummary");
 const libraryList = document.getElementById("libraryList");
 const libraryCurrentTitle = document.getElementById("libraryCurrentTitle");
 const librarySearch = document.getElementById("librarySearch");
@@ -8737,6 +8771,41 @@ function isWeakProblem(indexValue){
   return attempts===0 || (accuracy!==null && accuracy<80) || stat.wrong>=2 || stat.lastCorrect==="unsure";
 }
 
+// 成績表専用の正答率フィルター。ほかの復習機能で使う従来の弱点判定は変更しない。
+function getStatsDifficultyIndices(filterValue){
+  return pairs.map((_,i)=>i).filter(i=>{
+    const stat=getProblemStat(i);
+    const attempts=getProblemAttempts(stat);
+    const accuracy=getProblemAccuracy(stat);
+    if(filterValue==="20") return accuracy!==null && accuracy<=20;
+    if(filterValue==="50") return accuracy!==null && accuracy<=50;
+    if(filterValue==="80") return accuracy!==null && accuracy<=80;
+    if(filterValue==="unseen") return attempts===0;
+    return true;
+  });
+}
+
+function getStatsDisplayedIndices(){
+  const filterValue=statsDifficultyFilter?.value||"all";
+  return filterValue==="all" ? pairs.map((_,i)=>i) : getStatsDifficultyIndices(filterValue);
+}
+
+function getStatsStudyIndices(){
+  const filterValue=statsDifficultyFilter?.value||"all";
+  return filterValue==="all" ? getWeakIndices() : getStatsDifficultyIndices(filterValue);
+}
+
+function getStatsDifficultyInfo(indexValue){
+  const stat=getProblemStat(indexValue);
+  const attempts=getProblemAttempts(stat);
+  if(attempts===0) return {label:"未学習",face:"○",className:"unseen",description:"まだ回答していません"};
+  const accuracy=getProblemAccuracy(stat);
+  if(accuracy<=20) return {label:"とても苦手",face:"😣",className:"difficulty-very-weak",description:"正答率20％以下"};
+  if(accuracy<=50) return {label:"苦手",face:"😟",className:"difficulty-weak",description:"正答率50％以下"};
+  if(accuracy<=80) return {label:"要復習",face:"😐",className:"difficulty-review",description:"正答率80％以下"};
+  return {label:"安定",face:"🙂",className:"difficulty-good",description:"正答率80％超"};
+}
+
 function getWeakIndices(){
   const indices=pairs.map((_,i)=>i).filter(isWeakProblem);
   return indices.sort((a,b)=>{
@@ -8990,16 +9059,39 @@ function renderStatsPage(){
   }
 
   statsTableBody.innerHTML="";
-  statsEmpty.style.display=total?"none":"block";
-  if(total){
-    pairs.forEach((pair,i)=>{
+  const filterValue=statsDifficultyFilter?.value||"all";
+  const displayedIndices=getStatsDisplayedIndices();
+  const studyIndices=getStatsStudyIndices();
+  if(statsDifficultySummary){
+    if(filterValue==="all"){
+      statsDifficultySummary.textContent=`全${total}問を表示中。出題ボタンでは従来の弱点候補 ${studyIndices.length}問を解きます。`;
+    }else if(filterValue==="unseen"){
+      statsDifficultySummary.textContent=`未学習の問題を${displayedIndices.length}問表示中。この条件の問題だけを出題します。`;
+    }else{
+      statsDifficultySummary.textContent=`正答率${filterValue}％以下の問題を${displayedIndices.length}問表示中。この条件の問題だけを出題します。`;
+    }
+  }
+  if(startWeakBtn){
+    startWeakBtn.textContent=filterValue==="all"?`弱点問題を解く（${studyIndices.length}問）`:`この条件の問題を解く（${studyIndices.length}問）`;
+    startWeakBtn.disabled=studyIndices.length===0;
+    startWeakBtn.title=filterValue==="all"?"従来の弱点候補（未学習・正答率80％未満など）を出題します。":"選択した正答率・学習状態に該当する問題だけを出題します。";
+  }
+  statsEmpty.style.display=displayedIndices.length?"none":"block";
+  if(!total){
+    statsEmpty.textContent="問題を登録すると、ここに成績が表示されます。";
+  }else if(!displayedIndices.length){
+    statsEmpty.textContent="この条件に当てはまる問題はありません。別の苦手度を選んでください。";
+  }
+  if(displayedIndices.length){
+    displayedIndices.forEach(i=>{
+      const pair=pairs[i];
       const stat=stats[i];
       const attemptsForRow=getProblemAttempts(stat);
       const acc=getProblemAccuracy(stat);
       const tr=document.createElement("tr");
-      const weakRow=isWeakProblem(i);
+      const difficulty=getStatsDifficultyInfo(i);
       if(attemptsForRow===0) tr.classList.add("unseen-row");
-      else if(weakRow) tr.classList.add("weak-row");
+      else if(difficulty.className!=="difficulty-good") tr.classList.add("weak-row");
 
       const cells=[];
       cells.push(["num",String(i+1)]);
@@ -9028,17 +9120,10 @@ function renderStatsPage(){
 
       const statusTd=document.createElement("td");
       const badge=document.createElement("span");
-      badge.className="stats-badge";
-      if(attemptsForRow===0){
-        badge.classList.add("unseen");
-        badge.textContent="未学習";
-      }else if(weakRow){
-        badge.classList.add("weak");
-        badge.textContent="弱点候補";
-      }else{
-        badge.classList.add("good");
-        badge.textContent="安定";
-      }
+      badge.className=`stats-badge ${difficulty.className}`;
+      badge.textContent=`${difficulty.face} ${difficulty.label}`;
+      badge.title=difficulty.description;
+      badge.setAttribute("aria-label",`${difficulty.label}：${difficulty.description}`);
       statusTd.appendChild(badge);
       tr.appendChild(statusTd);
       statsTableBody.appendChild(tr);
@@ -11901,14 +11986,17 @@ smartStudyCountSelect?.addEventListener("change",renderSmartStudySummary);
 startSmartStudyBtn?.addEventListener("click",()=>startSmartStudy());
 smartRoundBtn?.addEventListener("click",()=>startSmartStudy());
 
+statsDifficultyFilter?.addEventListener("change",renderStatsPage);
+
 startWeakBtn.addEventListener("click",()=>{
-  const weakIndices=getWeakIndices();
-  if(!weakIndices.length){
-    alert("現在、未学習または正答率80%未満などの弱点候補はありません。");
+  const filterValue=statsDifficultyFilter?.value||"all";
+  const selectedIndices=getStatsStudyIndices();
+  if(!selectedIndices.length){
+    alert(filterValue==="all"?"現在、未学習または正答率80%未満などの弱点候補はありません。":"選択した条件に当てはまる問題はありません。別の苦手度を選んでください。");
     return;
   }
   switchView("roulette");
-  beginRound(weakIndices,"weakReview");
+  beginRound(selectedIndices,"weakReview");
 });
 
 startSpacedReviewBtn.addEventListener("click",startTodaySpacedReview);

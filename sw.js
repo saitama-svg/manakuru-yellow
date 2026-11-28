@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v117-custom-menu-shortcuts-wrong-review';
+const CACHE_NAME = 'manakuru-yellow-v118-accuracy-based-weak-review';
 const APP_SHELL = [
   './',
   './index.html',
