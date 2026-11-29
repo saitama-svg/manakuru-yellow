@@ -3,6 +3,7 @@ let sharedLibrarySets = [];
 let sharedLibraryLoaded = false;
 let sharedLibraryLoadPromise = null;
 let sharedLibrarySelectedSet = "";
+let sharedLibrarySelectedSetIds = new Set();
 
 async function loadSharedLibraryData(){
   if(sharedLibraryLoaded) return sharedLibrarySets;
@@ -23,6 +24,8 @@ async function loadSharedLibraryData(){
       if(status){status.classList.remove("error");status.textContent=`${sharedLibrarySets.length}種類の問題集を読み込みました。気になる問題集を開いて、内容を確認できます。`;}
       document.getElementById("sharedLibraryControls").hidden=false;
       document.getElementById("sharedLibraryCount").hidden=false;
+      const bulkBar=document.getElementById("sharedLibraryBulkBar");
+      if(bulkBar)bulkBar.hidden=false;
       renderSharedLibraryCards();
       return sharedLibrarySets;
     }catch(error){
@@ -52,15 +55,110 @@ function renderSharedLibraryCards(){
     return !search||haystack.includes(search);
   });
   count.textContent=`${filtered.length}件の問題集`;
-  if(!filtered.length){grid.innerHTML='<div class="shared-library-status">条件に合う問題集がありません。検索語や教科を変更してください。</div>';return;}
+  if(!filtered.length){grid.innerHTML='<div class="shared-library-status">条件に合う問題集がありません。検索語や教科を変更してください。</div>';updateSharedLibraryBulkBar();return;}
   grid.innerHTML=filtered.map(set=>{
     const isSelected=sharedLibrarySelectedSet===set.id;
+    const isBulkSelected=sharedLibrarySelectedSetIds.has(set.id);
     const isInitialSample=String(set.reviewStatus||"").includes("初期サンプル");
     const badgeText=isInitialSample?"初期サンプル":"投稿問題集";
     const badgeClass=isInitialSample?"demo":"published";
     const preview=isSelected?`<div class="shared-set-preview" aria-label="問題・解答・ポイントのプレビュー">${set.questions.slice(0,5).map((q,i)=>`<div class="shared-preview-row"><div class="shared-preview-q"><span class="shared-preview-index">${i+1}.</span>${escapeHtml(q.question)}</div><div class="shared-preview-a">答え：${escapeHtml(q.answer)}</div>${q.point?`<div class="shared-preview-point"><strong>核となるポイント</strong><span>${escapeHtml(q.point)}</span></div>`:""}</div>`).join("")}${set.questions.length>5?`<p>ほか${set.questions.length-5}問あります。</p>`:""}<p class="shared-library-count">作成：${escapeHtml(set.author||"不明")} · ${escapeHtml(set.rightsNote||"")}</p></div>`:"";
-    return `<article class="shared-set-card" data-shared-set="${escapeHtml(set.id)}"><div class="shared-set-meta"><span class="shared-set-chip">${escapeHtml(set.subject||"その他")}</span><span class="shared-set-chip">${escapeHtml(set.grade||"学年指定なし")}</span><span class="shared-set-chip">${set.questions.length}問</span><span class="shared-set-chip ${badgeClass}">${badgeText}</span></div><h3>${escapeHtml(set.title)}</h3><p>${escapeHtml(set.description||"")}</p><p>単元：${escapeHtml(set.topic||"未分類")} · 難易度：${escapeHtml(set.level||"標準")}</p><div class="shared-set-actions"><button class="action sub" type="button" data-shared-action="preview" data-set-id="${escapeHtml(set.id)}">${isSelected?"プレビューを閉じる":"内容を確認"}</button><button class="action main" type="button" data-shared-action="copy" data-set-id="${escapeHtml(set.id)}">自分の問題集に追加</button></div>${preview}</article>`;
+    return `<article class="shared-set-card" data-shared-set="${escapeHtml(set.id)}"><div class="shared-set-select-row"><label class="shared-set-select"><input type="checkbox" data-shared-select data-set-id="${escapeHtml(set.id)}" ${isBulkSelected?"checked":""}>この問題集を選択</label></div><div class="shared-set-meta"><span class="shared-set-chip">${escapeHtml(set.subject||"その他")}</span><span class="shared-set-chip">${escapeHtml(set.grade||"学年指定なし")}</span><span class="shared-set-chip">${set.questions.length}問</span><span class="shared-set-chip ${badgeClass}">${badgeText}</span></div><h3>${escapeHtml(set.title)}</h3><p>${escapeHtml(set.description||"")}</p><p>単元：${escapeHtml(set.topic||"未分類")} · 難易度：${escapeHtml(set.level||"標準")}</p><div class="shared-set-actions"><button class="action sub" type="button" data-shared-action="preview" data-set-id="${escapeHtml(set.id)}">${isSelected?"プレビューを閉じる":"内容を確認"}</button><button class="action main" type="button" data-shared-action="copy" data-set-id="${escapeHtml(set.id)}">この問題集だけ追加</button></div>${preview}</article>`;
   }).join("");
+  updateSharedLibraryBulkBar();
+}
+
+function updateSharedLibraryBulkBar(){
+  const bar=document.getElementById("sharedLibraryBulkBar");
+  if(!bar)return;
+  const count=sharedLibrarySelectedSetIds.size;
+  const countEl=document.getElementById("sharedLibrarySelectedCount");
+  const textEl=document.getElementById("sharedLibrarySelectedText");
+  const copyBtn=bar.querySelector('[data-shared-bulk-action="copy"]');
+  const clearBtn=bar.querySelector('[data-shared-bulk-action="clear"]');
+  const selectVisibleBtn=bar.querySelector('[data-shared-bulk-action="select-visible"]');
+  if(countEl)countEl.textContent=String(count);
+  if(textEl)textEl.textContent=count===1?"件の問題集を選択中":"件の問題集を選択中";
+  if(copyBtn){copyBtn.disabled=count===0;copyBtn.textContent=count?`選択した${count}件をまとめて追加`:"選択した問題集をまとめて追加";}
+  if(clearBtn)clearBtn.disabled=count===0;
+  if(selectVisibleBtn){
+    const grid=document.getElementById("sharedLibraryGrid");
+    const visibleCount=grid?[...grid.querySelectorAll(".shared-set-card")].filter(card=>card.style.display!=="none").length:0;
+    selectVisibleBtn.disabled=visibleCount===0;
+  }
+}
+
+function getSharedSetQuestionsAsLines(shared){
+  const answerPoints={};
+  const validLines=shared.questions.slice(0,MAX).map(q=>{
+    const question=String(q.question).replace(/[\r\n\t]+/g," ").trim();
+    const answer=String(q.answer).replace(/\r\n|\r|\n/g,"　→　").replace(/\t+/g," ").trim();
+    const point=String(q.point||"").trim().slice(0,3000);
+    if(question&&answer&&point)answerPoints[`${question}\u0000${answer}`]=point;
+    return question&&answer?`${question}\t${answer}`:"";
+  }).filter(Boolean);
+  return {words:validLines.join("\n"),answerPoints,questionCount:validLines.length};
+}
+
+function createDeckFromSharedSet(shared,title){
+  const converted=getSharedSetQuestionsAsLines(shared);
+  if(!converted.words)return null;
+  const now=Date.now();
+  return {deck:{id:makeDeckId(),title:safeDeckTitle(title),words:converted.words,direction:"forward",questionCount:"all",testDate:"",spacedReviewEnabled:true,spacedReviewPausedAt:0,hints:{},answerPoints:converted.answerPoints,redParts:{},redSheetPrintEdits:{},folder:"",archived:false,sortOrder:getNewDeckSortOrder(""),createdAt:now,updatedAt:now},questionCount:converted.questionCount};
+}
+
+function getUniqueSharedCopyTitle(sharedTitle,reservedTitles){
+  const base=safeDeckTitle(`${String(sharedTitle||"無題の問題集").trim()}（共有コピー）`);
+  const normalize=value=>String(value||"").normalize("NFKC").trim().toLocaleLowerCase("ja");
+  const used=new Set([...deckLibrary.map(deck=>deck.title),...reservedTitles].map(normalize));
+  if(!used.has(normalize(base)))return base;
+  for(let number=2;number<10000;number++){
+    const candidate=`${base}（${number}）`;
+    if(!used.has(normalize(candidate)))return candidate;
+  }
+  return `${base}（${Date.now()}）`;
+}
+
+function copySelectedSharedSetsToPersonalLibrary(){
+  const selected=[...sharedLibrarySelectedSetIds].map(id=>sharedLibrarySets.find(set=>set.id===id)).filter(Boolean);
+  if(!selected.length){alert("先に追加したい問題集を選択してください。");return;}
+  const previews=selected.map((set,index)=>`${index+1}. ${set.title}（${set.questions.length}問）`);
+  const totalQuestions=selected.reduce((sum,set)=>sum+set.questions.length,0);
+  const confirmation=`次の${selected.length}種類の問題集を、自分の問題集にまとめて追加します。\n\n${previews.join("\n")}\n\n合計：${totalQuestions}問\n\n既存の問題集と共有元のデータは変更されません。続けますか？`;
+  if(!confirm(confirmation))return;
+
+  const created=[];
+  const reservedTitles=[];
+  const firstSortOrder=getNewDeckSortOrder("");
+  for(const shared of selected){
+    const title=getUniqueSharedCopyTitle(shared.title,reservedTitles);
+    const built=createDeckFromSharedSet(shared,title);
+    if(!built){
+      alert(`「${shared.title}」には取り込める問題がありません。処理を中止しました。`);
+      return;
+    }
+    // 手動順では値が小さいほど上に表示されるため、選択順のまま既存セットより前へ並べる。
+    built.deck.sortOrder=firstSortOrder-(selected.length-1)+created.length;
+    created.push(built.deck);
+    reservedTitles.push(title);
+  }
+
+  const previousDecks=deckLibrary.slice();
+  deckLibrary.push(...created);
+  if(!saveDeckLibrary()){
+    deckLibrary=previousDecks;
+    const rollbackOk=saveDeckLibrary();
+    alert(`問題集を保存できませんでした。\n\n追加は取り消しました。${rollbackOk?"保存前の問題集一覧に戻しました。":"保存領域の状態を確認できません。すぐに上書き操作をせず、バックアップを確認してください。"}\n端末の保存容量やブラウザの保存設定を確認してください。`);
+    return;
+  }
+
+  sharedLibrarySelectedSetIds.clear();
+  renderSharedLibraryCards();
+  renderLibrary();
+  if(typeof renderDataManagement==="function")renderDataManagement();
+  switchView("library");
+  const addedSummary=created.map(deck=>`・${deck.title}`).join("\n");
+  alert(`${created.length}種類の問題集を追加しました。\n\n${addedSummary}\n\n合計${totalQuestions}問を自分の問題集に保存しました。\n現在の学習中の問題集は変更していません。`);
 }
 
 function copySharedSetToPersonalLibrary(setId){
@@ -72,17 +170,9 @@ function copySharedSetToPersonalLibrary(setId){
   if(name===null)return;
   const title=safeDeckTitle(name);
   if(!title){alert("問題集名を入力してください。");return;}
-  const answerPoints={};
-  const validLines=shared.questions.slice(0,MAX).map(q=>{
-    const question=String(q.question).replace(/[\r\n\t]+/g," ").trim();
-    const answer=String(q.answer).replace(/\r\n|\r|\n/g,"　→　").replace(/\t+/g," ").trim();
-    const point=String(q.point||"").trim().slice(0,3000);
-    if(question&&answer&&point)answerPoints[`${question}\u0000${answer}`]=point;
-    return question&&answer?`${question}\t${answer}`:"";
-  }).filter(Boolean);
-  const words=validLines.join("\n");
-  if(!words){alert("取り込める問題がありません。");return;}
-  const deck={id:makeDeckId(),title,words,direction:"forward",questionCount:"all",testDate:"",spacedReviewEnabled:true,spacedReviewPausedAt:0,hints:{},answerPoints,redParts:{},redSheetPrintEdits:{},folder:"",archived:false,sortOrder:getNewDeckSortOrder(""),createdAt:Date.now(),updatedAt:Date.now()};
+  const built=createDeckFromSharedSet(shared,title);
+  if(!built){alert("取り込める問題がありません。");return;}
+  const deck=built.deck;
   deckLibrary.push(deck);
   if(!saveDeckLibrary()){
     deckLibrary=deckLibrary.filter(item=>item.id!==deck.id);
@@ -104,6 +194,14 @@ function copySharedSetToPersonalLibrary(setId){
 
 document.getElementById("sharedLibrarySearch")?.addEventListener("input",renderSharedLibraryCards);
 document.getElementById("sharedLibrarySubject")?.addEventListener("change",renderSharedLibraryCards);
+document.getElementById("sharedLibraryGrid")?.addEventListener("change",event=>{
+  const checkbox=event.target.closest("input[data-shared-select]");
+  if(!checkbox)return;
+  const id=checkbox.dataset.setId;
+  if(checkbox.checked)sharedLibrarySelectedSetIds.add(id);
+  else sharedLibrarySelectedSetIds.delete(id);
+  updateSharedLibraryBulkBar();
+});
 document.getElementById("sharedLibraryGrid")?.addEventListener("click",event=>{
   const button=event.target.closest("button[data-shared-action]");
   if(!button)return;
@@ -112,5 +210,20 @@ document.getElementById("sharedLibraryGrid")?.addEventListener("click",event=>{
     sharedLibrarySelectedSet=sharedLibrarySelectedSet===id?"":id;
     renderSharedLibraryCards();
   }else if(button.dataset.sharedAction==="copy")copySharedSetToPersonalLibrary(id);
+});
+document.getElementById("sharedLibraryBulkBar")?.addEventListener("click",event=>{
+  const button=event.target.closest("button[data-shared-bulk-action]");
+  if(!button||button.disabled)return;
+  const action=button.dataset.sharedBulkAction;
+  if(action==="clear"){
+    sharedLibrarySelectedSetIds.clear();
+    renderSharedLibraryCards();
+  }else if(action==="select-visible"){
+    const grid=document.getElementById("sharedLibraryGrid");
+    [...(grid?.querySelectorAll(".shared-set-card")||[])].forEach(card=>{
+      if(card.style.display!=="none")sharedLibrarySelectedSetIds.add(card.dataset.sharedSet);
+    });
+    renderSharedLibraryCards();
+  }else if(action==="copy")copySelectedSharedSetsToPersonalLibrary();
 });
 

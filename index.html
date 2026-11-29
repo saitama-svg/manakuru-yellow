@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v118-accuracy-based-weak-review -->
+<!-- MANAKURU-YELLOW-BUILD: v119-multi-shared-set-import -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、成績・弱点分析、問題集、白紙勉強法、模擬テストをまとめた学習ツール「マナクル YELLOW」です。">
@@ -3550,6 +3550,17 @@ body.mock-test-active .mascot{display:none!important;}
 .shared-library-report-link{flex:0 0 auto;text-decoration:none;white-space:normal;text-align:center;} .shared-library-report-link[data-form-unconfigured="true"]{opacity:.72;cursor:not-allowed;}
 @media(max-width:760px){.shared-library-controls{grid-template-columns:repeat(2,minmax(0,1fr));}.shared-library-controls label:first-child{grid-column:1/-1}.shared-library-support-actions{align-items:stretch;flex-direction:column}.shared-library-report-link{width:100%;box-sizing:border-box}}
 @media(max-width:480px){.shared-library-controls{grid-template-columns:1fr}.shared-library-controls label:first-child{grid-column:auto}}
+/* v119: みんなの問題集から複数選択して一括コピー */
+.shared-library-bulkbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 16px;padding:13px 14px;border:1px solid #e5dcae;border-radius:14px;background:#fffdf3}
+.shared-library-bulkbar-info{display:flex;align-items:center;gap:8px;min-width:150px;color:#62572e;font-size:13px;font-weight:850}
+.shared-library-bulkbar-count{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#ffdf55;color:#51400a;font-size:13px;font-weight:950}
+.shared-library-bulkbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.shared-library-bulkbar-actions .action{font-size:12px;padding:9px 11px;min-height:38px}
+.shared-library-bulkbar-actions .action:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.3)}
+.shared-set-select-row{display:flex;align-items:center;justify-content:flex-start;margin:-2px 0 2px}
+.shared-set-select{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #eadb9a;border-radius:999px;background:#fff9df;color:#66520c;font-size:11px;font-weight:850;cursor:pointer;white-space:nowrap}
+.shared-set-select input{width:16px;height:16px;margin:0;accent-color:#c69b15;cursor:pointer}
+@media(max-width:700px){.shared-library-bulkbar{align-items:stretch}.shared-library-bulkbar-info{justify-content:flex-start}.shared-library-bulkbar-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.shared-library-bulkbar-actions .action:last-child{grid-column:1/-1}}
 </style>
 
 
@@ -4867,6 +4878,14 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       </div>
       <div id="sharedLibraryCount" class="shared-library-count" hidden></div>
       <div id="sharedLibraryAdvancedCount" class="shared-library-advanced-count" role="status" aria-live="polite" hidden></div>
+      <div id="sharedLibraryBulkBar" class="shared-library-bulkbar" hidden>
+        <div class="shared-library-bulkbar-info"><span class="shared-library-bulkbar-count" id="sharedLibrarySelectedCount">0</span><span id="sharedLibrarySelectedText">件の問題集を選択中</span></div>
+        <div class="shared-library-bulkbar-actions">
+          <button class="action sub" type="button" data-shared-bulk-action="select-visible">表示中をすべて選択</button>
+          <button class="action sub" type="button" data-shared-bulk-action="clear">選択解除</button>
+          <button class="action main" type="button" data-shared-bulk-action="copy" disabled>選択した問題集をまとめて追加</button>
+        </div>
+      </div>
       <div id="sharedLibraryGrid" class="shared-library-grid"></div>
       <div class="shared-library-support-actions">
         <div><strong>みんなの問題集に誤り・不具合を見つけましたか？</strong><p>掲載されている問題文・答え・解説の誤り、不適切な内容、問題集の読み込み・取り込みエラーはこちらから報告してください。問題集名と該当する問題、誤りの内容が分かるように記入してください。報告内容は運営者が確認し、すぐに修正・掲載停止されるとは限りません。</p></div>

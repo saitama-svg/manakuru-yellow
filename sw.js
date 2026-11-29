@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v118-accuracy-based-weak-review';
+const CACHE_NAME = 'manakuru-yellow-v119-multi-shared-set-import';
 const APP_SHELL = [
   './',
   './index.html',
