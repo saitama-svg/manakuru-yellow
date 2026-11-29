@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v119-multi-shared-set-import';
+const CACHE_NAME = 'manakuru-yellow-v120-shared-library-sorting';
 const APP_SHELL = [
   './',
   './index.html',

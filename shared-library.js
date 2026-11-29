@@ -1,3 +1,4 @@
+// v120: 共有問題集の並び替え（新しい順・古い順・教科ごと）。
 // v91: 静的共有ライブラリ。公開サンプルと投稿問題集を区別し、個人データは送信しない。
 let sharedLibrarySets = [];
 let sharedLibraryLoaded = false;
@@ -46,6 +47,7 @@ function renderSharedLibrary(){
 function renderSharedLibraryCards(){
   const search=(document.getElementById("sharedLibrarySearch")?.value||"").trim().toLocaleLowerCase("ja");
   const subject=document.getElementById("sharedLibrarySubject")?.value||"all";
+  const sortMode=document.getElementById("sharedLibrarySort")?.value||"newest";
   const grid=document.getElementById("sharedLibraryGrid");
   const count=document.getElementById("sharedLibraryCount");
   if(!grid||!count)return;
@@ -54,9 +56,44 @@ function renderSharedLibraryCards(){
     const haystack=[set.title,set.subject,set.grade,set.topic,set.level,set.description,set.author].join(" ").toLocaleLowerCase("ja");
     return !search||haystack.includes(search);
   });
+  // 共有JSONの登録日時が全件にある場合は日時を優先し、ない場合はJSONへの追加順を新旧の基準にします。
+  // 現在の共有データには登録日時がないため、後から追加された項目ほど新しいものとして扱います。
+  const sourceOrder=new Map(sharedLibrarySets.map((set,index)=>[set.id,index]));
+  const getTimestamp=set=>{
+    const candidates=[set.publishedAt,set.createdAt,set.submittedAt,set.addedAt,set.date,set.timestamp,set.updatedAt];
+    for(const value of candidates){
+      if(value===null||value===undefined||value==="")continue;
+      if(typeof value==="number"||(typeof value==="string"&&/^\d{10,13}$/.test(value.trim()))){
+        const number=Number(value);
+        if(Number.isFinite(number)&&number>0)return number<1e12?number*1000:number;
+      }
+      const parsed=Date.parse(String(value));
+      if(Number.isFinite(parsed))return parsed;
+    }
+    return null;
+  };
+  const hasCompleteDates=filtered.length>0&&filtered.every(set=>getTimestamp(set)!==null);
+  const compareRecency=(a,b,direction="newest")=>{
+    if(hasCompleteDates){
+      const difference=getTimestamp(a)-getTimestamp(b);
+      if(difference!==0)return direction==="oldest"?difference:-difference;
+    }
+    const difference=(sourceOrder.get(a.id)??0)-(sourceOrder.get(b.id)??0);
+    return direction==="oldest"?difference:-difference;
+  };
+  const sorted=filtered.slice().sort((a,b)=>{
+    if(sortMode==="subject"){
+      const aSubject=String(a.subject||"その他").trim()||"その他";
+      const bSubject=String(b.subject||"その他").trim()||"その他";
+      const subjectDifference=aSubject.localeCompare(bSubject,"ja",{numeric:true,sensitivity:"base"});
+      if(subjectDifference!==0)return subjectDifference;
+      return compareRecency(a,b,"newest");
+    }
+    return compareRecency(a,b,sortMode==="oldest"?"oldest":"newest");
+  });
   count.textContent=`${filtered.length}件の問題集`;
-  if(!filtered.length){grid.innerHTML='<div class="shared-library-status">条件に合う問題集がありません。検索語や教科を変更してください。</div>';updateSharedLibraryBulkBar();return;}
-  grid.innerHTML=filtered.map(set=>{
+  if(!sorted.length){grid.innerHTML='<div class="shared-library-status">条件に合う問題集がありません。検索語や教科を変更してください。</div>';updateSharedLibraryBulkBar();return;}
+  grid.innerHTML=sorted.map(set=>{
     const isSelected=sharedLibrarySelectedSet===set.id;
     const isBulkSelected=sharedLibrarySelectedSetIds.has(set.id);
     const isInitialSample=String(set.reviewStatus||"").includes("初期サンプル");
@@ -194,6 +231,7 @@ function copySharedSetToPersonalLibrary(setId){
 
 document.getElementById("sharedLibrarySearch")?.addEventListener("input",renderSharedLibraryCards);
 document.getElementById("sharedLibrarySubject")?.addEventListener("change",renderSharedLibraryCards);
+document.getElementById("sharedLibrarySort")?.addEventListener("change",renderSharedLibraryCards);
 document.getElementById("sharedLibraryGrid")?.addEventListener("change",event=>{
   const checkbox=event.target.closest("input[data-shared-select]");
   if(!checkbox)return;
