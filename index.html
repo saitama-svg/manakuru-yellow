@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v126-manatan-500-readable -->
+<!-- MANAKURU-YELLOW-BUILD: v127-library-tabs -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
@@ -3925,7 +3925,6 @@ body.course-portal-active #autosaveIndicator{display:none!important;}
       <button id="statsTab" data-view="stats" title="学習成績と苦手な問題を確認する">📊 成績・弱点</button>
       <button id="courseTab" data-view="courses" title="公開されている講座を受講する">🎓 講座</button>
       <button id="libraryTab" data-view="library" title="問題集を切り替え、管理する">📚 問題集</button>
-      <button id="sharedLibraryTab" data-view="sharedLibrary" title="みんなが作った問題集を探す">🌐 みんなの問題集</button>
       <button id="registerTab" data-view="register" title="問題と答えを登録する">✍ 問題登録</button>
       <button id="settingsTab" data-view="settings" title="学習方法や操作を設定する">⚙ 学習設定</button>
     </div>
@@ -4868,6 +4867,12 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       </div>
     </section>
 
+    <nav id="librarySubnav" class="library-subnav" aria-label="問題集の種類" style="display:none">
+      <button type="button" class="library-subnav-button active" data-library-subview="library" aria-pressed="true">📚 自分の問題集</button>
+      <button type="button" class="library-subnav-button" data-library-subview="sharedLibrary" aria-pressed="false">🌐 みんなの問題集</button>
+      <button type="button" class="library-subnav-button" data-library-subview="officialMaterials" aria-pressed="false">🎓 マナクル公式教材</button>
+    </nav>
+
     <section id="libraryView" class="panel">
       <h2>📚 問題集</h2>
       <p class="library-panel-intro">問題集をフォルダで分類し、検索・反復学習の停止／再開・並べ替え・アーカイブができます。問題・設定・成績は問題集ごとに分けて管理します。</p>
@@ -4878,18 +4883,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         </div>
         <button class="action sub" id="saveCurrentAsNewBtn" type="button">現在の内容を新しい問題集として保存</button>
       </div>
-      <section class="official-materials-section" id="officialMaterialsSection" aria-labelledby="officialMaterialsHeading">
-        <div class="official-materials-heading">
-          <div>
-            <div class="official-materials-eyebrow">MANAKURU ORIGINAL MATERIALS</div>
-            <h3 id="officialMaterialsHeading">🎓 マナクル公式教材</h3>
-            <p>マナクルが独自に制作する教材です。ユーザー投稿の問題集とは別に管理し、学習するときは自分の問題集にコピーして使います。</p>
-          </div>
-          <span class="official-materials-mark" aria-hidden="true">公式</span>
-        </div>
-        <div class="manatan-batch-list" id="manatanBatchCards" aria-label="マナ単の各弾"></div>
-        <p class="manatan-official-footnote">各弾は100語です。公式教材の原本は変更されず、学習時には自分の問題集へコピーして利用します。</p>
-      </section>
+
       <div class="library-submission-callout" aria-label="みんなの問題集への登録申請">
         <div class="library-submission-callout-copy">
           <strong>この問題集を「みんなの問題集」に掲載してもらいませんか？</strong>
@@ -4934,6 +4928,21 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       </div>
       <div class="library-list" id="libraryList"></div>
       <div class="library-note">問題集を開くと、その問題集の成績・弱点・学習履歴も一緒に切り替わります。複製すると問題内容だけを引き継ぎ、成績は新しく始められます。</div>
+    </section>
+
+    <section id="officialMaterialsView" class="panel" aria-label="マナクル公式教材">
+      <section class="official-materials-section" id="officialMaterialsSection" aria-labelledby="officialMaterialsHeading">
+        <div class="official-materials-heading">
+          <div>
+            <div class="official-materials-eyebrow">MANAKURU ORIGINAL MATERIALS</div>
+            <h3 id="officialMaterialsHeading">🎓 マナクル公式教材</h3>
+            <p>マナクルが独自に制作する教材です。ユーザー投稿の問題集とは別に管理し、学習するときは自分の問題集にコピーして使います。</p>
+          </div>
+          <span class="official-materials-mark" aria-hidden="true">公式</span>
+        </div>
+        <div class="manatan-batch-list" id="manatanBatchCards" aria-label="マナ単の各弾"></div>
+        <p class="manatan-official-footnote">各弾は100語です。公式教材の原本は変更されず、学習時には自分の問題集へコピーして利用します。</p>
+      </section>
     </section>
 
     <section id="sharedLibraryView" class="panel" aria-labelledby="sharedLibraryHeading">
@@ -11769,8 +11778,9 @@ function updatePageGuide(view){
     register:{group:"作成・管理",title:"問題登録",hint:"問題と答えをまとめて登録し、内容を確認してから適用します。"},
     manage:{group:"作成・管理",title:"問題管理",hint:"登録済みの問題を探して、内容を編集・整理できます。",needsPairs:true},
     tag:{group:"作成・管理",title:"分野・タグ",hint:"問題にタグを付けると、分野別や複数分野の学習に使えます。",needsPairs:true},
-    library:{group:"問題集",title:"問題集",hint:"問題集を切り替えたり、登録済みの問題集を管理したりできます。"},
-    sharedLibrary:{group:"共有",title:"みんなの問題集",hint:"内容を確認した問題集を探して、自分用にコピーできます。"},
+    library:{group:"問題集",title:"自分の問題集",hint:"自分で登録した問題集を検索・整理し、学習する問題集を切り替えられます。"},
+    sharedLibrary:{group:"問題集",title:"みんなの問題集",hint:"共有されている問題集を探し、自分用にコピーできます。"},
+    officialMaterials:{group:"問題集",title:"マナクル公式教材",hint:"マナクル公式教材を確認し、自分用の問題集に追加して学習できます。"},
     url:{group:"作成・管理",title:"問題集の共有",hint:"共有URLの作成や、受け取ったURLからの問題集追加ができます."},
     print:{group:"設定・データ",title:"印刷",hint:"問題と答えの印刷レイアウトを確認してから印刷します。",needsPairs:true},
     settings:{group:"設定・データ",title:"学習設定",hint:"キー操作や学習の動作を自分に合うよう調整します。"},
@@ -11863,8 +11873,17 @@ function switchView(view){
   document.getElementById("statsView").style.display=view==="stats"?"block":"none";
   document.getElementById("multiStudyView").style.display=view==="multiStudy"?"block":"none";
   spacedView.style.display=view==="spaced"?"block":"none";
+  const libraryHubViews=["library","sharedLibrary","officialMaterials"];
+  const librarySubnav=document.getElementById("librarySubnav");
+  if(librarySubnav)librarySubnav.style.display=libraryHubViews.includes(view)?"flex":"none";
   document.getElementById("libraryView").style.display=view==="library"?"block":"none";
   document.getElementById("sharedLibraryView").style.display=view==="sharedLibrary"?"block":"none";
+  document.getElementById("officialMaterialsView").style.display=view==="officialMaterials"?"block":"none";
+  document.querySelectorAll("[data-library-subview]").forEach(button=>{
+    const active=button.dataset.librarySubview===view;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
   document.getElementById("timeAttackView").style.display=view==="timeAttack"?"block":"none";
   document.getElementById("mockTestView").style.display=view==="mockTest"?"block":"none";
   const courseView=document.getElementById("courseView");
@@ -11895,8 +11914,7 @@ function switchView(view){
   document.getElementById("courseTab").classList.toggle("active",view==="courses");
   document.getElementById("multiStudyTab").classList.toggle("active",view==="multiStudy");
   spacedTab.classList.toggle("active",view==="spaced");
-  document.getElementById("libraryTab").classList.toggle("active",view==="library");
-  document.getElementById("sharedLibraryTab").classList.toggle("active",view==="sharedLibrary");
+  document.getElementById("libraryTab").classList.toggle("active",["library","sharedLibrary","officialMaterials"].includes(view));
   document.getElementById("timeAttackTab").classList.toggle("active",view==="timeAttack");
   document.getElementById("mockTestTab").classList.toggle("active",view==="mockTest");
   whiteRecallTab.classList.toggle("active",view==="whiteRecall");
@@ -11964,7 +11982,9 @@ document.getElementById("statsTab").onclick=()=>switchView("stats");
 document.getElementById("courseTab").onclick=()=>switchView("courses");
 spacedTab.onclick=()=>{ renderSpacedReviewPage(); switchView("spaced"); };
 libraryTab.onclick=()=>switchView("library");
-document.getElementById("sharedLibraryTab").onclick=()=>switchView("sharedLibrary");
+document.querySelectorAll("[data-library-subview]").forEach(button=>{
+  button.addEventListener("click",()=>switchView(button.dataset.librarySubview));
+});
 timeAttackTab.onclick=()=>switchView("timeAttack");
 document.getElementById("mockTestTab").onclick=()=>switchView("mockTest");
 whiteRecallTab.onclick=()=>switchView("whiteRecall");
@@ -15251,7 +15271,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     {id:"statsTab",label:"成績・弱点",default:"top",topGroup:"common",section:"utilityLearningSection"},
     {id:"courseTab",label:"講座",default:"top",topGroup:"common",section:"utilityLearningSection"},
     {id:"libraryTab",label:"問題集",default:"top",topGroup:"common",section:"utilityLibrarySection"},
-    {id:"sharedLibraryTab",label:"みんなの問題集",default:"top",topGroup:"common",section:"utilityLibrarySection"},
     {id:"registerTab",label:"問題登録",default:"top",topGroup:"common",section:"utilityCreateSection"},
     {id:"settingsTab",label:"学習設定",default:"top",topGroup:"common",section:"utilitySettingsSection"},
     {id:"multiStudyTab",label:"まとめて勉強",default:"other",topGroup:"common",section:"utilityLearningSection"},

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v126-manatan-500-readable';
+const CACHE_NAME = 'manakuru-yellow-v127-library-tabs';
 const APP_SHELL = [
   './',
   './index.html',
