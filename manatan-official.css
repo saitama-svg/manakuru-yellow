@@ -1,0 +1,37 @@
+/* マナクル公式教材 / マナ単 */
+.official-materials-section{margin:0 0 22px;padding:17px;border:1px solid #ead58c;border-radius:18px;background:linear-gradient(145deg,#fffdf4 0%,#fff9e4 54%,#fffef9 100%);box-shadow:0 4px 16px rgba(135,105,24,.06)}
+.official-materials-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:13px}
+.official-materials-eyebrow{color:#9a7921;font-size:10px;font-weight:900;letter-spacing:.12em}
+.official-materials-heading h3{margin:3px 0 5px;color:#554316;font-size:18px;font-weight:900}
+.official-materials-heading p{margin:0;color:#796c49;font-size:12px;line-height:1.7}
+.official-materials-mark{flex:none;padding:5px 9px;border:1px solid #e4cc78;border-radius:999px;background:#fff6cf;color:#896b16;font-size:10px;font-weight:900}
+.manatan-material-card{padding:15px;border:1px solid #eddfa9;border-radius:15px;background:rgba(255,255,255,.86)}
+.manatan-material-topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.manatan-series-kicker{color:#99802f;font-size:10px;font-weight:900;letter-spacing:.04em}
+.manatan-new-badge{padding:4px 8px;border-radius:999px;background:#fff2bd;color:#8d6d13;font-size:10px;font-weight:900}
+.manatan-material-main{display:flex;align-items:center;gap:14px;margin:9px 0 13px}
+.manatan-logo{display:grid;place-items:center;flex:none;width:66px;height:66px;border:1px solid #e8d27d;border-radius:17px;background:linear-gradient(145deg,#fff6c8,#ffdf63);color:#765711;font-size:34px;font-weight:1000;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.manatan-material-copy{min-width:0}
+.manatan-material-copy h4{margin:0;color:#43330d;font-size:25px;font-weight:1000;letter-spacing:.02em;line-height:1.2}
+.manatan-material-subtitle{margin:3px 0 4px;color:#69521a;font-size:14px;font-weight:900}
+.manatan-material-description{margin:0;color:#786f58;font-size:11px;line-height:1.6}
+.manatan-material-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.manatan-material-meta span{padding:4px 8px;border:1px solid #eee2b8;border-radius:999px;background:#fffdf5;color:#816a2a;font-size:10px;font-weight:900}
+.manatan-preview-details{border-top:1px solid #f0e7c9;padding-top:10px}
+.manatan-preview-details summary{cursor:pointer;color:#78601c;font-size:12px;font-weight:900;list-style:none}
+.manatan-preview-details summary::-webkit-details-marker{display:none}
+.manatan-preview-details summary:after{content:'＋';float:right;color:#a1842c;font-size:14px}
+.manatan-preview-details[open] summary:after{content:'−'}
+.manatan-preview-note{margin:8px 0;color:#887b5a;font-size:10px;line-height:1.6}
+.manatan-vocab-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:320px;overflow:auto;padding:2px 3px 2px 0;overscroll-behavior:contain}
+.manatan-preview-row{display:grid;grid-template-columns:26px minmax(76px,.7fr) minmax(0,1.3fr);align-items:start;gap:6px;padding:6px 7px;border:1px solid #f1ead4;border-radius:8px;background:#fffefa;min-width:0}
+.manatan-preview-number{color:#a99a72;font-size:9px;font-variant-numeric:tabular-nums}
+.manatan-preview-word{color:#51421e;font-size:11px;overflow-wrap:anywhere}
+.manatan-preview-meaning{color:#776f5d;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.manatan-material-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px}
+.manatan-add-button{border-color:#dfbd42!important;background:linear-gradient(180deg,#ffe681,#ffd33d)!important;color:#4e3b09!important;box-shadow:0 2px 0 #e4c04a}
+.manatan-add-button:hover{filter:brightness(.99)}
+.manatan-add-button:disabled{opacity:.65;cursor:wait}
+.manatan-copy-status{flex:1;min-width:190px;margin:0;color:#80734f;font-size:10px;line-height:1.6}
+.manatan-protection-note{margin-top:10px;padding-top:9px;border-top:1px dashed #eee2bc;color:#928664;font-size:10px;line-height:1.6}
+@media(max-width:700px){.official-materials-section{padding:13px}.official-materials-heading{gap:8px}.manatan-material-card{padding:12px}.manatan-material-main{align-items:flex-start;gap:10px}.manatan-logo{width:54px;height:54px;border-radius:14px;font-size:29px}.manatan-material-copy h4{font-size:22px}.manatan-vocab-preview{grid-template-columns:1fr}.manatan-material-actions{align-items:stretch;flex-direction:column}.manatan-add-button{width:100%}.manatan-copy-status{min-width:0}}

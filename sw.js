@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v124-course-wave-fix';
+const CACHE_NAME = 'manakuru-yellow-v125-manatan-official-materials';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,6 +11,9 @@ const APP_SHELL = [
   './announcements.js',
   './announcements.json',
   './announcements-featured.json',
+  './manatan-official-data.js',
+  './manatan-official.css',
+  './manatan-vocab-highschool-basic-001-100.json',
   './trigonometry-course.html',
   './icon-192.png',
   './icon-512.png',
