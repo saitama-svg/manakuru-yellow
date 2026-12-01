@@ -248,3 +248,41 @@ body.mky-notice-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .mky-notice-dialog { animation: none; }
 }
+
+
+/* 公式講座の開講告知：通常のお知らせより目立たせ、期間中は先頭に表示 */
+.mky-notice-card.is-course-launch {
+  position: relative;
+  border: 2px solid #e3bd28;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #fff8d6 0%, #fffefa 68%);
+  box-shadow: 0 8px 24px rgba(181, 139, 0, .16);
+}
+.mky-notice-card.is-course-launch::before {
+  content: "🎓 注目の新機能・公式講座スタート";
+  display: block;
+  margin: -2px -2px 12px;
+  padding: 8px 12px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(90deg, #ffe36b, #fff0b7);
+  color: #594500;
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: .02em;
+}
+.mky-notice-card.is-course-launch .mky-notice-card-title {
+  color: #493800;
+  font-size: clamp(17px, 2.7vw, 21px);
+  line-height: 1.35;
+  font-weight: 950;
+}
+.mky-notice-card.is-course-launch .mky-notice-card-body {
+  color: #514725;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.75;
+}
+.mky-notice-card.is-course-launch .mky-notice-type.is-important {
+  background: #ffe4d8;
+  color: #9d351e;
+}

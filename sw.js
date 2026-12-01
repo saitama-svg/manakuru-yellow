@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v122-multicourse-course-portal';
+const CACHE_NAME = 'manakuru-yellow-v124-course-wave-fix';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const APP_SHELL = [
   './announcements.css',
   './announcements.js',
   './announcements.json',
+  './announcements-featured.json',
   './trigonometry-course.html',
   './icon-192.png',
   './icon-512.png',

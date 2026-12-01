@@ -22,10 +22,11 @@
         dismissedIds: Array.isArray(parsed.dismissedIds) ? parsed.dismissedIds.filter(v => typeof v === 'string') : [],
         lastSharedSetIds: Array.isArray(parsed.lastSharedSetIds) ? parsed.lastSharedSetIds.filter(v => typeof v === 'string') : null,
         autoAnnouncements: Array.isArray(parsed.autoAnnouncements) ? parsed.autoAnnouncements : [],
-        manualCache: Array.isArray(parsed.manualCache) ? parsed.manualCache : []
+        manualCache: Array.isArray(parsed.manualCache) ? parsed.manualCache : [],
+        launchCounts: parsed.launchCounts && typeof parsed.launchCounts === 'object' && !Array.isArray(parsed.launchCounts) ? parsed.launchCounts : {}
       };
     } catch (_) {
-      return { dismissedIds: [], lastSharedSetIds: null, autoAnnouncements: [], manualCache: [] };
+      return { dismissedIds: [], lastSharedSetIds: null, autoAnnouncements: [], manualCache: [], launchCounts: {} };
     }
   }
 
@@ -55,7 +56,9 @@
         grade: String(v.grade || ''),
         topic: String(v.topic || '')
       })).filter(v => v.title) : [],
-      source: item.source || 'manual'
+      source: item.source || 'manual',
+      promoteForLaunches: Math.max(0, Math.min(10, Math.floor(Number(item.promoteForLaunches) || 0))),
+      style: String(item.style || '')
     };
   }
 
@@ -70,8 +73,17 @@
 
   async function loadManualNotices() {
     try {
-      const data = await fetchJson('./announcements.json');
-      const fetched = Array.isArray(data?.announcements) ? data.announcements.map(normalizeNotice).filter(Boolean) : [];
+      const [data, featuredData] = await Promise.all([
+        fetchJson('./announcements.json'),
+        fetchJson('./announcements-featured.json').catch(error => {
+          console.warn('注目のお知らせを取得できませんでした。', error);
+          return null;
+        })
+      ]);
+      const fetched = [
+        ...(Array.isArray(data?.announcements) ? data.announcements : []),
+        ...(Array.isArray(featuredData?.announcements) ? featuredData.announcements : [])
+      ].map(normalizeNotice).filter(Boolean);
       const merged = new Map();
       // Keep historical entries in the local cache even if an older server file omits them.
       [...state.manualCache, ...fetched].forEach(item => {
@@ -130,13 +142,34 @@
     }
   }
 
+  function advancePromotionLaunchCounts() {
+    let changed = false;
+    for (const notice of manualAnnouncements) {
+      const limit = Number(notice.promoteForLaunches) || 0;
+      if (limit <= 0) continue;
+      const current = Math.max(0, Math.floor(Number(state.launchCounts[notice.id]) || 0));
+      state.launchCounts[notice.id] = Math.min(limit + 1, current + 1);
+      changed = true;
+    }
+    if (changed) saveState();
+  }
+
+  function isPromotionActive(notice) {
+    const limit = Number(notice.promoteForLaunches) || 0;
+    const count = Math.max(0, Math.floor(Number(state.launchCounts[notice.id]) || 0));
+    return limit > 0 && count <= limit;
+  }
+
   function collectNotices() {
     const merged = new Map();
     [...manualAnnouncements, ...state.autoAnnouncements].forEach(item => {
       const notice = normalizeNotice(item);
       if (notice) merged.set(notice.id, notice);
     });
-    return [...merged.values()].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id));
+    return [...merged.values()].sort((a, b) => {
+      const promotionOrder = Number(isPromotionActive(b)) - Number(isPromotionActive(a));
+      return promotionOrder || (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id);
+    });
   }
 
   function typeLabel(type) {
@@ -174,6 +207,8 @@
     const dismissed = new Set(state.dismissedIds);
     for (const notice of notices) {
       const card = makeElement('article', 'mky-notice-card');
+      if (notice.style === 'course-launch') card.classList.add('is-course-launch');
+      if (isPromotionActive(notice)) card.classList.add('is-promoted');
       const top = makeElement('div', 'mky-notice-card-top');
       const type = makeElement('span', `mky-notice-type${notice.type === 'important' ? ' is-important' : notice.type === 'new-sets' ? ' is-new-sets' : ''}`, typeLabel(notice.type));
       const date = makeElement('time', 'mky-notice-date', formatDate(notice.date));
@@ -356,6 +391,7 @@
   async function initialize() {
     installAccessPoints();
     await Promise.all([loadManualNotices(), detectNewSharedSets()]);
+    advancePromotionLaunchCounts();
     allNotices = collectNotices();
     updateBadges();
     const unread = unreadNotices();

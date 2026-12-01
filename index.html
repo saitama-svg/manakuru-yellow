@@ -3852,6 +3852,20 @@ body.course-portal-active .app{min-height:100vh;}
   @supports(height:100dvh){.course-portal-frame{height:calc(100dvh - 78px);}}
 }
 
+/* 講座表示時だけ、親ページ側に余分な縦スクロール領域が残らないようにする */
+html.course-portal-active,body.course-portal-active{height:100%;overflow:hidden!important;}
+body.course-portal-active{background:#f1f7f3!important;}
+/* 講座表示中は、トップ画面下部の装飾波（濃淡3層）だけを隠す */
+body.course-portal-active .wave{display:none!important;} 
+body.course-portal-active .app{height:100vh;height:100dvh;min-height:0;overflow:hidden;}
+body.course-portal-active main{height:calc(100vh - 86px);height:calc(100dvh - 86px);margin:0;padding:0;overflow:hidden;}
+body.course-portal-active #courseView{display:block;height:calc(100vh - 86px);height:calc(100dvh - 86px);min-height:0;overflow:hidden;background:#f1f7f3;}
+body.course-portal-active #coursePortalFrame{display:block;height:100%;min-height:0;max-height:100%;border:0;}
+body.course-portal-active #autosaveIndicator{display:none!important;}
+@media(max-width:620px){
+  body.course-portal-active main,body.course-portal-active #courseView{height:calc(100vh - 78px);height:calc(100dvh - 78px);}
+}
+
 </style>
 </head>
 
@@ -11823,6 +11837,7 @@ function switchView(view){
   const courseView=document.getElementById("courseView");
   if(courseView) courseView.style.display=view==="courses"?"block":"none";
   document.body.classList.toggle("course-portal-active",view==="courses");
+  document.documentElement.classList.toggle("course-portal-active",view==="courses");
   const coursePortalFrame=document.getElementById("coursePortalFrame");
   if(view==="courses" && coursePortalFrame && !coursePortalFrame.dataset.loaded){
     const courseSource=coursePortalFrame.dataset.src;
