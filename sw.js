@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v127-library-tabs';
+const CACHE_NAME = 'manakuru-yellow-v128-manatan-prepositions';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const APP_SHELL = [
   './announcements.json',
   './announcements-featured.json',
   './manatan-official-data.js',
+  './manatan-prepositions-data.js',
   './manatan-official.css',
   './manatan-vocab-highschool-basic-001-100.json',
   './manatan-vocab-highschool-basic-101-200.json',

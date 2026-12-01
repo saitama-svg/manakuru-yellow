@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v127-library-tabs -->
+<!-- MANAKURU-YELLOW-BUILD: v128-manatan-prepositions -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
@@ -4870,7 +4870,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
     <nav id="librarySubnav" class="library-subnav" aria-label="問題集の種類" style="display:none">
       <button type="button" class="library-subnav-button active" data-library-subview="library" aria-pressed="true">📚 自分の問題集</button>
       <button type="button" class="library-subnav-button" data-library-subview="sharedLibrary" aria-pressed="false">🌐 みんなの問題集</button>
-      <button type="button" class="library-subnav-button" data-library-subview="officialMaterials" aria-pressed="false">🎓 マナクル公式教材</button>
+      <button type="button" class="library-subnav-button" data-library-subview="officialMaterials" aria-pressed="false">🎓 公式問題集</button>
     </nav>
 
     <section id="libraryView" class="panel">
@@ -4930,18 +4930,55 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       <div class="library-note">問題集を開くと、その問題集の成績・弱点・学習履歴も一緒に切り替わります。複製すると問題内容だけを引き継ぎ、成績は新しく始められます。</div>
     </section>
 
-    <section id="officialMaterialsView" class="panel" aria-label="マナクル公式教材">
+    <section id="officialMaterialsView" class="panel" aria-label="公式問題集">
       <section class="official-materials-section" id="officialMaterialsSection" aria-labelledby="officialMaterialsHeading">
         <div class="official-materials-heading">
           <div>
-            <div class="official-materials-eyebrow">MANAKURU ORIGINAL MATERIALS</div>
-            <h3 id="officialMaterialsHeading">🎓 マナクル公式教材</h3>
-            <p>マナクルが独自に制作する教材です。ユーザー投稿の問題集とは別に管理し、学習するときは自分の問題集にコピーして使います。</p>
+            <div class="official-materials-eyebrow">MANAKURU OFFICIAL COLLECTION</div>
+            <h3 id="officialMaterialsHeading">🎓 公式問題集</h3>
+            <p>マナクルが制作する公式教材です。シリーズを開くと各教材を確認でき、自分の問題集に追加して学習できます。</p>
           </div>
           <span class="official-materials-mark" aria-hidden="true">公式</span>
         </div>
-        <div class="manatan-batch-list" id="manatanBatchCards" aria-label="マナ単の各弾"></div>
-        <p class="manatan-official-footnote">各弾は100語です。公式教材の原本は変更されず、学習時には自分の問題集へコピーして利用します。</p>
+        <div class="official-subject-label">英語</div>
+        <div class="official-series-list" aria-label="英語の公式問題集">
+          <details class="official-series-group" id="manatanVocabularyGroup">
+            <summary class="official-series-summary">
+              <span class="official-series-icon" aria-hidden="true">単</span>
+              <span class="official-series-title"><strong>マナ単｜高校英語 先取り英単語</strong><small>高校基礎から大学受験発展まで・第1〜5弾</small></span>
+              <span class="official-series-count">500語</span>
+              <span class="official-series-chevron" aria-hidden="true">＋</span>
+            </summary>
+            <div class="official-series-content">
+              <div class="manatan-batch-list" id="manatanBatchCards" aria-label="マナ単・高校英単語の各弾"></div>
+              <p class="manatan-official-footnote">各弾は100語です。公式教材の原本は変更されず、学習時には自分の問題集へコピーして利用します。</p>
+            </div>
+          </details>
+          <details class="official-series-group" id="manatanPrepositionGroup">
+            <summary class="official-series-summary">
+              <span class="official-series-icon official-series-icon-preposition" aria-hidden="true">前</span>
+              <span class="official-series-title"><strong>マナ単｜前置詞</strong><small>中学基本・第1編</small></span>
+              <span class="official-series-count">60問</span>
+              <span class="official-series-chevron" aria-hidden="true">＋</span>
+            </summary>
+            <div class="official-series-content official-preposition-content">
+              <p class="official-series-description">中学校で学習する基本的な前置詞と複合前置詞表現を、意味と英文の両方から練習します。</p>
+              <div class="official-series-metadata">
+                <span>30種類</span><span>単独27・複合3</span><span>日本語→英語 30問</span><span>空欄補充 30問</span>
+              </div>
+              <details class="preposition-preview-details">
+                <summary>収録する前置詞・表現を確認</summary>
+                <div class="preposition-expression-list" id="manatanPrepositionPreview"></div>
+              </details>
+              <div class="manatan-material-actions">
+                <button type="button" class="action main manatan-add-button" id="manatanPrepositionAddButton">自分の問題集に追加して学習</button>
+                <p class="manatan-copy-status" id="manatanPrepositionCopyStatus" role="status" aria-live="polite">60問を自分の問題集に追加できます。</p>
+              </div>
+              <p class="manatan-protection-note">公式教材の原本は変更されません。追加されるのは自分用のコピーで、コピー後は自分で編集できます。</p>
+            </div>
+          </details>
+        </div>
+        <p class="manatan-official-footnote">教材シリーズを開くと収録内容が表示されます。閉じておけば、公式問題集の一覧をコンパクトに保てます。</p>
       </section>
     </section>
 
@@ -11780,7 +11817,7 @@ function updatePageGuide(view){
     tag:{group:"作成・管理",title:"分野・タグ",hint:"問題にタグを付けると、分野別や複数分野の学習に使えます。",needsPairs:true},
     library:{group:"問題集",title:"自分の問題集",hint:"自分で登録した問題集を検索・整理し、学習する問題集を切り替えられます。"},
     sharedLibrary:{group:"問題集",title:"みんなの問題集",hint:"共有されている問題集を探し、自分用にコピーできます。"},
-    officialMaterials:{group:"問題集",title:"マナクル公式教材",hint:"マナクル公式教材を確認し、自分用の問題集に追加して学習できます。"},
+    officialMaterials:{group:"問題集",title:"公式問題集",hint:"マナクル公式問題集を確認し、自分用の問題集に追加して学習できます。"},
     url:{group:"作成・管理",title:"問題集の共有",hint:"共有URLの作成や、受け取ったURLからの問題集追加ができます."},
     print:{group:"設定・データ",title:"印刷",hint:"問題と答えの印刷レイアウトを確認してから印刷します。",needsPairs:true},
     settings:{group:"設定・データ",title:"学習設定",hint:"キー操作や学習の動作を自分に合うよう調整します。"},
@@ -15410,6 +15447,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
 
 <script src="./manatan-official-data.js"></script>
+<script src="./manatan-prepositions-data.js"></script>
 <script id="manatanOfficialMaterialsFeature">
 (()=>{
   "use strict";
@@ -15542,6 +15580,83 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const error=document.createElement("p");error.className="manatan-copy-status";error.textContent="マナ単の教材データを読み込めませんでした。ページを再読み込みしてください。";list.appendChild(error);return;
   }
   official.batches.forEach(renderBatch);
+})();
+</script>
+<script id="manatanPrepositionOfficialFeature">
+(()=>{
+  "use strict";
+  const data=window.MANAKURU_MANATAN_PREPOSITION_DATA;
+  const button=document.getElementById("manatanPrepositionAddButton");
+  const status=document.getElementById("manatanPrepositionCopyStatus");
+  const preview=document.getElementById("manatanPrepositionPreview");
+  if(!data||!Array.isArray(data.entries)||!button||!status||!preview)return;
+  const copyMapKey=`${STORAGE_PREFIX}:officialMaterialCopies`;
+  const deckTitle="マナ単｜前置詞 第1編（中学基本）";
+  const text=value=>String(value??"");
+  const pairs=data.entries.map(entry=>[text(entry.question).trim(),text(entry.answer).trim()]);
+  const words=pairs.map(pair=>`${pair[0]}\t${pair[1]}`).join("\n");
+
+  function readMap(){
+    try{const parsed=JSON.parse(localStorage.getItem(copyMapKey)||"{}");return parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?parsed:{ };}
+    catch(_error){return {};}
+  }
+  function findExisting(){
+    const mappedId=text(readMap()[data.id]);
+    if(mappedId){const found=deckLibrary.find(deck=>deck.id===mappedId);if(found)return found;}
+    return deckLibrary.find(deck=>deck.title===deckTitle&&deck.words===words)||null;
+  }
+  function updateState(){
+    const existing=findExisting();
+    if(existing){button.textContent="追加済みの問題集を開いて学習";status.textContent=`「${existing.title}」が自分の問題集にあります。押すと続きから学習できます。`;}
+    else{button.textContent="自分の問題集に追加して学習";status.textContent="日本語から答える30問と、英文の空欄補充30問の合計60問です。";}
+  }
+  function renderPreview(){
+    preview.replaceChildren();
+    const expressions=data.entries.slice(0,30);
+    expressions.forEach((entry,index)=>{
+      const item=document.createElement("span");item.className="preposition-expression-chip";
+      const num=document.createElement("small");num.textContent=String(index+1).padStart(2,"0");
+      const word=document.createElement("strong");word.textContent=text(entry.answer);
+      item.append(num,word);preview.appendChild(item);
+    });
+  }
+  const previewDetails=preview.closest("details");
+  previewDetails?.addEventListener("toggle",()=>{if(previewDetails.open&&preview.dataset.rendered!=="true"){renderPreview();preview.dataset.rendered="true";}});
+  function addOrOpen(){
+    if(button.disabled)return;
+    const existing=findExisting();
+    if(existing){openDeck(existing,true);return;}
+    if(storageRecoveryRequired){alert(storageLoadWarning||"保存データの読み込みに問題があるため、問題集を追加できません。先にデータ管理でバックアップを確認してください。");return;}
+    if(data.entries.length!==60||pairs.some(pair=>!pair[0]||!pair[1])||new Set(data.entries.slice(0,30).map(entry=>text(entry.answer).toLowerCase())).size!==30){
+      alert("前置詞の教材データに不備があるため、追加できませんでした。ページを再読み込みしてください。");return;
+    }
+    const now=Date.now();
+    const answerPoints={};
+    pairs.forEach((pair,index)=>{
+      const key=`${pair[0]}\u0000${pair[1]}`;
+      answerPoints[key]=index<30?"形式①：日本語の意味から対応する前置詞を答える問題です。":"形式②：英文の空欄に入る前置詞を答える問題です。";
+    });
+    const deck={
+      id:makeDeckId(),title:deckTitle,words,direction:"forward",questionCount:"all",testDate:"",
+      spacedReviewEnabled:true,spacedReviewPausedAt:0,hints:{},answerPoints,redParts:{},redSheetPrintEdits:{},
+      folder:"マナ単",archived:false,sortOrder:getNewDeckSortOrder("マナ単"),createdAt:now,updatedAt:now
+    };
+    button.disabled=true;
+    deckLibrary.push(deck);
+    if(!libraryFolders.some(name=>name.toLocaleLowerCase("ja-JP")==="マナ単"))libraryFolders.push("マナ単");
+    if(!saveDeckLibrary()){
+      deckLibrary=deckLibrary.filter(item=>item.id!==deck.id);button.disabled=false;
+      status.textContent="保存できませんでした。保存領域を確認してから、もう一度お試しください。";return;
+    }
+    try{const mapping=readMap();mapping[data.id]=deck.id;localStorage.setItem(copyMapKey,JSON.stringify(mapping));}
+    catch(error){console.warn("公式教材コピーの管理情報を保存できませんでした。",error);}
+    updateState();openDeck(deck,true);button.disabled=false;
+  }
+  button.addEventListener("click",addOrOpen);
+  if(data.entries.length!==60||data.expressionCount!==30){
+    status.textContent="前置詞の教材データを読み込めませんでした。ページを再読み込みしてください。";button.disabled=true;return;
+  }
+  updateState();
 })();
 </script>
 
