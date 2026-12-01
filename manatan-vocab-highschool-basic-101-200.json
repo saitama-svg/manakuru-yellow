@@ -1,0 +1,1016 @@
+{
+  "title": "マナクル YELLOW マナ単 第2弾｜高校基礎編 101–200",
+  "series": "マナ単",
+  "batch": "第2弾",
+  "level": "高校基礎編",
+  "range": "101–200",
+  "purpose": "中学3年生が高校英語・大学受験に向けて語彙を先取りするための独自教材。",
+  "content_policy": "意味・例文・和訳は本教材用に新規作成。辞書的な意味は学習用の代表的な意味に絞る。",
+  "notes": [
+    "第1弾001–100および他の弾との英単語表記の完全一致はありません。",
+    "学校・教科書によって既習時期は異なるため、全語が中学校で未習とは限りません。",
+    "公開前に語法・意味・例文の自然さを最終確認してください。"
+  ],
+  "entries": [
+    {
+      "number": 101,
+      "word": "accept",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を受け入れる",
+      "example_en": "Our school accepts students from many different backgrounds.",
+      "example_ja": "私たちの学校はさまざまな背景を持つ生徒を受け入れている。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 102,
+      "word": "account",
+      "part_of_speech": "名詞",
+      "meaning_ja": "説明、報告、口座",
+      "example_en": "She gave a clear account of what had happened.",
+      "example_ja": "彼女は何が起きたのかを明確に説明した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 103,
+      "word": "admit",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を認める、入ることを許す",
+      "example_en": "He admitted that he had made a mistake.",
+      "example_ja": "彼は自分が間違いを犯したことを認めた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 104,
+      "word": "adopt",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を採用する、取り入れる",
+      "example_en": "The school adopted a new rule for safety.",
+      "example_ja": "その学校は安全のために新しい規則を採用した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 105,
+      "word": "advance",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "進歩、前進する",
+      "example_en": "Medical science has made great advances.",
+      "example_ja": "医学は大きく進歩してきた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 106,
+      "word": "advertise",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を宣伝する、広告する",
+      "example_en": "The company advertises its products online.",
+      "example_ja": "その会社は商品をインターネット上で宣伝している。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 107,
+      "word": "aim",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "目的、目指す",
+      "example_en": "Our aim is to make the town cleaner.",
+      "example_ja": "私たちの目的は町をよりきれいにすることだ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 108,
+      "word": "allow",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を許す、可能にする",
+      "example_en": "The new system allows students to study at home.",
+      "example_ja": "新しいシステムによって生徒は家で勉強できる。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 109,
+      "word": "alternative",
+      "part_of_speech": "名詞・形容詞",
+      "meaning_ja": "代わりのもの、代替の",
+      "example_en": "We need to find an alternative to plastic bags.",
+      "example_ja": "私たちはレジ袋に代わるものを見つける必要がある。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 110,
+      "word": "ancient",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "古代の、非常に古い",
+      "example_en": "The museum displays objects from ancient Egypt.",
+      "example_ja": "その博物館は古代エジプトの品々を展示している。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 111,
+      "word": "annual",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "毎年の、年1回の",
+      "example_en": "Our town holds an annual music festival.",
+      "example_ja": "私たちの町では毎年音楽祭が開かれる。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 112,
+      "word": "anxiety",
+      "part_of_speech": "名詞",
+      "meaning_ja": "不安、心配",
+      "example_en": "Talking with her teacher helped reduce her anxiety.",
+      "example_ja": "先生と話すことで彼女の不安は軽くなった。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 113,
+      "word": "anxious",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "心配して、切望して",
+      "example_en": "I was anxious about the result of the test.",
+      "example_ja": "私はテストの結果を心配していた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 114,
+      "word": "apologize",
+      "part_of_speech": "動詞",
+      "meaning_ja": "謝る",
+      "example_en": "He apologized for being late.",
+      "example_ja": "彼は遅刻したことを謝った。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 115,
+      "word": "apparent",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "明らかな、一見～のような",
+      "example_en": "It soon became apparent that the plan would not work.",
+      "example_ja": "その計画がうまくいかないことはすぐに明らかになった。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 116,
+      "word": "appeal",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "魅力、訴え、訴える",
+      "example_en": "The idea appeals to many young people.",
+      "example_ja": "その考えは多くの若者を引きつける。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 117,
+      "word": "apply",
+      "part_of_speech": "動詞",
+      "meaning_ja": "応募する、申し込む、当てはまる",
+      "example_en": "You should apply for the scholarship early.",
+      "example_ja": "その奨学金には早めに応募した方がよい。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 118,
+      "word": "attend",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～に出席する、通う",
+      "example_en": "More than a hundred people attended the lecture.",
+      "example_ja": "100人を超える人がその講演に出席した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 119,
+      "word": "attract",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を引きつける",
+      "example_en": "The festival attracts visitors from other countries.",
+      "example_ja": "その祭りは外国からの観光客を引きつける。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 120,
+      "word": "average",
+      "part_of_speech": "名詞・形容詞",
+      "meaning_ja": "平均、平均の",
+      "example_en": "The average temperature was higher this year.",
+      "example_ja": "今年は平均気温が高かった。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 121,
+      "word": "balance",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "均衡、バランスを取る",
+      "example_en": "It is important to balance study and rest.",
+      "example_ja": "勉強と休息のバランスを取ることが大切だ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 122,
+      "word": "behave",
+      "part_of_speech": "動詞",
+      "meaning_ja": "振る舞う、行動する",
+      "example_en": "Children learn how to behave in public.",
+      "example_ja": "子どもたちは公共の場での振る舞い方を学ぶ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 123,
+      "word": "belief",
+      "part_of_speech": "名詞",
+      "meaning_ja": "信念、信じること",
+      "example_en": "Her belief in education never changed.",
+      "example_ja": "教育に対する彼女の信念は決して変わらなかった。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 124,
+      "word": "belong",
+      "part_of_speech": "動詞",
+      "meaning_ja": "所属する、属する",
+      "example_en": "These books belong to the school library.",
+      "example_ja": "これらの本は学校図書館のものだ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 125,
+      "word": "benefit",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "利益、恩恵、役立つ",
+      "example_en": "Regular reading benefits language learners.",
+      "example_ja": "定期的な読書は語学学習者の役に立つ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 126,
+      "word": "beyond",
+      "part_of_speech": "前置詞・副詞",
+      "meaning_ja": "～を越えて、～の向こうに",
+      "example_en": "The problem is beyond my ability to solve alone.",
+      "example_ja": "その問題は私一人で解決できる範囲を超えている。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 127,
+      "word": "blame",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "～を非難する、責任",
+      "example_en": "We should not blame others without knowing the facts.",
+      "example_ja": "事実を知らずに他人を非難すべきではない。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 128,
+      "word": "border",
+      "part_of_speech": "名詞",
+      "meaning_ja": "国境、境界",
+      "example_en": "The river forms the border between the two countries.",
+      "example_ja": "その川が2つの国の国境になっている。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 129,
+      "word": "branch",
+      "part_of_speech": "名詞",
+      "meaning_ja": "枝、支店、分野",
+      "example_en": "The bank opened a new branch near the station.",
+      "example_ja": "その銀行は駅の近くに新しい支店を開いた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 130,
+      "word": "broadcast",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "～を放送する、放送",
+      "example_en": "The concert will be broadcast live tonight.",
+      "example_ja": "そのコンサートは今夜生放送される。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 131,
+      "word": "calculate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を計算する",
+      "example_en": "We calculated the distance using a map.",
+      "example_ja": "私たちは地図を使って距離を計算した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 132,
+      "word": "campaign",
+      "part_of_speech": "名詞",
+      "meaning_ja": "運動、組織的な活動",
+      "example_en": "The students started a campaign to reduce food waste.",
+      "example_ja": "生徒たちは食品廃棄を減らす運動を始めた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 133,
+      "word": "capable",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "能力がある、～する力がある",
+      "example_en": "She is capable of solving difficult problems.",
+      "example_ja": "彼女には難しい問題を解く力がある。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 134,
+      "word": "capital",
+      "part_of_speech": "名詞・形容詞",
+      "meaning_ja": "首都、資本、主要な",
+      "example_en": "Tokyo is the capital of Japan.",
+      "example_ja": "東京は日本の首都だ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 135,
+      "word": "capture",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を捕らえる、記録する",
+      "example_en": "The photographer captured the beauty of the sunset.",
+      "example_ja": "その写真家は夕日の美しさを写真に収めた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 136,
+      "word": "career",
+      "part_of_speech": "名詞",
+      "meaning_ja": "職業、経歴",
+      "example_en": "He hopes to build a career in science.",
+      "example_ja": "彼は科学の分野でキャリアを築きたいと考えている。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 137,
+      "word": "celebrate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を祝う",
+      "example_en": "The town celebrated its hundredth anniversary.",
+      "example_ja": "その町は100周年を祝った。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 138,
+      "word": "central",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "中心の、主要な",
+      "example_en": "Education plays a central role in the community.",
+      "example_ja": "教育は地域社会で中心的な役割を果たす。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 139,
+      "word": "century",
+      "part_of_speech": "名詞",
+      "meaning_ja": "世紀、100年間",
+      "example_en": "The building was constructed in the nineteenth century.",
+      "example_ja": "その建物は19世紀に建てられた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 140,
+      "word": "chemical",
+      "part_of_speech": "名詞・形容詞",
+      "meaning_ja": "化学物質、化学の",
+      "example_en": "The laboratory stores chemicals safely.",
+      "example_ja": "その実験室は化学物質を安全に保管している。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 141,
+      "word": "citizen",
+      "part_of_speech": "名詞",
+      "meaning_ja": "市民、国民",
+      "example_en": "Every citizen has a role in protecting the environment.",
+      "example_ja": "すべての市民に環境を守る役割がある。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 142,
+      "word": "civil",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "市民の、民間の",
+      "example_en": "The city improved its civil services.",
+      "example_ja": "その市は市民向けのサービスを改善した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 143,
+      "word": "climate",
+      "part_of_speech": "名詞",
+      "meaning_ja": "気候、風潮",
+      "example_en": "The climate in this region is becoming warmer.",
+      "example_ja": "この地域の気候は暖かくなってきている。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 144,
+      "word": "combine",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を結びつける、組み合わせる",
+      "example_en": "The project combines science and art.",
+      "example_ja": "そのプロジェクトは科学と芸術を組み合わせている。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 145,
+      "word": "comfort",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "快適さ、慰める",
+      "example_en": "Her kind words gave me comfort.",
+      "example_ja": "彼女の優しい言葉は私を慰めてくれた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 146,
+      "word": "commercial",
+      "part_of_speech": "形容詞・名詞",
+      "meaning_ja": "商業の、コマーシャル",
+      "example_en": "The river is important for commercial transportation.",
+      "example_ja": "その川は商業輸送にとって重要だ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 147,
+      "word": "common",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "共通の、よくある",
+      "example_en": "The two students have a common interest in music.",
+      "example_ja": "その2人の生徒には音楽という共通の関心がある。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 148,
+      "word": "complain",
+      "part_of_speech": "動詞",
+      "meaning_ja": "不平を言う、苦情を述べる",
+      "example_en": "Some customers complained about the long wait.",
+      "example_ja": "待ち時間の長さについて苦情を言う客もいた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 149,
+      "word": "complete",
+      "part_of_speech": "動詞・形容詞",
+      "meaning_ja": "～を完成させる、完全な",
+      "example_en": "Please complete the form before Friday.",
+      "example_ja": "金曜日までにその用紙を完成させてください。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 150,
+      "word": "concern",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "心配、関係する、関心を持たせる",
+      "example_en": "Air pollution is a serious concern for many cities.",
+      "example_ja": "大気汚染は多くの都市にとって深刻な懸念事項だ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 151,
+      "word": "condition",
+      "part_of_speech": "名詞",
+      "meaning_ja": "状態、条件",
+      "example_en": "The plants grow well under these conditions.",
+      "example_ja": "その植物はこの条件のもとでよく育つ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 152,
+      "word": "confuse",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を混乱させる、取り違える",
+      "example_en": "The similar names confused the students.",
+      "example_ja": "似た名前が生徒たちを混乱させた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 153,
+      "word": "consider",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～をよく考える、～と見なす",
+      "example_en": "We should consider different solutions to the problem.",
+      "example_ja": "私たちはその問題に対するさまざまな解決策を検討すべきだ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 154,
+      "word": "contain",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を含む、入れている",
+      "example_en": "This bottle contains clean drinking water.",
+      "example_ja": "このボトルには安全な飲み水が入っている。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 155,
+      "word": "continue",
+      "part_of_speech": "動詞",
+      "meaning_ja": "続く、～を続ける",
+      "example_en": "The rain continued throughout the night.",
+      "example_ja": "雨は一晩中降り続いた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 156,
+      "word": "contrast",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "対照、対比する",
+      "example_en": "The contrast between the two pictures is clear.",
+      "example_ja": "2枚の写真の対照は明らかだ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 157,
+      "word": "control",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "管理、制御する",
+      "example_en": "The device controls the temperature automatically.",
+      "example_ja": "その装置は自動で温度を制御する。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 158,
+      "word": "correct",
+      "part_of_speech": "形容詞・動詞",
+      "meaning_ja": "正しい、～を訂正する",
+      "example_en": "Please correct any mistakes in your report.",
+      "example_ja": "レポートの間違いを訂正してください。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 159,
+      "word": "cost",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "費用、費用がかかる",
+      "example_en": "The repair cost less than we expected.",
+      "example_ja": "修理費は予想より安く済んだ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 160,
+      "word": "culture",
+      "part_of_speech": "名詞",
+      "meaning_ja": "文化、教養",
+      "example_en": "Traveling helps us understand another culture.",
+      "example_ja": "旅行は異なる文化を理解する助けになる。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 161,
+      "word": "custom",
+      "part_of_speech": "名詞",
+      "meaning_ja": "習慣、慣習",
+      "example_en": "It is a local custom to greet neighbors in the morning.",
+      "example_ja": "朝に近所の人へあいさつするのは地域の習慣だ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 162,
+      "word": "damage",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "損害、～を損なう",
+      "example_en": "The storm caused serious damage to the bridge.",
+      "example_ja": "嵐は橋に深刻な被害を与えた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 163,
+      "word": "debate",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "討論、討論する",
+      "example_en": "The class held a debate about renewable energy.",
+      "example_ja": "クラスは再生可能エネルギーについて討論した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 164,
+      "word": "decision",
+      "part_of_speech": "名詞",
+      "meaning_ja": "決定、判断",
+      "example_en": "Making a decision requires careful thought.",
+      "example_ja": "決断するには慎重な考えが必要だ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 165,
+      "word": "decrease",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "減少する、減少",
+      "example_en": "The number of plastic bags has decreased.",
+      "example_ja": "レジ袋の数は減少した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 166,
+      "word": "delay",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "遅れ、～を遅らせる",
+      "example_en": "Heavy snow caused a delay in train services.",
+      "example_ja": "大雪によって列車の運行に遅れが生じた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 167,
+      "word": "deliver",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を配達する、伝える",
+      "example_en": "The volunteer delivered food to the shelter.",
+      "example_ja": "ボランティアは避難所に食料を届けた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 168,
+      "word": "demand",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "需要、要求する",
+      "example_en": "Demand for electric cars is increasing.",
+      "example_ja": "電気自動車への需要は増加している。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 169,
+      "word": "deny",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を否定する、拒む",
+      "example_en": "She denied breaking the window.",
+      "example_ja": "彼女は窓を割ったことを否定した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 170,
+      "word": "depend",
+      "part_of_speech": "動詞",
+      "meaning_ja": "頼る、～次第である",
+      "example_en": "The best choice depends on your purpose.",
+      "example_ja": "最善の選択は目的によって異なる。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 171,
+      "word": "describe",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を描写する、説明する",
+      "example_en": "Can you describe what you saw?",
+      "example_ja": "何を見たのか説明してくれますか。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 172,
+      "word": "design",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "設計、デザインする",
+      "example_en": "The students designed a robot for the contest.",
+      "example_ja": "生徒たちはコンテスト用のロボットを設計した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 173,
+      "word": "desire",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "願望、強く望む",
+      "example_en": "She has a strong desire to help others.",
+      "example_ja": "彼女には人を助けたいという強い願望がある。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 174,
+      "word": "destroy",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を破壊する",
+      "example_en": "The fire destroyed several old houses.",
+      "example_ja": "火事で古い家が数軒焼失した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 175,
+      "word": "develop",
+      "part_of_speech": "動詞",
+      "meaning_ja": "発達する、開発する",
+      "example_en": "The town developed into a busy city.",
+      "example_ja": "その町は発展してにぎやかな都市になった。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 176,
+      "word": "difficulty",
+      "part_of_speech": "名詞",
+      "meaning_ja": "難しさ、困難",
+      "example_en": "The difficulty of the task surprised the students.",
+      "example_ja": "その課題の難しさに生徒たちは驚いた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 177,
+      "word": "direct",
+      "part_of_speech": "形容詞・動詞",
+      "meaning_ja": "直接の、～を指示する",
+      "example_en": "The teacher directed us to the next page.",
+      "example_ja": "先生は私たちに次のページを見るよう指示した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 178,
+      "word": "disappear",
+      "part_of_speech": "動詞",
+      "meaning_ja": "消える、姿を消す",
+      "example_en": "The snow disappeared as the weather became warmer.",
+      "example_ja": "暖かくなるにつれて雪は消えた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 179,
+      "word": "discover",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を発見する",
+      "example_en": "Scientists discovered a new species of plant.",
+      "example_ja": "科学者たちは新種の植物を発見した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 180,
+      "word": "discuss",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～について話し合う、議論する",
+      "example_en": "We discussed how to improve the school library.",
+      "example_ja": "私たちは学校図書館をどう改善するか話し合った。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 181,
+      "word": "disease",
+      "part_of_speech": "名詞",
+      "meaning_ja": "病気、疾病",
+      "example_en": "Regular exercise can lower the risk of some diseases.",
+      "example_ja": "定期的な運動は一部の病気のリスクを下げることがある。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 182,
+      "word": "divide",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を分ける、分割する",
+      "example_en": "The teacher divided the class into five groups.",
+      "example_ja": "先生はクラスを5つの班に分けた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 183,
+      "word": "doubt",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "疑い、疑う",
+      "example_en": "I have no doubt that she will do her best.",
+      "example_ja": "彼女が最善を尽くすことに疑いはない。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 184,
+      "word": "economy",
+      "part_of_speech": "名詞",
+      "meaning_ja": "経済、節約",
+      "example_en": "Tourism supports the local economy.",
+      "example_ja": "観光は地域経済を支えている。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 185,
+      "word": "result",
+      "part_of_speech": "名詞",
+      "meaning_ja": "結果、成果",
+      "example_en": "The results of the survey surprised the researchers.",
+      "example_ja": "調査の結果は研究者たちを驚かせた。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 186,
+      "word": "election",
+      "part_of_speech": "名詞",
+      "meaning_ja": "選挙",
+      "example_en": "Many young people voted in the election.",
+      "example_ja": "多くの若者がその選挙で投票した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 187,
+      "word": "encourage",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を励ます、促す",
+      "example_en": "Her parents encouraged her to try something new.",
+      "example_ja": "両親は彼女に新しいことに挑戦するよう励ました。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 188,
+      "word": "energy",
+      "part_of_speech": "名詞",
+      "meaning_ja": "エネルギー、活力",
+      "example_en": "Solar panels turn sunlight into electrical energy.",
+      "example_ja": "太陽光パネルは日光を電気エネルギーに変える。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 189,
+      "word": "engage",
+      "part_of_speech": "動詞",
+      "meaning_ja": "従事する、参加する",
+      "example_en": "Students engaged in a discussion about the future.",
+      "example_ja": "生徒たちは未来についての議論に参加した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 190,
+      "word": "equal",
+      "part_of_speech": "形容詞・動詞",
+      "meaning_ja": "等しい、平等な",
+      "example_en": "All students should have equal opportunities.",
+      "example_ja": "すべての生徒に平等な機会が与えられるべきだ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 191,
+      "word": "escape",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "逃げる、逃避",
+      "example_en": "The bird escaped from its cage.",
+      "example_ja": "その鳥はかごから逃げ出した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 192,
+      "word": "event",
+      "part_of_speech": "名詞",
+      "meaning_ja": "出来事、行事",
+      "example_en": "The school event brought the whole community together.",
+      "example_ja": "学校行事は地域全体を一つにした。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 193,
+      "word": "exchange",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "交換、交換する",
+      "example_en": "The students exchanged ideas with their partner school.",
+      "example_ja": "生徒たちは姉妹校の生徒と意見を交換した。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 194,
+      "word": "exercise",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "運動、訓練、行使する",
+      "example_en": "Walking every day is a simple form of exercise.",
+      "example_ja": "毎日歩くことは簡単な運動の一つだ。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 195,
+      "word": "explain",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を説明する",
+      "example_en": "Could you explain the reason for your choice?",
+      "example_ja": "その選択をした理由を説明してくれますか。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 196,
+      "word": "express",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を表現する、述べる",
+      "example_en": "Art allows people to express their feelings.",
+      "example_ja": "芸術は人々が感情を表現することを可能にする。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 197,
+      "word": "fail",
+      "part_of_speech": "動詞",
+      "meaning_ja": "失敗する、～できない",
+      "example_en": "If you fail at first, try a different method.",
+      "example_ja": "最初に失敗しても、別の方法を試してみなさい。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 198,
+      "word": "figure",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "数字、人物、図、理解する",
+      "example_en": "I could not figure out how the machine worked.",
+      "example_ja": "私はその機械の仕組みを理解できなかった。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 199,
+      "word": "final",
+      "part_of_speech": "形容詞・名詞",
+      "meaning_ja": "最後の、最終試験",
+      "example_en": "We have a final meeting before the project starts.",
+      "example_ja": "プロジェクト開始前に最後の会議がある。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    },
+    {
+      "number": 200,
+      "word": "focus",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "焦点、集中する",
+      "example_en": "Please focus on the main idea of the article.",
+      "example_ja": "その記事の中心的な考えに注目してください。",
+      "level": "高校基礎編",
+      "batch": "第2弾"
+    }
+  ]
+}

@@ -1,0 +1,1016 @@
+{
+  "title": "マナクル YELLOW マナ単 第3弾｜大学受験標準編 201–300",
+  "series": "マナ単",
+  "batch": "第3弾",
+  "level": "大学受験標準編",
+  "range": "201–300",
+  "purpose": "中学3年生が高校英語・大学受験に向けて語彙を先取りするための独自教材。",
+  "content_policy": "意味・例文・和訳は本教材用に新規作成。辞書的な意味は学習用の代表的な意味に絞る。",
+  "notes": [
+    "第1弾001–100および他の弾との英単語表記の完全一致はありません。",
+    "学校・教科書によって既習時期は異なるため、全語が中学校で未習とは限りません。",
+    "公開前に語法・意味・例文の自然さを最終確認してください。"
+  ],
+  "entries": [
+    {
+      "number": 201,
+      "word": "accompany",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～に同行する、伴う",
+      "example_en": "My older sister accompanied me to the station.",
+      "example_ja": "姉が駅まで私に付き添ってくれた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 202,
+      "word": "accomplish",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を成し遂げる",
+      "example_en": "The team accomplished its goal ahead of schedule.",
+      "example_ja": "そのチームは予定より早く目標を成し遂げた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 203,
+      "word": "accuse",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を非難する、告発する",
+      "example_en": "No one should accuse others without evidence.",
+      "example_ja": "証拠もなく他人を非難すべきではない。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 204,
+      "word": "acknowledge",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を認める、感謝の意を示す",
+      "example_en": "He acknowledged the help he had received.",
+      "example_ja": "彼は受けた助けに感謝の意を示した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 205,
+      "word": "additional",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "追加の、さらなる",
+      "example_en": "We need additional information before deciding.",
+      "example_ja": "決定する前に追加の情報が必要だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 206,
+      "word": "admire",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を称賛する、感心する",
+      "example_en": "I admire her courage and patience.",
+      "example_ja": "私は彼女の勇気と忍耐力に感心している。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 207,
+      "word": "agriculture",
+      "part_of_speech": "名詞",
+      "meaning_ja": "農業",
+      "example_en": "Modern technology has changed agriculture.",
+      "example_ja": "現代の技術は農業を変えてきた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 208,
+      "word": "academic",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "学問の、学業の",
+      "example_en": "The program offers academic support to new students.",
+      "example_ja": "そのプログラムは新入生に学習面の支援を提供する。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 209,
+      "word": "aid",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "援助、援助する",
+      "example_en": "The organization provides aid to families after disasters.",
+      "example_ja": "その団体は災害後の家族に援助を提供する。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 210,
+      "word": "approval",
+      "part_of_speech": "名詞",
+      "meaning_ja": "承認、賛成",
+      "example_en": "The plan needs approval from the school principal.",
+      "example_ja": "その計画には校長の承認が必要だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 211,
+      "word": "approximate",
+      "part_of_speech": "形容詞・動詞",
+      "meaning_ja": "おおよその、～に近づく",
+      "example_en": "The approximate cost is ten thousand yen.",
+      "example_ja": "おおよその費用は1万円だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 212,
+      "word": "architect",
+      "part_of_speech": "名詞",
+      "meaning_ja": "建築家",
+      "example_en": "The architect designed a library with large windows.",
+      "example_ja": "その建築家は大きな窓のある図書館を設計した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 213,
+      "word": "architecture",
+      "part_of_speech": "名詞",
+      "meaning_ja": "建築、建築様式",
+      "example_en": "The city is famous for its modern architecture.",
+      "example_ja": "その都市は近代建築で有名だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 214,
+      "word": "assess",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を評価する、査定する",
+      "example_en": "Teachers assess students in several different ways.",
+      "example_ja": "教師はさまざまな方法で生徒を評価する。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 215,
+      "word": "assign",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を割り当てる、任命する",
+      "example_en": "The teacher assigned each group a different topic.",
+      "example_ja": "先生は各班に異なるテーマを割り当てた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 216,
+      "word": "assistance",
+      "part_of_speech": "名詞",
+      "meaning_ja": "援助、手伝い",
+      "example_en": "Thank you for your assistance with the project.",
+      "example_ja": "プロジェクトを手伝ってくれてありがとう。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 217,
+      "word": "assure",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～に保証する、安心させる",
+      "example_en": "The guide assured us that the route was safe.",
+      "example_ja": "ガイドはその道が安全だと私たちに保証した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 218,
+      "word": "atmosphere",
+      "part_of_speech": "名詞",
+      "meaning_ja": "雰囲気、大気",
+      "example_en": "The small cafe has a friendly atmosphere.",
+      "example_ja": "その小さなカフェには親しみやすい雰囲気がある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 219,
+      "word": "background",
+      "part_of_speech": "名詞",
+      "meaning_ja": "背景、経歴",
+      "example_en": "Her background in science helped her understand the issue.",
+      "example_ja": "科学の分野での彼女の経験が、その問題の理解に役立った。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 220,
+      "word": "barrier",
+      "part_of_speech": "名詞",
+      "meaning_ja": "障壁、妨げ",
+      "example_en": "Language can become a barrier to communication.",
+      "example_ja": "言語が意思疎通の障壁になることがある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 221,
+      "word": "biology",
+      "part_of_speech": "名詞",
+      "meaning_ja": "生物学",
+      "example_en": "We studied how cells work in biology class.",
+      "example_ja": "生物の授業で細胞の働きを学んだ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 222,
+      "word": "bond",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "絆、結びつき、結びつく",
+      "example_en": "Shared experiences created a strong bond between them.",
+      "example_ja": "共通の経験が彼らの間に強い絆を生んだ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 223,
+      "word": "boost",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "～を高める、促進",
+      "example_en": "The new library may boost students' interest in reading.",
+      "example_ja": "新しい図書館は生徒の読書への関心を高めるかもしれない。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 224,
+      "word": "category",
+      "part_of_speech": "名詞",
+      "meaning_ja": "部門、種類、分類",
+      "example_en": "The books are arranged by category.",
+      "example_ja": "本は分類ごとに並べられている。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 225,
+      "word": "colleague",
+      "part_of_speech": "名詞",
+      "meaning_ja": "同僚",
+      "example_en": "She discussed the idea with her colleagues.",
+      "example_ja": "彼女はその考えを同僚たちと話し合った。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 226,
+      "word": "collapse",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "崩壊する、倒れる",
+      "example_en": "The old bridge collapsed during the storm.",
+      "example_ja": "古い橋は嵐の間に崩れ落ちた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 227,
+      "word": "compromise",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "妥協、妥協する",
+      "example_en": "Both sides reached a compromise after a long discussion.",
+      "example_ja": "長い話し合いの後、双方は妥協点に達した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 228,
+      "word": "commission",
+      "part_of_speech": "名詞",
+      "meaning_ja": "委員会、委託、手数料",
+      "example_en": "The city set up a commission to study the problem.",
+      "example_ja": "市はその問題を調査する委員会を設置した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 229,
+      "word": "commitment",
+      "part_of_speech": "名詞",
+      "meaning_ja": "約束、献身、責任を持って取り組むこと",
+      "example_en": "Learning a language requires time and commitment.",
+      "example_ja": "言語を学ぶには時間と継続的な努力が必要だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 230,
+      "word": "committee",
+      "part_of_speech": "名詞",
+      "meaning_ja": "委員会",
+      "example_en": "The committee will announce its decision tomorrow.",
+      "example_ja": "委員会は明日決定を発表する。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 231,
+      "word": "compensate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を補う、埋め合わせる",
+      "example_en": "Extra practice can compensate for a lack of experience.",
+      "example_ja": "追加の練習は経験不足を補うことができる。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 232,
+      "word": "concept",
+      "part_of_speech": "名詞",
+      "meaning_ja": "概念、考え",
+      "example_en": "The teacher explained the concept with a simple example.",
+      "example_ja": "先生は簡単な例を使ってその概念を説明した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 233,
+      "word": "concrete",
+      "part_of_speech": "形容詞・名詞",
+      "meaning_ja": "具体的な、コンクリート",
+      "example_en": "We need concrete evidence to support the claim.",
+      "example_ja": "その主張を裏付ける具体的な証拠が必要だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 234,
+      "word": "confidence",
+      "part_of_speech": "名詞",
+      "meaning_ja": "自信、信頼",
+      "example_en": "Speaking in front of others helped build her confidence.",
+      "example_ja": "人前で話すことが彼女の自信を育てた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 235,
+      "word": "conflict",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "対立、争い、対立する",
+      "example_en": "The two plans may conflict with each other.",
+      "example_ja": "その2つの計画は互いに矛盾するかもしれない。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 236,
+      "word": "constant",
+      "part_of_speech": "形容詞・名詞",
+      "meaning_ja": "絶え間ない、一定の",
+      "example_en": "The machine needs a constant supply of electricity.",
+      "example_ja": "その機械には絶えず電力を供給する必要がある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 237,
+      "word": "construct",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を建設する、組み立てる",
+      "example_en": "Workers will construct a new sports center here.",
+      "example_ja": "作業員たちはここに新しいスポーツセンターを建設する。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 238,
+      "word": "consume",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を消費する、摂取する",
+      "example_en": "Large buildings consume a lot of energy.",
+      "example_ja": "大きな建物は多くのエネルギーを消費する。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 239,
+      "word": "cooperate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "協力する",
+      "example_en": "The two schools cooperated on an environmental project.",
+      "example_ja": "その2校は環境プロジェクトで協力した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 240,
+      "word": "coordinate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を調整する、調和させる",
+      "example_en": "She coordinates activities for the volunteer group.",
+      "example_ja": "彼女はボランティア団体の活動を調整している。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 241,
+      "word": "core",
+      "part_of_speech": "名詞・形容詞",
+      "meaning_ja": "中心、核心、中心的な",
+      "example_en": "Trust is at the core of a good friendship.",
+      "example_ja": "信頼はよい友情の中心にある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 242,
+      "word": "corporate",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "企業の、会社の",
+      "example_en": "The event received support from several corporate sponsors.",
+      "example_ja": "その行事はいくつかの企業スポンサーから支援を受けた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 243,
+      "word": "correspond",
+      "part_of_speech": "動詞",
+      "meaning_ja": "一致する、文通する",
+      "example_en": "The two maps correspond closely with each other.",
+      "example_ja": "その2枚の地図は互いによく一致している。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 244,
+      "word": "criterion",
+      "part_of_speech": "名詞",
+      "meaning_ja": "基準、判断の尺度",
+      "example_en": "We used three criteria to choose the best plan.",
+      "example_ja": "最善の計画を選ぶために3つの基準を用いた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 245,
+      "word": "crucial",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "極めて重要な",
+      "example_en": "Accurate information is crucial in an emergency.",
+      "example_ja": "緊急時には正確な情報が極めて重要だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 246,
+      "word": "currency",
+      "part_of_speech": "名詞",
+      "meaning_ja": "通貨",
+      "example_en": "The euro is the currency used in many European countries.",
+      "example_ja": "ユーロは多くのヨーロッパ諸国で使われる通貨だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 247,
+      "word": "degree",
+      "part_of_speech": "名詞",
+      "meaning_ja": "程度、度、学位",
+      "example_en": "The difficulty of the test varies by degree.",
+      "example_ja": "そのテストの難しさには程度の違いがある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 248,
+      "word": "derive",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を引き出す、由来する",
+      "example_en": "Many English words derive from Latin.",
+      "example_ja": "多くの英単語はラテン語に由来する。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 249,
+      "word": "destination",
+      "part_of_speech": "名詞",
+      "meaning_ja": "目的地、行き先",
+      "example_en": "Our final destination is a village near the sea.",
+      "example_ja": "私たちの最終目的地は海の近くの村だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 250,
+      "word": "devote",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～をささげる",
+      "example_en": "She devotes an hour each day to reading.",
+      "example_ja": "彼女は毎日1時間を読書に費やしている。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 251,
+      "word": "dominate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を支配する、優勢を占める",
+      "example_en": "A few large companies dominate the market.",
+      "example_ja": "少数の大企業が市場を支配している。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 252,
+      "word": "dramatic",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "劇的な、著しい",
+      "example_en": "The city has seen a dramatic change in recent years.",
+      "example_ja": "その都市は近年、劇的な変化を経験した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 253,
+      "word": "efficient",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "効率のよい",
+      "example_en": "This method is more efficient than the old one.",
+      "example_ja": "この方法は以前の方法より効率がよい。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 254,
+      "word": "element",
+      "part_of_speech": "名詞",
+      "meaning_ja": "要素、成分",
+      "example_en": "Trust is an important element of teamwork.",
+      "example_ja": "信頼はチームワークの重要な要素だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 255,
+      "word": "emerge",
+      "part_of_speech": "動詞",
+      "meaning_ja": "現れる、明らかになる",
+      "example_en": "New problems emerged during the discussion.",
+      "example_ja": "話し合いの間に新たな問題が明らかになった。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 256,
+      "word": "emotion",
+      "part_of_speech": "名詞",
+      "meaning_ja": "感情",
+      "example_en": "Music can express emotion without words.",
+      "example_ja": "音楽は言葉を使わずに感情を表現できる。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 257,
+      "word": "emphasize",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を強調する",
+      "example_en": "The teacher emphasized the importance of practice.",
+      "example_ja": "先生は練習の重要性を強調した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 258,
+      "word": "encounter",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "～に遭遇する、出会い",
+      "example_en": "Travelers may encounter unexpected difficulties.",
+      "example_ja": "旅行者は予期しない困難に遭遇することがある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 259,
+      "word": "enormous",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "非常に大きな、莫大な",
+      "example_en": "The project required an enormous amount of effort.",
+      "example_ja": "そのプロジェクトには莫大な努力が必要だった。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 260,
+      "word": "equipment",
+      "part_of_speech": "名詞",
+      "meaning_ja": "設備、装備、器具",
+      "example_en": "The school bought new science equipment.",
+      "example_ja": "学校は新しい理科の実験器具を購入した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 261,
+      "word": "eventual",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "最終的な、やがて起こる",
+      "example_en": "Their hard work led to eventual success.",
+      "example_ja": "彼らの努力は最終的に成功につながった。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 262,
+      "word": "exception",
+      "part_of_speech": "名詞",
+      "meaning_ja": "例外",
+      "example_en": "Every rule has an exception.",
+      "example_ja": "どんな規則にも例外がある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 263,
+      "word": "expert",
+      "part_of_speech": "名詞・形容詞",
+      "meaning_ja": "専門家、熟練した",
+      "example_en": "We asked an expert to explain the discovery.",
+      "example_ja": "私たちは専門家にその発見を説明してもらった。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 264,
+      "word": "expose",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～をさらす、明らかにする",
+      "example_en": "The report exposed serious problems in the system.",
+      "example_ja": "その報告書は制度の深刻な問題を明らかにした。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 265,
+      "word": "finance",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "財政、資金を提供する",
+      "example_en": "The city needs to improve its public finance system.",
+      "example_ja": "市は公共財政の仕組みを改善する必要がある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 266,
+      "word": "formal",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "正式な、形式ばった",
+      "example_en": "You should wear formal clothes for the ceremony.",
+      "example_ja": "式典には正式な服装をするべきだ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 267,
+      "word": "foundation",
+      "part_of_speech": "名詞",
+      "meaning_ja": "基礎、土台、財団",
+      "example_en": "Reading is the foundation of many kinds of learning.",
+      "example_ja": "読書は多くの学びの基礎である。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 268,
+      "word": "frequent",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "頻繁な",
+      "example_en": "Frequent practice helps students remember new words.",
+      "example_ja": "頻繁に練習することは生徒が新しい単語を覚える助けになる。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 269,
+      "word": "fund",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "資金、資金を提供する",
+      "example_en": "The school created a fund for educational activities.",
+      "example_ja": "学校は教育活動のための基金を設けた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 270,
+      "word": "fundamental",
+      "part_of_speech": "形容詞・名詞",
+      "meaning_ja": "基本的な、根本的な",
+      "example_en": "Respect is fundamental to a peaceful society.",
+      "example_ja": "尊重は平和な社会にとって根本的に重要だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 271,
+      "word": "furthermore",
+      "part_of_speech": "副詞",
+      "meaning_ja": "さらに、そのうえ",
+      "example_en": "The plan is affordable; furthermore, it is easy to use.",
+      "example_ja": "その計画は手頃なうえ、使いやすい。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 272,
+      "word": "geography",
+      "part_of_speech": "名詞",
+      "meaning_ja": "地理、地理学",
+      "example_en": "Geography helps us understand how people live in different regions.",
+      "example_ja": "地理は人々が異なる地域でどのように暮らすかを理解する助けになる。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 273,
+      "word": "grant",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "～を認める、助成金",
+      "example_en": "The city granted money to the local museum.",
+      "example_ja": "市は地域の博物館に助成金を与えた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 274,
+      "word": "guarantee",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "～を保証する、保証",
+      "example_en": "Hard work does not always guarantee success.",
+      "example_ja": "努力が必ず成功を保証するとは限らない。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 275,
+      "word": "ignore",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を無視する",
+      "example_en": "We should not ignore warnings about climate change.",
+      "example_ja": "気候変動に関する警告を無視すべきではない。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 276,
+      "word": "illustrate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を説明する、図で示す",
+      "example_en": "The chart illustrates the change in population.",
+      "example_ja": "そのグラフは人口の変化を示している。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 277,
+      "word": "image",
+      "part_of_speech": "名詞",
+      "meaning_ja": "画像、印象、イメージ",
+      "example_en": "The photograph gives us a clear image of life in the past.",
+      "example_ja": "その写真は昔の生活の様子をはっきりと伝えている。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 278,
+      "word": "immense",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "計り知れないほど大きな",
+      "example_en": "The project had an immense effect on the local community.",
+      "example_ja": "そのプロジェクトは地域社会に計り知れない影響を与えた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 279,
+      "word": "imply",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を暗に意味する、ほのめかす",
+      "example_en": "His silence did not imply that he agreed.",
+      "example_ja": "彼の沈黙は賛成を意味していたわけではない。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 280,
+      "word": "impose",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を課す、押しつける",
+      "example_en": "The government imposed a new tax on the product.",
+      "example_ja": "政府はその製品に新しい税を課した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 281,
+      "word": "impress",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～に感銘を与える",
+      "example_en": "Her speech impressed everyone in the room.",
+      "example_ja": "彼女のスピーチはその場にいた全員に感銘を与えた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 282,
+      "word": "increasingly",
+      "part_of_speech": "副詞",
+      "meaning_ja": "ますます、次第に",
+      "example_en": "People are becoming increasingly interested in renewable energy.",
+      "example_ja": "人々は再生可能エネルギーにますます関心を持つようになっている。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 283,
+      "word": "individual",
+      "part_of_speech": "名詞・形容詞",
+      "meaning_ja": "個人、個々の",
+      "example_en": "Each individual has different strengths.",
+      "example_ja": "一人一人に異なる長所がある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 284,
+      "word": "inevitable",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "避けられない",
+      "example_en": "Some changes are inevitable as technology develops.",
+      "example_ja": "技術が発展するにつれて避けられない変化もある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 285,
+      "word": "initial",
+      "part_of_speech": "形容詞・名詞",
+      "meaning_ja": "最初の、頭文字",
+      "example_en": "The initial plan was changed after the meeting.",
+      "example_ja": "最初の計画は会議の後に変更された。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 286,
+      "word": "instance",
+      "part_of_speech": "名詞",
+      "meaning_ja": "例、場合",
+      "example_en": "This is one instance of how technology can help education.",
+      "example_ja": "これは技術が教育に役立つ一例だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 287,
+      "word": "institution",
+      "part_of_speech": "名詞",
+      "meaning_ja": "機関、制度、施設",
+      "example_en": "The university is a respected educational institution.",
+      "example_ja": "その大学は評価の高い教育機関だ。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 288,
+      "word": "instruction",
+      "part_of_speech": "名詞",
+      "meaning_ja": "指示、説明、指導",
+      "example_en": "Please read the instructions before using the machine.",
+      "example_ja": "機械を使う前に説明書を読んでください。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 289,
+      "word": "intelligence",
+      "part_of_speech": "名詞",
+      "meaning_ja": "知能、情報",
+      "example_en": "Human intelligence includes creativity and judgment.",
+      "example_ja": "人間の知能には創造性や判断力が含まれる。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 290,
+      "word": "intense",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "強烈な、激しい",
+      "example_en": "The team faced intense pressure in the final minutes.",
+      "example_ja": "そのチームは最後の数分間、激しいプレッシャーにさらされた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 291,
+      "word": "interact",
+      "part_of_speech": "動詞",
+      "meaning_ja": "交流する、相互に作用する",
+      "example_en": "Students interact with one another during group work.",
+      "example_ja": "生徒たちはグループ活動中に互いに交流する。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 292,
+      "word": "interpret",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を解釈する、通訳する",
+      "example_en": "Different people may interpret the same message differently.",
+      "example_ja": "同じメッセージでも人によって解釈が異なることがある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 293,
+      "word": "investigate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を調査する",
+      "example_en": "Scientists are investigating the cause of the change.",
+      "example_ja": "科学者たちはその変化の原因を調査している。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 294,
+      "word": "involve",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を含む、巻き込む",
+      "example_en": "The project involves students from several schools.",
+      "example_ja": "そのプロジェクトには複数の学校の生徒が参加している。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 295,
+      "word": "isolate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を孤立させる、分離する",
+      "example_en": "The researchers isolated the substance from the sample.",
+      "example_ja": "研究者たちは試料からその物質を分離した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 296,
+      "word": "justify",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を正当化する、説明する",
+      "example_en": "It is difficult to justify such a decision.",
+      "example_ja": "そのような決定を正当化するのは難しい。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 297,
+      "word": "lack",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "不足、～を欠く",
+      "example_en": "A lack of sleep can affect concentration.",
+      "example_ja": "睡眠不足は集中力に影響することがある。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 298,
+      "word": "majority",
+      "part_of_speech": "名詞",
+      "meaning_ja": "大多数、過半数",
+      "example_en": "The majority of students supported the proposal.",
+      "example_ja": "生徒の大多数がその提案を支持した。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 299,
+      "word": "manage",
+      "part_of_speech": "動詞",
+      "meaning_ja": "何とかやり遂げる、管理する",
+      "example_en": "She managed to finish the work before dinner.",
+      "example_ja": "彼女は夕食前になんとかその仕事を終えた。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    },
+    {
+      "number": 300,
+      "word": "candidate",
+      "part_of_speech": "名詞",
+      "meaning_ja": "候補者、志願者",
+      "example_en": "Each candidate must answer the same questions.",
+      "example_ja": "候補者は全員、同じ質問に答えなければならない。",
+      "level": "大学受験標準編",
+      "batch": "第3弾"
+    }
+  ]
+}

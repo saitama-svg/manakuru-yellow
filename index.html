@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v125-manatan-official-materials -->
+<!-- MANAKURU-YELLOW-BUILD: v126-manatan-500-readable -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
@@ -1004,8 +1004,14 @@ button,input,textarea,select{touch-action:manipulation}
   color:#58726d;
 }
 .display .word .round-answer-main{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
-.display .word .round-answer-point{width:min(850px,94%);margin:20px auto 0;padding:13px 17px;border:1px solid #e3ebe8;border-radius:13px;background:#f7faf9;color:#5e6c68;font-family:Arial,"Yu Gothic","Meiryo",sans-serif;font-size:clamp(13px,1.45vw,17px);font-weight:500;line-height:1.7;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
-.display .word .round-answer-point strong{display:block;margin-bottom:3px;color:#4f625d;font-size:11px;font-weight:800;letter-spacing:.04em}
+.display .word .round-answer-point{width:min(850px,94%);margin:20px auto 0;padding:15px 18px;border:1px solid #e3ebe8;border-radius:13px;background:#f7faf9;color:#465650;font-family:"Segoe UI","Helvetica Neue",Arial,"Yu Gothic","Meiryo",sans-serif;font-size:clamp(14px,1.5vw,17px);font-weight:500;letter-spacing:.02em;line-height:1.85;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.display .word .round-answer-point strong{display:block;margin-bottom:8px;color:#4f625d;font-size:11px;font-weight:800;letter-spacing:.05em}
+.display .word .round-answer-point-line{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.display .word .round-answer-point-line+.round-answer-point-line{margin-top:5px}
+.display .word .round-answer-point-line-label{flex:none;min-width:2.8em;color:#70827b;font-size:11px;font-weight:800;letter-spacing:.04em;line-height:2.05}
+.display .word .round-answer-point-example-en{min-width:0;color:#263d35;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:clamp(15px,1.6vw,18px);font-weight:500;letter-spacing:.045em;line-height:1.8;overflow-wrap:anywhere}
+.display .word .round-answer-point-translation-ja{min-width:0;color:#5e6c68;font-family:"Yu Gothic","Meiryo",sans-serif;font-size:clamp(13px,1.35vw,15px);font-weight:500;letter-spacing:.025em;line-height:1.8;overflow-wrap:anywhere}
+.display .word .round-answer-point-body{letter-spacing:.02em;line-height:1.85}
 .round-progress{
   padding:6px 12px;
   border-radius:999px;
@@ -4881,33 +4887,8 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           </div>
           <span class="official-materials-mark" aria-hidden="true">公式</span>
         </div>
-        <article class="manatan-material-card" aria-labelledby="manatanMaterialTitle">
-          <div class="manatan-material-topline">
-            <span class="manatan-series-kicker">マナクル公式英単語シリーズ</span>
-            <span class="manatan-new-badge">第1弾</span>
-          </div>
-          <div class="manatan-material-main">
-            <div class="manatan-logo" aria-hidden="true">単</div>
-            <div class="manatan-material-copy">
-              <h4 id="manatanMaterialTitle">マナ単</h4>
-              <p class="manatan-material-subtitle">高校英語 先取り英単語</p>
-              <p class="manatan-material-description">中学3年生から、高校英語・大学受験に向けた語彙力を身につけるシリーズです。</p>
-              <div class="manatan-material-meta">
-                <span>高校基礎編</span><span>001–100</span><span>全100語</span>
-              </div>
-            </div>
-          </div>
-          <details class="manatan-preview-details">
-            <summary>収録単語を確認する（100語）</summary>
-            <div class="manatan-preview-note">英単語・品詞・主な意味の一覧です。例文は学習用コピーの答えを表示したときに確認できます。</div>
-            <div class="manatan-vocab-preview" id="manatanVocabPreview"></div>
-          </details>
-          <div class="manatan-material-actions">
-            <button class="action main manatan-add-button" id="manatanAddToLibraryBtn" type="button">自分の問題集に追加して学習</button>
-            <p id="manatanCopyStatus" class="manatan-copy-status" role="status" aria-live="polite">追加すると、一問一答・カード学習・模擬テストなど既存の学習機能を利用できます。</p>
-          </div>
-          <div class="manatan-protection-note">公式教材の原本は変更されません。追加されるのは自分用のコピーで、コピー後は自分で編集できます。</div>
-        </article>
+        <div class="manatan-batch-list" id="manatanBatchCards" aria-label="マナ単の各弾"></div>
+        <p class="manatan-official-footnote">各弾は100語です。公式教材の原本は変更されず、学習時には自分の問題集へコピーして利用します。</p>
       </section>
       <div class="library-submission-callout" aria-label="みんなの問題集への登録申請">
         <div class="library-submission-callout-copy">
@@ -9936,8 +9917,22 @@ function renderRoundAnswerWithPoint(answer,pair){
   const pointNode=document.createElement("div");
   pointNode.className="round-answer-point";
   const label=document.createElement("strong");label.textContent="核となるポイント";
-  const body=document.createElement("span");body.textContent=pointText;
-  pointNode.append(label,body);
+  pointNode.append(label);
+  const exampleMatch=pointText.match(/(?:^|\n)例文[:：]\s*([^\n]*)/);
+  const translationMatch=pointText.match(/(?:^|\n)和訳[:：]\s*([^\n]*)/);
+  if(exampleMatch&&translationMatch){
+    const exampleRow=document.createElement("div");exampleRow.className="round-answer-point-line round-answer-point-example";
+    const exampleLabel=document.createElement("span");exampleLabel.className="round-answer-point-line-label";exampleLabel.textContent="例文";
+    const exampleText=document.createElement("span");exampleText.className="round-answer-point-example-en";exampleText.lang="en";exampleText.textContent=exampleMatch[1].trim();
+    exampleRow.append(exampleLabel,exampleText);
+    const translationRow=document.createElement("div");translationRow.className="round-answer-point-line round-answer-point-translation";
+    const translationLabel=document.createElement("span");translationLabel.className="round-answer-point-line-label";translationLabel.textContent="和訳";
+    const translationText=document.createElement("span");translationText.className="round-answer-point-translation-ja";translationText.lang="ja";translationText.textContent=translationMatch[1].trim();
+    translationRow.append(translationLabel,translationText);
+    pointNode.append(exampleRow,translationRow);
+  }else{
+    const body=document.createElement("span");body.className="round-answer-point-body";body.textContent=pointText;pointNode.append(body);
+  }
   screen.replaceChildren(answerNode,pointNode);
 }
 function getPresentedPair(){
@@ -15399,28 +15394,25 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <script id="manatanOfficialMaterialsFeature">
 (()=>{
   "use strict";
-  const data=window.MANAKURU_MANATAN_OFFICIAL_DATA;
+  const official=window.MANAKURU_MANATAN_OFFICIAL_DATA;
   const root=document.getElementById("officialMaterialsSection");
-  const button=document.getElementById("manatanAddToLibraryBtn");
-  const status=document.getElementById("manatanCopyStatus");
-  const preview=document.getElementById("manatanVocabPreview");
-  if(!root||!button||!status||!preview)return;
+  const list=document.getElementById("manatanBatchCards");
+  if(!root||!list||!official||!Array.isArray(official.batches))return;
   const copyMapKey=`${STORAGE_PREFIX}:officialMaterialCopies`;
-  const escapeText=value=>String(value??"");
+  const text=value=>String(value??"");
   const POS_LABELS={"動詞":"動詞","名詞":"名詞","形容詞":"形容詞","副詞":"副詞","前置詞":"前置詞","接続詞":"接続詞"};
 
-  function makeDeckPayload(){
+  function makeDeckPayload(batchData){
     const pairs=[];
     const answerPoints={};
-    for(const entry of data.entries){
-      const word=escapeText(entry.word).trim();
-      const meaning=`（${POS_LABELS[entry.part_of_speech]||escapeText(entry.part_of_speech)||"品詞"}）${escapeText(entry.meaning_ja).trim()}`;
+    for(const entry of batchData.entries){
+      const word=text(entry.word).trim();
+      const pos=POS_LABELS[entry.part_of_speech]||text(entry.part_of_speech).trim()||"品詞";
+      const meaning=`（${pos}）${text(entry.meaning_ja).trim()}`;
       if(!word||!meaning)continue;
       pairs.push([word,meaning]);
       const key=`${word}\u0000${meaning}`;
-      const example=escapeText(entry.example_en).trim();
-      const translation=escapeText(entry.example_ja).trim();
-      answerPoints[key]=`例文：${example}\n和訳：${translation}`;
+      answerPoints[key]=`例文：${text(entry.example_en).trim()}\n和訳：${text(entry.example_ja).trim()}`;
     }
     return {pairs,words:pairs.map(pair=>`${pair[0]}\t${pair[1]}`).join("\n"),answerPoints};
   }
@@ -15431,31 +15423,27 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       return parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?parsed:{};
     }catch(_error){return {};}
   }
-
-  function findExistingCopy(){
+  function findExistingCopy(batchData){
     const mapping=readCopyMap();
-    const mappedId=String(mapping[data.id]||"");
-    if(mappedId){
-      const found=deckLibrary.find(deck=>deck.id===mappedId);
-      if(found)return found;
-    }
-    const payload=makeDeckPayload();
-    return deckLibrary.find(deck=>deck.title.startsWith("マナ単")&&deck.words===payload.words)||null;
+    const mappedId=text(mapping[batchData.id]);
+    if(mappedId){const found=deckLibrary.find(deck=>deck.id===mappedId);if(found)return found;}
+    const payload=makeDeckPayload(batchData);
+    const title=`マナ単｜${batchData.levelTitle} ${batchData.rangeLabel.replace("–","-")}`;
+    return deckLibrary.find(deck=>deck.title===title&&deck.words===payload.words)||null;
   }
-
-  function renderPreview(){
-    preview.replaceChildren();
-    for(const entry of data.entries){
+  function safeId(value){return text(value).replace(/[^a-zA-Z0-9_-]/g,"-");}
+  function renderPreview(target,batchData){
+    target.replaceChildren();
+    for(const entry of batchData.entries){
       const row=document.createElement("div");row.className="manatan-preview-row";
       const number=document.createElement("span");number.className="manatan-preview-number";number.textContent=String(entry.number).padStart(3,"0");
-      const word=document.createElement("strong");word.className="manatan-preview-word";word.textContent=escapeText(entry.word);
-      const meaning=document.createElement("span");meaning.className="manatan-preview-meaning";meaning.textContent=`${escapeText(entry.part_of_speech)}｜${escapeText(entry.meaning_ja)}`;
-      row.append(number,word,meaning);preview.appendChild(row);
+      const word=document.createElement("strong");word.className="manatan-preview-word";word.textContent=text(entry.word);
+      const meaning=document.createElement("span");meaning.className="manatan-preview-meaning";meaning.textContent=`${text(entry.part_of_speech)}｜${text(entry.meaning_ja)}`;
+      row.append(number,word,meaning);target.appendChild(row);
     }
   }
-
-  function renderCopyState(){
-    const existing=findExistingCopy();
+  function renderCopyState(batchData,button,status){
+    const existing=findExistingCopy(batchData);
     if(existing){
       button.textContent="追加済みのコピーを開いて学習";
       status.textContent=`「${existing.title}」が自分の問題集にあります。押すと続きから学習できます。`;
@@ -15464,69 +15452,77 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       status.textContent="追加すると、一問一答・カード学習・模擬テストなど既存の学習機能を利用できます。";
     }
   }
-
-  function addOrOpenCopy(){
+  function addOrOpenCopy(batchData,button,status){
     if(button.disabled)return;
-    const existing=findExistingCopy();
-    if(existing){
-      openDeck(existing,true);
-      return;
+    const existing=findExistingCopy(batchData);
+    if(existing){openDeck(existing,true);return;}
+    if(storageRecoveryRequired){alert(storageLoadWarning||"保存データの読み込みに問題があるため、問題集を追加できません。先にデータ管理でバックアップを確認してください。");return;}
+    if(!Array.isArray(batchData.entries)||batchData.entries.length!==100){
+      alert("マナ単の教材データを正しく読み込めませんでした。ページを再読み込みしてください。");return;
     }
-    if(storageRecoveryRequired){
-      alert(storageLoadWarning||"保存データの読み込みに問題があるため、問題集を追加できません。先にデータ管理でバックアップを確認してください。");
-      return;
-    }
-    if(!data||!Array.isArray(data.entries)||data.entries.length!==100){
-      alert("マナ単の教材データを正しく読み込めませんでした。ページを再読み込みしてください。");
-      return;
-    }
-    const payload=makeDeckPayload();
-    if(payload.pairs.length!==100){
-      alert("単語データに不備があるため、問題集を追加できませんでした。");
-      return;
-    }
+    const payload=makeDeckPayload(batchData);
+    if(payload.pairs.length!==100){alert("単語データに不備があるため、問題集を追加できませんでした。");return;}
     const now=Date.now();
     const deck={
       id:makeDeckId(),
-      title:"マナ単｜高校基礎編 001-100",
+      title:`マナ単｜${batchData.levelTitle} ${batchData.rangeLabel.replace("–","-")}`,
       words:payload.words,
-      direction:"forward",
-      questionCount:"all",
-      testDate:"",
-      spacedReviewEnabled:true,
-      spacedReviewPausedAt:0,
-      hints:{},
-      answerPoints:payload.answerPoints,
-      redParts:{},
-      redSheetPrintEdits:{},
-      folder:"マナ単",
-      archived:false,
-      sortOrder:getNewDeckSortOrder("マナ単"),
-      createdAt:now,
-      updatedAt:now
+      direction:"forward",questionCount:"all",testDate:"",
+      spacedReviewEnabled:true,spacedReviewPausedAt:0,hints:{},
+      answerPoints:payload.answerPoints,redParts:{},redSheetPrintEdits:{},
+      folder:"マナ単",archived:false,sortOrder:getNewDeckSortOrder("マナ単"),
+      createdAt:now,updatedAt:now
     };
     button.disabled=true;
     deckLibrary.push(deck);
     if(!libraryFolders.some(name=>name.toLocaleLowerCase("ja-JP")==="マナ単"))libraryFolders.push("マナ単");
     const saved=saveDeckLibrary();
     if(!saved){
-      deckLibrary=deckLibrary.filter(item=>item.id!==deck.id);
-      button.disabled=false;
-      status.textContent="保存できませんでした。保存領域を確認してから、もう一度お試しください。";
-      return;
+      deckLibrary=deckLibrary.filter(item=>item.id!==deck.id);button.disabled=false;
+      status.textContent="保存できませんでした。保存領域を確認してから、もう一度お試しください。";return;
     }
-    try{
-      const mapping=readCopyMap();mapping[data.id]=deck.id;
-      localStorage.setItem(copyMapKey,JSON.stringify(mapping));
-    }catch(error){console.warn("公式教材コピーの管理情報を保存できませんでした。",error);}
-    renderCopyState();
+    try{const mapping=readCopyMap();mapping[batchData.id]=deck.id;localStorage.setItem(copyMapKey,JSON.stringify(mapping));}
+    catch(error){console.warn("公式教材コピーの管理情報を保存できませんでした。",error);}
+    renderCopyState(batchData,button,status);
     openDeck(deck,true);
     button.disabled=false;
   }
-
-  renderPreview();
-  renderCopyState();
-  button.addEventListener("click",addOrOpenCopy);
+  function renderBatch(batchData,index){
+    const card=document.createElement("article");card.className="manatan-material-card manatan-batch-card";card.dataset.manatanBatch=batchData.id;
+    const top=document.createElement("div");top.className="manatan-material-topline";
+    const kicker=document.createElement("span");kicker.className="manatan-series-kicker";kicker.textContent=`マナクル公式英単語シリーズ｜${batchData.batch}`;
+    const badge=document.createElement("span");badge.className="manatan-new-badge";badge.textContent=batchData.batch;
+    top.append(kicker,badge);
+    const main=document.createElement("div");main.className="manatan-material-main";
+    const logo=document.createElement("div");logo.className="manatan-logo";logo.setAttribute("aria-hidden","true");logo.textContent="単";
+    const copy=document.createElement("div");copy.className="manatan-material-copy";
+    const heading=document.createElement("h4");heading.id=`manatanTitle-${safeId(batchData.id)}`;heading.textContent=batchData.levelTitle;
+    const subtitle=document.createElement("p");subtitle.className="manatan-material-subtitle";subtitle.textContent=`高校英語 先取り英単語｜${batchData.rangeLabel}`;
+    const description=document.createElement("p");description.className="manatan-material-description";description.textContent=`${batchData.batch}・全100語。重要度と学習段階に合わせて選定した単語を収録しています。`;
+    const meta=document.createElement("div");meta.className="manatan-material-meta";
+    for(const value of [batchData.levelTitle,batchData.rangeLabel,"全100語"]){const chip=document.createElement("span");chip.textContent=value;meta.appendChild(chip);}
+    copy.append(heading,subtitle,description,meta);main.append(logo,copy);
+    const details=document.createElement("details");details.className="manatan-preview-details";
+    const summary=document.createElement("summary");summary.textContent="収録単語を確認する（100語）";
+    const note=document.createElement("div");note.className="manatan-preview-note";note.textContent="英単語・品詞・主な意味の一覧です。例文は学習用コピーの答えを表示したときに確認できます。";
+    const preview=document.createElement("div");preview.className="manatan-vocab-preview";
+    details.append(summary,note,preview);
+    details.addEventListener("toggle",()=>{if(details.open&&details.dataset.rendered!=="true"){renderPreview(preview,batchData);details.dataset.rendered="true";}});
+    const actions=document.createElement("div");actions.className="manatan-material-actions";
+    const button=document.createElement("button");button.type="button";button.className="action main manatan-add-button";button.textContent="自分の問題集に追加して学習";
+    const status=document.createElement("p");status.className="manatan-copy-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+    button.addEventListener("click",()=>addOrOpenCopy(batchData,button,status));
+    actions.append(button,status);
+    const protection=document.createElement("div");protection.className="manatan-protection-note";protection.textContent="公式教材の原本は変更されません。追加されるのは自分用のコピーで、コピー後は自分で編集できます。";
+    card.setAttribute("aria-labelledby",heading.id);
+    card.append(top,main,details,actions,protection);
+    renderCopyState(batchData,button,status);
+    list.appendChild(card);
+  }
+  if(official.batches.length!==5||official.batches.some(batch=>!Array.isArray(batch.entries)||batch.entries.length!==100)){
+    const error=document.createElement("p");error.className="manatan-copy-status";error.textContent="マナ単の教材データを読み込めませんでした。ページを再読み込みしてください。";list.appendChild(error);return;
+  }
+  official.batches.forEach(renderBatch);
 })();
 </script>
 

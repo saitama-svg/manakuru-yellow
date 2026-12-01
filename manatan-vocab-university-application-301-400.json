@@ -1,0 +1,1016 @@
+{
+  "title": "マナクル YELLOW マナ単 第4弾｜大学受験応用編 301–400",
+  "series": "マナ単",
+  "batch": "第4弾",
+  "level": "大学受験応用編",
+  "range": "301–400",
+  "purpose": "中学3年生が高校英語・大学受験に向けて語彙を先取りするための独自教材。",
+  "content_policy": "意味・例文・和訳は本教材用に新規作成。辞書的な意味は学習用の代表的な意味に絞る。",
+  "notes": [
+    "第1弾001–100および他の弾との英単語表記の完全一致はありません。",
+    "学校・教科書によって既習時期は異なるため、全語が中学校で未習とは限りません。",
+    "公開前に語法・意味・例文の自然さを最終確認してください。"
+  ],
+  "entries": [
+    {
+      "number": 301,
+      "word": "allocate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を割り当てる、配分する",
+      "example_en": "The school allocated more time to reading practice.",
+      "example_ja": "学校は読解練習により多くの時間を割り当てた。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 302,
+      "word": "anticipate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を予想する、期待する",
+      "example_en": "We anticipate heavy traffic during the holiday.",
+      "example_ja": "休日には交通量が増えると予想している。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 303,
+      "word": "assert",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を断言する、主張する",
+      "example_en": "The researcher asserted that more data was needed.",
+      "example_ja": "研究者はさらにデータが必要だと主張した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 304,
+      "word": "attain",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を達成する、到達する",
+      "example_en": "She worked hard to attain her goal.",
+      "example_ja": "彼女は目標を達成するために一生懸命努力した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 305,
+      "word": "attribute",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "～の原因を…に帰する、特性",
+      "example_en": "They attributed the success to careful planning.",
+      "example_ja": "彼らは成功の原因を慎重な計画にあると考えた。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 306,
+      "word": "authorize",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～に権限を与える、許可する",
+      "example_en": "Only the principal can authorize the change.",
+      "example_ja": "その変更を許可できるのは校長だけだ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 307,
+      "word": "cease",
+      "part_of_speech": "動詞",
+      "meaning_ja": "やめる、終わる",
+      "example_en": "The factory ceased operations last year.",
+      "example_ja": "その工場は昨年操業を停止した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 308,
+      "word": "clarify",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を明確にする",
+      "example_en": "Could you clarify the main point of your argument?",
+      "example_ja": "あなたの議論の要点を明確にしてくれますか。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 309,
+      "word": "classify",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を分類する",
+      "example_en": "Scientists classify animals according to shared features.",
+      "example_ja": "科学者は共通する特徴に基づいて動物を分類する。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 310,
+      "word": "collaborate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "協力する、共同で取り組む",
+      "example_en": "The two universities collaborated on the research.",
+      "example_ja": "その2つの大学は研究で協力した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 311,
+      "word": "compile",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を編集する、まとめる",
+      "example_en": "The students compiled the results into a report.",
+      "example_ja": "生徒たちは結果をまとめて報告書にした。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 312,
+      "word": "complement",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "～を補完する、補完するもの",
+      "example_en": "The photographs complement the written explanation.",
+      "example_ja": "写真は文章による説明を補っている。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 313,
+      "word": "component",
+      "part_of_speech": "名詞",
+      "meaning_ja": "構成要素、部品",
+      "example_en": "Water is an essential component of living cells.",
+      "example_ja": "水は生きた細胞の不可欠な構成要素だ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 314,
+      "word": "comprise",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～から成る、～を構成する",
+      "example_en": "The course comprises three main sections.",
+      "example_ja": "その講座は3つの主要な部分から成る。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 315,
+      "word": "concentrate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "集中する、～を集中させる",
+      "example_en": "It is easier to concentrate in a quiet room.",
+      "example_ja": "静かな部屋の方が集中しやすい。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 316,
+      "word": "confer",
+      "part_of_speech": "動詞",
+      "meaning_ja": "相談する、授与する",
+      "example_en": "The teachers conferred before making a decision.",
+      "example_ja": "教師たちは決定を下す前に相談した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 317,
+      "word": "confine",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を限定する、閉じ込める",
+      "example_en": "The discussion should not be confined to one topic.",
+      "example_ja": "議論を一つの話題だけに限定すべきではない。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 318,
+      "word": "conform",
+      "part_of_speech": "動詞",
+      "meaning_ja": "従う、適合する",
+      "example_en": "All applicants must conform to the rules.",
+      "example_ja": "応募者は全員その規則に従わなければならない。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 319,
+      "word": "confront",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～に直面する、立ち向かう",
+      "example_en": "We must confront the problem instead of avoiding it.",
+      "example_ja": "私たちは問題を避けずに立ち向かわなければならない。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 320,
+      "word": "consent",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "同意、同意する",
+      "example_en": "The researchers obtained consent from every participant.",
+      "example_ja": "研究者たちはすべての参加者から同意を得た。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 321,
+      "word": "constitute",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を構成する、～に相当する",
+      "example_en": "These factors constitute the basis of the decision.",
+      "example_ja": "これらの要因がその決定の基礎を構成している。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 322,
+      "word": "constrain",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を制約する、抑える",
+      "example_en": "Limited time constrained our choices.",
+      "example_ja": "限られた時間が私たちの選択を制約した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 323,
+      "word": "consult",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～に相談する、参照する",
+      "example_en": "You should consult a dictionary when you are unsure.",
+      "example_ja": "確信がないときは辞書を参照した方がよい。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 324,
+      "word": "contemplate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を熟考する、じっくり考える",
+      "example_en": "She contemplated several options before choosing one.",
+      "example_ja": "彼女は一つを選ぶ前にいくつかの選択肢を熟考した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 325,
+      "word": "contradict",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～と矛盾する、反論する",
+      "example_en": "The new evidence contradicts the earlier report.",
+      "example_ja": "新しい証拠は以前の報告と矛盾している。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 326,
+      "word": "controversy",
+      "part_of_speech": "名詞",
+      "meaning_ja": "論争、議論",
+      "example_en": "The proposal caused controversy among local residents.",
+      "example_ja": "その提案は地域住民の間で論争を引き起こした。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 327,
+      "word": "convert",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を変える、転換する",
+      "example_en": "The building was converted into a public library.",
+      "example_ja": "その建物は公共図書館に改装された。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 328,
+      "word": "deliberate",
+      "part_of_speech": "形容詞・動詞",
+      "meaning_ja": "意図的な、熟考する",
+      "example_en": "The change was a deliberate attempt to reduce waste.",
+      "example_ja": "その変更は廃棄物を減らすための意図的な試みだった。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 329,
+      "word": "detect",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を発見する、検出する",
+      "example_en": "The device can detect smoke at an early stage.",
+      "example_ja": "その装置は煙を早い段階で検知できる。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 330,
+      "word": "deteriorate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "悪化する、劣化する",
+      "example_en": "Air quality may deteriorate during the summer.",
+      "example_ja": "夏の間に大気の質が悪化することがある。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 331,
+      "word": "dimension",
+      "part_of_speech": "名詞",
+      "meaning_ja": "側面、寸法、次元",
+      "example_en": "The issue has an important social dimension.",
+      "example_ja": "その問題には重要な社会的側面がある。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 332,
+      "word": "diminish",
+      "part_of_speech": "動詞",
+      "meaning_ja": "減少する、弱まる",
+      "example_en": "Public interest in the topic did not diminish.",
+      "example_ja": "その話題への人々の関心は弱まらなかった。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 333,
+      "word": "discriminate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "差別する、区別する",
+      "example_en": "The law makes it illegal to discriminate against people.",
+      "example_ja": "その法律は人々を差別することを違法としている。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 334,
+      "word": "distinct",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "明確に異なる、はっきりした",
+      "example_en": "The two ideas are related but distinct.",
+      "example_ja": "その2つの考えは関連しているが、明確に異なる。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 335,
+      "word": "distort",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～をゆがめる、歪曲する",
+      "example_en": "A poor translation can distort the original meaning.",
+      "example_ja": "不適切な翻訳は元の意味をゆがめることがある。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 336,
+      "word": "diverse",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "多様な",
+      "example_en": "The school welcomes students from diverse backgrounds.",
+      "example_ja": "その学校は多様な背景を持つ生徒を歓迎している。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 337,
+      "word": "domain",
+      "part_of_speech": "名詞",
+      "meaning_ja": "領域、分野、範囲",
+      "example_en": "The discovery opened a new domain of research.",
+      "example_ja": "その発見は新しい研究領域を切り開いた。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 338,
+      "word": "duration",
+      "part_of_speech": "名詞",
+      "meaning_ja": "継続期間",
+      "example_en": "The duration of the course is six weeks.",
+      "example_ja": "その講座の期間は6週間だ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 339,
+      "word": "eliminate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を取り除く、排除する",
+      "example_en": "We should eliminate unnecessary steps from the process.",
+      "example_ja": "その過程から不要な手順を取り除くべきだ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 340,
+      "word": "empirical",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "経験的な、実験・観察に基づく",
+      "example_en": "The theory needs empirical support.",
+      "example_ja": "その理論には実証的な裏付けが必要だ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 341,
+      "word": "endeavor",
+      "part_of_speech": "名詞・動詞",
+      "meaning_ja": "努力、試みる",
+      "example_en": "Protecting nature is a shared endeavor.",
+      "example_ja": "自然を守ることは共通の取り組みだ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 342,
+      "word": "enhance",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を高める、向上させる",
+      "example_en": "The new lighting enhances the safety of the street.",
+      "example_ja": "新しい照明は通りの安全性を高める。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 343,
+      "word": "entity",
+      "part_of_speech": "名詞",
+      "meaning_ja": "実体、組織、存在",
+      "example_en": "The museum operates as an independent public entity.",
+      "example_ja": "その博物館は独立した公共団体として運営されている。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 344,
+      "word": "equivalent",
+      "part_of_speech": "形容詞・名詞",
+      "meaning_ja": "同等の、相当するもの",
+      "example_en": "One kilometer is equivalent to one thousand meters.",
+      "example_ja": "1キロメートルは1,000メートルに相当する。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 345,
+      "word": "evaluate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を評価する、査定する",
+      "example_en": "We need to evaluate the results fairly.",
+      "example_ja": "私たちは結果を公平に評価する必要がある。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 346,
+      "word": "exceed",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を超える",
+      "example_en": "The number of visitors exceeded our expectations.",
+      "example_ja": "来場者数は私たちの予想を超えた。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 347,
+      "word": "exclude",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を除外する、締め出す",
+      "example_en": "The survey excludes people under the age of fifteen.",
+      "example_ja": "その調査は15歳未満の人を対象から除外している。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 348,
+      "word": "exhibit",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "展示する、展示品",
+      "example_en": "The gallery will exhibit works by young artists.",
+      "example_ja": "そのギャラリーは若い芸術家の作品を展示する。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 349,
+      "word": "exploit",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を活用する、搾取する",
+      "example_en": "The project aims to exploit solar energy more effectively.",
+      "example_ja": "そのプロジェクトは太陽エネルギーをより効果的に活用することを目指している。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 350,
+      "word": "extensive",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "広範囲の、大規模な",
+      "example_en": "The team carried out extensive research before the launch.",
+      "example_ja": "チームは開始前に広範囲にわたる調査を行った。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 351,
+      "word": "external",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "外部の、外側の",
+      "example_en": "External factors can affect the final result.",
+      "example_ja": "外部の要因が最終結果に影響することがある。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 352,
+      "word": "extract",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "～を取り出す、抽出物",
+      "example_en": "Researchers extracted useful information from the records.",
+      "example_ja": "研究者たちは記録から有用な情報を取り出した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 353,
+      "word": "flexible",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "柔軟な、融通の利く",
+      "example_en": "A flexible schedule helps students manage their time.",
+      "example_ja": "柔軟な予定は生徒が時間を管理する助けになる。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 354,
+      "word": "formulate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を考案する、明確に述べる",
+      "example_en": "The group formulated a plan to protect the forest.",
+      "example_ja": "そのグループは森林を守る計画を立てた。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 355,
+      "word": "framework",
+      "part_of_speech": "名詞",
+      "meaning_ja": "枠組み、骨組み",
+      "example_en": "The report provides a framework for future research.",
+      "example_ja": "その報告書は今後の研究の枠組みを示している。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 356,
+      "word": "generate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を生み出す、発生させる",
+      "example_en": "The solar panels generate electricity during the day.",
+      "example_ja": "その太陽光パネルは日中に電気を生み出す。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 357,
+      "word": "implement",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "～を実行する、道具",
+      "example_en": "The city will implement the new safety measures next month.",
+      "example_ja": "市は来月、新しい安全対策を実施する。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 358,
+      "word": "implication",
+      "part_of_speech": "名詞",
+      "meaning_ja": "影響、含意、結果として含まれること",
+      "example_en": "The discovery has important implications for medicine.",
+      "example_ja": "その発見は医学に重要な影響をもたらす。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 359,
+      "word": "incorporate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を取り入れる、組み込む",
+      "example_en": "The teacher incorporated games into the lesson.",
+      "example_ja": "先生は授業にゲームを取り入れた。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 360,
+      "word": "infer",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を推論する、推測する",
+      "example_en": "We can infer the meaning from the surrounding words.",
+      "example_ja": "周囲の単語から意味を推測できる。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 361,
+      "word": "infrastructure",
+      "part_of_speech": "名詞",
+      "meaning_ja": "社会基盤、インフラ",
+      "example_en": "Reliable roads are part of a region's infrastructure.",
+      "example_ja": "信頼できる道路は地域の社会基盤の一部だ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 362,
+      "word": "inherent",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "本来備わっている、固有の",
+      "example_en": "Every new technology has inherent risks.",
+      "example_ja": "新しい技術にはどれも固有のリスクがある。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 363,
+      "word": "inhibit",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を妨げる、抑制する",
+      "example_en": "Fear can inhibit people from asking questions.",
+      "example_ja": "恐れは人々が質問することを妨げる場合がある。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 364,
+      "word": "initiate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を始める、開始する",
+      "example_en": "The students initiated a project to clean the river.",
+      "example_ja": "生徒たちは川をきれいにするプロジェクトを始めた。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 365,
+      "word": "innovation",
+      "part_of_speech": "名詞",
+      "meaning_ja": "革新、技術革新",
+      "example_en": "Innovation often begins with a simple question.",
+      "example_ja": "革新はしばしば一つの簡単な疑問から始まる。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 366,
+      "word": "insight",
+      "part_of_speech": "名詞",
+      "meaning_ja": "洞察、深い理解",
+      "example_en": "The interview gave us insight into her research.",
+      "example_ja": "そのインタビューは彼女の研究への理解を深めてくれた。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 367,
+      "word": "inspect",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を詳しく調べる、検査する",
+      "example_en": "Workers inspect the machines every morning.",
+      "example_ja": "作業員は毎朝機械を点検する。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 368,
+      "word": "integrate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を統合する、融合する",
+      "example_en": "The program integrates reading with speaking practice.",
+      "example_ja": "そのプログラムは読解とスピーキング練習を組み合わせている。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 369,
+      "word": "integrity",
+      "part_of_speech": "名詞",
+      "meaning_ja": "誠実さ、完全性",
+      "example_en": "A good researcher must act with integrity.",
+      "example_ja": "優れた研究者は誠実に行動しなければならない。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 370,
+      "word": "intervene",
+      "part_of_speech": "動詞",
+      "meaning_ja": "介入する、仲裁する",
+      "example_en": "The teacher intervened to stop the argument.",
+      "example_ja": "先生は口論を止めるために介入した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 371,
+      "word": "legislation",
+      "part_of_speech": "名詞",
+      "meaning_ja": "法律、立法",
+      "example_en": "New legislation was introduced to protect wildlife.",
+      "example_ja": "野生生物を守るための新しい法律が導入された。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 372,
+      "word": "logic",
+      "part_of_speech": "名詞",
+      "meaning_ja": "論理、論理学",
+      "example_en": "The conclusion does not follow the logic of the argument.",
+      "example_ja": "その結論は議論の論理に従っていない。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 373,
+      "word": "mechanism",
+      "part_of_speech": "名詞",
+      "meaning_ja": "仕組み、機構",
+      "example_en": "Scientists are studying the mechanism behind memory.",
+      "example_ja": "科学者たちは記憶の背後にある仕組みを研究している。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 374,
+      "word": "modify",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を修正する、変更する",
+      "example_en": "We modified the design after receiving feedback.",
+      "example_ja": "私たちは意見を受けて設計を修正した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 375,
+      "word": "monitor",
+      "part_of_speech": "動詞・名詞",
+      "meaning_ja": "～を監視する、モニター",
+      "example_en": "The system monitors changes in air temperature.",
+      "example_ja": "そのシステムは気温の変化を監視する。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 376,
+      "word": "motivate",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～の意欲を高める、動機づける",
+      "example_en": "Small achievements can motivate learners to continue.",
+      "example_ja": "小さな達成は学習者が続ける意欲を高めることがある。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 377,
+      "word": "objective",
+      "part_of_speech": "名詞・形容詞",
+      "meaning_ja": "目的、客観的な",
+      "example_en": "Our main objective is to improve public safety.",
+      "example_ja": "私たちの主な目的は公共の安全を高めることだ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 378,
+      "word": "outcome",
+      "part_of_speech": "名詞",
+      "meaning_ja": "結果、成果",
+      "example_en": "The outcome of the experiment was unexpected.",
+      "example_ja": "実験の結果は予想外だった。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 379,
+      "word": "overall",
+      "part_of_speech": "形容詞・副詞",
+      "meaning_ja": "全体的な、全体として",
+      "example_en": "The overall effect of the policy was positive.",
+      "example_ja": "その政策の全体的な効果は肯定的だった。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 380,
+      "word": "paradigm",
+      "part_of_speech": "名詞",
+      "meaning_ja": "模範、理論的枠組み、パラダイム",
+      "example_en": "The discovery changed the scientific paradigm.",
+      "example_ja": "その発見は科学の枠組みを変えた。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 381,
+      "word": "parameter",
+      "part_of_speech": "名詞",
+      "meaning_ja": "要因、パラメーター、範囲を定める条件",
+      "example_en": "Age is one parameter in the study.",
+      "example_ja": "年齢はその研究における一つの条件だ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 382,
+      "word": "perceive",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を知覚する、理解する",
+      "example_en": "People perceive the same situation in different ways.",
+      "example_ja": "人々は同じ状況を異なる方法で受け止める。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 383,
+      "word": "persist",
+      "part_of_speech": "動詞",
+      "meaning_ja": "持続する、やり続ける",
+      "example_en": "The problem persisted even after the repair.",
+      "example_ja": "修理の後もその問題は続いた。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 384,
+      "word": "perspective",
+      "part_of_speech": "名詞",
+      "meaning_ja": "観点、見方",
+      "example_en": "Try to see the issue from another perspective.",
+      "example_ja": "別の観点からその問題を見てみなさい。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 385,
+      "word": "phenomenon",
+      "part_of_speech": "名詞",
+      "meaning_ja": "現象",
+      "example_en": "The northern lights are a natural phenomenon.",
+      "example_ja": "オーロラは自然現象だ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 386,
+      "word": "preliminary",
+      "part_of_speech": "形容詞・名詞",
+      "meaning_ja": "予備的な、暫定の",
+      "example_en": "The team announced its preliminary findings.",
+      "example_ja": "チームは予備的な調査結果を発表した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 387,
+      "word": "presume",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～と推定する、仮定する",
+      "example_en": "We should not presume that everyone has the same opinion.",
+      "example_ja": "全員が同じ意見だと決めつけるべきではない。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 388,
+      "word": "prior",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "前の、事前の",
+      "example_en": "Prior experience is not required for this activity.",
+      "example_ja": "この活動には事前の経験は必要ない。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 389,
+      "word": "priority",
+      "part_of_speech": "名詞",
+      "meaning_ja": "優先事項、優先順位",
+      "example_en": "Safety should be our first priority.",
+      "example_ja": "安全を最優先にすべきだ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 390,
+      "word": "proceed",
+      "part_of_speech": "動詞",
+      "meaning_ja": "進む、続行する",
+      "example_en": "After a short break, the meeting proceeded.",
+      "example_ja": "短い休憩の後、会議は再開した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 391,
+      "word": "proportion",
+      "part_of_speech": "名詞",
+      "meaning_ja": "割合、比率",
+      "example_en": "A large proportion of the land is covered by forest.",
+      "example_ja": "その土地の大部分は森林に覆われている。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 392,
+      "word": "prospect",
+      "part_of_speech": "名詞",
+      "meaning_ja": "見込み、可能性、展望",
+      "example_en": "There is a good prospect of success.",
+      "example_ja": "成功する見込みは十分にある。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 393,
+      "word": "pursue",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を追求する、続ける",
+      "example_en": "She decided to pursue a career in medicine.",
+      "example_ja": "彼女は医学の道に進むことを決めた。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 394,
+      "word": "radical",
+      "part_of_speech": "形容詞・名詞",
+      "meaning_ja": "根本的な、急進的な",
+      "example_en": "The city needs radical changes to solve the problem.",
+      "example_ja": "その問題を解決するには市に根本的な変化が必要だ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 395,
+      "word": "rational",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "理性的な、合理的な",
+      "example_en": "We need a rational way to compare the options.",
+      "example_ja": "選択肢を比べるには合理的な方法が必要だ。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 396,
+      "word": "refine",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を洗練する、改良する",
+      "example_en": "The team refined its plan after testing it.",
+      "example_ja": "チームは試験後に計画を改良した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 397,
+      "word": "regime",
+      "part_of_speech": "名詞",
+      "meaning_ja": "政権、体制、制度",
+      "example_en": "The country experienced major changes under the new regime.",
+      "example_ja": "その国は新しい政権のもとで大きな変化を経験した。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 398,
+      "word": "reinforce",
+      "part_of_speech": "動詞",
+      "meaning_ja": "～を強化する、補強する",
+      "example_en": "The examples reinforce the main argument.",
+      "example_ja": "その例は中心的な主張を補強している。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 399,
+      "word": "relevant",
+      "part_of_speech": "形容詞",
+      "meaning_ja": "関連のある、適切な",
+      "example_en": "Please include only information relevant to the topic.",
+      "example_ja": "その話題に関係する情報だけを含めてください。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    },
+    {
+      "number": 400,
+      "word": "rely",
+      "part_of_speech": "動詞",
+      "meaning_ja": "頼る、信頼する",
+      "example_en": "Many people rely on public transportation.",
+      "example_ja": "多くの人が公共交通機関に頼っている。",
+      "level": "大学受験応用編",
+      "batch": "第4弾"
+    }
+  ]
+}
