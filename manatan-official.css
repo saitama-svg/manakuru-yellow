@@ -129,3 +129,25 @@
   .official-series-content .manatan-material-actions{align-items:stretch;flex-direction:column}
   .official-series-content .manatan-add-button{width:100%}
 }
+
+
+/* v129: マナ単・前置詞の各編をコンパクトな折りたたみ行で表示 */
+.preposition-chapter-list{display:grid;gap:6px}
+.preposition-chapter-list-inner{display:grid;gap:6px}
+.preposition-chapter-group{overflow:hidden;border:1px solid #e7e3d7;border-radius:10px;background:#fffefa}
+.preposition-chapter-summary{display:flex;align-items:center;gap:9px;min-height:48px;padding:7px 10px;cursor:pointer;list-style:none}
+.preposition-chapter-summary::-webkit-details-marker{display:none}
+.preposition-chapter-summary>span:first-child{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.preposition-chapter-summary strong{overflow:hidden;color:#514627;font-size:12px;font-weight:950;text-overflow:ellipsis;white-space:nowrap}
+.preposition-chapter-summary small{overflow:hidden;color:#8a8066;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.preposition-chapter-count{flex:none;padding:3px 7px;border:1px solid #e8e1cc;border-radius:999px;background:#faf7ed;color:#776334;font-size:9px;font-weight:900;white-space:nowrap}
+.preposition-chapter-chevron{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:6px;background:#f4f1e8;color:#897a57;font-size:13px;font-weight:900}
+.preposition-chapter-group[open]>.preposition-chapter-summary{border-bottom:1px solid #ece7d9;background:#fffdf6}
+.preposition-chapter-group[open]>.preposition-chapter-summary .preposition-chapter-chevron{font-size:0}
+.preposition-chapter-group[open]>.preposition-chapter-summary .preposition-chapter-chevron:before{content:"−";font-size:14px}
+.preposition-chapter-body{padding:9px 10px 10px}
+.preposition-chapter-body .official-series-description{margin-bottom:7px}
+.preposition-chapter-body .official-series-metadata{margin-bottom:7px}
+.preposition-expression-group-label{color:#9a927f;font-size:8px!important;font-weight:700}
+.preposition-chapter-body .preposition-expression-list{max-height:210px;overflow:auto;overscroll-behavior:contain}
+@media(max-width:600px){.preposition-chapter-summary{min-height:46px;padding:7px 8px;gap:7px}.preposition-chapter-summary strong{font-size:11px}.preposition-chapter-summary small{font-size:8px}.preposition-chapter-body{padding:8px}.preposition-chapter-body .manatan-material-actions{align-items:stretch;flex-direction:column}.preposition-chapter-body .manatan-add-button{width:100%}}
