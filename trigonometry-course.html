@@ -76,6 +76,9 @@ button{font:inherit;cursor:pointer}.shell-header{position:sticky;top:0;z-index:1
 .portal-note{margin-top:18px;padding:14px 16px;border-radius:15px;background:#fff;border:1px dashed #d5e2d9;color:#697a70;font-size:13px}
 .portal-foot{margin-top:22px;text-align:center;color:#87958d;font-size:11px}
 @media(max-width:700px){#coursePortal{padding:18px 12px 42px}.portal-course-grid{grid-template-columns:1fr}.portal-course-card{min-height:0;padding:19px}.portal-section-head{align-items:flex-start;flex-direction:column}.portal-hero{border-radius:22px}}
+#probabilityCoursePanel[hidden]{display:none!important}
+#probabilityCoursePanel{width:100%;height:calc(100vh - 70px);height:calc(100dvh - 70px);min-height:0;overflow:hidden;background:#f1f7f3}
+#probabilityCourseFrame{display:block;width:100%;height:100%;min-height:0;border:0;background:#f1f7f3}
 
 </style></head>
 <body><header class="shell-header"><div class="brand"><div class="brand-mark">学</div><div><div class="brand-name">マナクル YELLOW</div><div class="brand-sub" id="brandSub">講座ライブラリ｜公開講座を選択</div></div></div><div class="header-actions"><button class="btn primary" id="reviewOpen" hidden>復習センター</button><button class="btn" id="headerBack" hidden>コース一覧へ戻る</button><button class="btn" id="coursePortalBack" hidden>講座選択へ戻る</button></div></header>
@@ -96,10 +99,22 @@ button{font:inherit;cursor:pointer}.shell-header{position:sticky;top:0;z-index:1
       <div class="portal-course-facts"><span class="portal-course-fact">第1回〜第24回</span><span class="portal-course-fact">特別準備講座</span><span class="portal-course-fact">復習センター対応</span></div>
       <button class="portal-open-course" type="button" id="enterTrigonometryCourse">この講座を開く →</button>
     </article>
+    <article class="portal-course-card" data-course-id="probability">
+      <div class="portal-course-top"><div class="portal-course-icon" aria-hidden="true">🎲</div><span class="portal-course-tag">MATHEMATICS · JUNIOR / HIGH SCHOOL</span></div>
+      <h3>確率｜中学・高校編</h3>
+      <p class="portal-course-sub">場合の数から確率分布まで。公式の意味を理解して使いこなす。</p>
+      <p class="portal-course-desc">中学編では、同様に確からしいことの意味から入試実践までを学びます。高校編では、順列・組合せ・二項定理・条件付き確率・確率分布・二項分布・正規分布まで、考え方や公式の導出を丁寧に学びます。</p>
+      <div class="portal-course-facts"><span class="portal-course-fact">中学8講座</span><span class="portal-course-fact">高校12講座</span><span class="portal-course-fact">練習・実践問題</span></div>
+      <button class="portal-open-course" type="button" id="enterProbabilityCourse">この講座を開く →</button>
+    </article>
   </section>
   <div class="portal-note">新しい講座は、制作者が教材を作成・確認して公開した後、この一覧に追加されます。利用者が講座を直接作成・編集する機能はありません。</div>
   <div class="portal-foot">MANAKURU YELLOW · 学びをつなぐ講座ライブラリ</div>
 </main>
+
+<section id="probabilityCoursePanel" hidden aria-label="確率講座">
+  <iframe id="probabilityCourseFrame" title="確率講座 中学・高校編" data-src="./probability-course.html" loading="lazy" allow="fullscreen"></iframe>
+</section>
 
 <main id="library" hidden><section class="hero"><div class="eyebrow">MANAKURU YELLOW · LESSON COURSE</div><h1>三角比・三角関数コース｜図形から関数へ</h1><p>第1〜4回で三角比の基礎を学び、第5〜8回で一般角・弧度法・単位円・全象限へ広げます。第9〜12回では三角形の面積・正弦定理・余弦定理・三角形の決定を学び、第13〜15回で三角関数のグラフへ進みます。その後、加法定理・倍角と半角・合成、方程式・不等式・最大最小を学び、第24回では周期的な現象を三角関数で表します。第15回の前には、偏倍変換とグラフの拡大・縮小を学ぶ特別講座があります。</p><div class="course-meta"><span class="pill">第1回〜第24回を収録</span><span class="pill">数学I・数学II</span><span class="pill">図はSVGで描画</span><span class="pill">単一HTMLファイル</span><span class="pill">復習問題・印刷プリント対応</span><span class="pill" id="completionSummary">修了 0 / 24回</span></div></section><div class="learning-thread" aria-label="三角比・三角関数コースの学習の流れ"><div class="thread-title">学びの一本線：三角比の基礎から一般角へ、三角形の計量を経てグラフへ</div><div class="thread-flow">
 <div class="thread-step"><b>第1〜4回</b><strong>三角比の基礎</strong><small>tan・sin・cos・相互関係</small></div><div class="thread-arrow">→</div>
@@ -460,9 +475,12 @@ reviewOpen.addEventListener('click',openReview);reviewBack.addEventListener('cli
   const headerBack=document.getElementById('headerBack');
   const portalBack=document.getElementById('coursePortalBack');
   const enter=document.getElementById('enterTrigonometryCourse');
+  const enterProbability=document.getElementById('enterProbabilityCourse');
+  const probabilityPanel=document.getElementById('probabilityCoursePanel');
+  const probabilityFrame=document.getElementById('probabilityCourseFrame');
   const brandSub=document.getElementById('brandSub');
   const courseFooter=document.getElementById('courseFooter');
-  if(!portal||!library||!viewer||!review||!reviewOpen||!headerBack||!portalBack||!enter||!brandSub||!courseFooter)return;
+  if(!portal||!library||!viewer||!review||!reviewOpen||!headerBack||!portalBack||!enter||!brandSub||!courseFooter||!enterProbability||!probabilityPanel||!probabilityFrame)return;
 
   // The new top-level portal is the initial screen. Existing course pages and
   // every original lesson/review handler remain unchanged underneath it.
@@ -475,6 +493,7 @@ reviewOpen.addEventListener('click',openReview);reviewBack.addEventListener('cli
   portalBack.hidden=true;
 
   function enterCourse(){
+    probabilityPanel.hidden=true;
     portal.hidden=true;
     library.hidden=false;
     viewer.hidden=true;
@@ -486,8 +505,27 @@ reviewOpen.addEventListener('click',openReview);reviewBack.addEventListener('cli
     courseFooter.hidden=false;
     window.scrollTo({top:0,behavior:'instant'});
   }
+  function enterProbabilityCourse(){
+    // The probability course is a separate HTML and has its own local progress keys.
+    portal.hidden=true;
+    library.hidden=true;
+    viewer.hidden=true;
+    review.hidden=true;
+    reviewOpen.hidden=true;
+    headerBack.hidden=true;
+    portalBack.hidden=false;
+    probabilityPanel.hidden=false;
+    brandSub.textContent='授業モード｜確率講座 中学・高校編';
+    courseFooter.hidden=true;
+    if(!probabilityFrame.dataset.loaded){
+      const source=probabilityFrame.dataset.src;
+      if(source){probabilityFrame.src=source;probabilityFrame.dataset.loaded='true';}
+    }
+    window.scrollTo({top:0,behavior:'instant'});
+  }
   function returnToPortal(){
     // Do not clear or reset any lesson progress, review history, or local data.
+    probabilityPanel.hidden=true;
     const choice=document.getElementById('courseChoiceOverlay');
     const prep=document.getElementById('lesson11PrepNotice');
     if(choice)choice.hidden=true;
@@ -504,6 +542,7 @@ reviewOpen.addEventListener('click',openReview);reviewBack.addEventListener('cli
     window.scrollTo({top:0,behavior:'instant'});
   }
   enter.addEventListener('click',enterCourse);
+  enterProbability.addEventListener('click',enterProbabilityCourse);
   portalBack.addEventListener('click',returnToPortal);
 })();
 </script>

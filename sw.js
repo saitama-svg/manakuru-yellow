@@ -1,12 +1,10 @@
-const CACHE_NAME = 'manakuru-yellow-v129-manatan-prepositions-chapters23';
+const CACHE_NAME = 'manakuru-yellow-v130-probability-official-course';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './shared-sets.json',
   './shared-library.js',
-  './mobile-ui.css',
-  './mobile-ui.js',
   './announcements.css',
   './announcements.js',
   './announcements.json',
@@ -21,6 +19,7 @@ const APP_SHELL = [
   './manatan-vocab-university-application-301-400.json',
   './manatan-vocab-university-advanced-401-500.json',
   './trigonometry-course.html',
+  './probability-course.html',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon-180.png',
