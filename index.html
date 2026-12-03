@@ -3874,6 +3874,29 @@ body.course-portal-active #autosaveIndicator{display:none!important;}
 }
 
 </style>
+<style id="v120UsabilityAndBugFixes">
+body.course-portal-active .mascot,html.course-portal-active .mascot{display:none!important}
+.registration-target-box{display:grid;grid-template-columns:minmax(110px,auto) minmax(220px,1fr);align-items:center;gap:7px 12px;margin:18px 0 12px;padding:14px 16px;border:1px solid #e7dfbd;border-radius:15px;background:#fffdf5}
+.registration-target-box>label{font-size:13px;font-weight:900;color:#56491c}
+.registration-target-box>select{width:100%;min-width:0;padding:10px 12px;border:1px solid #d9cfaa;border-radius:10px;background:#fff;color:#2d3440;font:inherit;font-size:13px;font-weight:750}
+.registration-target-box>p{grid-column:1/-1;margin:0;color:#667064;font-size:12px;line-height:1.55}
+@media(max-width:620px){.registration-target-box{grid-template-columns:1fr}.registration-target-box>p{grid-column:auto}}
+ .library-archive-help{margin:12px 0 4px;padding:12px 14px;border:1px solid #e7dfc7;border-radius:12px;background:#fffdf6;color:#59615b;font-size:12px;line-height:1.7}
+.library-archive-help strong{color:#665321}
+.registration-actions-row{flex-wrap:wrap}
+.registration-actions-row #prepareNewDeckInputBtn{border-color:#e3c85b;background:#fff9dd;color:#68510a;font-weight:850}
+.official-materials-bulkbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 18px;padding:14px 16px;border:1px solid #eadb9a;border-radius:15px;background:#fffdf3}
+.official-materials-bulkbar-info{display:flex;align-items:center;gap:8px;color:#62572e;font-size:13px;font-weight:850}
+.official-materials-bulkbar-count{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#ffdf55;color:#51400a;font-size:13px;font-weight:950}
+.official-materials-bulkbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.official-materials-bulkbar-actions .action{min-height:38px;padding:9px 12px;font-size:12px}
+.official-materials-bulkbar-actions .action:disabled{opacity:.48;cursor:not-allowed}
+.official-material-bulk-select{display:inline-flex;align-items:center;gap:7px;width:max-content;margin:0 0 8px;padding:7px 10px;border:1px solid #eadb9a;border-radius:999px;background:#fff9df;color:#66520c;font-size:12px;font-weight:850;cursor:pointer}
+.official-material-bulk-select input{width:16px;height:16px;margin:0;accent-color:#c69b15}
+.official-material-bulk-select.is-added{border-color:#cfe2d3;background:#f4fbf4;color:#42634a}
+@media(max-width:700px){.official-materials-bulkbar{align-items:stretch}.official-materials-bulkbar-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.official-materials-bulkbar-actions .action:last-child{grid-column:1/-1}}
+</style>
+
 </head>
 
 <body>
@@ -4318,10 +4341,20 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         </details>
       </div>
 
-      <div class="row">
+      <div class="registration-target-box" id="registrationTargetBox">
+        <label for="registrationModeSelect">登録方法</label>
+        <select id="registrationModeSelect">
+          <option value="new" selected>新しい問題集として保存（現在の問題集は残す）</option>
+          <option value="append">現在の問題集に追加する</option>
+          <option value="replace">現在の問題集を置き換える</option>
+        </select>
+        <p id="registrationModeHelp" role="status">新しい問題集として保存します。今使っている問題集や成績は変更されません。</p>
+      </div>
+      <div class="row registration-actions-row">
+        <button class="action sub" id="prepareNewDeckInputBtn" type="button" title="現在の問題集は変更せず、新しい問題集用に入力欄だけを空にします">＋ 新しい問題集の入力を始める</button>
         <button class="action sub" id="clearBtn">クリア</button>
         <button class="action sub" id="openInteractivePreviewBtn" type="button">▶ 操作プレビュー</button>
-        <button class="action main" id="applyBtn">適用する</button>
+        <button class="action main" id="applyBtn">登録して学習する</button>
       </div>
     </section>
 
@@ -4875,7 +4908,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
 
     <section id="libraryView" class="panel">
       <h2>📚 問題集</h2>
-      <p class="library-panel-intro">問題集をフォルダで分類し、検索・反復学習の停止／再開・並べ替え・アーカイブができます。問題・設定・成績は問題集ごとに分けて管理します。</p>
+      <p class="library-panel-intro">問題集をフォルダで分類し、検索・反復学習の停止／再開・並べ替えができます。<strong>「保管（アーカイブ）」は、今は使わない問題集を削除せずに通常一覧から隠す機能</strong>です。問題・成績はそのまま残り、「保管中」からいつでも元に戻せます。</p>
       <div class="library-current" id="libraryCurrent">
         <div class="library-current-main">
           <div class="library-current-label">現在の問題集</div>
@@ -4900,7 +4933,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
             <option value="active">通常の問題集</option>
             <option value="review-on">反復学習中</option>
             <option value="paused">反復学習停止中</option>
-            <option value="archived">アーカイブ</option>
+            <option value="archived">保管中（アーカイブ）</option>
             <option value="all">すべて表示</option>
           </select>
         </label>
@@ -4928,6 +4961,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       </div>
       <div class="library-list" id="libraryList"></div>
       <div class="library-note">問題集を開くと、その問題集の成績・弱点・学習履歴も一緒に切り替わります。複製すると問題内容だけを引き継ぎ、成績は新しく始められます。</div>
+      <div class="library-archive-help"><strong>📦 保管（アーカイブ）とは？</strong> 問題集を削除せず、通常の一覧から一時的に隠して整理する機能です。問題の内容・成績・学習履歴は残ります。「表示」を<strong>保管中（アーカイブ）</strong>にすると確認でき、カードの<strong>保管を解除</strong>を押すと通常の一覧に戻せます。</div>
     </section>
 
     <section id="officialMaterialsView" class="panel" aria-label="公式問題集">
@@ -4940,6 +4974,15 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           </div>
           <span class="official-materials-mark" aria-hidden="true">公式</span>
         </div>
+        <div class="official-materials-bulkbar" id="officialMaterialsBulkBar">
+          <div class="official-materials-bulkbar-info"><span class="official-materials-bulkbar-count" id="officialMaterialsSelectedCount">0</span><span id="officialMaterialsSelectedText">教材を選択中</span></div>
+          <div class="official-materials-bulkbar-actions">
+            <button type="button" class="action sub" data-official-bulk-action="select-all">すべて選択</button>
+            <button type="button" class="action sub" data-official-bulk-action="clear">選択解除</button>
+            <button type="button" class="action main" data-official-bulk-action="add" disabled>選択した公式問題集をまとめて追加</button>
+          </div>
+        </div>
+        <p style="margin:-8px 0 14px;color:#657064;font-size:12px;line-height:1.55;">教材カードの「まとめて追加」にチェックを入れ、まとめて自分の問題集へ追加できます。すでに追加済みの教材は重複して作成しません。</p>
         <div class="official-subject-label">英語</div>
         <div class="official-series-list" aria-label="英語の公式問題集">
           <details class="official-series-group" id="manatanVocabularyGroup">
@@ -5574,7 +5617,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           <div class="usage-details-body">
             <p><strong>分野・タグ：</strong>問題に「江戸時代」「文化史」「人物」のようなタグを付け、特定の分野だけを通常学習・弱点・今日の復習の対象にできます。複数のタグはカンマ、読点、改行などで区切ります。</p>
             <p><strong>問題管理：</strong>問題文・答えの検索、問題の追加・編集・削除、並び替えができます。並び替えだけなら成績は維持されますが、問題文や答えを変更した問題は、それまでの成績を引き継ぎません。</p>
-            <p><strong>問題集：</strong>問題集を作成・切り替えでき、フォルダ分け、検索、表示条件の絞り込み、並び替え、アーカイブができます。問題集を複製すると問題内容は引き継がれますが、成績は新しく始まります。反復学習は問題集ごとに停止・再開できます。</p>
+            <p><strong>問題集：</strong>問題集を作成・切り替えでき、フォルダ分け、検索、表示条件の絞り込み、並び替えができます。「保管（アーカイブ）」は、今は使わない問題集を削除せず通常一覧から隠す機能です。成績・問題内容は残り、「保管中」からいつでも戻せます。問題集を複製すると問題内容は引き継がれますが、成績は新しく始まります。反復学習は問題集ごとに停止・再開できます。</p>
           </div>
         </details>
 
@@ -7292,6 +7335,28 @@ function upsertCurrentDeckFromForm(){
   return deck;
 }
 
+// 問題登録画面から、現在の問題集を変更せずに新しい問題集を作成する。
+function createDeckFromRegistrationForm(){
+  if(!pairs.length)return null;
+  const now=Date.now();
+  const current=getCurrentDeck();
+  const requestedTitle=safeDeckTitle(titleInput.value);
+  let title=requestedTitle;
+  if(current&&title===current.title)title=`${title}（新規）`;
+  const baseTitle=title;let suffix=2;
+  while(deckLibrary.some(deck=>deck.title===title))title=`${baseTitle}（${suffix++}）`;
+  const folder=current?.folder||"";
+  const deck={id:makeDeckId(),title,words:deckWords(),direction:directionSelect?.value||"forward",questionCount:questionCountSelect?.value||"all",testDate:"",spacedReviewEnabled:true,spacedReviewPausedAt:0,hints:{},answerPoints:{},redParts:{},redSheetPrintEdits:{},folder,archived:false,sortOrder:getNewDeckSortOrder(folder),createdAt:now,updatedAt:now};
+  const oldActiveId=currentDeckId;
+  deckLibrary.push(deck);
+  if(!saveDeckLibrary()){deckLibrary=deckLibrary.filter(item=>item.id!==deck.id);return null;}
+  if(!setActiveDeckId(deck.id)){
+    deckLibrary=deckLibrary.filter(item=>item.id!==deck.id);saveDeckLibrary();setActiveDeckId(oldActiveId);return null;
+  }
+  if(titleInput.value!==title)titleInput.value=title;
+  return deck;
+}
+
 function findDeckByWords(words,title){
   const fp=deckFingerprint(words);
   return deckLibrary.find(d=>deckFingerprint(d.words)===fp && (!title || d.title===safeDeckTitle(title))) || null;
@@ -7431,7 +7496,7 @@ function createLibraryDeckCard(deck,position,totalInGroup){
   const title=document.createElement("div");title.className="library-card-title";title.textContent=deck.title;titleWrap.appendChild(title);
   head.appendChild(titleWrap);
   if(deck.id===currentDeckId){const badge=document.createElement("span");badge.className="library-active-badge";badge.textContent="使用中";head.appendChild(badge);}
-  if(deck.archived){const badge=document.createElement("span");badge.className="library-card-state archived";badge.textContent="アーカイブ";head.appendChild(badge);}
+  if(deck.archived){const badge=document.createElement("span");badge.className="library-card-state archived";badge.textContent="保管中";head.appendChild(badge);}
   card.appendChild(head);
 
   const meta=document.createElement("div");meta.className="library-meta";
@@ -7439,7 +7504,7 @@ function createLibraryDeckCard(deck,position,totalInGroup){
   meta.textContent=`${countVal}問　｜　更新 ${formatLibraryDate(deck.updatedAt)}`;card.appendChild(meta);
   if(deck.testDate){const testMeta=document.createElement("div");testMeta.className="library-meta";testMeta.textContent=`📅 テスト ${formatTestDateLabel(deck.testDate)}`;card.appendChild(testMeta);}
   const reviewState=document.createElement("div");reviewState.className="library-card-state"+(deck.spacedReviewEnabled===false?" paused":"");
-  reviewState.textContent=deck.archived?"📦 アーカイブ済み":(deck.spacedReviewEnabled===false?"⏸ 反復学習 停止中":"● 反復学習 ON");card.appendChild(reviewState);
+  reviewState.textContent=deck.archived?"📦 保管中（学習一覧には表示されません）":(deck.spacedReviewEnabled===false?"⏸ 反復学習 停止中":"● 反復学習 ON");card.appendChild(reviewState);
   const reviewCounts=getDeckSpacedCounts(deck);
   if(deck.spacedReviewEnabled!==false && reviewCounts.due>0){
     const reviewMeta=document.createElement("div");reviewMeta.className="library-meta";
@@ -7463,7 +7528,7 @@ function createLibraryDeckCard(deck,position,totalInGroup){
   const moveDown=addAction("move-down","↓","move","このグループ内で下へ移動");moveDown.disabled=position===totalInGroup-1;
   addAction("rename","名前変更");
   addAction("duplicate","複製");
-  addAction("archive",deck.archived?"アーカイブ解除":"📦 アーカイブ", "archive-toggle");
+  addAction("archive",deck.archived?"保管を解除":"📦 保管する", "archive-toggle",deck.archived?"通常の問題集一覧に戻します。":"削除せずに保管し、通常一覧から隠します。成績や内容は残ります。");
   addAction("delete","削除","danger");
   card.appendChild(actions);
   return card;
@@ -10315,6 +10380,7 @@ wrongListToggle.addEventListener("click",(e)=>{
 
 // Enterキーでもルーレットを進める（入力欄・ボタン上では各操作を優先）
 document.addEventListener("keydown", (e)=>{
+  if(e.repeat||e.isComposing||e.keyCode===229||e.altKey||e.ctrlKey||e.metaKey)return;
   const active = document.activeElement;
   if(active && ["INPUT","TEXTAREA","SELECT"].includes(active.tagName)) return;
   if(active?.isContentEditable) return;
@@ -12382,74 +12448,96 @@ function renderRegistrationAudit(){
 
 dataInput?.addEventListener("input",()=>{renderRegistrationAudit();});
 
+const registrationModeSelect=document.getElementById("registrationModeSelect");
+const registrationModeHelp=document.getElementById("registrationModeHelp");
+function updateRegistrationModeHelp(){
+  if(!registrationModeHelp)return;
+  const mode=registrationModeSelect?.value||"new";
+  const current=getCurrentDeck();
+  if(mode==="append")registrationModeHelp.textContent=current?`「${current.title}」の末尾に追加します。入力欄には今回追加する問題だけを入れてください。既存の問題・成績は残します。`:"現在の問題集が選択されていないため、新しい問題集として保存します。";
+  else if(mode==="replace")registrationModeHelp.textContent=current?`「${current.title}」の内容を置き換えます。実行前に確認画面を表示します。`:"現在の問題集が選択されていないため、新しい問題集として保存します。";
+  else registrationModeHelp.textContent=current?`新しい問題集として保存します。「${current.title}」とその成績は変更しません。今の問題を引き継がず新規作成するには「＋ 新しい問題集の入力を始める」を押してください。`:"新しい問題集として保存します。現在の問題集は変更しません。";
+}
+function prepareAppendOnlyInput(){
+  const current=getCurrentDeck();
+  if(!current||!dataInput)return;
+  const existingLines=String(current.words||"").replace(/\r\n/g,"\n").split("\n").filter(line=>line.trim());
+  const inputLines=String(dataInput.value||"").replace(/\r\n/g,"\n").split("\n").filter(line=>line.trim());
+  // 現在の問題集がそのまま入力欄に入っている場合や、末尾に追加分を書き足した場合は、追加分だけ残す。
+  const hasExistingPrefix=existingLines.length>0&&inputLines.length>=existingLines.length&&existingLines.every((line,index)=>inputLines[index]===line);
+  if(hasExistingPrefix){
+    dataInput.value=inputLines.slice(existingLines.length).join("\n");
+    renderRegistrationAudit();
+  }
+}
+registrationModeSelect?.addEventListener("change",()=>{
+  if(registrationModeSelect.value==="append")prepareAppendOnlyInput();
+  updateRegistrationModeHelp();
+});
+document.getElementById("prepareNewDeckInputBtn")?.addEventListener("click",()=>{
+  // 保存済みの問題集・成績・現在の学習状態には触れず、登録フォームだけを空にする。
+  registrationModeSelect.value="new";
+  const current=getCurrentDeck();
+  titleInput.value=current?`${current.title} の新規問題集`:"新しい問題集";
+  dataInput.value="";
+  if(count)count.textContent="0セット";
+  renderRegistrationAudit();
+  updateRegistrationModeHelp();
+  dataInput.focus();
+});
+updateRegistrationModeHelp();
+
 document.getElementById("applyBtn").onclick=()=>{
   const registrationAudit=renderRegistrationAudit();
   const auditDetailsEl=document.getElementById("registrationAuditDetails");
-  if(!registrationAudit.validRows.length){
-    alert("問題と答えを1セット以上入力してください。各行は「問題」「タブ」「答え」の順です。");
-    if(auditDetailsEl) auditDetailsEl.open=true;
-    dataInput.focus();
-    return;
-  }
-  if(registrationAudit.issueRows.length){
-    if(auditDetailsEl) auditDetailsEl.open=true;
-    alert("問題と答えがそろっていない行があります。登録前チェックの一覧で該当行を確認し、修正してください。\n例：問題<TAB>答え");
-    dataInput.focus();
-    return;
-  }
-  if(registrationAudit.tooMany){
-    if(auditDetailsEl) auditDetailsEl.open=true;
-    alert(`登録上限は${MAX}セットです。問題欄を${MAX}セット以内に整理してください。`);
-    dataInput.focus();
-    return;
-  }
-  if(registrationAudit.duplicateRows){
-    const ok=confirm(`同じ問題文が${registrationAudit.duplicateRows}行（重複を含む行数）あります。意図した重複であれば登録を続けられます。\nこのまま登録しますか？`);
-    if(!ok){if(auditDetailsEl) auditDetailsEl.open=true;return;}
-  }
-  if(autosaveDraftSaveTimer) flushAutoDraftSave();
+  if(!registrationAudit.validRows.length){alert("問題と答えを1セット以上入力してください。各行は「問題」「タブ」「答え」の順です。");if(auditDetailsEl)auditDetailsEl.open=true;dataInput.focus();return;}
+  if(registrationAudit.issueRows.length){if(auditDetailsEl)auditDetailsEl.open=true;alert("問題と答えがそろっていない行があります。登録前チェックの一覧で該当行を確認し、修正してください。\n例：問題<TAB>答え");dataInput.focus();return;}
+  if(registrationAudit.tooMany){if(auditDetailsEl)auditDetailsEl.open=true;alert(`登録上限は${MAX}セットです。問題欄を${MAX}セット以内に整理してください。`);dataInput.focus();return;}
+  if(registrationAudit.duplicateRows){const ok=confirm(`同じ問題文が${registrationAudit.duplicateRows}行（重複を含む行数）あります。意図した重複であれば登録を続けられます。\nこのまま登録しますか？`);if(!ok){if(auditDetailsEl)auditDetailsEl.open=true;return;}}
+  if(autosaveDraftSaveTimer)flushAutoDraftSave();
   const draftOwnerAtApply=currentDeckId||"new";
   const existing=getCurrentDeck();
-  const previousWords=existing?.words ?? null;
-  const previousPairs=existing?.words ? String(existing.words).split(/\r?\n/).filter(Boolean).map(line=>{
-    const tab=line.indexOf("\t");
-    return tab>=0 ? [line.slice(0,tab).trim(),line.slice(tab+1).trim()] : null;
-  }).filter(Boolean) : pairs.map(p=>[...p]);
+  const mode=registrationModeSelect?.value||"new";
+  const previousWords=existing?.words??null;
+  const previousPairs=existing?.words?String(existing.words).split(/\r?\n/).filter(Boolean).map(line=>{const tab=line.indexOf("\t");return tab>=0?[line.slice(0,tab).trim(),line.slice(tab+1).trim()]:null;}).filter(Boolean):[];
   const previousTags=normalizeTagsArray(pairTags,previousPairs.length);
-  if(!parsePairs()){
-    alert("問題と答えを1セット以上入力してください。");
-    return;
+  if(!parsePairs()){alert("問題と答えを1セット以上入力してください。");return;}
+  const newlyEnteredPairs=pairs.map(pair=>[...pair]);
+  let updatedDeck=null,replaced=false;
+  if(mode==="append"&&existing){
+    if(previousPairs.length+newlyEnteredPairs.length>MAX){alert(`追加後の合計が登録上限${MAX}セットを超えます。現在${previousPairs.length}セットあるため、追加できるのは${MAX-previousPairs.length}セットまでです。`);return;}
+    pairs=[...previousPairs,...newlyEnteredPairs];
+    dataInput.value=pairs.map(([q,a])=>`${q}\t${a}`).join("\n");count.textContent=`${pairs.length}セット`;
+    pairTags=[...previousTags,...newlyEnteredPairs.map(()=>[])];
+    updatedDeck=upsertCurrentDeckFromForm();
+  }else if(mode==="replace"&&existing){
+    const ok=confirm(`現在の問題集「${existing.title}」を新しい内容に置き換えます。\n\nこの操作では現在の問題集の問題内容が変わり、問題別成績・復習予定・タイムアタック記録はリセットされます。\n\n置き換えますか？`);
+    if(!ok)return;
+    pairTags=remapPairTags(previousPairs,pairs,previousTags);
+    updatedDeck=upsertCurrentDeckFromForm();replaced=true;
+  }else{
+    // 既存の問題集は触らず、新しいIDと新しい成績領域で保存する。
+    pairTags=normalizeTagsArray([],pairs.length);
+    updatedDeck=createDeckFromRegistrationForm();
+    if(!updatedDeck){alert("新しい問題集を保存できませんでした。保存領域を確認してください。現在の問題集は変更していません。");return;}
+    if((mode==="append"||mode==="replace")&&!existing&&registrationModeHelp)registrationModeHelp.textContent="現在の問題集が選択されていなかったため、新しい問題集として保存しました。";
   }
-  pairTags=remapPairTags(previousPairs,pairs,previousTags);
-  const updatedDeck=upsertCurrentDeckFromForm();
+  if(!updatedDeck){alert("問題集を保存できませんでした。保存領域を確認してください。");return;}
   savePairTagsToStorage();
-  if(updatedDeck && isDeckPersisted(updatedDeck)) clearAutoDraftForDeck(draftOwnerAtApply);
-  // 問題の中身を変更した場合は、旧問題集の成績を混ぜないようにリセット。
-  if(updatedDeck && previousWords!==null && previousWords!==updatedDeck.words){
-    clearRoundCheckpointForDeck(updatedDeck.id);
-    clearSavedProblemStats();
-    try{ localStorage.removeItem(getTimeAttackStorageKey()); localStorage.removeItem(getSpacedStorageKey()); }catch(e){}
-    spacedState={};
-    timeAttackRecords=[];
+  if(isDeckPersisted(updatedDeck))clearAutoDraftForDeck(draftOwnerAtApply);
+  // 追加では既存問題の成績を維持し、置き換えを選んだ場合だけ初期化する。
+  if(replaced&&previousWords!==null&&previousWords!==updatedDeck.words){
+    clearRoundCheckpointForDeck(updatedDeck.id);clearSavedProblemStats();
+    try{localStorage.removeItem(getTimeAttackStorageKey());localStorage.removeItem(getSpacedStorageKey());}catch(e){}
+    spacedState={};timeAttackRecords=[];
   }
-  loadProblemStats();
-  loadTimeAttackRecords();
-  started=false;
-  index=-1;
-  lastIndex=-1;
-  remainingIndices=[];
-  activeIndices=[];
-  roundCorrectIndices=[];roundUnsureIndices=[];roundWrongIndices=[];
-  roundComplete=false;
-  presentationModes={};
-  showingQuestion=true;
-  resetStudyStats();
-  resetStudyMode();
-  resetVisualState();
-  document.querySelector(".display .hint").textContent=window.getManakuruShortcutText?window.getManakuruShortcutText("question"):"カードをクリック / タップ　・　Enterで次に";
+  loadProblemStats();loadTimeAttackRecords();
+  started=false;index=-1;lastIndex=-1;remainingIndices=[];activeIndices=[];
+  roundCorrectIndices=[];roundUnsureIndices=[];roundWrongIndices=[];roundComplete=false;presentationModes={};showingQuestion=true;
+  resetStudyStats();resetStudyMode();resetVisualState();
+  document.querySelector(".display .hint").textContent=window.getManakuruShortcutText?window.getManakuruShortcutText("question"):"カードをクリック / タップ　・　Enterで答えを表示";
   screen.innerHTML='<span class="placeholder">カードをクリック / タップ</span>';
-  updateRouletteContext();
-  switchView("roulette");
+  updateRouletteContext();renderLibrary();switchView("roulette");
 };
 
 document.getElementById("clearBtn").onclick=()=>{
@@ -15409,7 +15497,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if(mode==="legend")return `${b.reveal}：答えを表示　／　${b.correct}：正解・自信あり　${b.unsure}：正解・自信なし　${b.wrong}：不正解`;
     return `自分の答えと比べて判定　・　${b.correct}：正解・自信あり　${b.unsure}：正解・自信なし　${b.wrong}：不正解`;
   }
-  window.getManakuruShortcutBindings=()=>({...shortcuts});
+  // イベント側は保存値を直接読み、保存直後・再読込後も古いキーを使わない。
+  window.getManakuruShortcutBindings=()=>({...readShortcuts()});
   window.getManakuruShortcutEventKey=getEventShortcutKey;
   window.getManakuruShortcutText=getShortcutText;
   function populateShortcutSelects(){
@@ -15770,6 +15859,114 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const error=document.createElement("p");error.className="manatan-copy-status";error.textContent="前置詞 第2・3編の教材データを読み込めませんでした。ページを再読み込みしてください。";root.appendChild(error);return;
   }
   data.chapters.forEach(renderChapter);
+})();
+</script>
+
+
+<script id="v120OfficialMaterialsBulkAdd">
+(()=>{
+  "use strict";
+  const root=document.getElementById("officialMaterialsSection"),bar=document.getElementById("officialMaterialsBulkBar");
+  if(!root||!bar)return;
+  const countEl=document.getElementById("officialMaterialsSelectedCount"),textEl=document.getElementById("officialMaterialsSelectedText");
+  const addButton=bar.querySelector('[data-official-bulk-action="add"]');
+  const mapKey=`${STORAGE_PREFIX}:officialMaterialCopies`,selected=new Set(),specs=[];
+  const text=value=>String(value??"");
+  const posLabels={"動詞":"動詞","名詞":"名詞","形容詞":"形容詞","副詞":"副詞","前置詞":"前置詞","接続詞":"接続詞"};
+  function readMap(){try{const x=JSON.parse(localStorage.getItem(mapKey)||"{}");return x&&typeof x==="object"&&!Array.isArray(x)?x:{};}catch(_e){return {};}}
+  function makeSpec(id,title,pairs,answerPoints,card){
+    const valid=(Array.isArray(pairs)?pairs:[]).map(pair=>[text(pair?.[0]).trim(),text(pair?.[1]).trim()]).filter(pair=>pair[0]&&pair[1]);
+    if(id&&valid.length&&card)specs.push({id,title,words:valid.map(pair=>`${pair[0]}\t${pair[1]}`).join("\n"),answerPoints:answerPoints||{},card});
+  }
+  const official=window.MANAKURU_MANATAN_OFFICIAL_DATA;
+  if(Array.isArray(official?.batches))for(const batch of official.batches){
+    const card=[...root.querySelectorAll("[data-manatan-batch]")].find(node=>node.dataset.manatanBatch===batch.id);
+    const pairs=[],answerPoints={};
+    for(const entry of batch.entries||[]){
+      const word=text(entry.word).trim(),pos=posLabels[entry.part_of_speech]||text(entry.part_of_speech).trim()||"品詞";
+      const meaning=`（${pos}）${text(entry.meaning_ja).trim()}`;
+      if(!word||!meaning)continue;pairs.push([word,meaning]);
+      answerPoints[`${word}\u0000${meaning}`]=`例文：${text(entry.example_en).trim()}\n和訳：${text(entry.example_ja).trim()}`;
+    }
+    makeSpec(batch.id,`マナ単｜${batch.levelTitle} ${text(batch.rangeLabel).replace("–","-")}`,pairs,answerPoints,card);
+  }
+  const pre1=window.MANAKURU_MANATAN_PREPOSITION_DATA;
+  if(pre1?.id&&Array.isArray(pre1.entries)){
+    const pairs=pre1.entries.map(entry=>[entry.question,entry.answer]),answerPoints={};
+    pairs.forEach((pair,index)=>{answerPoints[`${text(pair[0]).trim()}\u0000${text(pair[1]).trim()}`]=index<30?"形式①：日本語の意味から対応する前置詞を答える問題です。":"形式②：英文の空欄に入る前置詞を答える問題です。";});
+    makeSpec(pre1.id,"マナ単｜前置詞 第1編（中学基本）",pairs,answerPoints,document.getElementById("manatanPrepositionChapter1"));
+  }
+  const extensions=window.MANAKURU_MANATAN_PREPOSITION_EXTENSIONS;
+  if(Array.isArray(extensions?.chapters))for(const chapter of extensions.chapters){
+    const pairs=(chapter.entries||[]).map(entry=>[entry.question,entry.answer]),answerPoints={};
+    (chapter.entries||[]).forEach(entry=>{
+      const question=text(entry.question).trim(),answer=text(entry.answer).trim(),key=`${question}\u0000${answer}`;
+      const format=entry.format==="meaning-to-expression"?"形式①：日本語の意味から英語の表現を答える問題です。":"形式②：英文の空欄に入る表現を答える問題です。";
+      const detail=text(entry.answerPoint).trim();answerPoints[key]=detail?`${format}\n${detail}`:format;
+    });
+    makeSpec(chapter.id,`マナ単｜${chapter.title}`,pairs,answerPoints,document.getElementById(`official-${chapter.id}`));
+  }
+  function findExisting(spec,map){
+    const mapped=text(map[spec.id]);if(mapped){const found=deckLibrary.find(deck=>deck.id===mapped);if(found)return found;}
+    return deckLibrary.find(deck=>deck.title===spec.title&&deck.words===spec.words)||null;
+  }
+  function updateCard(spec,deck){
+    const button=spec.card.querySelector(".manatan-add-button"),status=spec.card.querySelector(".manatan-copy-status");
+    if(button)button.textContent="追加済みのコピーを開いて学習";
+    if(status)status.textContent=`「${deck.title}」が自分の問題集にあります。押すと続きから学習できます。`;
+    const label=spec.card.querySelector(".official-material-bulk-select");if(label){label.classList.add("is-added");label.title=`追加済み：「${deck.title}」`;}
+  }
+  function render(){
+    if(countEl)countEl.textContent=String(selected.size);
+    if(textEl)textEl.textContent=selected.size?`${selected.size}教材を選択中`:"教材を選択中";
+    if(addButton)addButton.disabled=selected.size===0;
+    specs.forEach(spec=>{const input=spec.card.querySelector('input[data-official-material-id]');if(input)input.checked=selected.has(spec.id);});
+  }
+  function addCheckbox(spec){
+    const actions=spec.card.querySelector(".manatan-material-actions");if(!actions||actions.querySelector('input[data-official-material-id]'))return;
+    const label=document.createElement("label");label.className="official-material-bulk-select";
+    const input=document.createElement("input");input.type="checkbox";input.dataset.officialMaterialId=spec.id;
+    const caption=document.createElement("span");caption.textContent="まとめて追加";label.append(input,caption);actions.insertBefore(label,actions.firstChild);
+    const existing=findExisting(spec,readMap());if(existing)updateCard(spec,existing);
+  }
+  specs.forEach(addCheckbox);
+  root.addEventListener("change",event=>{
+    const input=event.target.closest?.("input[data-official-material-id]");if(!input)return;
+    if(input.checked)selected.add(input.dataset.officialMaterialId);else selected.delete(input.dataset.officialMaterialId);render();
+  });
+  function addSelected(){
+    if(storageRecoveryRequired){alert(storageLoadWarning||"保存データの読み込みに問題があるため、公式問題集を追加できません。先にバックアップを確認してください。");return;}
+    const targets=specs.filter(spec=>selected.has(spec.id));if(!targets.length)return;
+    const mapping=readMap(),toAdd=[],already=[];
+    const originalDecks=[...deckLibrary],originalFolders=[...libraryFolders];
+    for(const spec of targets){
+      const existing=findExisting(spec,mapping);if(existing){already.push({spec,deck:existing});continue;}
+      const now=Date.now();
+      const deck={id:makeDeckId(),title:safeDeckTitle(spec.title),words:spec.words,direction:"forward",questionCount:"all",testDate:"",spacedReviewEnabled:true,spacedReviewPausedAt:0,hints:{},answerPoints:spec.answerPoints,redParts:{},redSheetPrintEdits:{},folder:"マナ単",archived:false,sortOrder:getNewDeckSortOrder("マナ単"),createdAt:now,updatedAt:now};
+      deckLibrary.push(deck);toAdd.push({spec,deck});mapping[spec.id]=deck.id;
+    }
+    if(toAdd.length){if(!libraryFolders.some(name=>name.toLocaleLowerCase("ja-JP")==="マナ単"))libraryFolders.push("マナ単");
+      if(!saveDeckLibrary()){
+        deckLibrary=originalDecks;libraryFolders=originalFolders;
+        try{localStorage.setItem(DECK_LIBRARY_KEY,JSON.stringify(originalDecks));localStorage.setItem(LIBRARY_FOLDERS_KEY,JSON.stringify(originalFolders));}catch(_e){}
+        if(textEl)textEl.textContent="保存に失敗しました。既存の問題集は変更していません。";return;
+      }
+    }
+    try{localStorage.setItem(mapKey,JSON.stringify(mapping));}catch(error){console.warn("公式教材コピーの管理情報を保存できませんでした。",error);}
+    toAdd.forEach(item=>updateCard(item.spec,item.deck));already.forEach(item=>updateCard(item.spec,item.deck));
+    renderLibrary();
+    const message=`追加完了：${toAdd.length}教材`+(already.length?`／追加済みのためスキップ：${already.length}教材`:"")+"。現在使用中の問題集は切り替わりません。";
+    selected.clear();render();if(textEl)textEl.textContent=message;if(countEl)countEl.textContent="0";
+  }
+  bar.addEventListener("click",event=>{
+    const button=event.target.closest?.("button[data-official-bulk-action]");if(!button)return;
+    const action=button.dataset.officialBulkAction;
+    if(action==="select-all")specs.forEach(spec=>selected.add(spec.id));
+    else if(action==="clear")selected.clear();
+    else if(action==="add")addSelected();
+    render();
+  });
+  render();
 })();
 </script>
 

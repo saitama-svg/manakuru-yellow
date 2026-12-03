@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v130-probability-official-course';
+const CACHE_NAME = 'manakuru-yellow-v131-usability-bugfixes';
 const APP_SHELL = [
   './',
   './index.html',
