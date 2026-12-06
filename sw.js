@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v133-official-geography-600';
+const CACHE_NAME = 'manakuru-yellow-v134-geography-topic-tags';
 const APP_SHELL = [
   './',
   './index.html',

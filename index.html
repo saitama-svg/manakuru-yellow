@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v133-official-geography-600 -->
+<!-- MANAKURU-YELLOW-BUILD: v134-geography-topic-tags -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
@@ -5057,8 +5057,8 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
                 <span>全600問</span><span>基本35問</span><span>標準525問</span><span>入試40問</span><span>GEO001–GEO600</span>
               </div>
               <details class="geography-breakdown-details">
-                <summary>6分野の収録内訳を確認</summary>
-                <div class="geography-breakdown-list">
+                <summary>6つの大分野・小分類と問題数を確認</summary>
+                <div class="geography-breakdown-list" id="geographyBreakdownList">
                   <div><strong>世界と日本の地域構成・地図</strong><span>70問</span></div>
                   <div><strong>世界各地の生活と環境</strong><span>60問</span></div>
                   <div><strong>世界の諸地域</strong><span>180問</span></div>
@@ -5066,12 +5066,17 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
                   <div><strong>日本の7地方</strong><span>120問</span></div>
                   <div><strong>地域調査・地形図・資料活用</strong><span>60問</span></div>
                 </div>
+                <details class="geography-subcategory-details">
+                  <summary>小分類の一覧を表示</summary>
+                  <div class="geography-subcategory-list" id="geographySubcategoryList"></div>
+                </details>
               </details>
               <div class="manatan-material-actions">
                 <button type="button" class="action main manatan-add-button" data-geography-add>自分の問題集に追加して学習</button>
-                <p class="manatan-copy-status" role="status" aria-live="polite">600問を1つの問題集として追加できます。追加後は一問一答・模擬テストなどで学習できます。</p>
+                <p class="manatan-copy-status" role="status" aria-live="polite">600問を1つの問題集として追加できます。追加後は「分野・タグ」で大分野・小分類を選んで学習できます。</p>
               </div>
-              <p class="manatan-protection-note">公式教材の原本は変更されません。追加されるのは「中学地理」フォルダー内の自分用コピーです。各問題にはID・難易度・分野情報を保持しています。</p>
+              <p class="manatan-protection-note">公式教材の原本は変更されません。追加されるのは「中学地理」フォルダー内の自分用コピーです。各問題に大分野・小分類のタグを自動設定するため、分野別の通常学習・弱点復習・今日の復習や、複数分野ミックスに対応します。</p>
+              <div class="geography-tag-howto"><strong>分野別の解き方</strong><ol><li>この教材を自分の問題集に追加します。</li><li>追加した「中学地理｜完全復習編」を開き、「分野・タグ」を選びます。</li><li>「1分野を選ぶ」で大分野または小分類を選ぶと、その範囲だけを学習できます。</li><li>複数の範囲を組み合わせたいときは「複数分野をミックス」を選びます。</li></ol><p>選んだ範囲で、通常学習・弱点復習・今日の復習を利用できます。</p></div>
             </div>
           </details>
         </div>
@@ -16039,9 +16044,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   const text=value=>String(value??"");
   const posLabels={"動詞":"動詞","名詞":"名詞","形容詞":"形容詞","副詞":"副詞","前置詞":"前置詞","接続詞":"接続詞"};
   function readMap(){try{const x=JSON.parse(localStorage.getItem(mapKey)||"{}");return x&&typeof x==="object"&&!Array.isArray(x)?x:{};}catch(_e){return {};}}
-  function makeSpec(id,title,pairs,answerPoints,card,folder="マナ単"){
-    const valid=(Array.isArray(pairs)?pairs:[]).map(pair=>[text(pair?.[0]).trim(),text(pair?.[1]).trim()]).filter(pair=>pair[0]&&pair[1]);
-    if(id&&valid.length&&card)specs.push({id,title,words:valid.map(pair=>`${pair[0]}\t${pair[1]}`).join("\n"),answerPoints:answerPoints||{},card,folder});
+  function makeSpec(id,title,pairs,answerPoints,card,folder="マナ単",tags=null){
+    const source=Array.isArray(pairs)?pairs:[];
+    const valid=source.map((pair,index)=>({pair:[text(pair?.[0]).trim(),text(pair?.[1]).trim()],index})).filter(item=>item.pair[0]&&item.pair[1]);
+    if(id&&valid.length&&card)specs.push({id,title,words:valid.map(item=>`${item.pair[0]}\t${item.pair[1]}`).join("\n"),answerPoints:answerPoints||{},card,folder,tags:Array.isArray(tags)?valid.map(item=>normalizeTagList(tags[item.index]||[])):null});
   }
   const official=window.MANAKURU_MANATAN_OFFICIAL_DATA;
   if(Array.isArray(official?.batches))for(const batch of official.batches){
@@ -16086,19 +16092,76 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   const geographyButton=geographyCard?.querySelector("[data-geography-add]");
   if(geography?.id&&Array.isArray(geography.entries)){
     if(geography.entries.length===600&&geography.entries.every(entry=>text(entry.id).match(/^GEO\d{3}$/)&&text(entry.question).trim()&&text(entry.answer).trim())){
-      const pairs=[],answerPoints={};
+      const pairs=[],answerPoints={},geographyTags=[];
+      const sectionTagByNumber=new Map((geography.sections||[]).map(section=>[Number(section.number),`大分野${Number(section.number)}：${text(section.title)}`]));
+      const sectionCategoryCounts=new Map();
       for(const entry of geography.entries){
         const question=`${text(entry.id)}［${text(entry.difficulty)}］ ${text(entry.question).trim()}`;
         const answer=text(entry.answer).trim();
         pairs.push([question,answer]);
-        answerPoints[`${question}\u0000${answer}`]=`問題ID：${text(entry.id)}\n難易度：${text(entry.difficulty)}\n分野：${text(entry.section)}／${text(entry.category)}`;
+        answerPoints[`${question}\u0000${answer}`]=`問題ID：${text(entry.id)}\n難易度：${text(entry.difficulty)}\n大分野：${text(entry.section)}\n小分類：${text(entry.category)}`;
+        const sectionNumber=Number(entry.sectionNumber||0);
+        const sectionTag=sectionTagByNumber.get(sectionNumber)||`大分野：${text(entry.section)}`;
+        const subcategoryTag=`小分類：${text(entry.category)}`;
+        geographyTags.push([sectionTag,subcategoryTag]);
+        const bucket=sectionCategoryCounts.get(sectionNumber)||new Map();
+        bucket.set(text(entry.category),(bucket.get(text(entry.category))||0)+1);
+        sectionCategoryCounts.set(sectionNumber,bucket);
       }
-      makeSpec(geography.id,geography.deckTitle||"中学地理｜完全復習編（600問）",pairs,answerPoints,geographyCard,geography.folder||"中学地理");
+      // 公式教材カードにも大分野・小分類の対応を表示する。
+      const sectionList=geographyCard?.querySelector("#geographyBreakdownList");
+      if(sectionList&&Array.isArray(geography.sections)){
+        sectionList.innerHTML="";
+        geography.sections.forEach(section=>{
+          const row=document.createElement("div");
+          const strong=document.createElement("strong");strong.textContent=`${section.number}. ${section.title}`;
+          const count=document.createElement("span");count.textContent=`${section.count}問`;
+          row.append(strong,count);sectionList.appendChild(row);
+        });
+      }
+      const subcategoryList=geographyCard?.querySelector("#geographySubcategoryList");
+      if(subcategoryList&&Array.isArray(geography.sections)){
+        subcategoryList.innerHTML="";
+        geography.sections.forEach(section=>{
+          const group=document.createElement("div");group.className="geography-subcategory-group";
+          const heading=document.createElement("strong");heading.textContent=`${section.number}. ${section.title}`;group.appendChild(heading);
+          const chips=document.createElement("div");chips.className="geography-subcategory-chips";
+          for(const [category,count] of (sectionCategoryCounts.get(Number(section.number))||new Map())){
+            const chip=document.createElement("span");chip.textContent=`${category}：${count}問`;chips.appendChild(chip);
+          }
+          group.appendChild(chips);subcategoryList.appendChild(group);
+        });
+      }
+      makeSpec(geography.id,geography.deckTitle||"中学地理｜完全復習編（600問）",pairs,answerPoints,geographyCard,geography.folder||"中学地理",geographyTags);
     }else{
       const status=geographyCard?.querySelector(".manatan-copy-status");
       if(status)status.textContent="中学地理の問題データに不備があるため、追加できません。ページを再読み込みしてください。";
       if(geographyButton)geographyButton.disabled=true;
     }
+  }
+  function pairKeyFromLine(line){const tab=String(line||"").indexOf("\t");return tab<0?"":`${String(line).slice(0,tab).trim()}\u0000${String(line).slice(tab+1).trim()}`;}
+  function attachSpecTags(spec,deck){
+    if(!Array.isArray(spec.tags)||!deck?.id)return true;
+    try{
+      const sourceLines=String(spec.words||"").split(/\r?\n/).filter(line=>line.trim());
+      const sourceTagMap=new Map(sourceLines.map((line,index)=>[pairKeyFromLine(line),normalizeTagList(spec.tags[index]||[])]));
+      const targetLines=String(deck.words||"").split(/\r?\n/).filter(line=>line.trim());
+      const key=getTagsStorageKey(deck.id);
+      let parsed=null;try{parsed=JSON.parse(localStorage.getItem(key)||"null");}catch(_e){}
+      const existingItems=Array.isArray(parsed)?parsed:(Array.isArray(parsed?.items)?parsed.items:[]);
+      const merged=normalizeTagsArray(existingItems,targetLines.length);
+      let changed=false;
+      targetLines.forEach((line,index)=>{
+        const wanted=sourceTagMap.get(pairKeyFromLine(line));
+        if(!wanted?.length)return;
+        const next=normalizeTagList([...merged[index],...wanted]);
+        if(next.join("\u0000")!==merged[index].join("\u0000")){merged[index]=next;changed=true;}
+      });
+      if(!changed&&parsed)return true;
+      const value=JSON.stringify({version:1,items:merged,savedAt:Date.now()});
+      localStorage.setItem(key,value);
+      return localStorage.getItem(key)===value;
+    }catch(error){console.warn("公式教材の分野タグを保存できませんでした。",error);return false;}
   }
   function findExisting(spec,map){
     const mapped=text(map[spec.id]);if(mapped){const found=deckLibrary.find(deck=>deck.id===mapped);if(found)return found;}
@@ -16107,7 +16170,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   function updateCard(spec,deck){
     const button=spec.card.querySelector(".manatan-add-button"),status=spec.card.querySelector(".manatan-copy-status");
     if(button)button.textContent="追加済みのコピーを開いて学習";
-    if(status)status.textContent=`「${deck.title}」が自分の問題集にあります。押すと続きから学習できます。`;
+    if(status)status.textContent=`「${deck.title}」が自分の問題集にあります。押すと続きから学習できます。${Array.isArray(spec.tags)?" 大分野・小分類のタグも設定しています。":""}`;
     const label=spec.card.querySelector(".official-material-bulk-select");if(label){label.classList.add("is-added");label.title=`追加済み：「${deck.title}」`;}
   }
   function render(){
@@ -16121,7 +16184,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const label=document.createElement("label");label.className="official-material-bulk-select";
     const input=document.createElement("input");input.type="checkbox";input.dataset.officialMaterialId=spec.id;
     const caption=document.createElement("span");caption.textContent="まとめて追加";label.append(input,caption);actions.insertBefore(label,actions.firstChild);
-    const existing=findExisting(spec,readMap());if(existing)updateCard(spec,existing);
+    const existing=findExisting(spec,readMap());if(existing){attachSpecTags(spec,existing);updateCard(spec,existing);}
   }
   specs.forEach(addCheckbox);
   root.addEventListener("change",event=>{
@@ -16134,7 +16197,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const mapping=readMap(),toAdd=[],already=[];
     const originalDecks=[...deckLibrary],originalFolders=[...libraryFolders];
     for(const spec of targets){
-      const existing=findExisting(spec,mapping);if(existing){already.push({spec,deck:existing});mapping[spec.id]=existing.id;continue;}
+      const existing=findExisting(spec,mapping);if(existing){attachSpecTags(spec,existing);already.push({spec,deck:existing});mapping[spec.id]=existing.id;continue;}
       const folder=spec.folder||"マナ単",now=Date.now();
       const deck={id:makeDeckId(),title:safeDeckTitle(spec.title),words:spec.words,direction:"forward",questionCount:"all",testDate:"",spacedReviewEnabled:true,spacedReviewPausedAt:0,hints:{},answerPoints:spec.answerPoints,redParts:{},redSheetPrintEdits:{},folder,archived:false,sortOrder:getNewDeckSortOrder(folder),createdAt:now,updatedAt:now};
       deckLibrary.push(deck);toAdd.push({spec,deck});mapping[spec.id]=deck.id;
@@ -16148,10 +16211,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       }
     }
     try{localStorage.setItem(mapKey,JSON.stringify(mapping));}catch(error){console.warn("公式教材コピーの管理情報を保存できませんでした。",error);}
-    toAdd.forEach(item=>updateCard(item.spec,item.deck));already.forEach(item=>updateCard(item.spec,item.deck));
+    const tagSaveFailures=[];
+    toAdd.forEach(item=>{if(!attachSpecTags(item.spec,item.deck))tagSaveFailures.push(item.spec.title);updateCard(item.spec,item.deck);});
+    already.forEach(item=>{if(!attachSpecTags(item.spec,item.deck))tagSaveFailures.push(item.spec.title);updateCard(item.spec,item.deck);});
     renderLibrary();
     if(openAfter){const target=(toAdd[0]||already[0])?.deck;if(target)openDeck(target,true);}
-    const message=`追加完了：${toAdd.length}教材`+(already.length?`／追加済みのためスキップ：${already.length}教材`:"")+"。"+(openAfter?"追加した問題集を開きました。":"現在使用中の問題集は切り替わりません。");
+    const message=`追加完了：${toAdd.length}教材`+(already.length?`／追加済みのためスキップ：${already.length}教材`:"")+"。"+(tagSaveFailures.length?`分野タグの保存に失敗した教材があります：${tagSaveFailures.join("、")}。ブラウザの保存容量を確認してください。`:"")+(openAfter?"追加した問題集を開きました。":"現在使用中の問題集は切り替わりません。");
     selected.clear();render();if(textEl)textEl.textContent=message;if(countEl)countEl.textContent="0";
   }
   function addSelected(){addSpecs(specs.filter(spec=>selected.has(spec.id)));}

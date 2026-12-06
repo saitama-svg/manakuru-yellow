@@ -176,3 +176,20 @@
 .geography-breakdown-list strong{color:#536553;font-size:10px;font-weight:800;line-height:1.45}
 .geography-breakdown-list span{flex:none;color:#486f4e;font-size:10px;font-weight:900;white-space:nowrap}
 @media(max-width:600px){.geography-breakdown-list{grid-template-columns:1fr}.geography-breakdown-list>div{padding:6px 7px}}
+
+/* v134: 中学地理の大分野・小分類タグ案内 */
+.geography-subcategory-details{margin-top:9px;border-top:1px dashed #e7ddbd;padding-top:8px}
+.geography-subcategory-details>summary{cursor:pointer;color:#78601c;font-size:11px;font-weight:900;list-style:none}
+.geography-subcategory-details>summary::-webkit-details-marker{display:none}
+.geography-subcategory-details>summary:after{content:'＋';float:right;color:#a1842c}
+.geography-subcategory-details[open]>summary:after{content:'−'}
+.geography-subcategory-list{display:grid;gap:9px;margin-top:9px}
+.geography-subcategory-group{padding:8px;border:1px solid #e6eee5;border-radius:9px;background:#fbfefb}
+.geography-subcategory-group>strong{display:block;margin-bottom:6px;color:#536553;font-size:10px}
+.geography-subcategory-chips{display:flex;flex-wrap:wrap;gap:5px}
+.geography-subcategory-chips>span{padding:4px 7px;border:1px solid #e2e9dc;border-radius:999px;background:#fff;color:#5d6d57;font-size:10px;line-height:1.4}
+.geography-tag-howto{margin-top:10px;padding:10px 12px;border:1px solid #dce8d8;border-radius:11px;background:#f8fcf6;color:#465c43;font-size:11px;line-height:1.7}
+.geography-tag-howto>strong{font-size:12px}
+.geography-tag-howto ol{margin:6px 0 5px;padding-left:19px}
+.geography-tag-howto p{margin:4px 0 0}
+@media(max-width:600px){.geography-tag-howto{padding:9px;font-size:10px}.geography-subcategory-chips>span{font-size:9px}}
