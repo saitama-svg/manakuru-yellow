@@ -151,3 +151,14 @@
 .preposition-expression-group-label{color:#9a927f;font-size:8px!important;font-weight:700}
 .preposition-chapter-body .preposition-expression-list{max-height:210px;overflow:auto;overscroll-behavior:contain}
 @media(max-width:600px){.preposition-chapter-summary{min-height:46px;padding:7px 8px;gap:7px}.preposition-chapter-summary strong{font-size:11px}.preposition-chapter-summary small{font-size:8px}.preposition-chapter-body{padding:8px}.preposition-chapter-body .manatan-material-actions{align-items:stretch;flex-direction:column}.preposition-chapter-body .manatan-add-button{width:100%}}
+
+
+/* v132: マナ単・英熟語シリーズの重要ポイント表示 */
+.manatan-idiom-chapter .preposition-expression-list{max-height:240px;overflow:auto;overscroll-behavior:contain}
+.manatan-idiom-expression-meaning{max-width:220px;color:#6d6758!important;font-size:9px!important}
+.manatan-idiom-notes{margin-top:7px}
+.manatan-idiom-notes-list{display:grid;gap:7px;padding:8px 0 3px}
+.manatan-idiom-note-item{padding:7px 8px;border:1px solid #eee8d8;border-radius:8px;background:#fffdf7}
+.manatan-idiom-note-item strong{display:block;margin-bottom:3px;color:#5e512f;font-size:10px;font-weight:900}
+.manatan-idiom-note-item p{margin:0;color:#635f55;font-size:10px;line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:600px){.manatan-idiom-expression-meaning{max-width:150px;font-size:8px!important}.manatan-idiom-note-item{padding:6px}}

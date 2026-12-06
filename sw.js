@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v131-usability-bugfixes';
+const CACHE_NAME = 'manakuru-yellow-v132-manatan-english-idioms';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const APP_SHELL = [
   './manatan-official-data.js',
   './manatan-prepositions-data.js',
   './manatan-prepositions-23-data.js',
+  './manatan-idioms-series-data.js',
   './manatan-official.css',
   './manatan-vocab-highschool-basic-001-100.json',
   './manatan-vocab-highschool-basic-101-200.json',
