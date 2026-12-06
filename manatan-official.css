@@ -162,3 +162,17 @@
 .manatan-idiom-note-item strong{display:block;margin-bottom:3px;color:#5e512f;font-size:10px;font-weight:900}
 .manatan-idiom-note-item p{margin:0;color:#635f55;font-size:10px;line-height:1.65;overflow-wrap:anywhere}
 @media(max-width:600px){.manatan-idiom-expression-meaning{max-width:150px;font-size:8px!important}.manatan-idiom-note-item{padding:6px}}
+
+/* 中学地理・完全復習編：公式問題集の分野内訳をコンパクトに表示 */
+.official-series-icon-geography{background:linear-gradient(145deg,#e7f4e9,#c8e5ce);color:#315d3b}
+.geography-official-metadata{margin:2px 0 10px}
+.geography-breakdown-details{border-top:1px solid #eee5ca;padding-top:8px;margin-top:2px}
+.geography-breakdown-details summary{cursor:pointer;color:#78601c;font-size:11px;font-weight:900;list-style:none}
+.geography-breakdown-details summary::-webkit-details-marker{display:none}
+.geography-breakdown-details summary:after{content:'＋';float:right;color:#a1842c;font-size:13px}
+.geography-breakdown-details[open] summary:after{content:'−'}
+.geography-breakdown-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+.geography-breakdown-list>div{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:6px 8px;border:1px solid #e6eee5;border-radius:8px;background:#fbfefb;min-width:0}
+.geography-breakdown-list strong{color:#536553;font-size:10px;font-weight:800;line-height:1.45}
+.geography-breakdown-list span{flex:none;color:#486f4e;font-size:10px;font-weight:900;white-space:nowrap}
+@media(max-width:600px){.geography-breakdown-list{grid-template-columns:1fr}.geography-breakdown-list>div{padding:6px 7px}}

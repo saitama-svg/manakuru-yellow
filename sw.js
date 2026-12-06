@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v132-manatan-english-idioms';
+const CACHE_NAME = 'manakuru-yellow-v133-official-geography-600';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,7 +12,9 @@ const APP_SHELL = [
   './manatan-official-data.js',
   './manatan-prepositions-data.js',
   './manatan-prepositions-23-data.js',
+  './manatan-prepositions-45-data.js',
   './manatan-idioms-series-data.js',
+  './manakuru-geography-official-data.js',
   './manatan-official.css',
   './manatan-vocab-highschool-basic-001-100.json',
   './manatan-vocab-highschool-basic-101-200.json',
