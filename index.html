@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v134-geography-topic-tags -->
+<!-- MANAKURU-YELLOW-BUILD: v135-history600-section-tags-clean-question-fit -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
@@ -1012,6 +1012,23 @@ button,input,textarea,select{touch-action:manipulation}
 .display .word .round-answer-point-example-en{min-width:0;color:#263d35;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:clamp(15px,1.6vw,18px);font-weight:500;letter-spacing:.045em;line-height:1.8;overflow-wrap:anywhere}
 .display .word .round-answer-point-translation-ja{min-width:0;color:#5e6c68;font-family:"Yu Gothic","Meiryo",sans-serif;font-size:clamp(13px,1.35vw,15px);font-weight:500;letter-spacing:.025em;line-height:1.8;overflow-wrap:anywhere}
 .display .word .round-answer-point-body{letter-spacing:.02em;line-height:1.85}
+
+/* v135: 長い設問だけを自動縮小し、問題カード内にスクロールを発生させない。 */
+.display .word.question-text-fitted{
+  display:block;
+  width:100%;max-width:100%;
+  padding:0 6px;
+  font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
+  font-size:clamp(22px,4.5vw,42px);
+  font-weight:850;
+  line-height:1.42;
+  letter-spacing:.012em;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+.display .word.question-text-fitted.is-overflow-fit{overflow:hidden}
+
 .round-progress{
   padding:6px 12px;
   border-radius:999px;
@@ -5079,6 +5096,34 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
               <div class="geography-tag-howto"><strong>分野別の解き方</strong><ol><li>この教材を自分の問題集に追加します。</li><li>追加した「中学地理｜完全復習編」を開き、「分野・タグ」を選びます。</li><li>「1分野を選ぶ」で大分野または小分類を選ぶと、その範囲だけを学習できます。</li><li>複数の範囲を組み合わせたいときは「複数分野をミックス」を選びます。</li></ol><p>選んだ範囲で、通常学習・弱点復習・今日の復習を利用できます。</p></div>
             </div>
           </details>
+          <details class="official-series-group" id="officialHistoryGroup">
+            <summary class="official-series-summary">
+              <span class="official-series-icon official-series-icon-history" aria-hidden="true">史</span>
+              <span class="official-series-title"><strong>中学歴史・完全復習編</strong><small>古代から現代まで／時代の流れ・制度・文化・外交／高校入試対策</small></span>
+              <span class="official-series-count">600問</span>
+              <span class="official-series-chevron" aria-hidden="true">＋</span>
+            </summary>
+            <div class="official-series-content" id="officialHistoryCard">
+              <p class="official-series-description">中学校の歴史的分野を、時代の流れ・原因と結果・文化・外交・制度まで幅広く復習します。公立高校入試で問われやすい知識を中心に、基本から入試レベルまで収録しています。</p>
+              <div class="official-series-metadata history-official-metadata">
+                <span>全600問</span><span>7つの大分野</span><span>32の小分類</span><span>基本286問</span><span>標準255問</span><span>入試59問</span>
+              </div>
+              <details class="geography-breakdown-details">
+                <summary>7つの大分野・小分類と問題数を確認</summary>
+                <div class="geography-breakdown-list" id="historyBreakdownList"></div>
+                <details class="geography-subcategory-details">
+                  <summary>小分類の一覧を表示</summary>
+                  <div class="geography-subcategory-list" id="historySubcategoryList"></div>
+                </details>
+              </details>
+              <div class="manatan-material-actions">
+                <button type="button" class="action main manatan-add-button" data-history-add>自分の問題集に追加して学習</button>
+                <p class="manatan-copy-status" role="status" aria-live="polite">600問を1つの問題集として追加できます。追加後は「分野・タグ」で大分野・小分類・難易度を選んで学習できます。</p>
+              </div>
+              <p class="manatan-protection-note">公式教材の原本は変更されません。追加されるのは「中学歴史」フォルダー内の自分用コピーです。問題文には問題そのものだけを表示し、ID・難易度・小分類は表示しません。各問題には大分野・小分類・難易度のタグが自動設定されます。</p>
+              <div class="geography-tag-howto"><strong>分野別の解き方</strong><ol><li>この教材を自分の問題集に追加します。</li><li>追加した「中学歴史｜完全復習編」を開き、「分野・タグ」を選びます。</li><li>「1分野を選ぶ」で大分野または小分類を選ぶと、その範囲だけを通常学習・弱点復習・今日の復習に使えます。</li><li>基本・標準・入試の難易度タグで絞り込むこともできます。</li><li>複数の範囲を組み合わせたいときは「複数分野をミックス」を選びます。</li></ol><p>長い問題文は画面に合わせて自動で文字を小さくし、問題表示内でスクロールせずに読めるようにします。解答後は確認ポイントも表示されます。</p></div>
+            </div>
+          </details>
         </div>
         <p class="manatan-official-footnote">教材シリーズを開くと収録内容が表示されます。閉じておけば、公式問題集の一覧をコンパクトに保てます。</p>
       </section>
@@ -7723,6 +7768,7 @@ function resetLearningForDeck(){
   roundCorrectIndices=[];roundUnsureIndices=[];roundWrongIndices=[]; roundComplete=false; presentationModes={}; showingQuestion=true;
   resetStudyStats(); resetStudyMode(); resetVisualState();
   document.querySelector(".display .hint").textContent=window.getManakuruShortcutText?window.getManakuruShortcutText("question"):"カードをクリック / タップ　・　Enterで次に";
+  resetQuestionDisplayFit();
   screen.innerHTML='<span class="placeholder">カードをクリック / タップ</span>';
 }
 
@@ -10078,7 +10124,46 @@ function updateRoundProgress(){
   roundProgress.classList.add("visible");
 }
 
+function resetQuestionDisplayFit(){
+  if(!screen)return;
+  screen.classList.remove("question-text-fitted","is-overflow-fit");
+  ["font-size","max-height","overflow","width","display"].forEach(property=>screen.style.removeProperty(property));
+}
+function fitQuestionDisplay(){
+  if(!screen)return;
+  const plain=String(screen.textContent||"").trim();
+  const visibleLength=plain.replace(/\s/g,"").length;
+  // 短い単語・短文の大きな表示は従来どおり維持する。
+  if(visibleLength<=25){resetQuestionDisplayFit();return;}
+  screen.classList.add("question-text-fitted");
+  screen.style.fontSize="";
+  screen.style.width="100%";
+  const viewportHeight=Math.max(320,Number(window.innerHeight)||720);
+  const maxHeight=Math.max(132,Math.min(340,Math.floor(viewportHeight*.42)));
+  screen.style.maxHeight=`${maxHeight}px`;
+  screen.style.overflow="hidden";
+  const maxSize=parseFloat(getComputedStyle(screen).fontSize)||42;
+  const fits=size=>{
+    screen.style.fontSize=`${size}px`;
+    return screen.scrollHeight<=screen.clientHeight+2&&screen.scrollWidth<=screen.clientWidth+2;
+  };
+  if(fits(maxSize)){
+    screen.style.removeProperty("font-size");
+    screen.style.removeProperty("max-height");
+    screen.style.removeProperty("overflow");
+    screen.classList.remove("is-overflow-fit");
+    return;
+  }
+  let low=15,high=maxSize;
+  for(let i=0;i<12;i++){
+    const mid=(low+high)/2;
+    if(fits(mid))low=mid;else high=mid;
+  }
+  screen.style.fontSize=`${Math.max(15,Math.floor(low*10)/10)}px`;
+  screen.classList.add("is-overflow-fit");
+}
 function renderRoundAnswerWithPoint(answer,pair){
+  resetQuestionDisplayFit();
   const pointText=getProblemAnswerPoint(pair);
   if(!pointText){screen.textContent=answer;return;}
   const answerNode=document.createElement("div");
@@ -10218,7 +10303,7 @@ function resumeSavedRoundCheckpoint(){
   resetVisualState();
   switchView("roulette");
   const presented=getPresentedPair();
-  if(showingQuestion)screen.textContent=presented.question;
+  if(showingQuestion){screen.textContent=presented.question;fitQuestionDisplay();}
   else renderRoundAnswerWithPoint(presented.answer,pairs[index]);
   updateRoundProgress();updateRoundReviewBadge();updateStudyStats();
   answerControls.classList.toggle("visible",!showingQuestion);
@@ -10247,6 +10332,7 @@ function showQuestion(animateFromAnswer=false){
   answerControls.classList.remove("visible");
   const presented=getPresentedPair();
   screen.textContent=presented.question;
+  fitQuestionDisplay();
   if(animateFromAnswer) triggerCardTransitionFeedback(document.getElementById("rouletteView"));
   updateRoundProgress();
   updateRoundReviewBadge();
@@ -10254,6 +10340,7 @@ function showQuestion(animateFromAnswer=false){
   saveRoundCheckpoint();
 }
 
+window.addEventListener("resize",()=>{if(showingQuestion&&!roundComplete)fitQuestionDisplay();},{passive:true});
 function showAnswer(){
   showingQuestion=false;
   playSoundEffect("reveal");
@@ -15600,6 +15687,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <script src="./manatan-prepositions-45-data.js"></script>
 <script src="./manatan-idioms-series-data.js"></script>
 <script src="./manakuru-geography-official-data.js"></script>
+<script src="./manakuru-history-official-data.js"></script>
 <script id="manatanOfficialMaterialsFeature">
 (()=>{
   "use strict";
@@ -16139,6 +16227,60 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       if(geographyButton)geographyButton.disabled=true;
     }
   }
+  const history=window.MANAKURU_OFFICIAL_HISTORY_DATA;
+  const historyCard=document.getElementById("officialHistoryCard");
+  const historyButton=historyCard?.querySelector("[data-history-add]");
+  if(history?.id&&Array.isArray(history.entries)){
+    const valid=history.entries.length===600&&history.entries.every(entry=>text(entry.id).match(/^HIS\d{3}$/)&&text(entry.question).trim()&&text(entry.answer).trim()&&text(entry.confirmationPoint).trim());
+    if(valid){
+      const pairs=[],answerPoints={},historyTags=[];
+      const sectionTagByNumber=new Map((history.sections||[]).map(section=>[Number(section.number),`大分野${Number(section.number)}：${text(section.title)}`]));
+      const categoryCounts=new Map();
+      for(const entry of history.entries){
+        // 問題画面には設問本文だけを登録。HIS番号・難易度・小分類は表示しない。
+        const question=text(entry.question).trim();
+        const answer=text(entry.answer).trim();
+        pairs.push([question,answer]);
+        answerPoints[`${question}\u0000${answer}`]=text(entry.confirmationPoint).trim();
+        const sectionNumber=Number(entry.sectionNumber||0);
+        const sectionTag=sectionTagByNumber.get(sectionNumber)||`大分野：${text(entry.section)}`;
+        const subcategoryTag=`小分類：${text(entry.category)}（${sectionNumber}）`;
+        const difficultyTag=`難易度：${text(entry.difficulty)}`;
+        historyTags.push([sectionTag,subcategoryTag,difficultyTag]);
+        const bucket=categoryCounts.get(sectionNumber)||new Map();
+        bucket.set(text(entry.category),(bucket.get(text(entry.category))||0)+1);
+        categoryCounts.set(sectionNumber,bucket);
+      }
+      const sectionList=historyCard?.querySelector("#historyBreakdownList");
+      if(sectionList&&Array.isArray(history.sections)){
+        sectionList.innerHTML="";
+        history.sections.forEach(section=>{
+          const row=document.createElement("div");
+          const strong=document.createElement("strong");strong.textContent=`${section.number}. ${section.title}`;
+          const count=document.createElement("span");count.textContent=`${section.count}問`;
+          row.append(strong,count);sectionList.appendChild(row);
+        });
+      }
+      const subcategoryList=historyCard?.querySelector("#historySubcategoryList");
+      if(subcategoryList&&Array.isArray(history.sections)){
+        subcategoryList.innerHTML="";
+        history.sections.forEach(section=>{
+          const group=document.createElement("div");group.className="geography-subcategory-group";
+          const heading=document.createElement("strong");heading.textContent=`${section.number}. ${section.title}`;group.appendChild(heading);
+          const chips=document.createElement("div");chips.className="geography-subcategory-chips";
+          for(const [category,count] of (categoryCounts.get(Number(section.number))||new Map())){
+            const chip=document.createElement("span");chip.textContent=`${category}：${count}問`;chips.appendChild(chip);
+          }
+          group.appendChild(chips);subcategoryList.appendChild(group);
+        });
+      }
+      makeSpec(history.id,history.deckTitle||"中学歴史｜完全復習編（600問）",pairs,answerPoints,historyCard,history.folder||"中学歴史",historyTags);
+    }else{
+      const status=historyCard?.querySelector(".manatan-copy-status");
+      if(status)status.textContent="中学歴史の問題データに不備があるため、追加できません。ページを再読み込みしてください。";
+      if(historyButton)historyButton.disabled=true;
+    }
+  }
   function pairKeyFromLine(line){const tab=String(line||"").indexOf("\t");return tab<0?"":`${String(line).slice(0,tab).trim()}\u0000${String(line).slice(tab+1).trim()}`;}
   function attachSpecTags(spec,deck){
     if(!Array.isArray(spec.tags)||!deck?.id)return true;
@@ -16231,6 +16373,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   if(geography?.id){
     const spec=specs.find(item=>item.id===geography.id);
     if(spec&&geographyButton)geographyButton.addEventListener("click",()=>addSpecs([spec],true));
+  }
+  if(history?.id){
+    const spec=specs.find(item=>item.id===history.id);
+    if(spec&&historyButton)historyButton.addEventListener("click",()=>addSpecs([spec],true));
   }
   render();
 })();

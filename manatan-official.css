@@ -193,3 +193,7 @@
 .geography-tag-howto ol{margin:6px 0 5px;padding-left:19px}
 .geography-tag-howto p{margin:4px 0 0}
 @media(max-width:600px){.geography-tag-howto{padding:9px;font-size:10px}.geography-subcategory-chips>span{font-size:9px}}
+
+/* v135: 中学歴史の公式教材カード */
+.official-series-icon-history{background:linear-gradient(145deg,#f1e9ff,#dcd0ff);color:#59448a}
+.history-official-metadata span{border-color:#e5dcf3;background:#faf7ff;color:#67538b}

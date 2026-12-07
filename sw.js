@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v134-geography-topic-tags';
+const CACHE_NAME = 'manakuru-yellow-v135-history600-section-tags-clean-question-fit';
 const APP_SHELL = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const APP_SHELL = [
   './manatan-prepositions-45-data.js',
   './manatan-idioms-series-data.js',
   './manakuru-geography-official-data.js',
+  './manakuru-history-official-data.js',
   './manatan-official.css',
   './manatan-vocab-highschool-basic-001-100.json',
   './manatan-vocab-highschool-basic-101-200.json',
