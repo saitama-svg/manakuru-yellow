@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v138-mobile-phase3-repair';
+const CACHE_NAME = 'manakuru-yellow-v139-mobile-phase4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -26,6 +26,7 @@ const APP_SHELL = [
   './manatan-vocab-university-advanced-401-500.json',
   './trigonometry-course.html',
   './probability-course.html',
+  './middle-math-advanced-course.html',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon-180.png',

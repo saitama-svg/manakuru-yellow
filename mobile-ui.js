@@ -326,9 +326,50 @@
     });
   }
 
+  // Phase 4: classify the visible question by its actual text length.
+  // Short prompts use their natural height; the freed space is given to the
+  // handwriting canvas instead of leaving a large empty question card.
+  const mobileOutputQuestion = document.getElementById('screen');
+  const mobileOutputHandwriting = document.getElementById('outputHandwritingDetails');
+  let mobileQuestionSyncQueued = false;
+  function syncMobileOutputQuestionSize() {
+    if (!mobileOutputQuestion) return;
+    if (!mobileLearningQuery.matches || document.body.getAttribute('data-mobile-view') !== 'roulette') {
+      delete mobileOutputQuestion.dataset.mobileQuestionSize;
+      return;
+    }
+    const text = String(mobileOutputQuestion.innerText || mobileOutputQuestion.textContent || '')
+      .replace(/\s+/g, ' ').trim();
+    const length = Array.from(text).length;
+    const size = length <= 26 ? 'short' : length <= 82 ? 'medium' : 'long';
+    if (mobileOutputQuestion.dataset.mobileQuestionSize !== size) {
+      mobileOutputQuestion.dataset.mobileQuestionSize = size;
+    }
+  }
+  function queueMobileOutputQuestionSync() {
+    if (mobileQuestionSyncQueued) return;
+    mobileQuestionSyncQueued = true;
+    requestAnimationFrame(() => {
+      mobileQuestionSyncQueued = false;
+      syncMobileOutputQuestionSize();
+    });
+  }
+  if (mobileOutputQuestion) {
+    const questionObserver = new MutationObserver(queueMobileOutputQuestionSync);
+    questionObserver.observe(mobileOutputQuestion, {
+      childList: true, characterData: true, subtree: true,
+      attributes: true, attributeFilter: ['class', 'style']
+    });
+  }
+  if (mobileOutputHandwriting) {
+    mobileOutputHandwriting.addEventListener('toggle', queueMobileOutputQuestionSync);
+  }
+  window.addEventListener('resize', queueMobileOutputQuestionSync, { passive: true });
+
   syncModeButtons();
   syncSaveState();
   syncMobileLearningView();
   syncMobileLibraryView();
   syncMainSectionScroll();
+  queueMobileOutputQuestionSync();
 })();

@@ -2471,3 +2471,218 @@
     white-space: nowrap;
   }
 }
+
+
+/* Phase 4: give short questions' unused height to handwriting, not blank space. */
+@media screen and (max-width: 900px) and (hover: none) and (pointer: coarse) {
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) {
+    align-items: stretch;
+    gap: 5px;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .display {
+    flex: 0 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 48dvh;
+    justify-content: flex-start !important;
+    padding: 6px 9px 5px !important;
+    overflow: hidden !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #screen[data-mobile-question-size="short"] {
+    display: block !important;
+    flex: 0 1 auto !important;
+    align-self: stretch;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 5px 3px 2px !important;
+    font-size: clamp(29px, 7.9vw, 40px) !important;
+    line-height: 1.25 !important;
+    text-align: center;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #screen[data-mobile-question-size="medium"] {
+    flex: 0 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 30dvh !important;
+    overflow-y: auto !important;
+    font-size: clamp(22px, 5.8vw, 30px) !important;
+    line-height: 1.34 !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #screen[data-mobile-question-size="long"] {
+    flex: 0 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 37dvh !important;
+    overflow-y: auto !important;
+    font-size: clamp(19px, 4.9vw, 26px) !important;
+    line-height: 1.38 !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .handwriting-output-card {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column;
+    min-height: 145px;
+    height: auto !important;
+    overflow: hidden;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] > summary {
+    flex: 0 0 auto;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-content {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-toolbar {
+    flex: 0 0 auto;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-canvas-frame {
+    flex: 1 1 0 !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 105px;
+    max-height: none !important;
+    overflow: hidden;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    touch-action: none;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .study-stats {
+    margin-top: 3px !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .display .hint {
+    margin-top: 2px !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .display .round-progress,
+  body[data-mobile-view="roulette"] #rouletteView .display .review-badge {
+    margin-top: 1px !important;
+  }
+
+  /* The course portal occupies the viewport below the compact app header. */
+  body.course-portal-active .mobile-mode-switcher { display: none !important; }
+  body.course-portal-active .mobile-appbar { padding-bottom: 6px; }
+  body.course-portal-active .app > main,
+  body.course-portal-active #courseView {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  body.course-portal-active #coursePortalFrame {
+    width: 100%;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+}
+
+/* Very short phone landscape: keep a usable canvas and answer row. */
+@media screen and (max-width: 900px) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .display {
+    max-height: 42dvh;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-canvas-frame {
+    min-height: 76px;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .handwriting-output-card {
+    min-height: 110px;
+  }
+}
+
+/* Phase 4 refinements: let the opened handwriting panel consume all remaining
+   height. Absolute content positioning avoids browser-specific <details>
+   intrinsic-height gaps, while the canvas itself grows with the panel. */
+@media screen and (max-width: 900px) and (hover: none) and (pointer: coarse) {
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .handwriting-output-card {
+    align-self: stretch !important;
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 34px 0 0 !important;
+    overflow: hidden !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] > summary {
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    box-sizing: border-box !important;
+    z-index: 1;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-content {
+    position: absolute !important;
+    inset: 34px 0 0 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 4px !important;
+    overflow: hidden !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-toolbar {
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    margin: 0 0 4px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-canvas-frame {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-note {
+    display: none !important;
+  }
+}
+
+/* Landscape: keep the question and writing canvas side by side, and stretch
+   the writing panel to the full row rather than leaving unused space below. */
+@media screen and (max-width: 900px) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) {
+    align-items: stretch !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    min-height: 0 !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .handwriting-output-card {
+    align-self: stretch !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-canvas-frame {
+    min-height: 0 !important;
+  }
+}
