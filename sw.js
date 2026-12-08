@@ -1,7 +1,9 @@
-const CACHE_NAME = 'manakuru-yellow-v135-history600-section-tags-clean-question-fit';
+const CACHE_NAME = 'manakuru-yellow-v136-mobile-navigation-shell';
 const APP_SHELL = [
   './',
   './index.html',
+  './mobile-ui.css',
+  './mobile-ui.js',
   './manifest.webmanifest',
   './shared-sets.json',
   './shared-library.js',

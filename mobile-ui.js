@@ -1,0 +1,209 @@
+/* マナクル YELLOW - smartphone-only navigation shell */
+(() => {
+  'use strict';
+
+  const app = document.querySelector('.app');
+  if (!app || app.dataset.mobileUiInitialized === 'true') return;
+  app.dataset.mobileUiInitialized = 'true';
+
+  const originalInputMode = document.getElementById('inputModeSwitch');
+  const originalOutputMode = document.getElementById('outputModeSwitch');
+  const originalNav = app.querySelector('.nav.nav-simplified');
+  const originalSaveState = document.getElementById('autosaveIndicator');
+
+  const appbar = document.createElement('header');
+  appbar.className = 'mobile-appbar';
+  appbar.setAttribute('aria-label', 'スマホ用メニュー');
+  appbar.innerHTML = `
+    <div class="mobile-appbar-top">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button"
+        aria-label="メニューを開く" aria-controls="mobileDrawerRoot" aria-expanded="false">☰</button>
+      <div class="mobile-brand" aria-label="マナクル YELLOW">
+        <strong>マナクル YELLOW</strong>
+        <span>STUDY SPACE</span>
+      </div>
+      <span class="mobile-save-state" id="mobileSaveState" role="img" aria-label="自動保存状態"></span>
+    </div>
+    <div class="mobile-mode-switcher" role="group" aria-label="学習モードの切り替え">
+      <button class="mobile-mode-option" type="button" data-mode="input" aria-pressed="false">📘 インプット</button>
+      <button class="mobile-mode-option" type="button" data-mode="output" aria-pressed="true">🎯 アウトプット</button>
+    </div>
+  `;
+
+  const drawer = document.createElement('div');
+  drawer.className = 'mobile-drawer-root';
+  drawer.id = 'mobileDrawerRoot';
+  drawer.hidden = true;
+  drawer.innerHTML = `
+    <button class="mobile-drawer-backdrop" type="button" aria-label="メニューを閉じる" tabindex="-1"></button>
+    <aside class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="mobileDrawerTitle">
+      <div class="mobile-drawer-head">
+        <div>
+          <strong id="mobileDrawerTitle">メニュー</strong>
+          <small>MANAKURU YELLOW</small>
+        </div>
+        <button class="mobile-drawer-close" type="button" aria-label="メニューを閉じる">×</button>
+      </div>
+      <nav class="mobile-drawer-content" aria-label="機能一覧"></nav>
+    </aside>
+  `;
+
+  const firstAppChild = app.querySelector('.mode-switcher-shell') || app.firstElementChild;
+  app.insertBefore(appbar, firstAppChild || null);
+  app.insertBefore(drawer, appbar.nextSibling);
+
+  const menuToggle = appbar.querySelector('#mobileMenuToggle');
+  const inputModeButton = appbar.querySelector('[data-mode="input"]');
+  const outputModeButton = appbar.querySelector('[data-mode="output"]');
+  const saveDot = appbar.querySelector('#mobileSaveState');
+  const backdrop = drawer.querySelector('.mobile-drawer-backdrop');
+  const panel = drawer.querySelector('.mobile-drawer-panel');
+  const drawerClose = drawer.querySelector('.mobile-drawer-close');
+  const drawerContent = drawer.querySelector('.mobile-drawer-content');
+  let closeTimer = null;
+  let lastFocusedElement = null;
+
+  function syncModeButtons() {
+    const inputActive = originalInputMode?.getAttribute('aria-pressed') === 'true'
+      || originalInputMode?.classList.contains('active');
+    inputModeButton.setAttribute('aria-pressed', String(!!inputActive));
+    outputModeButton.setAttribute('aria-pressed', String(!inputActive));
+  }
+
+  function syncSaveState() {
+    if (!originalSaveState || !saveDot) return;
+    const state = originalSaveState.dataset.state || 'saved';
+    const summary = (originalSaveState.textContent || '').replace(/\s+/g, ' ').trim();
+    saveDot.dataset.state = state;
+    saveDot.title = `${originalSaveState.title || '自動保存'} ${summary}`.trim();
+    saveDot.setAttribute('aria-label', saveDot.title);
+  }
+
+  function buildMenuSection(title, source) {
+    if (!source) return null;
+    const buttons = [...source.querySelectorAll(':scope > button[data-view]')]
+      .filter(button => !button.hidden && button.dataset.view !== 'whiteRecall');
+    if (!buttons.length) return null;
+
+    const section = document.createElement('section');
+    section.className = 'mobile-drawer-section';
+    const heading = document.createElement('h3');
+    heading.className = 'mobile-drawer-section-title';
+    heading.textContent = title;
+    const links = document.createElement('div');
+    links.className = 'mobile-drawer-links';
+
+    buttons.forEach(originalButton => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mobile-drawer-link';
+      button.dataset.targetId = originalButton.id;
+      button.textContent = (originalButton.textContent || '').replace(/\s+/g, ' ').trim();
+      button.title = originalButton.title || button.textContent;
+      button.setAttribute('aria-label', button.textContent);
+      if (originalButton.classList.contains('active') || originalButton.getAttribute('aria-current') === 'page') {
+        button.setAttribute('aria-current', 'page');
+      }
+      button.addEventListener('click', () => {
+        const target = document.getElementById(button.dataset.targetId);
+        if (target && !target.disabled) target.click();
+        closeDrawer();
+      });
+      links.appendChild(button);
+    });
+
+    section.append(heading, links);
+    return section;
+  }
+
+  function rebuildDrawer() {
+    if (!drawerContent || !originalNav) return;
+    drawerContent.replaceChildren();
+
+    const groups = [
+      ['インプット', document.getElementById('inputNavGroup')],
+      ['アウトプット', document.getElementById('outputNavGroup')],
+      ['よく使う機能', originalNav.querySelector('.nav-common-group')],
+      ['学習・記録', document.getElementById('utilityLearningSection')],
+      ['問題集・共有', document.getElementById('utilityLibrarySection')],
+      ['問題の作成・管理', document.getElementById('utilityCreateSection')],
+      ['設定・データ', document.getElementById('utilitySettingsSection')]
+    ];
+
+    groups.forEach(([title, source]) => {
+      const section = buildMenuSection(title, source);
+      if (section) drawerContent.appendChild(section);
+    });
+
+    if (!drawerContent.children.length) {
+      const empty = document.createElement('p');
+      empty.className = 'mobile-drawer-empty';
+      empty.textContent = '表示できるメニューがありません。';
+      drawerContent.appendChild(empty);
+    }
+  }
+
+  function openDrawer() {
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    rebuildDrawer();
+    lastFocusedElement = document.activeElement;
+    drawer.hidden = false;
+    menuToggle.setAttribute('aria-expanded', 'true');
+    menuToggle.setAttribute('aria-label', 'メニューを閉じる');
+    document.body.classList.add('mobile-drawer-open');
+    requestAnimationFrame(() => {
+      drawer.classList.add('is-open');
+      drawerClose.focus({ preventScroll: true });
+    });
+  }
+
+  function closeDrawer() {
+    if (drawer.hidden) return;
+    drawer.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'メニューを開く');
+    document.body.classList.remove('mobile-drawer-open');
+    if (closeTimer) window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => {
+      drawer.hidden = true;
+      closeTimer = null;
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus({ preventScroll: true });
+      }
+    }, 240);
+  }
+
+  menuToggle.addEventListener('click', () => {
+    if (drawer.hidden) openDrawer();
+    else closeDrawer();
+  });
+  backdrop.addEventListener('click', closeDrawer);
+  drawerClose.addEventListener('click', closeDrawer);
+  inputModeButton.addEventListener('click', () => originalInputMode?.click());
+  outputModeButton.addEventListener('click', () => originalOutputMode?.click());
+
+  document.addEventListener('keydown', event => {
+    if (drawer.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeDrawer();
+    }
+  });
+
+  if (originalInputMode && originalOutputMode) {
+    const modeObserver = new MutationObserver(syncModeButtons);
+    modeObserver.observe(originalInputMode, { attributes: true, attributeFilter: ['class', 'aria-pressed'] });
+    modeObserver.observe(originalOutputMode, { attributes: true, attributeFilter: ['class', 'aria-pressed'] });
+  }
+
+  if (originalSaveState) {
+    const saveObserver = new MutationObserver(syncSaveState);
+    saveObserver.observe(originalSaveState, { attributes: true, childList: true, characterData: true, subtree: true });
+  }
+
+  syncModeButtons();
+  syncSaveState();
+})();
