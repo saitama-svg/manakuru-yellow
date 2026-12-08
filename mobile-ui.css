@@ -394,3 +394,1286 @@
   .mobile-drawer-panel,
   .mobile-drawer-backdrop { transition: none !important; }
 }
+
+/* ================================================================
+   Phase 2: compact learning screens (touch smartphones only)
+   The desktop layout and every non-learning page keep their existing rules.
+   ================================================================ */
+@media screen and (max-width: 900px) and (hover: none) and (pointer: coarse) {
+  body[data-mobile-view] .app > main {
+    display: flex !important;
+    flex: 1 1 0;
+    width: 100%;
+    height: 0;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body[data-mobile-view] .app > main > section {
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+  }
+
+  /* Shared full-height shell for the five learning views. */
+  body[data-mobile-view="roulette"] #rouletteView,
+  body[data-mobile-view="inputCard"] #inputCardView,
+  body[data-mobile-view="timeAttack"] #timeAttackView,
+  body[data-mobile-view="multiStudy"] #multiStudyView,
+  body[data-mobile-view="blankStudy"] #blankStudyView {
+    display: flex !important;
+    flex: 1 1 0;
+    flex-direction: column;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100%;
+    min-height: 0 !important;
+    max-height: 100%;
+    margin: 0 !important;
+    padding: 9px 11px calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #f8fbf9;
+  }
+
+  /* ---------- 一問一答 ---------- */
+  body[data-mobile-view="roulette"] #rouletteView {
+    position: relative;
+    gap: 7px;
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+
+  body[data-mobile-view="roulette"] #dailyGoalCard:not(:has(#dailyGoalCompact:not([hidden]))) {
+    display: none !important;
+  }
+
+  body[data-mobile-view="roulette"] #dailyGoalCard:has(#dailyGoalCompact:not([hidden])) {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 6px 9px;
+    gap: 0;
+  }
+
+  body[data-mobile-view="roulette"] #dailyGoalCard:has(#dailyGoalCompact:not([hidden])) .daily-goal-compact-title {
+    font-size: 11px;
+  }
+
+  body[data-mobile-view="roulette"] #todayReviewShortcut:not([hidden]) {
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 0;
+    padding: 7px 9px;
+    gap: 8px;
+    align-items: center;
+    flex-direction: row;
+  }
+
+  body[data-mobile-view="roulette"] #todayReviewShortcut h2 {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  body[data-mobile-view="roulette"] #todayReviewShortcut p,
+  body[data-mobile-view="roulette"] #todayReviewShortcut .today-review-kicker {
+    display: none;
+  }
+
+  body[data-mobile-view="roulette"] #todayReviewShortcut .today-review-shortcut-action {
+    width: auto;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  body[data-mobile-view="roulette"] #todayReviewShortcut .action {
+    min-height: 32px;
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .roulette-context {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    flex: 0 0 auto;
+    min-height: 25px;
+    margin: 0 84px 0 0;
+    gap: 5px;
+    overflow: hidden;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .roulette-context-deck,
+  body[data-mobile-view="roulette"] #rouletteView .roulette-context-mode {
+    max-width: 100%;
+    padding: 4px 8px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .roulette-context-deck {
+    flex: 0 1 auto;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .reset-study-btn {
+    top: 7px;
+    right: 9px;
+    z-index: 5;
+    min-height: 29px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout > .display {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 0 !important;
+    max-height: 100%;
+    margin: 0;
+    padding: 12px 10px;
+    overflow: hidden;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(35, 125, 112, .055);
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .display .word {
+    max-width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    font-size: clamp(30px, 8vw, 46px);
+    line-height: 1.28;
+    letter-spacing: -.01em;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .display .word.question-text-fitted {
+    font-size: clamp(21px, 5.2vw, 33px);
+    line-height: 1.38;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .display .divider {
+    flex: 0 0 3px;
+    width: 38px;
+    height: 3px;
+    margin: 9px 0 7px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .display .hint {
+    min-height: 0;
+    margin-top: 5px;
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .display .round-progress {
+    margin: 7px 0 0;
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .display .review-badge {
+    margin-top: 5px;
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .study-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    max-width: none;
+    margin-top: 7px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .study-stat,
+  body[data-mobile-view="roulette"] #rouletteView .study-stat.streak {
+    min-width: 0;
+    padding: 5px 3px;
+    border-radius: 9px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-label {
+    font-size: 9px;
+    line-height: 1.25;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-number,
+  body[data-mobile-view="roulette"] #rouletteView .study-stat.streak .stat-number {
+    font-size: 19px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-unit,
+  body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-sub {
+    font-size: 8px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-output-card {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details > summary {
+    min-height: 37px;
+    padding: 7px 9px;
+    gap: 7px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details > summary strong {
+    font-size: 11px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details > summary small,
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-note {
+    display: none;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(.handwriting-details[open]) > .display {
+    flex: 0 1 42%;
+    min-height: 105px !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-content {
+    padding: 6px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-canvas-frame {
+    height: clamp(76px, 13dvh, 118px);
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-toolbar {
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-tool-button,
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-control {
+    min-height: 28px;
+    padding: 4px 6px !important;
+    font-size: 9px !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .answer-controls {
+    display: none;
+    flex: 0 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    margin: 0;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .answer-controls.visible {
+    display: grid;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .check-btn {
+    min-width: 0;
+    min-height: 43px;
+    gap: 3px;
+    padding: 7px 3px;
+    border-radius: 10px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .check-btn .shortcut-key {
+    display: none;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .round-summary.visible {
+    flex: 1 1 0;
+    min-height: 0;
+    margin: 0;
+    overflow: auto;
+    padding: 10px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .round-summary .summary-title {
+    font-size: 19px;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView .round-summary .summary-result {
+    margin-top: 4px;
+    font-size: 13px;
+  }
+
+  /* ---------- カード学習 ---------- */
+  body[data-mobile-view="inputCard"] #inputCardView {
+    gap: 6px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-page-heading {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 0 5px;
+    margin: 0;
+    border-bottom: 1px solid #e5eeea;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-page-kicker,
+  body[data-mobile-view="inputCard"] #inputCardView .input-page-heading > p {
+    display: none;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-page-heading h2 {
+    margin: 0 !important;
+    padding: 0;
+    font-size: 15px !important;
+    line-height: 1.25;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-page-heading h2::before {
+    display: none;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardContent {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: 5px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-study-toolbar {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    margin: 0;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-study-toolbar label {
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-study-toolbar select {
+    width: auto;
+    min-width: 0;
+    min-height: 31px;
+    padding: 5px 22px 5px 7px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-study-counter {
+    width: auto;
+    gap: 6px;
+    justify-content: flex-end;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-study-counter strong {
+    font-size: 12px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-progress-track {
+    flex: 0 0 4px;
+    margin: 0;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-stage {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: 5px;
+    padding: 8px;
+    border-radius: 15px;
+    overflow: hidden;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-meta {
+    flex: 0 0 auto;
+    margin: 0 2px;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-face {
+    flex: 1 1 0;
+    min-height: 115px;
+    gap: 8px;
+    padding: 12px 9px;
+    border-radius: 13px !important;
+    overflow: auto;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-label {
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-face > strong {
+    font-size: clamp(20px, 5.6vw, 30px);
+    line-height: 1.32;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-answer {
+    font-size: clamp(15px, 4.2vw, 21px);
+    line-height: 1.4;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-face > small,
+  body[data-mobile-view="inputCard"] #inputCardView .input-hint-zone {
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-controls {
+    flex: 0 0 auto;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 5px;
+    margin: 0;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-controls button {
+    min-width: 0;
+    min-height: 38px;
+    padding: 6px 3px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-card {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-details > summary {
+    min-height: 34px;
+    padding: 6px 8px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-details > summary strong {
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-details > summary small,
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-note {
+    display: none;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-details[open] .handwriting-content {
+    padding: 5px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-details[open] .handwriting-canvas-frame {
+    height: clamp(72px, 12dvh, 108px);
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-details[open] .handwriting-tool-button,
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-details[open] .handwriting-control {
+    min-height: 27px;
+    padding: 4px 5px !important;
+    font-size: 9px !important;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-marking {
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    padding: 5px 0 0;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-marking > p {
+    display: none;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-status-actions {
+    width: 100%;
+    gap: 5px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-status-actions button {
+    flex: 1 1 0;
+    min-height: 34px;
+    padding: 5px 3px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-learning-summary {
+    display: none;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-quick-test-row {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-quick-test-row p {
+    display: none;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView .input-quick-test-row button {
+    width: 100%;
+    min-height: 34px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="inputCard"] #inputCardView #inputCardEmpty:not([hidden]) {
+    margin: auto 0;
+    padding: 18px 12px;
+  }
+
+  /* ---------- タイムアタック ---------- */
+  body[data-mobile-view="timeAttack"] #timeAttackView {
+    gap: 6px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView > h2 {
+    flex: 0 0 auto;
+    margin: 0 !important;
+    padding: 0 0 5px 12px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView > h2::before {
+    top: 1px;
+    bottom: 1px;
+    width: 4px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-intro {
+    display: none;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-card {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+    padding: 9px;
+    border-radius: 15px;
+    overflow: hidden;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-settings {
+    flex: 0 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin: 0 0 7px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-setting {
+    min-width: 0;
+    padding: 5px;
+    border-radius: 9px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-setting label {
+    margin: 0 0 3px;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-setting select {
+    min-height: 31px;
+    padding: 4px 5px;
+    border-width: 1px;
+    border-radius: 7px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-top {
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-mode-label {
+    font-size: 11px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-progress {
+    margin-top: 3px;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-timer {
+    min-width: 76px;
+    padding: 5px 8px;
+    border-radius: 9px;
+    font-size: 25px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-display {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    min-height: 70px;
+    padding: 8px 4px;
+    overflow: auto;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-question {
+    font-size: clamp(27px, 7.5vw, 42px);
+    line-height: 1.25;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-hint {
+    flex: 0 0 auto;
+    min-height: 0;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-controls {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin: 7px 0 0;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-control {
+    min-width: 0;
+    min-height: 40px;
+    padding: 7px 8px;
+    border-radius: 9px;
+    font-size: 12px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-summary {
+    flex: 0 0 auto;
+    margin-top: 7px;
+    padding: 9px;
+    border-radius: 11px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-summary-title {
+    font-size: 15px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-summary-grid {
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-summary-stat {
+    padding: 5px 3px;
+    border-radius: 7px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-summary-stat .value {
+    font-size: 17px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-history {
+    flex: 0 0 auto;
+    min-height: 0;
+    max-height: 82px;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-history-title {
+    margin: 0 0 4px;
+    font-size: 11px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-history-wrap {
+    max-height: 48px;
+    overflow: auto;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-history-table {
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-history-table th,
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-history-table td {
+    padding: 4px;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-note {
+    display: none;
+  }
+
+  body[data-mobile-view="timeAttack"] #timeAttackView:has(#timeAttackStopBtn[style*="inline-block"]) .time-attack-settings,
+  body[data-mobile-view="timeAttack"] #timeAttackView:has(#timeAttackStopBtn[style*="inline-block"]) .time-attack-history {
+    display: none !important;
+  }
+
+  /* ---------- まとめて勉強 ---------- */
+  body[data-mobile-view="multiStudy"] #multiStudyView {
+    gap: 6px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView > h2 {
+    flex: 0 0 auto;
+    margin: 0 !important;
+    padding: 0 0 5px 12px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView > h2::before {
+    top: 1px;
+    bottom: 1px;
+    width: 4px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-intro {
+    display: none;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudySetup:not([hidden]) {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: 6px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-resume:not([hidden]) {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 8px;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-resume p {
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-resume-actions button {
+    min-height: 32px;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-toolbar {
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-search {
+    min-width: 0;
+    gap: 3px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-search input {
+    min-height: 35px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-toolbar-actions {
+    flex: 0 0 auto;
+    width: auto;
+    gap: 4px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-toolbar-actions button {
+    min-height: 34px;
+    padding: 5px 6px;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-deck-list {
+    flex: 1 1 0;
+    min-height: 72px;
+    max-height: none;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    overflow: auto;
+    padding: 1px 2px;
+    overscroll-behavior: contain;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-deck-option {
+    align-items: center;
+    gap: 7px;
+    padding: 7px 8px;
+    border-radius: 9px;
+    font-size: 11px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-deck-option input {
+    width: 16px;
+    height: 16px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-deck-option-copy {
+    gap: 2px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-deck-option-meta {
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-selection-summary {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-options {
+    flex: 0 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin: 0;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-options label {
+    gap: 3px;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-options select {
+    min-height: 34px;
+    padding: 5px 3px;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-footnote {
+    display: none;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-start {
+    flex: 0 0 auto;
+    min-height: 42px;
+    font-size: 12px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudySession:not([hidden]) {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session-top {
+    flex: 0 0 auto;
+    margin: 0;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-output-writing-layout {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: 5px;
+    overflow: hidden;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-output-writing-layout > .display {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0 !important;
+    margin: 0;
+    padding: 10px;
+    overflow: auto;
+    border-radius: 14px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-display .word {
+    font-size: clamp(28px, 7.5vw, 42px);
+    line-height: 1.3;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-display .hint {
+    font-size: 9px;
+    padding: 4px 7px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .study-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .study-stat,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .study-stat.streak {
+    min-width: 0;
+    padding: 4px 2px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .stat-label,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .stat-sub {
+    font-size: 8px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .stat-number,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .study-stat.streak .stat-number {
+    font-size: 17px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details > summary {
+    min-height: 34px;
+    padding: 6px 8px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details > summary small,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-note {
+    display: none;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details[open] .handwriting-canvas-frame {
+    height: clamp(72px, 12dvh, 108px);
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-answer-controls {
+    flex: 0 0 auto;
+    display: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin: 0;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-answer-controls.visible {
+    display: grid;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-answer-controls .check-btn {
+    min-width: 0;
+    min-height: 42px;
+    padding: 6px 3px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session-footer {
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 0;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyShortcutHelp {
+    display: none;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session-footer button {
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyResult:not([hidden]) {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  /* ---------- 白紙勉強法 ---------- */
+  body[data-mobile-view="blankStudy"] #blankStudyView {
+    gap: 6px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-hero {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0 0 5px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-eyebrow,
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-hero p {
+    display: none;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-hero h2 {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-library:not([hidden]) {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: 6px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-toolbar {
+    flex: 0 0 auto;
+    margin: 0;
+    gap: 7px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-toolbar > div {
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-toolbar .blank-study-primary {
+    width: auto;
+    min-height: 34px;
+    padding: 6px 9px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-notebook-list {
+    flex: 1 1 0;
+    min-height: 80px;
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 6px;
+    overflow: auto;
+    padding: 1px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-notebook-card {
+    padding: 10px;
+    border-radius: 11px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-notebook-card h3 {
+    font-size: 13px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-notebook-preview {
+    margin: 5px 0;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-card-actions {
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-card-actions button {
+    min-height: 30px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-storage-note {
+    display: none;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyEditor:not([hidden]) {
+    display: flex !important;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: 5px;
+    overflow: hidden;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-editor-head {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px;
+    align-items: center;
+    margin: 0;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-editor-head > button {
+    min-height: 33px;
+    padding: 5px 7px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-title-field {
+    gap: 2px;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-title-field input {
+    min-height: 33px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-save-state {
+    display: none;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-link-details {
+    flex: 0 0 auto;
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-link-details > summary {
+    padding: 6px 8px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-link-details[open] .blank-study-link-content {
+    max-height: 22dvh;
+    overflow: auto;
+    padding: 7px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-workspace {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-reference-panel {
+    flex: 0 0 132px;
+    min-height: 95px;
+    max-height: 34%;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-panel-top {
+    min-height: 30px;
+    padding: 5px 8px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-panel-top strong {
+    font-size: 10px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-panel-top span {
+    font-size: 8px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-reference-body {
+    height: 58px;
+    padding: 5px;
+    overflow: auto;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-reference {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 48px;
+    padding: 6px 7px;
+    resize: none;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-reference-panel > div[style*="padding:0 12px"] {
+    padding: 3px 6px 5px !important;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-reference-panel > div[style*="padding:0 12px"] button {
+    min-height: 27px;
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-linked-prompts,
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-linked-answer-section {
+    max-height: 22dvh;
+    overflow: auto;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-drawing-panel {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 130px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-drawing-toolbar {
+    flex: 0 0 auto;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-drawing-toolbar button {
+    min-height: 29px;
+    padding: 4px 6px;
+    font-size: 9px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-expanded-btn {
+    margin-left: 0;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-canvas-wrap {
+    flex: 1 1 0;
+    width: 100%;
+    height: auto;
+    min-height: 80px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-canvas-note {
+    flex: 0 0 auto;
+    padding: 4px 7px;
+    font-size: 8px;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-editor-actions {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-editor-actions button {
+    min-height: 32px;
+    padding: 4px 3px;
+    font-size: 9px;
+    white-space: normal;
+  }
+
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-history {
+    flex: 0 0 auto;
+    max-height: 18dvh;
+    overflow: auto;
+    margin: 0;
+    padding-top: 5px;
+  }
+
+  /* Small screens: keep buttons readable without allowing page-level overflow. */
+  @media (max-width: 380px) {
+    body[data-mobile-view="roulette"] #rouletteView .check-btn {
+      font-size: 9px;
+    }
+    body[data-mobile-view="inputCard"] #inputCardView .input-study-counter span {
+      display: none;
+    }
+    body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-toolbar-actions button {
+      font-size: 8px;
+      padding-inline: 4px;
+    }
+    body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-reference-panel {
+      flex-basis: 112px;
+    }
+  }
+}

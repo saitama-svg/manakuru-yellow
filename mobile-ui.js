@@ -204,6 +204,44 @@
     saveObserver.observe(originalSaveState, { attributes: true, childList: true, characterData: true, subtree: true });
   }
 
+  // Phase 2: mark only the active learning views so their compact layout can
+  // be applied on touch smartphones. Other screens retain the Phase 1 scroll
+  // behavior, and desktop/narrow desktop windows never receive this attribute.
+  const mobileLearningQuery = window.matchMedia('(max-width: 900px) and (hover: none) and (pointer: coarse)');
+  const mobileLearningViews = [
+    ['roulette', 'rouletteView'],
+    ['inputCard', 'inputCardView'],
+    ['timeAttack', 'timeAttackView'],
+    ['multiStudy', 'multiStudyView'],
+    ['blankStudy', 'blankStudyView']
+  ];
+
+  function syncMobileLearningView() {
+    if (!mobileLearningQuery.matches) {
+      document.body.removeAttribute('data-mobile-view');
+      return;
+    }
+    const active = mobileLearningViews.find(([, id]) => {
+      const view = document.getElementById(id);
+      return !!view && getComputedStyle(view).display !== 'none';
+    });
+    if (active) document.body.setAttribute('data-mobile-view', active[0]);
+    else document.body.removeAttribute('data-mobile-view');
+  }
+
+  const mobileViewObserver = new MutationObserver(syncMobileLearningView);
+  mobileLearningViews.forEach(([, id]) => {
+    const view = document.getElementById(id);
+    if (view) mobileViewObserver.observe(view, { attributes: true, attributeFilter: ['style'] });
+  });
+  window.addEventListener('resize', syncMobileLearningView, { passive: true });
+  if (typeof mobileLearningQuery.addEventListener === 'function') {
+    mobileLearningQuery.addEventListener('change', syncMobileLearningView);
+  } else if (typeof mobileLearningQuery.addListener === 'function') {
+    mobileLearningQuery.addListener(syncMobileLearningView);
+  }
+
   syncModeButtons();
   syncSaveState();
+  syncMobileLearningView();
 })();

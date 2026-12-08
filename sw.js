@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v136-mobile-navigation-shell';
+const CACHE_NAME = 'manakuru-yellow-v137-mobile-learning-layout';
 const APP_SHELL = [
   './',
   './index.html',
