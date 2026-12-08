@@ -1355,7 +1355,7 @@
     height: clamp(72px, 12dvh, 108px);
   }
 
-  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyAnswerControls {
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-answer-controls {
     flex: 0 0 auto;
     display: none;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1363,11 +1363,11 @@
     margin: 0;
   }
 
-  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyAnswerControls.visible {
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-answer-controls.visible {
     display: grid;
   }
 
-  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyAnswerControls .check-btn {
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-answer-controls .check-btn {
     min-width: 0;
     min-height: 42px;
     padding: 6px 3px;
@@ -1678,1011 +1678,314 @@
   }
 }
 
+
 /* ================================================================
-   Phase 3: repair navigation state and compact library / management pages
-   Touch smartphones only. Desktop layout and desktop navigation are untouched.
+   Phase 5: smartphone landscape layouts
+   Portrait remains the default. These rules only apply to touch
+   smartphones in landscape orientation; desktop is never affected.
    ================================================================ */
-@media screen and (max-width: 900px) and (hover: none) and (pointer: coarse) {
-  /* General mobile panels: remove oversized desktop margins and padding. */
-  .app > main > .panel:not(#multiStudyView) {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 auto !important;
-    padding: 15px 12px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+@media screen and (max-width: 900px) and (max-height: 600px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  .mobile-appbar {
+    min-height: 42px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: calc(3px + env(safe-area-inset-top, 0px)) 8px 3px;
+  }
+  .mobile-appbar-top { flex: 1 1 0; min-width: 0; min-height: 34px; gap: 7px; }
+  .mobile-menu-toggle { flex-basis: 38px; width: 38px; height: 33px; border-radius: 9px; font-size: 19px; }
+  .mobile-brand strong { font-size: 13px; }
+  .mobile-brand span { display: none; }
+  .mobile-mode-switcher { flex: 0 1 47%; width: 47%; gap: 4px; }
+  .mobile-mode-option { min-height: 33px; padding: 4px 6px; font-size: 10px; gap: 4px; }
+
+  body[data-mobile-view] .app > main {
+    padding: 0 0 env(safe-area-inset-bottom, 0px) !important;
   }
 
-  .app > main > .panel:not(#multiStudyView) > h2 {
-    margin: 0 0 10px !important;
-    font-size: 19px !important;
-    line-height: 1.3;
+  /* Output study: question on the left, handwriting on the right. */
+  body[data-mobile-view="roulette"] #rouletteView,
+  body[data-mobile-view="multiStudy"] #multiStudyView {
+    gap: 4px !important;
   }
-
-  .app > main > .panel:not(#multiStudyView) > .note,
-  .app > main > .panel:not(#multiStudyView) > p {
-    font-size: 11px;
-    line-height: 1.5;
-  }
-
-  .app > main input,
-  .app > main select,
-  .app > main textarea {
-    max-width: 100%;
-    min-width: 0;
-    font-size: 13px;
-  }
-
-  .app > main .action {
-    min-height: 36px;
-    padding: 8px 10px;
-    font-size: 11px;
-    line-height: 1.3;
-  }
-
-  /* Fix the previous view-state problem: each page occupies the whole main
-     region, and the library selector stays visible above its own scroll area. */
-  body[data-mobile-library] .app > main {
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-output-writing-layout {
     display: flex !important;
     flex: 1 1 0;
-    flex-direction: column;
-    width: 100%;
-    height: 0;
-    min-height: 0 !important;
-    padding: 0 !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    min-width: 0;
+    min-height: 0;
+    gap: 7px !important;
     overflow: hidden !important;
   }
-
-  body[data-mobile-library] #librarySubnav {
-    position: relative;
-    z-index: 20;
-    display: grid !important;
-    flex: 0 0 auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-    width: 100%;
-    margin: 0;
-    padding: 8px 9px;
-    border-bottom: 1px solid #e0ebe6;
-    background: #f6faf8;
-    box-shadow: 0 2px 7px rgba(24, 81, 67, .05);
-  }
-
-  body[data-mobile-library] #librarySubnav .library-subnav-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-    min-height: 43px;
-    padding: 6px 3px;
-    border: 1px solid #dce9e3;
-    border-radius: 10px;
-    color: #43645a;
-    background: #fff;
-    font: inherit;
-    font-size: clamp(10px, 2.75vw, 12px);
-    font-weight: 850;
-    line-height: 1.25;
-    text-align: center;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  body[data-mobile-library] #librarySubnav .library-subnav-button.active,
-  body[data-mobile-library] #librarySubnav .library-subnav-button[aria-pressed="true"] {
-    border-color: #218f79;
-    color: #fff;
-    background: #168f79;
-    box-shadow: 0 2px 7px rgba(19, 126, 103, .16);
-  }
-
-  body[data-mobile-library="library"] #libraryView,
-  body[data-mobile-library="sharedLibrary"] #sharedLibraryView,
-  body[data-mobile-library="officialMaterials"] #officialMaterialsView {
-    display: block !important;
-    flex: 1 1 0;
-    width: 100% !important;
-    max-width: none !important;
-    height: 0;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 13px 12px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  body[data-mobile-library] #libraryView > h2,
-  body[data-mobile-library] #sharedLibraryView > h2 {
-    margin: 0 0 8px !important;
-    font-size: 18px !important;
-  }
-
-  /* 自分の問題集 */
-  body[data-mobile-library="library"] .library-panel-intro {
-    margin: 0 0 9px;
-    color: #687872;
-    font-size: 10px;
-    line-height: 1.45;
-  }
-
-  body[data-mobile-library="library"] .library-current {
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 9px;
-    padding: 9px 10px;
-    border-radius: 11px;
-  }
-
-  body[data-mobile-library="library"] .library-current-label { font-size: 9px; }
-  body[data-mobile-library="library"] .library-current-title { margin-top: 2px; font-size: 13px; }
-  body[data-mobile-library="library"] #saveCurrentAsNewBtn {
-    flex: 0 0 auto;
-    max-width: 45%;
-    min-height: 34px;
-    padding: 5px 7px;
-    font-size: 9px;
-  }
-
-  body[data-mobile-library="library"] .library-submission-callout {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 9px;
-    padding: 8px 9px;
-    border-radius: 10px;
-  }
-
-  body[data-mobile-library="library"] .library-submission-callout-copy { min-width: 0; }
-  body[data-mobile-library="library"] .library-submission-callout-copy strong { font-size: 10px; line-height: 1.35; }
-  body[data-mobile-library="library"] .library-submission-callout-copy p { display: none; }
-  body[data-mobile-library="library"] .library-submission-form-link {
-    flex: 0 0 auto;
-    width: auto;
-    min-height: 32px;
-    padding: 5px 7px;
-    font-size: 9px;
-    white-space: normal;
-  }
-
-  body[data-mobile-library="library"] .library-tools {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-    margin: 0 0 8px;
-  }
-
-  body[data-mobile-library="library"] .library-tools .library-search-wrap { grid-column: 1 / -1; }
-  body[data-mobile-library="library"] .library-tools label { gap: 3px; font-size: 10px; }
-  body[data-mobile-library="library"] .library-tools input,
-  body[data-mobile-library="library"] .library-tools select {
-    min-height: 35px;
-    padding: 6px 8px;
-    border-radius: 8px;
-    font-size: 11px;
-  }
-
-  body[data-mobile-library="library"] #addLibraryFolderBtn {
-    grid-column: 1 / -1;
-    width: 100%;
-    min-height: 34px;
-  }
-
-  body[data-mobile-library="library"] .library-results-count {
-    margin: 0 0 7px;
-    font-size: 10px;
-  }
-
-  body[data-mobile-library="library"] .library-folder-manager { margin: 0 0 8px; }
-  body[data-mobile-library="library"] .library-folder-manager summary { padding: 8px 2px; font-size: 10px; }
-  body[data-mobile-library="library"] .library-actions { margin: 0 0 8px; }
-  body[data-mobile-library="library"] .library-actions .action { width: 100%; }
-  body[data-mobile-library="library"] .library-list { grid-template-columns: 1fr; gap: 7px; }
-  body[data-mobile-library="library"] .library-card { padding: 10px; border-radius: 11px; }
-  body[data-mobile-library="library"] .library-card-title { font-size: 14px; }
-  body[data-mobile-library="library"] .library-meta { gap: 5px; margin-top: 5px; font-size: 10px; }
-  body[data-mobile-library="library"] .library-card-actions { gap: 5px; margin-top: 8px; }
-  body[data-mobile-library="library"] .library-card-actions button { min-height: 31px; padding: 5px 7px; font-size: 10px; }
-  body[data-mobile-library="library"] .library-note,
-  body[data-mobile-library="library"] .library-archive-help { margin-top: 8px; padding: 9px; font-size: 10px; line-height: 1.5; }
-
-  /* みんなの問題集 */
-  body[data-mobile-library="sharedLibrary"] .shared-library-hero {
-    align-items: center;
-    gap: 9px;
-    margin: 0 0 9px;
-    padding: 9px;
-    border-radius: 11px;
-  }
-
-  body[data-mobile-library="sharedLibrary"] .shared-library-hero-icon {
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
-    border-radius: 11px;
-    font-size: 19px;
-  }
-
-  body[data-mobile-library="sharedLibrary"] .shared-library-hero h3 { margin: 0 0 2px; font-size: 12px; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-hero p { font-size: 9px; line-height: 1.35; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-status { margin: 0 0 8px; padding: 8px; font-size: 10px; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 6px;
-    margin: 8px 0;
-  }
-  body[data-mobile-library="sharedLibrary"] .shared-library-controls label:first-child { grid-column: 1 / -1; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-controls label { min-width: 0; gap: 3px; font-size: 10px; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-controls input,
-  body[data-mobile-library="sharedLibrary"] .shared-library-controls select {
-    min-height: 34px;
-    padding: 6px 7px;
-    border-radius: 8px;
-    font-size: 11px;
-  }
-  body[data-mobile-library="sharedLibrary"] .shared-library-count,
-  body[data-mobile-library="sharedLibrary"] .shared-library-advanced-count { margin: 5px 0; font-size: 10px; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-bulkbar { gap: 7px; margin: 8px 0; padding: 8px; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-bulkbar-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-bulkbar-actions .action { min-height: 33px; padding: 5px 6px; font-size: 9px; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-bulkbar-actions .action:last-child { grid-column: 1 / -1; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-grid { grid-template-columns: 1fr; gap: 7px; }
-  body[data-mobile-library="sharedLibrary"] .shared-set-card { gap: 7px; padding: 10px; border-radius: 11px; }
-  body[data-mobile-library="sharedLibrary"] .shared-set-card h3 { font-size: 14px; }
-  body[data-mobile-library="sharedLibrary"] .shared-set-card p { font-size: 10px; line-height: 1.4; }
-  body[data-mobile-library="sharedLibrary"] .shared-set-meta { gap: 4px; }
-  body[data-mobile-library="sharedLibrary"] .shared-set-chip { padding: 3px 6px; font-size: 9px; }
-  body[data-mobile-library="sharedLibrary"] .shared-set-actions { flex-direction: row !important; gap: 6px; }
-  body[data-mobile-library="sharedLibrary"] .shared-set-actions .action { min-height: 34px; padding: 6px 7px; font-size: 10px; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-support-actions { gap: 7px; margin-top: 10px; }
-  body[data-mobile-library="sharedLibrary"] .shared-library-support-actions p,
-  body[data-mobile-library="sharedLibrary"] .shared-library-note { font-size: 10px; line-height: 1.5; }
-
-  /* 公式問題集：一覧カードを短くし、シリーズ詳細は画面内で展開・スクロール。 */
-  body[data-mobile-library="officialMaterials"] .official-materials-section { margin: 0; padding: 9px; border-radius: 12px; }
-  body[data-mobile-library="officialMaterials"] .official-materials-heading { gap: 6px; margin-bottom: 8px; }
-  body[data-mobile-library="officialMaterials"] .official-materials-eyebrow { font-size: 8px; }
-  body[data-mobile-library="officialMaterials"] .official-materials-heading h3 { margin: 2px 0 3px; font-size: 17px; }
-  body[data-mobile-library="officialMaterials"] .official-materials-heading p { margin: 0; font-size: 10px; line-height: 1.4; }
-  body[data-mobile-library="officialMaterials"] .official-materials-mark { width: 36px; height: 36px; font-size: 10px; }
-  body[data-mobile-library="officialMaterials"] .official-materials-bulkbar { gap: 7px; margin: 8px 0; padding: 8px; }
-  body[data-mobile-library="officialMaterials"] .official-materials-bulkbar-info { font-size: 10px; }
-  body[data-mobile-library="officialMaterials"] .official-materials-bulkbar-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; }
-  body[data-mobile-library="officialMaterials"] .official-materials-bulkbar-actions .action { min-height: 32px; padding: 5px; font-size: 9px; }
-  body[data-mobile-library="officialMaterials"] .official-materials-bulkbar-actions .action:last-child { grid-column: 1 / -1; }
-  body[data-mobile-library="officialMaterials"] .official-subject-label { margin: 10px 0 5px; font-size: 11px; }
-  body[data-mobile-library="officialMaterials"] .official-series-group { margin-bottom: 6px; border-radius: 10px; }
-  body[data-mobile-library="officialMaterials"] .official-series-summary { min-height: 51px; gap: 6px; padding: 6px; }
-  body[data-mobile-library="officialMaterials"] .official-series-icon { width: 31px; height: 31px; flex: 0 0 31px; font-size: 14px; }
-  body[data-mobile-library="officialMaterials"] .official-series-title { min-width: 0; gap: 2px; }
-  body[data-mobile-library="officialMaterials"] .official-series-title strong { font-size: 11px; line-height: 1.3; }
-  body[data-mobile-library="officialMaterials"] .official-series-title small { font-size: 9px; line-height: 1.3; }
-  body[data-mobile-library="officialMaterials"] .official-series-count { font-size: 9px; white-space: nowrap; }
-  body[data-mobile-library="officialMaterials"] .official-series-content { padding: 8px; }
-  body[data-mobile-library="officialMaterials"] .official-series-content p,
-  body[data-mobile-library="officialMaterials"] .manatan-official-footnote,
-  body[data-mobile-library="officialMaterials"] .manatan-protection-note,
-  body[data-mobile-library="officialMaterials"] .geography-tag-howto { font-size: 10px; line-height: 1.5; }
-
-  /* まとめて勉強：設定画面と学習中の双方で、一覧・問題だけを中でスクロール。 */
-  body[data-mobile-view="multiStudy"] #multiStudyView {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 7px 9px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
-    gap: 5px;
-  }
-
-  body[data-mobile-view="multiStudy"] #multiStudyView > h2 {
-    margin: 0 !important;
-    padding: 0 0 4px 10px;
-    font-size: 15px;
-    line-height: 1.25;
-  }
-
-  body[data-mobile-view="multiStudy"] #multiStudySetup:not([hidden]) {
-    flex: 1 1 0;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-intro { display: none !important; }
-
-  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyResumeNotice:not([hidden]) {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin: 0;
-    padding: 6px 8px;
-    font-size: 10px;
-  }
-
-  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyResumeNotice p {
-    margin: 2px 0 0;
-    font-size: 9px;
-    line-height: 1.35;
-  }
-
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-toolbar {
-    flex: 0 0 auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 5px;
-  }
-
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-toolbar-actions {
-    display: flex;
-    flex-wrap: nowrap;
-    width: auto;
-  }
-
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-toolbar-actions button {
-    min-height: 34px;
-    padding: 5px 6px;
-    font-size: 9px;
-    white-space: nowrap;
-  }
-
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-deck-list {
-    flex: 1 1 0;
-    min-height: 60px;
-    max-height: none;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-  }
-
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-options label:nth-child(3) { grid-column: 1 / -1; }
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-options label { font-size: 10px; }
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-options select { min-height: 34px; font-size: 10px; }
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-footnote {
-    display: block;
-    flex: 0 0 auto;
-    max-height: 2.7em;
-    margin: 0;
-    overflow: hidden;
-    font-size: 9px;
-    line-height: 1.35;
-  }
-
-  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudySession:not([hidden]) {
-    flex: 1 1 0;
-    min-height: 0;
-    overflow: hidden;
-  }
-
+  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout > .display,
   body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-output-writing-layout > .display {
-    flex: 1 1 0;
-    min-height: 0 !important;
-    overflow: hidden;
-  }
-
-  /* Very small phones: preserve readable tap targets and allow the filter pane
-     to scroll instead of squeezing every control into a single row. */
-  @media (max-width: 360px) {
-    body[data-mobile-library] #librarySubnav { gap: 3px; padding-inline: 5px; }
-    body[data-mobile-library] #librarySubnav .library-subnav-button { min-height: 45px; padding-inline: 2px; font-size: 10px; }
-    body[data-mobile-library="library"] .library-submission-callout { align-items: stretch; flex-direction: column; }
-    body[data-mobile-library="library"] .library-submission-form-link { width: 100%; }
-    body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-toolbar { grid-template-columns: 1fr; }
-    body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-toolbar-actions button { flex: 1 1 0; }
-  }
-}
-
-/* One-question layout refinements: reduce top whitespace and stats height;
-   the question itself becomes a real scroll area when handwriting is open. */
-@media screen and (max-width: 900px) and (hover: none) and (pointer: coarse) {
-  body[data-mobile-view="roulette"] #rouletteView {
-    gap: 4px;
-    padding: 5px 9px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .roulette-context {
-    min-height: 21px;
-    margin-right: 76px;
-    gap: 4px;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout {
-    flex: 1 1 0;
-    min-height: 0;
-    gap: 4px;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout > .display {
-    flex: 1 1 0;
-    min-height: 0 !important;
-    padding: 6px 8px 5px !important;
-    justify-content: flex-start;
-    gap: 2px;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .display .word {
-    display: flex !important;
-    flex: 1 1 0;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: stretch;
-    align-self: stretch;
-    width: 100% !important;
-    min-width: 0;
+    flex: 1.08 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
     min-height: 0 !important;
     max-height: none !important;
     height: auto !important;
-    margin: 0;
-    padding: 2px 3px 0;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    touch-action: pan-y;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    font-size: clamp(28px, 7.4vw, 40px);
-    line-height: 1.28;
+    margin: 0 !important;
+    padding: 8px !important;
+    overflow: auto !important;
+    border-radius: 12px !important;
   }
-
-  body[data-mobile-view="roulette"] #rouletteView .display .word.question-text-fitted {
-    width: 100% !important;
-    max-height: none !important;
-    padding-inline: 3px;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    font-size: clamp(19px, 5vw, 30px);
-    line-height: 1.42;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .display .divider {
-    flex: 0 0 2px;
-    width: 28px;
-    height: 2px;
-    margin: 4px 0 3px;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .display .hint {
-    flex: 0 0 auto;
-    align-self: center;
-    margin: 1px 0 0;
-    padding: 3px 7px;
-    font-size: 9px;
-    line-height: 1.25;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .display .round-progress,
-  body[data-mobile-view="roulette"] #rouletteView .display .review-badge {
-    flex: 0 0 auto;
-    align-self: center;
-    margin: 2px 0 0;
-    padding: 3px 7px;
-    font-size: 9px;
-    line-height: 1.25;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .study-stats {
-    flex: 0 0 auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3px;
-    margin: 4px 0 0;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .study-stat,
-  body[data-mobile-view="roulette"] #rouletteView .study-stat.streak {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 2px 4px;
-    min-height: 29px;
-    padding: 3px 2px;
-    border-radius: 7px;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-label {
-    font-size: 8px;
-    line-height: 1.1;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-main {
-    gap: 2px;
-    margin: 0;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-number,
-  body[data-mobile-view="roulette"] #rouletteView .study-stat.streak .stat-number {
-    font-size: 14px;
-    text-shadow: none;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-unit { font-size: 8px; }
-  body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-sub { display: none; }
-
-  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(.handwriting-details[open]) > .display {
-    flex: 1 1 0 !important;
-    min-height: 115px !important;
-  }
-
-  body[data-mobile-view="roulette"] #rouletteView .handwriting-output-card { flex: 0 0 auto; }
-  body[data-mobile-view="roulette"] #rouletteView .handwriting-details > summary {
-    min-height: 33px;
-    padding: 5px 8px;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .handwriting-details > summary strong { font-size: 10px; }
-  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-content { padding: 4px; }
-  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-toolbar {
-    flex-wrap: nowrap;
-    gap: 3px;
-    margin: 0 0 4px;
-    overflow-x: auto;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-tool-button,
-  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-control {
-    flex: 0 0 auto;
-    min-height: 26px;
-    padding: 3px 5px !important;
-    font-size: 8px !important;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-canvas-frame {
-    height: clamp(76px, 11dvh, 100px) !important;
-    min-height: 76px;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .answer-controls {
-    flex: 0 0 auto;
-    gap: 4px;
-    margin: 0;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .answer-controls .check-btn {
-    min-height: 40px;
-    padding: 5px 2px;
-    font-size: 10px;
-  }
-
-  /* Apply the same compact counters and scrollable question to multi-study. */
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-display {
-    padding: 6px 8px !important;
-    gap: 2px;
-  }
+  body[data-mobile-view="roulette"] #rouletteView .display .word,
   body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-display .word {
-    display: flex !important;
-    flex: 1 1 0;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-self: stretch;
-    width: 100% !important;
-    min-width: 0;
-    min-height: 0 !important;
-    max-height: none !important;
-    height: auto !important;
-    padding: 2px 3px 0;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    touch-action: pan-y;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    font-size: clamp(27px, 7vw, 38px);
-    line-height: 1.3;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 35dvh;
+    font-size: clamp(18px, 4.5vh, 28px) !important;
+    line-height: 1.28 !important;
+    overflow: auto;
   }
+  body[data-mobile-view="roulette"] #rouletteView .display .word.question-text-fitted {
+    font-size: clamp(15px, 3.7vh, 24px) !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .display .divider,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-display .divider {
+    margin: 4px 0;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .display .hint,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-display .hint {
+    margin-top: 2px;
+    padding: 3px 5px;
+    font-size: 8px;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .display .round-progress,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-display .round-progress {
+    margin: 3px 0 0;
+    padding: 3px 5px;
+    font-size: 8px;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .display .review-badge { margin-top: 3px; padding: 3px 5px; font-size: 8px; }
+  body[data-mobile-view="roulette"] #rouletteView .study-stats,
   body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .study-stats {
-    flex: 0 0 auto;
-    margin-top: 3px;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    margin-top: 4px !important;
   }
+  body[data-mobile-view="roulette"] #rouletteView .study-stat,
+  body[data-mobile-view="roulette"] #rouletteView .study-stat.streak,
   body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .study-stat,
   body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .study-stat.streak {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 2px 4px;
-    min-height: 28px;
-    padding: 3px 2px;
-  }
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .stat-label { font-size: 8px; }
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .stat-main { gap: 2px; margin: 0; }
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .stat-number,
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .study-stat.streak .stat-number { font-size: 14px; }
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .stat-unit { font-size: 8px; }
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .stat-sub { display: none; }
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details[open] .handwriting-canvas-frame {
-    height: clamp(76px, 11dvh, 100px) !important;
-    min-height: 76px;
-  }
-}
-
-
-/* Phase 3.1: interaction and layout safeguards for the repaired mobile screens. */
-@media screen and (max-width: 900px) and (hover: none) and (pointer: coarse) {
-  /* The three library destinations are true tabs, not a narrow default nav. */
-  body[data-mobile-library] #librarySubnav {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-    min-height: 59px;
-  }
-  body[data-mobile-library] #librarySubnav .library-subnav-button {
-    min-height: 44px;
-    font-size: clamp(10px, 2.8vw, 12px);
-    letter-spacing: -.02em;
-    word-break: keep-all;
-  }
-  body[data-mobile-library] #librarySubnav .library-subnav-button:focus-visible {
-    outline: 3px solid rgba(25, 139, 116, .28);
-    outline-offset: 1px;
-  }
-
-  /* Hidden shared-library controls must stay hidden until the data is ready. */
-  body[data-mobile-library="sharedLibrary"] #sharedLibraryControls[hidden],
-  body[data-mobile-library="sharedLibrary"] #sharedLibraryCount[hidden],
-  body[data-mobile-library="sharedLibrary"] #sharedLibraryAdvancedCount[hidden],
-  body[data-mobile-library="sharedLibrary"] #sharedLibraryBulkBar[hidden] {
-    display: none !important;
-  }
-  body[data-mobile-library="sharedLibrary"] #sharedLibraryControls:not([hidden]) {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-  body[data-mobile-library="sharedLibrary"] #sharedLibraryControls:not([hidden]) > label:first-child {
-    grid-column: 1 / -1;
-  }
-
-  /* Keep long lists inside their own panel and avoid horizontal overflow. */
-  body[data-mobile-library] #libraryView,
-  body[data-mobile-library] #sharedLibraryView,
-  body[data-mobile-library] #officialMaterialsView {
-    box-sizing: border-box;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-  }
-  body[data-mobile-library] #libraryView > *,
-  body[data-mobile-library] #sharedLibraryView > *,
-  body[data-mobile-library] #officialMaterialsView > * {
     min-width: 0;
-    max-width: 100%;
-  }
-
-  /* Question text scrolls inside its own card even while handwriting is open.
-     fitQuestionDisplay() sets inline overflow:hidden for long questions; these
-     important overrides intentionally keep touch scrolling available. */
-  body[data-mobile-view="roulette"] #rouletteView .display {
-    min-height: 0 !important;
-    overflow: hidden !important;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #screen.word {
-    flex: 1 1 0;
-    min-height: 0 !important;
-    max-height: none !important;
-    height: auto !important;
-    width: 100% !important;
-    align-self: stretch;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-  }
-  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyQuestion.word {
-    flex: 1 1 0;
-    min-height: 0 !important;
-    max-height: none !important;
-    height: auto !important;
-    width: 100% !important;
-    align-self: stretch;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-  }
-
-  /* Make the three learning counters compact enough to give the question more room. */
-  body[data-mobile-view="roulette"] #rouletteView .study-stats,
-  body[data-mobile-view="multiStudy"] #multiStudyView .study-stats {
-    flex: 0 0 auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3px;
-    margin-top: 3px;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .study-stat,
-  body[data-mobile-view="multiStudy"] #multiStudyView .study-stat {
-    min-height: 26px;
-    padding: 2px 3px;
+    padding: 3px 2px !important;
     border-radius: 7px;
   }
   body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-label,
-  body[data-mobile-view="multiStudy"] #multiStudyView .study-stat .stat-label {
-    font-size: 7.5px;
-    line-height: 1.1;
+  body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-sub,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .stat-label,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .stat-sub {
+    font-size: 7px !important;
+    line-height: 1.15;
   }
   body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-number,
-  body[data-mobile-view="multiStudy"] #multiStudyView .study-stat .stat-number {
-    font-size: 13px !important;
+  body[data-mobile-view="roulette"] #rouletteView .study-stat.streak .stat-number,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .stat-number,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-session .study-stat.streak .stat-number {
+    font-size: 15px !important;
   }
-  body[data-mobile-view="roulette"] #rouletteView .study-stat .stat-sub,
-  body[data-mobile-view="multiStudy"] #multiStudyView .study-stat .stat-sub {
-    display: none !important;
-  }
-
-  /* The handwriting sheet is intentionally short on phones; the question gets
-     the reclaimed height. The canvas remains large enough for a short answer. */
-  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-canvas-frame,
-  body[data-mobile-view="multiStudy"] #multiStudyView .handwriting-details[open] .handwriting-canvas-frame {
-    height: clamp(82px, 12dvh, 112px) !important;
-    min-height: 82px;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-content,
-  body[data-mobile-view="multiStudy"] #multiStudyView .handwriting-details[open] .handwriting-content {
-    padding: 4px !important;
-  }
-}
-
-
-/* Phase 3.2: the actual multi-study controls use #multiStudyAnswerControls. */
-@media screen and (max-width: 900px) and (hover: none) and (pointer: coarse) {
-  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyAnswerControls {
-    flex: 0 0 auto;
-    display: none;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 5px;
-    width: 100%;
-    margin: 0;
-  }
-  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyAnswerControls.visible {
-    display: grid !important;
-  }
-  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyAnswerControls .check-btn {
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-output-card,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card {
+    display: flex;
+    flex: .92 1 0 !important;
+    width: 0;
     min-width: 0;
-    min-height: 41px;
-    padding: 5px 3px;
-    border-radius: 9px;
-    font-size: 10px;
-    line-height: 1.2;
-    white-space: normal;
+    min-height: 0;
+    margin: 0 !important;
+    overflow: hidden;
   }
-  body[data-mobile-view="multiStudy"] #multiStudyView #multiStudyAnswerControls .shortcut-key {
-    display: none;
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
   }
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-toolbar {
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details > summary,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details > summary {
+    flex: 0 0 auto;
+    min-height: 34px !important;
+    padding: 5px 7px !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details > summary small,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details > summary small { display: none; }
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-content,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details[open] .handwriting-content {
+    display: flex !important;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 5px !important;
+    overflow: hidden;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-toolbar,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details[open] .handwriting-toolbar {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: nowrap;
-    gap: 4px;
-    margin: 0 0 4px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-control,
-  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-tool-button {
-    flex: 0 0 auto;
-    min-height: 29px;
-    padding: 3px 6px !important;
-    font-size: 9px !important;
-    white-space: nowrap;
-  }
-}
-
-
-/* Phase 4: give short questions' unused height to handwriting, not blank space. */
-@media screen and (max-width: 900px) and (hover: none) and (pointer: coarse) {
-  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) {
-    align-items: stretch;
-    gap: 5px;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .display {
-    flex: 0 1 auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: 48dvh;
-    justify-content: flex-start !important;
-    padding: 6px 9px 5px !important;
-    overflow: hidden !important;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #screen[data-mobile-question-size="short"] {
-    display: block !important;
-    flex: 0 1 auto !important;
-    align-self: stretch;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    padding: 5px 3px 2px !important;
-    font-size: clamp(29px, 7.9vw, 40px) !important;
-    line-height: 1.25 !important;
-    text-align: center;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #screen[data-mobile-question-size="medium"] {
-    flex: 0 1 auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: 30dvh !important;
-    overflow-y: auto !important;
-    font-size: clamp(22px, 5.8vw, 30px) !important;
-    line-height: 1.34 !important;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #screen[data-mobile-question-size="long"] {
-    flex: 0 1 auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: 37dvh !important;
-    overflow-y: auto !important;
-    font-size: clamp(19px, 4.9vw, 26px) !important;
-    line-height: 1.38 !important;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .handwriting-output-card {
-    display: flex !important;
-    flex: 1 1 0 !important;
-    flex-direction: column;
-    min-height: 145px;
-    height: auto !important;
-    overflow: hidden;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] {
-    display: flex !important;
-    flex: 1 1 0 !important;
-    flex-direction: column;
-    min-height: 0;
-    height: 100%;
-    overflow: hidden;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] > summary {
-    flex: 0 0 auto;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-content {
-    display: flex !important;
-    flex: 1 1 0 !important;
-    flex-direction: column;
-    min-height: 0 !important;
-    height: auto !important;
-    overflow: hidden;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-toolbar {
-    flex: 0 0 auto;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-canvas-frame {
-    flex: 1 1 0 !important;
-    width: 100%;
-    height: auto !important;
-    min-height: 105px;
-    max-height: none !important;
-    overflow: hidden;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    touch-action: none;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .study-stats {
-    margin-top: 3px !important;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .display .hint {
-    margin-top: 2px !important;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .display .round-progress,
-  body[data-mobile-view="roulette"] #rouletteView .display .review-badge {
-    margin-top: 1px !important;
-  }
-
-  /* The course portal occupies the viewport below the compact app header. */
-  body.course-portal-active .mobile-mode-switcher { display: none !important; }
-  body.course-portal-active .mobile-appbar { padding-bottom: 6px; }
-  body.course-portal-active .app > main,
-  body.course-portal-active #courseView {
-    flex: 1 1 0 !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-  }
-  body.course-portal-active #coursePortalFrame {
-    width: 100%;
-    height: 100% !important;
-    min-height: 0 !important;
-    max-height: none !important;
-  }
-}
-
-/* Very short phone landscape: keep a usable canvas and answer row. */
-@media screen and (max-width: 900px) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
-  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .display {
-    max-height: 42dvh;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-canvas-frame {
-    min-height: 76px;
-  }
-  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .handwriting-output-card {
-    min-height: 110px;
-  }
-}
-
-/* Phase 4 refinements: let the opened handwriting panel consume all remaining
-   height. Absolute content positioning avoids browser-specific <details>
-   intrinsic-height gaps, while the canvas itself grows with the panel. */
-@media screen and (max-width: 900px) and (hover: none) and (pointer: coarse) {
-  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .handwriting-output-card {
-    align-self: stretch !important;
-    flex: 1 1 0 !important;
-    width: 100% !important;
-    min-height: 0 !important;
-    height: 100% !important;
-    overflow: hidden !important;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] {
-    display: block !important;
-    position: relative !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    padding: 34px 0 0 !important;
-    overflow: hidden !important;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] > summary {
-    position: absolute !important;
-    inset: 0 0 auto 0 !important;
-    height: 34px !important;
-    min-height: 34px !important;
-    box-sizing: border-box !important;
-    z-index: 1;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-content {
-    position: absolute !important;
-    inset: 34px 0 0 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 4px !important;
-    overflow: hidden !important;
-  }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-toolbar {
-    flex: 0 0 auto !important;
-    flex-wrap: nowrap !important;
+    gap: 3px !important;
     margin: 0 0 4px !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-canvas-frame {
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-tool-button,
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-control,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details[open] .handwriting-tool-button,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details[open] .handwriting-control {
+    flex: 0 0 auto;
+    min-height: 25px !important;
+    padding: 3px 5px !important;
+    font-size: 8px !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-canvas-frame,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details[open] .handwriting-canvas-frame {
     flex: 1 1 0 !important;
-    width: 100% !important;
+    width: 100%;
     height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: hidden !important;
+    min-height: 90px;
+    max-height: none;
+    overflow: hidden;
   }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-note {
-    display: none !important;
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-details[open] .handwriting-canvas,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-details[open] .handwriting-canvas {
+    width: 100%;
+    height: 100%;
   }
-}
+  body[data-mobile-view="roulette"] #rouletteView .handwriting-note,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-handwriting-card .handwriting-note { display: none; }
+  body[data-mobile-view="roulette"] #rouletteView .answer-controls,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-answer-controls.visible {
+    flex: 0 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin: 0;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .check-btn,
+  body[data-mobile-view="multiStudy"] #multiStudyView .multi-study-answer-controls .check-btn {
+    min-height: 35px !important;
+    padding: 4px 3px !important;
+    font-size: 9px !important;
+  }
+  body[data-mobile-view="roulette"] #rouletteView .roulette-context { min-height: 20px; margin-right: 76px; }
+  body[data-mobile-view="roulette"] #rouletteView .roulette-context-deck,
+  body[data-mobile-view="roulette"] #rouletteView .roulette-context-mode { padding: 3px 6px; font-size: 8px; }
+  body[data-mobile-view="roulette"] #rouletteView .reset-study-btn { top: 3px; right: 6px; min-height: 25px; padding: 3px 6px; font-size: 9px; }
 
-/* Landscape: keep the question and writing canvas side by side, and stretch
-   the writing panel to the full row rather than leaving unused space below. */
-@media screen and (max-width: 900px) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
-  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) {
-    align-items: stretch !important;
-    grid-template-rows: minmax(0, 1fr) !important;
-    min-height: 0 !important;
+  /* Card learning: card and writing pad are side by side. */
+  body[data-mobile-view="inputCard"] #inputCardView .input-page-heading { padding-bottom: 3px; }
+  body[data-mobile-view="inputCard"] #inputCardView .input-page-heading h2 { font-size: 13px !important; }
+  body[data-mobile-view="inputCard"] #inputCardView #inputCardContent { gap: 3px; }
+  body[data-mobile-view="inputCard"] #inputCardView .input-study-toolbar { gap: 4px; }
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-stage {
+    display: grid !important;
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "meta hand" "face hand" "controls hand" "mark mark";
+    align-items: stretch;
+    gap: 4px !important;
+    padding: 5px !important;
   }
-  body[data-mobile-view="roulette"] #rouletteView .output-writing-layout:has(#outputHandwritingDetails[open]) > .handwriting-output-card {
-    align-self: stretch !important;
-    height: 100% !important;
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-meta { grid-area: meta; }
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-face {
+    grid-area: face;
     min-height: 0 !important;
+    height: 100%;
+    padding: 8px !important;
   }
-  body[data-mobile-view="roulette"] #rouletteView #outputHandwritingDetails[open] .handwriting-canvas-frame {
-    min-height: 0 !important;
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-controls { grid-area: controls; }
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-input-card {
+    display: flex;
+    grid-area: hand;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
   }
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-input-card .handwriting-details {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-input-card .handwriting-details[open] .handwriting-content {
+    display: flex !important;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    padding: 5px !important;
+  }
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-input-card .handwriting-details[open] .handwriting-canvas-frame {
+    flex: 1 1 0;
+    height: auto !important;
+    min-height: 75px;
+  }
+  body[data-mobile-view="inputCard"] #inputCardView .handwriting-input-card .handwriting-details[open] .handwriting-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 3px;
+  }
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-marking { grid-area: mark; padding-top: 2px; }
+  body[data-mobile-view="inputCard"] #inputCardView .input-card-marking .input-status-actions button { min-height: 30px; font-size: 10px; }
+  body[data-mobile-view="inputCard"] #inputCardView .input-learning-summary,
+  body[data-mobile-view="inputCard"] #inputCardView .input-quick-test-row { display: none !important; }
+
+  /* Time attack: keep the question and timer prominent, actions in one row. */
+  body[data-mobile-view="timeAttack"] #timeAttackView { gap: 4px; }
+  body[data-mobile-view="timeAttack"] #timeAttackView > h2 { font-size: 13px; padding-bottom: 2px; }
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-card {
+    display: grid !important;
+    flex: 1 1 0;
+    grid-template-columns: minmax(125px, .72fr) minmax(0, 1.28fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "settings display" "top display" "hint hint" "controls controls";
+    gap: 5px;
+    padding: 6px;
+  }
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-settings { grid-area: settings; grid-template-columns: 1fr 1fr; margin: 0; }
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-top { grid-area: top; align-items: flex-start; flex-direction: column; justify-content: center; }
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-timer { font-size: 22px; }
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-display { grid-area: display; min-height: 0; height: 100%; padding: 5px; }
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-question { font-size: clamp(20px, 5vh, 32px); }
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-hint { grid-area: hint; }
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-controls { grid-area: controls; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; margin: 0; }
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-control { min-height: 32px; padding: 4px; font-size: 9px; }
+  body[data-mobile-view="timeAttack"] #timeAttackView .time-attack-history { display: none; }
+
+  /* Blank study: input cues on the left, large blank canvas on the right. */
+  body[data-mobile-view="blankStudy"] #blankStudyView { gap: 4px; }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-hero { display: none; }
+  body[data-mobile-view="blankStudy"] #blankStudyView #blankStudyEditor:not([hidden]) { gap: 4px; }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-editor-head { grid-template-columns: auto minmax(0,1fr); gap: 4px; }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-workspace {
+    flex-direction: row !important;
+    gap: 6px;
+  }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-reference-panel {
+    flex: 0 0 34% !important;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+  }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-drawing-panel {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+  }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-reference-body { flex: 1 1 0; height: auto; min-height: 0; }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-reference { height: 100%; min-height: 0; }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-drawing-toolbar { flex-wrap: nowrap; overflow-x: auto; }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-drawing-toolbar button { min-height: 26px; padding: 3px 5px; font-size: 8px; }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-canvas-wrap { flex: 1 1 0; min-height: 70px; }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-editor-actions { display: flex; flex-wrap: nowrap; gap: 4px; }
+  body[data-mobile-view="blankStudy"] #blankStudyView .blank-study-editor-actions button { min-height: 29px; padding: 4px 6px; font-size: 8px; }
 }
