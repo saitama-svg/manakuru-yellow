@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v137-mobile-learning-layout';
+const CACHE_NAME = 'manakuru-yellow-v138-mobile-phase3-repair';
 const APP_SHELL = [
   './',
   './index.html',

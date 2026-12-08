@@ -216,32 +216,119 @@
     ['blankStudy', 'blankStudyView']
   ];
 
-  function syncMobileLearningView() {
-    if (!mobileLearningQuery.matches) {
-      document.body.removeAttribute('data-mobile-view');
-      return;
-    }
-    const active = mobileLearningViews.find(([, id]) => {
-      const view = document.getElementById(id);
-      return !!view && getComputedStyle(view).display !== 'none';
-    });
-    if (active) document.body.setAttribute('data-mobile-view', active[0]);
-    else document.body.removeAttribute('data-mobile-view');
+  function isViewInlineVisible(view) {
+    if (!view || view.hidden) return false;
+    // switchView() writes display:none on inactive views. Read that inline
+    // state rather than getComputedStyle(): our active-view CSS deliberately
+    // sets display:flex!important, which otherwise makes an old screen look
+    // visible forever and prevents the mobile layout from following navigation.
+    const inlineDisplay = String(view.style?.display || '').trim().toLowerCase();
+    if (inlineDisplay) return inlineDisplay !== 'none';
+    return getComputedStyle(view).display !== 'none';
   }
 
-  const mobileViewObserver = new MutationObserver(syncMobileLearningView);
-  mobileLearningViews.forEach(([, id]) => {
-    const view = document.getElementById(id);
-    if (view) mobileViewObserver.observe(view, { attributes: true, attributeFilter: ['style'] });
+  function resetMainScrollWhenChanged(attribute, value, targetViewId = '') {
+    const current = document.body.getAttribute(attribute) || '';
+    if (current === (value || '')) return;
+    if (value) document.body.setAttribute(attribute, value);
+    else document.body.removeAttribute(attribute);
+    // The main element, not window, owns scrolling on touch phones. Reset the
+    // newly selected inner panel as well, so each section opens from its top.
+    requestAnimationFrame(() => {
+      const main = app.querySelector(':scope > main');
+      if (main) main.scrollTop = 0;
+      if (targetViewId) {
+        const target = document.getElementById(targetViewId);
+        if (target) target.scrollTop = 0;
+      }
+    });
+  }
+
+  function syncMobileLearningView() {
+    if (!mobileLearningQuery.matches) {
+      resetMainScrollWhenChanged('data-mobile-view', '');
+      return;
+    }
+    const active = mobileLearningViews.find(([, id]) => isViewInlineVisible(document.getElementById(id)));
+    resetMainScrollWhenChanged('data-mobile-view', active ? active[0] : '', active ? active[1] : '');
+  }
+
+  // Library pages share one three-way selector. Keep that selector fixed while
+  // the selected library panel scrolls inside the remaining viewport.
+  const mobileLibraryViews = [
+    ['library', 'libraryView'],
+    ['sharedLibrary', 'sharedLibraryView'],
+    ['officialMaterials', 'officialMaterialsView']
+  ];
+
+  function syncMobileLibraryView() {
+    if (!mobileLearningQuery.matches) {
+      resetMainScrollWhenChanged('data-mobile-library', '');
+      return;
+    }
+    const active = mobileLibraryViews.find(([, id]) => isViewInlineVisible(document.getElementById(id)));
+    resetMainScrollWhenChanged('data-mobile-library', active ? active[0] : '', active ? active[1] : '');
+  }
+
+  // switchView() changes the inline display of all main sections. Observe all
+  // of them (not only the five learning views) so a long settings/library page
+  // can never leave the next screen halfway down after navigation.
+  const mobileMain = app.querySelector(':scope > main');
+  const mainSectionViews = mobileMain
+    ? Array.from(mobileMain.querySelectorAll(':scope > section[id]'))
+    : [];
+  let lastMainSectionId = mainSectionViews.find(isViewInlineVisible)?.id || '';
+  function syncMainSectionScroll() {
+    const active = mainSectionViews.find(isViewInlineVisible);
+    const nextId = active?.id || '';
+    // This observer also runs on desktop because the original navigation is
+    // shared. Do not alter desktop scroll position or behavior in that mode.
+    if (!mobileLearningQuery.matches) {
+      lastMainSectionId = nextId;
+      return;
+    }
+    if (!nextId || nextId === lastMainSectionId) return;
+    lastMainSectionId = nextId;
+    requestAnimationFrame(() => {
+      if (mobileMain) mobileMain.scrollTop = 0;
+      const activePanel = document.getElementById(nextId);
+      if (activePanel && activePanel.matches('#libraryView, #sharedLibraryView, #officialMaterialsView')) {
+        activePanel.scrollTop = 0;
+      }
+    });
+  }
+
+  const mobileViewObserver = new MutationObserver(() => {
+    syncMobileLearningView();
+    syncMobileLibraryView();
+    syncMainSectionScroll();
   });
-  window.addEventListener('resize', syncMobileLearningView, { passive: true });
+  [...mobileLearningViews, ...mobileLibraryViews].forEach(([, id]) => {
+    const view = document.getElementById(id);
+    if (view) mobileViewObserver.observe(view, { attributes: true, attributeFilter: ['style', 'hidden'] });
+  });
+  mainSectionViews.forEach(view => {
+    mobileViewObserver.observe(view, { attributes: true, attributeFilter: ['style', 'hidden'] });
+  });
+  window.addEventListener('resize', () => {
+    syncMobileLearningView();
+    syncMobileLibraryView();
+  }, { passive: true });
   if (typeof mobileLearningQuery.addEventListener === 'function') {
-    mobileLearningQuery.addEventListener('change', syncMobileLearningView);
+    mobileLearningQuery.addEventListener('change', () => {
+      syncMobileLearningView();
+      syncMobileLibraryView();
+    });
   } else if (typeof mobileLearningQuery.addListener === 'function') {
-    mobileLearningQuery.addListener(syncMobileLearningView);
+    mobileLearningQuery.addListener(() => {
+      syncMobileLearningView();
+      syncMobileLibraryView();
+    });
   }
 
   syncModeButtons();
   syncSaveState();
   syncMobileLearningView();
+  syncMobileLibraryView();
+  syncMainSectionScroll();
 })();
