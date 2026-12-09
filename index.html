@@ -10132,12 +10132,25 @@ function resetQuestionDisplayFit(){
 }
 function fitQuestionDisplay(){
   if(!screen)return;
+  const isTouchSmartphone=!!(window.matchMedia&&window.matchMedia("(max-width: 900px) and (hover: none) and (pointer: coarse)").matches);
+  const outputHandwritingDetails=document.getElementById("outputHandwritingDetails");
+
+  // 手書き欄を開いているスマホでは、問題文エリアの高さが通常時より小さくなる。
+  // 画面全体の高さを基準にした「収まる／収まらない」判定は使わず、
+  // 問題欄そのものを常時スクロール可能にして、親カードでの見切れを防ぐ。
+  if(isTouchSmartphone && outputHandwritingDetails?.open){
+    screen.classList.add("question-text-fitted","is-overflow-scroll");
+    screen.classList.remove("is-overflow-fit");
+    ["font-size","max-height","overflow","overflow-x","overflow-y","overscroll-behavior","overscroll-behavior-y","-webkit-overflow-scrolling","touch-action","display"].forEach(property=>screen.style.removeProperty(property));
+    screen.style.width="100%";
+    return;
+  }
+
   const plain=String(screen.textContent||"").trim();
   const visibleLength=plain.replace(/\s/g,"").length;
   // 短い単語・短文の大きな表示は従来どおり維持する。
   if(visibleLength<=25){resetQuestionDisplayFit();return;}
 
-  const isTouchSmartphone=!!(window.matchMedia&&window.matchMedia("(max-width: 900px) and (hover: none) and (pointer: coarse)").matches);
   if(isTouchSmartphone){
     screen.classList.add("question-text-fitted");
     screen.classList.remove("is-overflow-fit","is-overflow-scroll");
@@ -10395,6 +10408,19 @@ function showQuestion(animateFromAnswer=false){
 }
 
 window.addEventListener("resize",()=>{if(showingQuestion&&!roundComplete)fitQuestionDisplay();},{passive:true});
+// 手書き欄の開閉で問題表示の実際の高さが変わるため、レイアウト確定後に再判定する。
+const outputHandwritingDetailsForQuestion=document.getElementById("outputHandwritingDetails");
+if(outputHandwritingDetailsForQuestion){
+  outputHandwritingDetailsForQuestion.addEventListener("toggle",()=>{
+    const isTouchSmartphone=!!(window.matchMedia&&window.matchMedia("(max-width: 900px) and (hover: none) and (pointer: coarse)").matches);
+    if(!isTouchSmartphone)return;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(showingQuestion&&!roundComplete)fitQuestionDisplay();
+      else if(outputHandwritingDetailsForQuestion.open)fitQuestionDisplay();
+      else resetQuestionDisplayFit();
+    }));
+  });
+}
 function showAnswer(){
   showingQuestion=false;
   playSoundEffect("reveal");

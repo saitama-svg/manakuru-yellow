@@ -2010,3 +2010,175 @@
     scrollbar-width: thin;
   }
 }
+
+
+/* =====================================================================
+   Long-question fix v2: the handwriting-open layout has less real space
+   than the viewport-based auto-fit calculation. Keep the question itself
+   as an always-scrollable flex item while handwriting is open.
+   Touch smartphones only; desktop and tablet/PC layouts are untouched.
+   ===================================================================== */
+@media screen and (max-width: 900px) and (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #outputWritingLayout {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #display {
+    display: flex !important;
+    flex: 0 1 36% !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: clamp(145px, 21dvh, 185px) !important;
+    max-height: 48% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 8px 9px 6px !important;
+    overflow: hidden !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #screen {
+    display: block !important;
+    flex: 1 1 0 !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 5px 7px 9px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    scrollbar-width: thin;
+    font-size: clamp(18px, 4.7vw, 23px) !important;
+    line-height: 1.5 !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #screen[data-mobile-question-size="short"] {
+    padding-top: 13px !important;
+    font-size: clamp(22px, 5.6vw, 27px) !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #screen[data-mobile-question-size="medium"] {
+    font-size: clamp(19px, 4.9vw, 23px) !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #screen[data-mobile-question-size="long"] {
+    font-size: clamp(17px, 4.5vw, 21px) !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #display > .divider,
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #display > .hint,
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #display > .review-badge,
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #display > .study-stats {
+    display: none !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #display > .round-progress {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 2px 0 0 !important;
+    padding: 3px 6px !important;
+    overflow: hidden !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) .handwriting-output-card {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #outputHandwritingDetails {
+    position: relative !important;
+    display: block !important;
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #outputHandwritingDetails > summary {
+    position: relative !important;
+    z-index: 1;
+    display: flex !important;
+    width: 100% !important;
+    height: 35px !important;
+    min-height: 35px !important;
+    box-sizing: border-box !important;
+    padding: 4px 8px !important;
+  }
+
+  /* details の内部描画ラッパーに flex 高さが伝わらない端末があるため、
+     手書き本文を details 全体に対して絶対配置し、余白をキャンバスへ確実に渡す。 */
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #outputHandwritingDetails > .handwriting-content {
+    position: absolute !important;
+    inset: 35px 0 0 !important;
+    display: flex !important;
+    flex: none !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    padding: 5px !important;
+    overflow: hidden !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #outputHandwritingDetails .handwriting-toolbar {
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    gap: 3px !important;
+    margin: 0 0 4px !important;
+    overflow-x: auto !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #outputHandwritingDetails .handwriting-canvas-frame {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 72px !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+
+  body[data-mobile-view="roulette"] #rouletteView:has(#outputHandwritingDetails[open]) #outputHandwritingDetails .handwriting-canvas {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    touch-action: none !important;
+  }
+}

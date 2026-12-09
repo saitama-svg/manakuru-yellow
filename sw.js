@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v139-long-question-scroll';
+const CACHE_NAME = 'manakuru-yellow-v140-handwriting-open-question-scroll';
 const APP_SHELL = [
   './',
   './index.html',
