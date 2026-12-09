@@ -2182,3 +2182,161 @@
     touch-action: none !important;
   }
 }
+
+/* =====================================================================
+   Phase 6: final mobile regression fixes
+   - Keep the three problem-library tabs visible while only the selected
+     library panel scrolls.
+   - This block is restricted to the same touch-phone media query as the
+     mobile navigation; desktop styles remain unchanged.
+   ===================================================================== */
+@media screen and (max-width: 900px) and (hover: none) and (pointer: coarse) {
+  body[data-mobile-library] .app > main {
+    display: flex !important;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: 0;
+    min-width: 0;
+    min-height: 0 !important;
+    padding: 0 0 env(safe-area-inset-bottom, 0px) !important;
+    overflow: hidden !important;
+  }
+
+  body[data-mobile-library] .app > main > section[id] {
+    display: none !important;
+  }
+
+  body[data-mobile-library="library"] #libraryView,
+  body[data-mobile-library="sharedLibrary"] #sharedLibraryView,
+  body[data-mobile-library="officialMaterials"] #officialMaterialsView {
+    display: block !important;
+    flex: 1 1 0;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 10px 11px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  body[data-mobile-library] #librarySubnav {
+    display: grid !important;
+    flex: 0 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+    margin: 0;
+    padding: 7px 8px 8px;
+    border: 0;
+    border-bottom: 1px solid #e3eee8;
+    background: #f8fbf9;
+  }
+
+  body[data-mobile-library] #librarySubnav .library-subnav-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 43px;
+    margin: 0;
+    padding: 6px 3px;
+    border: 1px solid #d8e7df;
+    border-radius: 9px;
+    color: #49645a;
+    background: #fff;
+    font: inherit;
+    font-size: clamp(9px, 2.7vw, 11px);
+    font-weight: 850;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    box-shadow: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body[data-mobile-library] #librarySubnav .library-subnav-button.active,
+  body[data-mobile-library] #librarySubnav .library-subnav-button[aria-pressed="true"] {
+    border-color: #168a74;
+    color: #fff;
+    background: #168a74;
+    box-shadow: 0 2px 6px rgba(18, 112, 91, .12);
+  }
+
+  body[data-mobile-library] #librarySubnav .library-subnav-button:active {
+    transform: scale(.985);
+  }
+
+  body[data-mobile-library] #libraryView > h2,
+  body[data-mobile-library] #sharedLibraryView > h2,
+  body[data-mobile-library] #officialMaterialsView h2 {
+    flex: 0 0 auto;
+    margin: 2px 0 7px;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  body[data-mobile-library="library"] #libraryView .library-panel-intro {
+    margin: 0 0 8px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  body[data-mobile-library="library"] #libraryView .library-current {
+    gap: 7px;
+    margin: 0 0 8px;
+    padding: 9px;
+    border-radius: 11px;
+  }
+
+  body[data-mobile-library="library"] #libraryView .library-current-title {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  body[data-mobile-library="library"] #libraryView .library-current .action {
+    min-height: 34px;
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  body[data-mobile-library="sharedLibrary"] #sharedLibraryView .shared-library-hero {
+    margin-bottom: 8px;
+    padding: 10px !important;
+  }
+
+  body[data-mobile-library="sharedLibrary"] #sharedLibraryView .shared-library-controls {
+    gap: 6px !important;
+    margin-bottom: 8px;
+  }
+
+  body[data-mobile-library="sharedLibrary"] #sharedLibraryView .shared-library-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  body[data-mobile-library="officialMaterials"] #officialMaterialsView .official-materials-section {
+    min-width: 0;
+    margin: 0 !important;
+  }
+
+  body[data-mobile-library="officialMaterials"] #officialMaterialsView .official-materials-heading {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+}
+
+/* Keep the drawer keyboard-accessible when it behaves as a modal panel. */

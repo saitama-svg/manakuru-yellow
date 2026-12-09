@@ -185,11 +185,35 @@
   inputModeButton.addEventListener('click', () => originalInputMode?.click());
   outputModeButton.addEventListener('click', () => originalOutputMode?.click());
 
+  function getDrawerFocusableElements() {
+    return [...panel.querySelectorAll(
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )].filter(element => !element.hidden && element.getClientRects().length > 0);
+  }
+
   document.addEventListener('keydown', event => {
-    if (drawer.hidden) return;
+    if (drawer.hidden || !drawer.classList.contains('is-open')) return;
     if (event.key === 'Escape') {
       event.preventDefault();
       closeDrawer();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+
+    const focusable = getDrawerFocusableElements();
+    if (!focusable.length) {
+      event.preventDefault();
+      drawerClose.focus({ preventScroll: true });
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus({ preventScroll: true });
+    } else if (!event.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus({ preventScroll: true });
     }
   });
 
