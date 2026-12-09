@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v138-smartphone-landscape';
+const CACHE_NAME = 'manakuru-yellow-v139-long-question-scroll';
 const APP_SHELL = [
   './',
   './index.html',
