@@ -1,9 +1,24 @@
 {
   "format": "manakuru-announcements",
   "version": 1,
-  "updatedAt": "2026-12-10T06:21:00+09:00",
+  "updatedAt": "2026-12-19T14:53:00+09:00",
   "note": "公開済みのお知らせは削除せず、履歴として残してください。新しいお知らせは一意のidを付けて先頭に追加します。",
   "announcements": [
+    {
+      "id": "auto-new-sets-ekqa9p",
+      "type": "new-sets",
+      "date": "2026-12-19",
+      "title": "新しい問題集が追加されました",
+      "body": "みんなの問題集に「中3語彙　1500~」が追加されました。",
+      "items": [
+        {
+          "title": "中3語彙　1500~",
+          "subject": "国語",
+          "grade": "中学3年",
+          "topic": "語彙（1500以降）"
+        }
+      ]
+    },
     {
       "id": "2026-12-10-smartphone-layout-renewal",
       "type": "update",
