@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v137-account-registration -->
+<!-- MANAKURU-YELLOW-BUILD: v138-email-free-registration -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
@@ -16493,14 +16493,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       </form>
 
       <form id="mkRegisterForm" class="mk-account-form" autocomplete="on" hidden>
-        <p class="mk-account-description">登録したメールアドレスは、本人確認とパスワードの再設定に使用します。通常のログイン時には入力しません。</p>
+        <p class="mk-account-description">メールアドレスの入力は不要です。マナクルID・ニックネーム・パスワードで登録できます。</p>
         <label for="mkRegisterLoginId">マナクルID</label>
         <input id="mkRegisterLoginId" name="username" type="text" minlength="4" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_-]{3,23}" autocomplete="username" required placeholder="例：manakuru001">
         <p class="mk-account-field-help">半角英数字・ハイフン・アンダースコア。4〜24文字。登録後の変更はできません。</p>
         <label for="mkRegisterNickname">ニックネーム</label>
         <input id="mkRegisterNickname" name="nickname" type="text" minlength="1" maxlength="24" required placeholder="他の人に表示する名前">
-        <label for="mkRegisterEmail">復旧用メールアドレス</label>
-        <input id="mkRegisterEmail" name="email" type="email" autocomplete="email" required placeholder="自分で継続利用できるメールアドレス">
         <label for="mkRegisterPassword">パスワード</label>
         <input id="mkRegisterPassword" name="new-password" type="password" minlength="12" autocomplete="new-password" required placeholder="12文字以上を推奨">
         <label for="mkRegisterPasswordConfirm">パスワード（確認）</label>

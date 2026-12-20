@@ -141,7 +141,6 @@
 
     const loginId = $("mkRegisterLoginId").value.trim().toLowerCase();
     const nickname = $("mkRegisterNickname").value.trim();
-    const email = $("mkRegisterEmail").value.trim().toLowerCase();
     const password = $("mkRegisterPassword").value;
     const confirmPassword = $("mkRegisterPasswordConfirm").value;
 
@@ -168,24 +167,25 @@
     showStatus("アカウントを作成しています…");
 
     try {
-      const redirectTo = `${window.location.origin}${window.location.pathname}`;
+      // Supabase Password Auth internally requires an email identifier.
+      // Use a deterministic, non-deliverable address derived from the unique Manakuru ID.
+      // The reserved .invalid TLD prevents this from being a real mailbox.
+      const internalEmail = `${loginId}@accounts.manakuru.invalid`;
       const { data, error } = await supabaseClient.auth.signUp({
-        email,
+        email: internalEmail,
         password,
         options: {
-          data: { login_id: loginId, nickname },
-          emailRedirectTo: redirectTo
+          data: { login_id: loginId, nickname }
         }
       });
       if (error) throw error;
 
       if (data?.session) {
-        showStatus("アカウントを作成しました。ログイン状態になっています。", "success");
+        showStatus("アカウントを作成しました。メール送信・メール確認は行っていません。", "success");
         registerForm.reset();
         await refreshAccount();
       } else {
-        showStatus("登録を受け付けました。復旧用メールアドレスに届いた確認メールを開き、本人確認を完了してください。確認後、マナクルIDとパスワードでログインできます。", "success");
-        registerForm.reset();
+        showStatus("アカウントは作成されましたが、ログイン状態になりませんでした。SupabaseのAuthentication設定でConfirm EmailがOFFになっているか確認してください。", "error");
       }
     } catch (error) {
       console.error("Manakuru signup error:", error);
@@ -194,10 +194,10 @@
         showStatus("パスワードが条件を満たしていません。12文字以上のものを設定してください。", "error");
       } else if (/database error saving new user|duplicate key|unique constraint/i.test(message)) {
         showStatus("登録できませんでした。マナクルIDが既に使われている可能性があります。別のIDをお試しください。", "error");
-      } else if (/email/i.test(message) && /rate|limit|smtp|send/i.test(message)) {
-        showStatus("確認メールを送信できませんでした。Supabaseのメール送信設定または送信上限を確認してください。", "error");
+      } else if (/email/i.test(message) && /invalid|format|address/i.test(message)) {
+        showStatus("Supabaseが内部用メール識別子を受け付けませんでした。設定を確認する必要があります。", "error");
       } else {
-        showStatus("登録できませんでした。入力内容とSupabaseの認証・メール設定を確認してください。", "error");
+        showStatus("登録できませんでした。入力内容とSupabaseの認証設定を確認してください。", "error");
       }
     } finally {
       setBusy(registerForm, false);
