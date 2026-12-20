@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v136-mobile-navigation-shell -->
+<!-- MANAKURU-YELLOW-BUILD: v137-account-registration -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="マナクル">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="./announcements.css">
+<link rel="stylesheet" href="./account-auth.css">
 <link rel="stylesheet" href="./manatan-official.css">
 <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png">
 <link rel="icon" type="image/x-icon" href="./favicon.ico">
@@ -3997,6 +3998,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
           <button id="printTab" data-view="print">🖨 印刷</button>
           <button id="appearanceTab" data-view="appearance">🎨 デザイン設定</button>
           <button id="dataManagementTab" data-view="dataManagement">📦 データ管理</button>
+          <button id="accountOpenBtn" type="button">👤 アカウント</button>
           <button id="usageTab" data-view="usage">📖 使い方</button>
         </section>
       </div>
@@ -15650,7 +15652,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       else{const target=$(item.section);if(target)target.appendChild(button);}
     }
     ["utilityLearningSection","utilityLibrarySection","utilityCreateSection","utilitySettingsSection"].forEach(id=>{
-      const section=$(id);if(!section)return;const hasButton=!!section.querySelector("button[data-view]:not([hidden])");section.hidden=!hasButton;
+      const section=$(id);if(!section)return;const hasButton=!!section.querySelector("button[data-view]:not([hidden]), #accountOpenBtn:not([hidden])");section.hidden=!hasButton;
     });
     const utility=$("utilityNav");
     if(utility){
@@ -16461,6 +16463,72 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   render();
 })();
 </script>
+
+<!-- Manakuru YELLOW account dialog: registration is available after Supabase config is set. -->
+<div id="manakuruAccountModal" class="mk-account-modal" hidden>
+  <div class="mk-account-backdrop" data-account-close></div>
+  <section class="mk-account-dialog" role="dialog" aria-modal="true" aria-labelledby="mkAccountTitle">
+    <header class="mk-account-header">
+      <div>
+        <p class="mk-account-eyebrow">MANAKURU YELLOW</p>
+        <h2 id="mkAccountTitle">アカウント</h2>
+      </div>
+      <button type="button" class="mk-account-close" id="mkAccountClose" aria-label="閉じる">×</button>
+    </header>
+
+    <div id="mkAccountSignedOut">
+      <div class="mk-account-tabs" role="tablist" aria-label="アカウント操作">
+        <button type="button" class="mk-account-tab is-active" id="mkLoginTab" role="tab" aria-selected="true">ログイン</button>
+        <button type="button" class="mk-account-tab" id="mkRegisterTab" role="tab" aria-selected="false">新規登録</button>
+      </div>
+
+      <form id="mkLoginForm" class="mk-account-form" autocomplete="on">
+        <p class="mk-account-description">マナクルIDまたはニックネームとパスワードでログインします。</p>
+        <label for="mkLoginIdentifier">マナクルID または ニックネーム</label>
+        <input id="mkLoginIdentifier" name="username" type="text" maxlength="48" autocomplete="username" required placeholder="IDまたはニックネーム">
+        <label for="mkLoginPassword">パスワード</label>
+        <input id="mkLoginPassword" name="password" type="password" autocomplete="current-password" required placeholder="パスワード">
+        <button class="mk-account-primary" type="submit" id="mkLoginSubmit">ログイン</button>
+        <p class="mk-account-help">ニックネームが重複している場合は、マナクルIDを入力してください。</p>
+      </form>
+
+      <form id="mkRegisterForm" class="mk-account-form" autocomplete="on" hidden>
+        <p class="mk-account-description">登録したメールアドレスは、本人確認とパスワードの再設定に使用します。通常のログイン時には入力しません。</p>
+        <label for="mkRegisterLoginId">マナクルID</label>
+        <input id="mkRegisterLoginId" name="username" type="text" minlength="4" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_-]{3,23}" autocomplete="username" required placeholder="例：manakuru001">
+        <p class="mk-account-field-help">半角英数字・ハイフン・アンダースコア。4〜24文字。登録後の変更はできません。</p>
+        <label for="mkRegisterNickname">ニックネーム</label>
+        <input id="mkRegisterNickname" name="nickname" type="text" minlength="1" maxlength="24" required placeholder="他の人に表示する名前">
+        <label for="mkRegisterEmail">復旧用メールアドレス</label>
+        <input id="mkRegisterEmail" name="email" type="email" autocomplete="email" required placeholder="自分で継続利用できるメールアドレス">
+        <label for="mkRegisterPassword">パスワード</label>
+        <input id="mkRegisterPassword" name="new-password" type="password" minlength="12" autocomplete="new-password" required placeholder="12文字以上を推奨">
+        <label for="mkRegisterPasswordConfirm">パスワード（確認）</label>
+        <input id="mkRegisterPasswordConfirm" name="new-password-confirm" type="password" minlength="12" autocomplete="new-password" required placeholder="同じパスワードをもう一度入力">
+        <button class="mk-account-primary" type="submit" id="mkRegisterSubmit">アカウントを作成</button>
+      </form>
+    </div>
+
+    <div id="mkAccountSignedIn" hidden>
+      <div class="mk-account-profile-card">
+        <div class="mk-account-avatar" aria-hidden="true">M</div>
+        <div>
+          <strong id="mkAccountNickname">ログイン中</strong>
+          <p id="mkAccountLoginId"></p>
+        </div>
+      </div>
+      <p class="mk-account-description">この端末ではアカウントにログインしています。学習データのクラウド同期は、別の開発段階で追加します。</p>
+      <button class="mk-account-secondary" type="button" id="mkSignOutBtn">ログアウト</button>
+    </div>
+
+    <p id="mkAccountStatus" class="mk-account-status" role="status" aria-live="polite"></p>
+    <p class="mk-account-footer">ログインせずに使う場合は、この画面を閉じてください。これまでの端末内保存はそのまま利用できます。</p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./account-auth.js"></script>
 
 </body>
 </html>

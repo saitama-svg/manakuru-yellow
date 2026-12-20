@@ -1,0 +1,33 @@
+/* Manakuru YELLOW account UI */
+.mk-account-modal[hidden]{display:none!important}
+.mk-account-modal{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;font-family:inherit}
+.mk-account-backdrop{position:absolute;inset:0;background:rgba(22,30,38,.58);backdrop-filter:blur(4px)}
+.mk-account-dialog{position:relative;z-index:1;width:min(100%,470px);max-height:min(92dvh,850px);overflow:auto;background:#fff;border:1px solid rgba(255,216,61,.55);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.25);padding:clamp(18px,4vw,28px);color:#252a36}
+.mk-account-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.mk-account-eyebrow{margin:0 0 3px;color:#8a741e;font-size:10px;font-weight:900;letter-spacing:.13em}
+.mk-account-header h2{margin:0;font-size:clamp(22px,5vw,28px);font-weight:900}
+.mk-account-close{width:40px;height:40px;border:0;border-radius:50%;background:#f3f4f6;color:#444;font-size:27px;line-height:1;cursor:pointer}
+.mk-account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#f3f4f6;border-radius:14px;margin-bottom:18px}
+.mk-account-tab{border:0;border-radius:10px;background:transparent;padding:11px 8px;color:#606775;font:inherit;font-weight:800;cursor:pointer}
+.mk-account-tab.is-active{background:#fff;color:#252a36;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.mk-account-form{display:flex;flex-direction:column;gap:9px}
+.mk-account-form[hidden]{display:none!important}
+.mk-account-form label{margin-top:5px;font-size:13px;font-weight:800}
+.mk-account-form input{width:100%;min-height:46px;border:1px solid #d8dce3;border-radius:11px;background:#fff;padding:11px 13px;font:inherit;font-size:16px;color:#202532;outline:none}
+.mk-account-form input:focus{border-color:#d6ad00;box-shadow:0 0 0 3px rgba(255,216,61,.24)}
+.mk-account-description{margin:0 0 5px;color:#626b78;font-size:13px;line-height:1.65}
+.mk-account-field-help{margin:-4px 0 3px;color:#69717d;font-size:11px;line-height:1.5}
+.mk-account-primary,.mk-account-secondary{width:100%;min-height:47px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:900;cursor:pointer}
+.mk-account-primary{margin-top:9px;background:#ffd83d;color:#332900;box-shadow:0 3px 0 #dfb91e}
+.mk-account-primary:disabled,.mk-account-secondary:disabled{opacity:.55;cursor:wait}
+.mk-account-secondary{margin-top:12px;background:#f1f3f5;color:#343b46}
+.mk-account-help{margin:3px 0 0;color:#6b7280;font-size:11px;line-height:1.55}
+.mk-account-status{min-height:1.5em;margin:13px 0 0;color:#3e536b;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.mk-account-status.is-error{color:#b42318}
+.mk-account-status.is-success{color:#16803c}
+.mk-account-footer{margin:12px 0 0;padding-top:12px;border-top:1px solid #eceff2;color:#77808b;font-size:11px;line-height:1.6}
+.mk-account-profile-card{display:flex;align-items:center;gap:13px;padding:15px;border-radius:16px;background:#fff8d9}
+.mk-account-avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#ffd83d;color:#362c00;font-size:23px;font-weight:1000}
+.mk-account-profile-card strong{display:block;font-size:17px}
+.mk-account-profile-card p{margin:3px 0 0;color:#6d674f;font-size:12px;overflow-wrap:anywhere}
+@media(max-width:420px){.mk-account-modal{padding:8px}.mk-account-dialog{border-radius:18px;padding:17px}.mk-account-header{margin-bottom:13px}}

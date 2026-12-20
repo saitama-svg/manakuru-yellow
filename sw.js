@@ -1,7 +1,10 @@
-const CACHE_NAME = 'manakuru-yellow-v141-mobile-phase6-final-audit';
+const CACHE_NAME = 'manakuru-yellow-v142-account-registration';
 const APP_SHELL = [
   './',
   './index.html',
+  './account-auth.css',
+  './account-auth.js',
+  './supabase-config.js',
   './mobile-ui.css',
   './mobile-ui.js',
   './manifest.webmanifest',
