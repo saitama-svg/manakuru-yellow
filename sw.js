@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v147-leaderboard';
+const CACHE_NAME = 'manakuru-yellow-v148-shared-engagement';
 const APP_SHELL = [
   './',
   './index.html',

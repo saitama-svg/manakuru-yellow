@@ -466,6 +466,9 @@
       const { data, error } = await supabaseClient.auth.getSession();
       if (error) throw error;
       const session = data?.session;
+      window.dispatchEvent(new CustomEvent("manakuru-auth-state-changed", {
+        detail: { userId: session?.user?.id || null }
+      }));
       const showingCodes = recoveryCodesPanel && !recoveryCodesPanel.hidden;
       signedOut.hidden = !!session || !!showingCodes;
       signedIn.hidden = !session || !!showingCodes;
@@ -1297,6 +1300,23 @@
   window.addEventListener("pageshow", () => checkCompletedOfficialCourses());
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) checkCompletedOfficialCourses();
+  });
+
+  // STEP 5-B: safe bridge for the shared problem library.
+  // Only the public Supabase client (Publishable Key + current session) is exposed;
+  // no service-role key or server secret is ever available in browser code.
+  window.ManakuruAccountBridge = Object.freeze({
+    getSupabaseClient() {
+      if (!supabaseClient) initSupabase();
+      return supabaseClient;
+    },
+    async getCurrentUserId() {
+      if (!supabaseClient && initSupabase()) return null;
+      if (!supabaseClient) return null;
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) throw error;
+      return data?.session?.user?.id || null;
+    }
   });
 
   initSupabase();

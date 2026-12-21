@@ -2579,6 +2579,32 @@ body[data-user-handwriting="off"] .handwriting-card{display:none!important;}
   .nav-simplified .nav-goal-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
   .nav-simplified .nav-common-group{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
+
+/* STEP 5-B: shared library likes, favorites, usage and reports */
+.shared-library-engagement-status{margin-top:7px;color:#68766f;font-size:11px;line-height:1.5}
+.shared-set-engagement{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;padding:10px 11px;border:1px solid #edf0ed;border-radius:12px;background:#fafcfb}
+.shared-set-engagement-metrics{display:flex;gap:12px;flex-wrap:wrap;color:#63736c;font-size:11px;font-weight:750}
+.shared-set-engagement-metrics strong{color:#344b40;font-variant-numeric:tabular-nums}
+.shared-set-engagement-actions{display:flex;gap:6px;flex-wrap:wrap}
+.shared-set-engagement-button{min-height:34px;border:1px solid #dfe7e2;border-radius:999px;background:#fff;color:#4b5e55;padding:6px 10px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.shared-set-engagement-button[aria-pressed="true"]{border-color:#e2c447;background:#fff6cf;color:#654f00}
+.shared-set-engagement-button:disabled{opacity:.55;cursor:not-allowed}
+.shared-set-report-modal[hidden]{display:none!important}
+.shared-set-report-modal{position:fixed;inset:0;z-index:100500;display:grid;place-items:center;padding:14px}
+.shared-set-report-backdrop{position:absolute;inset:0;background:rgba(17,27,23,.58);backdrop-filter:blur(3px)}
+.shared-set-report-dialog{position:relative;width:min(100%,480px);max-height:min(90dvh,740px);overflow:auto;padding:20px;border-radius:18px;background:#fff;box-shadow:0 22px 70px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:9px;color:#27332d}
+.shared-set-report-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shared-set-report-heading h3{margin:0;font-size:19px}
+.shared-set-report-close{width:34px;height:34px;border:0;border-radius:50%;background:#f1f3f1;font-size:22px;cursor:pointer}
+.shared-set-report-target{margin:0;padding:9px 11px;border-radius:9px;background:#f5f7f5;color:#56665d;font-size:12px;overflow-wrap:anywhere}
+.shared-set-report-dialog label{margin-top:3px;font-size:12px;font-weight:850}
+.shared-set-report-dialog select,.shared-set-report-dialog textarea{width:100%;box-sizing:border-box;border:1px solid #d9e1dc;border-radius:10px;padding:10px 11px;background:#fff;color:#26332c;font:inherit;font-size:14px}
+.shared-set-report-dialog textarea{resize:vertical;min-height:110px;line-height:1.6}
+.shared-set-report-status{min-height:1.4em;margin:0;color:#52675b;font-size:12px;line-height:1.5}
+.shared-set-report-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:3px}
+.shared-set-report-actions .action{min-height:42px}
+@media(max-width:480px){.shared-set-report-dialog{padding:16px;border-radius:15px}.shared-set-engagement{align-items:flex-start}.shared-set-engagement-actions{width:100%}.shared-set-engagement-button{flex:1}}
+
 </style>
 
 
@@ -5142,7 +5168,8 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       <div id="sharedLibraryControls" class="shared-library-controls" hidden>
         <label>問題集を検索<input id="sharedLibrarySearch" type="search" placeholder="問題集名・単元・説明で検索" autocomplete="off"></label>
         <label>教科<select id="sharedLibrarySubject"><option value="all">すべての教科</option></select></label>
-        <label>並び順<select id="sharedLibrarySort"><option value="newest" selected>新しい順</option><option value="oldest">古い順</option><option value="subject">教科ごと</option></select></label>
+        <label>並び順<select id="sharedLibrarySort"><option value="newest" selected>新しい順</option><option value="oldest">古い順</option><option value="subject">教科ごと</option><option value="likes">いいねが多い順</option><option value="users">利用者数が多い順</option></select></label>
+        <label>お気に入り<select id="sharedLibraryFavoritesFilter"><option value="all">すべて表示</option><option value="favorites">お気に入りのみ</option></select></label>
         <label>対象学年<select id="sharedLibraryGrade"><option value="all">すべての学年</option></select></label>
         <label>単元<select id="sharedLibraryTopic"><option value="all">すべての単元</option></select></label>
         <label>難易度<select id="sharedLibraryLevel"><option value="all">すべての難易度</option></select></label>
@@ -5160,8 +5187,20 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       </div>
       <div id="sharedLibraryGrid" class="shared-library-grid"></div>
       <div class="shared-library-support-actions">
-        <div><strong>みんなの問題集に誤り・不具合を見つけましたか？</strong><p>掲載されている問題文・答え・解説の誤り、不適切な内容、問題集の読み込み・取り込みエラーはこちらから報告してください。問題集名と該当する問題、誤りの内容が分かるように記入してください。報告内容は運営者が確認し、すぐに修正・掲載停止されるとは限りません。</p></div>
-        <a class="action sub shared-library-report-link manakuru-report-form-link" data-manakuru-report-form href="#manakuru-report-form-unconfigured" data-form-unconfigured="true" aria-disabled="true">誤り・不具合報告フォーム（準備中）</a>
+        <div><strong>問題集への評価・報告</strong><p>いいね・お気に入りはログインして利用できます。誤字・誤答・不適切な内容などを見つけた場合は、各問題集カードの「問題を報告」から運営に知らせてください。報告内容は運営者が確認します。</p><div id="sharedLibraryEngagementStatus" class="shared-library-engagement-status" role="status" aria-live="polite">評価情報を読み込んでいます。</div></div>
+      </div>
+      <div id="sharedSetReportModal" class="shared-set-report-modal" hidden>
+        <div class="shared-set-report-backdrop" data-shared-report-close></div>
+        <section class="shared-set-report-dialog" role="dialog" aria-modal="true" aria-labelledby="sharedSetReportTitle">
+          <div class="shared-set-report-heading"><h3 id="sharedSetReportTitle">問題集を報告</h3><button type="button" class="shared-set-report-close" data-shared-report-close aria-label="閉じる">×</button></div>
+          <p id="sharedSetReportTarget" class="shared-set-report-target"></p>
+          <label for="sharedSetReportCategory">報告の種類</label>
+          <select id="sharedSetReportCategory"><option value="accuracy">問題文・答え・解説の誤り</option><option value="inappropriate">不適切な内容</option><option value="rights">著作権・権利に関する懸念</option><option value="import">読み込み・取り込みの不具合</option><option value="other">その他</option></select>
+          <label for="sharedSetReportDetails">詳しい内容</label>
+          <textarea id="sharedSetReportDetails" rows="5" maxlength="1000" placeholder="該当する問題番号や、どこがどう間違っているかを入力してください（10〜1000文字）。"></textarea>
+          <p id="sharedSetReportStatus" class="shared-set-report-status" role="status" aria-live="polite"></p>
+          <div class="shared-set-report-actions"><button type="button" class="action sub" data-shared-report-close>キャンセル</button><button type="button" class="action main" id="sharedSetReportSubmit">報告を送信</button></div>
+        </section>
       </div>
       <div class="shared-library-note"><strong>掲載方針：</strong>初期サンプルと、公開許可を確認した投稿問題集を区別して掲載します。内容の誤りや権利上の問題が報告された場合は、管理者が確認・修正・取り下げを判断します。個人用の問題集が自動で公開されることはありません。</div>
     </section>
