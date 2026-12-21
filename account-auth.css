@@ -31,3 +31,18 @@
 .mk-account-profile-card strong{display:block;font-size:17px}
 .mk-account-profile-card p{margin:3px 0 0;color:#6d674f;font-size:12px;overflow-wrap:anywhere}
 @media(max-width:420px){.mk-account-modal{padding:8px}.mk-account-dialog{border-radius:18px;padding:17px}.mk-account-header{margin-bottom:13px}}
+
+
+/* Password recovery and one-time recovery codes */
+.mk-account-link{align-self:flex-start;border:0;background:transparent;padding:5px 0;color:#725900;font:inherit;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mk-account-tabs[hidden]{display:none!important}
+.mk-recovery-manage{margin-top:16px;padding:14px;border:1px solid #eadb9a;border-radius:14px;background:#fffdf2}
+.mk-recovery-manage>strong{display:block;font-size:13px;color:#51430d}
+.mk-recovery-manage>p{margin:5px 0 0;color:#6d674f;font-size:11px;line-height:1.6}
+.mk-recovery-manage .mk-account-secondary{margin-top:10px}
+.mk-recovery-codes-panel[hidden]{display:none!important}
+.mk-recovery-codes-panel h3{margin:0 0 8px;font-size:19px;font-weight:900;color:#292d35}
+.mk-recovery-codes-list{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin:14px 0;padding-left:28px}
+.mk-recovery-codes-list li{padding:7px 4px;color:#686f79;font-size:12px}
+.mk-recovery-codes-list code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:800;color:#222a36;letter-spacing:.02em;overflow-wrap:anywhere}
+@media(max-width:390px){.mk-recovery-codes-list{grid-template-columns:1fr}}

@@ -11,8 +11,12 @@
   const signedIn = $("mkAccountSignedIn");
   const loginForm = $("mkLoginForm");
   const registerForm = $("mkRegisterForm");
+  const recoveryForm = $("mkRecoveryForm");
+  const accountTabs = modal.querySelector(".mk-account-tabs");
+  const recoveryCodesPanel = $("mkRecoveryCodesPanel");
   let supabaseClient = null;
   let authReady = false;
+  let displayedRecoveryCodes = [];
 
   function showStatus(message, kind = "") {
     if (!status) return;
@@ -35,12 +39,15 @@
   function openModal() {
     modal.hidden = false;
     document.body.style.overflow = "hidden";
-    const firstInput = modal.querySelector("input:not([disabled])");
+    const firstInput = modal.querySelector("input:not([disabled]):not([type='hidden'])");
     window.setTimeout(() => firstInput?.focus(), 0);
     refreshAccount();
   }
 
   function closeModal() {
+    // One-time plaintext recovery codes are discarded when the dialog is closed.
+    displayedRecoveryCodes = [];
+    if (recoveryCodesPanel) recoveryCodesPanel.hidden = true;
     modal.hidden = true;
     document.body.style.overflow = "";
     showStatus("");
@@ -48,13 +55,27 @@
 
   function showTab(tab) {
     const isRegister = tab === "register";
+    if (accountTabs) accountTabs.hidden = false;
     loginForm.hidden = isRegister;
     registerForm.hidden = !isRegister;
+    recoveryForm.hidden = true;
+    if (recoveryCodesPanel) recoveryCodesPanel.hidden = true;
     $("mkLoginTab").classList.toggle("is-active", !isRegister);
     $("mkRegisterTab").classList.toggle("is-active", isRegister);
     $("mkLoginTab").setAttribute("aria-selected", String(!isRegister));
     $("mkRegisterTab").setAttribute("aria-selected", String(isRegister));
     showStatus("");
+  }
+
+  function showRecoveryForm() {
+    if (accountTabs) accountTabs.hidden = true;
+    loginForm.hidden = true;
+    registerForm.hidden = true;
+    recoveryForm.hidden = false;
+    if (recoveryCodesPanel) recoveryCodesPanel.hidden = true;
+    showStatus("");
+    $("mkRecoveryLoginId").value = $("mkLoginIdentifier").value.trim().toLowerCase();
+    $("mkRecoveryLoginId").focus();
   }
 
   function getConfig() {
@@ -91,7 +112,6 @@
         }
       });
       supabaseClient.auth.onAuthStateChange(() => {
-        // Authイベント内で直接重いAuth操作をしないよう、画面更新だけを次のタスクに回す。
         window.setTimeout(refreshAccount, 0);
       });
       return false;
@@ -108,8 +128,9 @@
       const { data, error } = await supabaseClient.auth.getSession();
       if (error) throw error;
       const session = data?.session;
-      signedOut.hidden = !!session;
-      signedIn.hidden = !session;
+      const showingCodes = recoveryCodesPanel && !recoveryCodesPanel.hidden;
+      signedOut.hidden = !!session || !!showingCodes;
+      signedIn.hidden = !session || !!showingCodes;
       if (!session) return;
 
       const { data: profile, error: profileError } = await supabaseClient
@@ -126,6 +147,63 @@
     }
   }
 
+  async function requestNewRecoveryCodes() {
+    const { data, error } = await supabaseClient.functions.invoke("account-recovery", {
+      body: { action: "issue" }
+    });
+    if (error) throw error;
+    if (!Array.isArray(data?.codes) || data.codes.length !== 10 || data.codes.some(code => typeof code !== "string")) {
+      throw new Error("RECOVERY_CODES_RESPONSE_INVALID");
+    }
+    return data.codes;
+  }
+
+  function showRecoveryCodes(codes) {
+    displayedRecoveryCodes = [...codes];
+    const list = $("mkRecoveryCodesList");
+    list.replaceChildren();
+    displayedRecoveryCodes.forEach((code) => {
+      const item = document.createElement("li");
+      const codeText = document.createElement("code");
+      codeText.textContent = code;
+      item.appendChild(codeText);
+      list.appendChild(item);
+    });
+    if (accountTabs) accountTabs.hidden = true;
+    loginForm.hidden = true;
+    registerForm.hidden = true;
+    recoveryForm.hidden = true;
+    signedOut.hidden = true;
+    signedIn.hidden = true;
+    recoveryCodesPanel.hidden = false;
+    showStatus("");
+    $("mkRecoveryCodesCopyBtn").focus();
+  }
+
+  async function copyRecoveryCodes() {
+    if (!displayedRecoveryCodes.length) return;
+    const text = displayedRecoveryCodes.join("\n");
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const temporary = document.createElement("textarea");
+        temporary.value = text;
+        temporary.style.position = "fixed";
+        temporary.style.opacity = "0";
+        document.body.appendChild(temporary);
+        temporary.select();
+        const copied = document.execCommand("copy");
+        temporary.remove();
+        if (!copied) throw new Error("CLIPBOARD_NOT_AVAILABLE");
+      }
+      showStatus("復旧コード10個をコピーしました。安全な場所に保管してください。", "success");
+    } catch (error) {
+      console.warn("Recovery code copy failed:", error);
+      showStatus("自動コピーできませんでした。コードを1つずつ選択して保管してください。", "error");
+    }
+  }
+
   openButton.addEventListener("click", openModal);
   $("mkAccountClose").addEventListener("click", closeModal);
   modal.querySelector("[data-account-close]")?.addEventListener("click", closeModal);
@@ -134,6 +212,14 @@
   });
   $("mkLoginTab").addEventListener("click", () => showTab("login"));
   $("mkRegisterTab").addEventListener("click", () => showTab("register"));
+  $("mkForgotPasswordBtn").addEventListener("click", showRecoveryForm);
+  $("mkRecoveryCancelBtn").addEventListener("click", () => showTab("login"));
+  $("mkRecoveryCodesCopyBtn").addEventListener("click", copyRecoveryCodes);
+  $("mkRecoveryCodesCloseBtn").addEventListener("click", async () => {
+    displayedRecoveryCodes = [];
+    recoveryCodesPanel.hidden = true;
+    await refreshAccount();
+  });
 
   registerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -167,25 +253,28 @@
     showStatus("アカウントを作成しています…");
 
     try {
-      // Supabase Password Auth internally requires an email identifier.
-      // Use a deterministic, non-deliverable address derived from the unique Manakuru ID.
-      // The reserved .invalid TLD prevents this from being a real mailbox.
+      // Supabase Password Auth uses an email-shaped internal identifier.
+      // .invalid is a reserved non-deliverable domain; the user never enters an email.
       const internalEmail = `${loginId}@accounts.manakuru.invalid`;
       const { data, error } = await supabaseClient.auth.signUp({
         email: internalEmail,
         password,
-        options: {
-          data: { login_id: loginId, nickname }
-        }
+        options: { data: { login_id: loginId, nickname } }
       });
       if (error) throw error;
 
+      registerForm.reset();
       if (data?.session) {
-        showStatus("アカウントを作成しました。メール送信・メール確認は行っていません。", "success");
-        registerForm.reset();
         await refreshAccount();
+        try {
+          const codes = await requestNewRecoveryCodes();
+          showRecoveryCodes(codes);
+        } catch (recoveryError) {
+          console.error("Recovery code issuance error:", recoveryError);
+          showStatus("アカウントは作成されましたが、復旧コードを発行できませんでした。ログイン状態で「復旧コードを再発行」を実行してください。", "error");
+        }
       } else {
-        showStatus("アカウントは作成されましたが、ログイン状態になりませんでした。SupabaseのAuthentication設定でConfirm EmailがOFFになっているか確認してください。", "error");
+        showStatus("アカウントは作成されましたが、ログイン状態になりませんでした。SupabaseのAuthentication設定でConfirm EmailがOFFか確認してください。", "error");
       }
     } catch (error) {
       console.error("Manakuru signup error:", error);
@@ -223,9 +312,7 @@
       });
       if (error) throw error;
       const session = data?.session || data;
-      if (!session?.access_token || !session?.refresh_token) {
-        throw new Error("LOGIN_FUNCTION_NOT_READY");
-      }
+      if (!session?.access_token || !session?.refresh_token) throw new Error("LOGIN_FUNCTION_NOT_READY");
       const { error: sessionError } = await supabaseClient.auth.setSession({
         access_token: session.access_token,
         refresh_token: session.refresh_token
@@ -237,12 +324,86 @@
     } catch (error) {
       console.error("Manakuru login error:", error);
       if (String(error?.message || "").includes("LOGIN_FUNCTION_NOT_READY") || String(error?.message || "").includes("Function not found")) {
-        showStatus("ID・ニックネームでのログイン機能は、Supabase側のログイン関数を設定した後に利用できます。次の開発手順で接続します。", "error");
+        showStatus("ID・ニックネームでのログイン機能は、Supabase側のログイン関数を設定した後に利用できます。", "error");
       } else {
         showStatus("ログインできませんでした。IDまたはニックネーム、パスワードを確認してください。ニックネームが重複している場合はマナクルIDを使ってください。", "error");
       }
     } finally {
       setBusy(loginForm, false);
+    }
+  });
+
+  recoveryForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (initSupabase()) return;
+    const loginId = $("mkRecoveryLoginId").value.trim().toLowerCase();
+    const recoveryCode = $("mkRecoveryCode").value.trim();
+    const newPassword = $("mkRecoveryNewPassword").value;
+    const confirmPassword = $("mkRecoveryNewPasswordConfirm").value;
+    if (!/^[a-z0-9][a-z0-9_-]{3,23}$/.test(loginId)) {
+      showStatus("登録したマナクルIDを正しく入力してください。", "error");
+      return;
+    }
+    if (!recoveryCode) {
+      showStatus("復旧コードを入力してください。", "error");
+      return;
+    }
+    if (newPassword.length < 12) {
+      showStatus("新しいパスワードは12文字以上にしてください。", "error");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      showStatus("2つの新しいパスワードが一致しません。", "error");
+      return;
+    }
+    setBusy(recoveryForm, true);
+    const submit = $("mkRecoverySubmit");
+    if (submit) submit.textContent = "再設定しています…";
+    showStatus("復旧コードを確認しています…");
+    try {
+      const { data, error } = await supabaseClient.functions.invoke("account-recovery", {
+        body: { action: "reset", loginId, recoveryCode, newPassword }
+      });
+      if (error) {
+        const code = error.context?.status;
+        if (code === 429) throw new Error("RECOVERY_RATE_LIMITED");
+        throw error;
+      }
+      if (!data?.success) throw new Error("RECOVERY_RESET_FAILED");
+      recoveryForm.reset();
+      $("mkLoginIdentifier").value = loginId;
+      showTab("login");
+      showStatus("パスワードを再設定しました。新しいパスワードでログインしてください。使用した復旧コードは無効になりました。", "success");
+    } catch (error) {
+      console.error("Manakuru password recovery error:", error);
+      if (String(error?.message || "").includes("RECOVERY_RATE_LIMITED")) {
+        showStatus("試行回数が上限に達しました。しばらく時間をおいてから再度お試しください。", "error");
+      } else {
+        showStatus("再設定できませんでした。マナクルIDと、まだ使用していない復旧コードを確認してください。", "error");
+      }
+    } finally {
+      setBusy(recoveryForm, false);
+    }
+  });
+
+  $("mkRecoveryReissueBtn").addEventListener("click", async () => {
+    if (initSupabase()) return;
+    const confirmed = window.confirm("新しい復旧コードを発行します。以前の復旧コードはすべて使えなくなります。よろしいですか？");
+    if (!confirmed) return;
+    const button = $("mkRecoveryReissueBtn");
+    button.disabled = true;
+    const originalText = button.textContent;
+    button.textContent = "発行しています…";
+    showStatus("新しい復旧コードを発行しています…");
+    try {
+      const codes = await requestNewRecoveryCodes();
+      showRecoveryCodes(codes);
+    } catch (error) {
+      console.error("Recovery code reissue error:", error);
+      showStatus("復旧コードを再発行できませんでした。通信状態とSupabaseの設定を確認してください。", "error");
+    } finally {
+      button.disabled = false;
+      button.textContent = originalText;
     }
   });
 
@@ -263,6 +424,5 @@
     }
   });
 
-  // 初期化だけ行い、ログイン画面を使わない場合の学習動作には干渉しない。
   initSupabase();
 })();

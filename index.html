@@ -16490,6 +16490,21 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         <input id="mkLoginPassword" name="password" type="password" autocomplete="current-password" required placeholder="パスワード">
         <button class="mk-account-primary" type="submit" id="mkLoginSubmit">ログイン</button>
         <p class="mk-account-help">ニックネームが重複している場合は、マナクルIDを入力してください。</p>
+        <button class="mk-account-link" type="button" id="mkForgotPasswordBtn">パスワードを忘れた場合</button>
+      </form>
+
+      <form id="mkRecoveryForm" class="mk-account-form" autocomplete="off" hidden>
+        <p class="mk-account-description">登録時に保存した復旧コードを使って、パスワードを再設定します。復旧にはマナクルIDが必要です。</p>
+        <label for="mkRecoveryLoginId">マナクルID</label>
+        <input id="mkRecoveryLoginId" name="recovery-username" type="text" minlength="4" maxlength="24" autocomplete="username" required placeholder="登録したマナクルID">
+        <label for="mkRecoveryCode">復旧コード</label>
+        <input id="mkRecoveryCode" name="recovery-code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="XXXX-XXXX-XXXX-XXXX">
+        <label for="mkRecoveryNewPassword">新しいパスワード</label>
+        <input id="mkRecoveryNewPassword" name="new-password" type="password" minlength="12" autocomplete="new-password" required placeholder="12文字以上">
+        <label for="mkRecoveryNewPasswordConfirm">新しいパスワード（確認）</label>
+        <input id="mkRecoveryNewPasswordConfirm" name="new-password-confirm" type="password" minlength="12" autocomplete="new-password" required placeholder="同じパスワードをもう一度入力">
+        <button class="mk-account-primary" type="submit" id="mkRecoverySubmit">パスワードを再設定</button>
+        <button class="mk-account-secondary" type="button" id="mkRecoveryCancelBtn">ログイン画面に戻る</button>
       </form>
 
       <form id="mkRegisterForm" class="mk-account-form" autocomplete="on" hidden>
@@ -16516,7 +16531,20 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         </div>
       </div>
       <p class="mk-account-description">この端末ではアカウントにログインしています。学習データのクラウド同期は、別の開発段階で追加します。</p>
+      <div class="mk-recovery-manage">
+        <strong>パスワードを忘れたときの備え</strong>
+        <p>復旧コードをなくした場合は、ログイン中に新しいコードへ更新できます。更新すると、以前のコードはすべて使えなくなります。</p>
+        <button class="mk-account-secondary" type="button" id="mkRecoveryReissueBtn">復旧コードを再発行</button>
+      </div>
       <button class="mk-account-secondary" type="button" id="mkSignOutBtn">ログアウト</button>
+    </div>
+
+    <div id="mkRecoveryCodesPanel" class="mk-recovery-codes-panel" hidden>
+      <h3>復旧コードを保管してください</h3>
+      <p class="mk-account-description">各コードは1回だけ使用できます。この画面を閉じると再表示できません。コピーするか、安全な場所に保管してください。</p>
+      <ol id="mkRecoveryCodesList" class="mk-recovery-codes-list"></ol>
+      <button class="mk-account-primary" type="button" id="mkRecoveryCodesCopyBtn">10個のコードをまとめてコピー</button>
+      <button class="mk-account-secondary" type="button" id="mkRecoveryCodesCloseBtn">保管したので閉じる</button>
     </div>
 
     <p id="mkAccountStatus" class="mk-account-status" role="status" aria-live="polite"></p>
