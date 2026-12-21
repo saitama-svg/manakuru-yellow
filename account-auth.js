@@ -30,6 +30,9 @@
   let cloudSyncSuppressed = false;
   let pendingCloudConflict = null;
   let pendingCloudAccountSwitch = null;
+  let cloudRealtimeChannel = null;
+  let cloudRealtimeUserId = "";
+  let cloudSyncAgain = false;
 
   function showStatus(message, kind = "") {
     if (!status) return;
@@ -145,6 +148,7 @@
       signedOut.hidden = !!session || !!showingCodes;
       signedIn.hidden = !session || !!showingCodes;
       if (!session) {
+        stopCloudRealtimeSubscription();
         cloudSyncUserId = "";
         clearCloudConflict();
         clearCloudAccountSwitch();
@@ -162,7 +166,10 @@
       $("mkAccountLoginId").textContent = profile?.login_id ? `ID：${profile.login_id}` : "プロフィールを確認できません";
       if (cloudSyncUserId !== session.user.id) {
         cloudSyncUserId = session.user.id;
+        startCloudRealtimeSubscription(session.user.id);
         queueCloudSync(250, "login");
+      } else if (!cloudRealtimeChannel || cloudRealtimeUserId !== session.user.id) {
+        startCloudRealtimeSubscription(session.user.id);
       }
     } catch (error) {
       console.error("Manakuru account status error:", error);
@@ -474,7 +481,12 @@
   }
 
   async function runCloudSync(mode = "auto") {
-    if (cloudSyncPromise) return cloudSyncPromise;
+    if (cloudSyncPromise) {
+      // A Realtime event can arrive while a sync is in progress. Do not lose it;
+      // perform one more comparison after the current request finishes.
+      if (mode === "auto") cloudSyncAgain = true;
+      return cloudSyncPromise;
+    }
     const button = $("mkCloudSyncNowBtn");
     if (button && mode === "auto") button.disabled = true;
     cloudSyncStatus("学習データを確認・同期しています…");
@@ -486,6 +498,10 @@
       .finally(() => {
         cloudSyncPromise = null;
         if (button) button.disabled = false;
+        if (cloudSyncAgain) {
+          cloudSyncAgain = false;
+          queueCloudSync(250, "queued-change");
+        }
       });
     return cloudSyncPromise;
   }
@@ -497,6 +513,61 @@
       cloudSyncTimer = null;
       runCloudSync("auto");
     }, delay);
+  }
+
+  function stopCloudRealtimeSubscription() {
+    const channel = cloudRealtimeChannel;
+    cloudRealtimeChannel = null;
+    cloudRealtimeUserId = "";
+    if (channel && supabaseClient) {
+      supabaseClient.removeChannel(channel).catch(error => {
+        console.warn("Manakuru Realtime channel cleanup warning:", error);
+      });
+    }
+  }
+
+  function startCloudRealtimeSubscription(userId) {
+    if (!supabaseClient || !userId) return;
+    if (cloudRealtimeChannel && cloudRealtimeUserId === userId) return;
+
+    stopCloudRealtimeSubscription();
+    cloudRealtimeUserId = userId;
+    const channel = supabaseClient
+      .channel(`manakuru-cloud-data-${userId}`)
+      .on("postgres_changes", {
+        event: "INSERT",
+        schema: "public",
+        table: "manakuru_user_cloud_data",
+        filter: `user_id=eq.${userId}`
+      }, payload => handleCloudRealtimeChange(payload, userId))
+      .on("postgres_changes", {
+        event: "UPDATE",
+        schema: "public",
+        table: "manakuru_user_cloud_data",
+        filter: `user_id=eq.${userId}`
+      }, payload => handleCloudRealtimeChange(payload, userId));
+
+    cloudRealtimeChannel = channel;
+    channel.subscribe((status, error) => {
+      if (cloudRealtimeChannel !== channel || cloudRealtimeUserId !== userId) return;
+      if (status === "SUBSCRIBED") {
+        // Re-fetch after every (re)connection. Realtime is a notification channel,
+        // not the source of truth, so a missed event is recovered by reading the row.
+        queueCloudSync(300, "realtime-connected");
+      } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+        console.warn("Manakuru Realtime connection issue:", error || status);
+        cloudSyncStatus("リアルタイム同期が一時的に切断されています。再接続を試みます。手動同期も利用できます。", "warning");
+      }
+    });
+  }
+
+  function handleCloudRealtimeChange(payload, userId) {
+    if (cloudRealtimeUserId !== userId || cloudSyncUserId !== userId) return;
+    const changedUserId = payload?.new?.user_id || payload?.old?.user_id || "";
+    if (changedUserId && changedUserId !== userId) return;
+    // Never apply the event payload directly. Re-fetch, compare revisions and
+    // use the existing conflict UI before changing local learning data.
+    queueCloudSync(350, "realtime-change");
   }
 
   function installCloudSyncWatchers() {
@@ -520,6 +591,13 @@
     window.addEventListener("storage", (event) => {
       if (event.storageArea !== localStorage) return;
       if (event.key === null || getCloudBridge().isCloudKey(event.key)) queueCloudSync(700, "other-tab");
+    });
+    window.addEventListener("online", () => queueCloudSync(300, "network-online"));
+    window.addEventListener("focus", () => {
+      if (document.visibilityState === "visible") queueCloudSync(500, "window-focus");
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") queueCloudSync(300, "app-visible");
     });
   }
 

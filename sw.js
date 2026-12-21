@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v143-mobile-account-menu';
+const CACHE_NAME = 'manakuru-yellow-v144-realtime-cloud-sync';
 const APP_SHELL = [
   './',
   './index.html',
