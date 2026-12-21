@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v149-creator-community-polish';
+const CACHE_NAME = 'manakuru-yellow-v150-online-battle';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,6 +12,8 @@ const APP_SHELL = [
   './shared-sets.json',
   './shared-library.js',
   './creator-community.js',
+  './battle.js',
+  './battle.css',
   './announcements.css',
   './announcements.js',
   './announcements.json',

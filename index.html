@@ -3943,6 +3943,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
 <link rel="stylesheet" href="./mobile-ui.css">
 
 <link rel="stylesheet" href="./community-polish.css">
+<link rel="stylesheet" href="./battle.css">
 </head>
 
 <body>
@@ -4007,6 +4008,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
           <button id="whiteRecallTab" data-view="whiteRecall" hidden aria-hidden="true" tabindex="-1">旧白紙学習ビュー</button>
           <button id="blankStudyTab" data-view="blankStudy" title="手掛かりをもとに白紙へ思い出した内容を書く">📓 白紙勉強法</button>
           <button id="timeAttackTab" data-view="timeAttack">⏱ タイムアタック</button>
+          <button id="battleTab" data-view="battle" title="友達と公式問題でオンライン対戦する">🏆 オンライン対戦</button>
         </section>
         <div class="utility-section-divider" role="separator"></div>
         <section class="utility-section" id="utilityLibrarySection" aria-label="問題集・共有">
@@ -5906,6 +5908,9 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       </div>
 
       <div class="note" style="margin-top:18px;">URLが長すぎる場合や、オフラインで渡したい場合は「共有用HTMLを保存」を使えます。共有URLには問題集の内容が含まれます。個人情報や公開したくない情報は入れないでください。</div>
+    </section>
+    <section id="battleView" class="panel" aria-label="オンライン対戦" style="display:none;">
+      <div class="battle-shell"><div class="battle-hero"><div class="battle-hero-mark">M</div><div class="battle-hero-copy"><span>MANAKURU YELLOW / LIVE BATTLE</span><h2>オンライン対戦</h2><p>公式の歴史・地理問題で、友達と同時にチャレンジ。</p></div></div><p class="battle-status">オンライン対戦画面を準備しています。</p></div>
     </section>
   </main>
 
@@ -12227,6 +12232,7 @@ function updatePageGuide(view){
     stats:{group:"共通機能",title:"成績・弱点",hint:"正誤の記録から苦手な問題を見つけ、復習につなげます。",needsPairs:true},
     courses:{group:"講座",title:"講座選択",hint:"公開されている講座を選び、授業・ポイントまとめ・練習問題を学べます。"},
     timeAttack:{group:"学習・復習",title:"タイムアタック",hint:"出題範囲と問題数を決め、時間内に挑戦します。",needsPairs:true},
+    battle:{group:"オンライン",title:"オンライン対戦",hint:"公式の歴史・地理問題を使い、ルームコードで友達と同時に4択対戦します。ログインが必要です."},
     mockTest:{group:"学習・復習",title:"模擬テスト",hint:"問題をランダムに解答し、最後に自分で○・×を付けて成績に反映します。",needsPairs:true},
     whiteRecall:{group:"学習・復習",title:"白紙勉強法",hint:"範囲を選び、答えを見る前に覚えていることを書き出します。",needsPairs:true},
     blankStudy:{group:"学習・復習",title:"白紙勉強法",hint:"題名付きのノートを保存し、左側の手掛かりから右側の白紙へ思い出した内容を書き、何度でも挑戦できます。"},
@@ -12342,6 +12348,7 @@ function switchView(view){
   });
   document.getElementById("timeAttackView").style.display=view==="timeAttack"?"block":"none";
   document.getElementById("mockTestView").style.display=view==="mockTest"?"block":"none";
+  const battleView=document.getElementById("battleView");if(battleView)battleView.style.display=view==="battle"?"block":"none";
   const courseView=document.getElementById("courseView");
   if(courseView) courseView.style.display=view==="courses"?"block":"none";
   document.body.classList.toggle("course-portal-active",view==="courses");
@@ -12373,6 +12380,7 @@ function switchView(view){
   document.getElementById("libraryTab").classList.toggle("active",["library","sharedLibrary","officialMaterials"].includes(view));
   document.getElementById("timeAttackTab").classList.toggle("active",view==="timeAttack");
   document.getElementById("mockTestTab").classList.toggle("active",view==="mockTest");
+  document.getElementById("battleTab")?.classList.toggle("active",view==="battle");
   whiteRecallTab.classList.toggle("active",view==="whiteRecall");
   document.getElementById("blankStudyTab").classList.toggle("active",view==="blankStudy");
   dataManagementTab.classList.toggle("active",view==="dataManagement");
@@ -12392,6 +12400,7 @@ function switchView(view){
   if(view==="sharedLibrary") renderSharedLibrary();
   if(view==="timeAttack") loadTimeAttackRecords();
   if(view==="mockTest") renderMockTestPage();
+  if(view==="battle") window.MANAKURU_BATTLE?.open();
   if(view==="whiteRecall") renderWhiteRecallPage();
   if(view==="blankStudy") renderBlankStudyLibrary();
   if(view==="dataManagement") renderDataManagement();
@@ -12402,7 +12411,7 @@ function switchView(view){
   const utilityNav=document.getElementById("utilityNav");
   if(utilityNav){
     utilityNav.open=false;
-    utilityNav.classList.toggle("has-active-view",["courses","multiStudy","mockTest","whiteRecall","blankStudy","timeAttack","manage","tag","url","print","appearance","dataManagement","usage"].includes(view));
+    utilityNav.classList.toggle("has-active-view",["courses","multiStudy","mockTest","whiteRecall","blankStudy","timeAttack","battle","manage","tag","url","print","appearance","dataManagement","usage"].includes(view));
   }
 
   // ビュー切替後にも再度最上部へ。ブラウザのフォーカス復元・スクロールアンカー対策。
@@ -15758,6 +15767,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     {id:"mockTestTab",label:"模擬テスト",default:"other",topGroup:"common",section:"utilityLearningSection"},
     {id:"blankStudyTab",label:"白紙勉強法",default:"other",topGroup:"common",section:"utilityLearningSection"},
     {id:"timeAttackTab",label:"タイムアタック",default:"other",topGroup:"common",section:"utilityLearningSection"},
+    {id:"battleTab",label:"オンライン対戦",default:"other",topGroup:"common",section:"utilityLearningSection"},
     {id:"manageTab",label:"問題管理",default:"other",topGroup:"common",section:"utilityCreateSection"},
     {id:"tagTab",label:"分野・タグ",default:"other",topGroup:"common",section:"utilityCreateSection"},
     {id:"urlTab",label:"共有・追加",default:"other",topGroup:"common",section:"utilityCreateSection"},
@@ -16828,6 +16838,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <script src="./supabase-config.js"></script>
 <script src="./account-auth.js"></script>
 <script src="./creator-community.js"></script>
+<script src="./battle.js"></script>
 
 </body>
 </html>

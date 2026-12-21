@@ -427,6 +427,10 @@
     return { url, key };
   }
 
+  // STEP 5-D: Online Battle reuses the existing authenticated Supabase client.
+  // This exposes only the public browser client and current user session; never expose service_role.
+  window.MANAKURU_GET_SUPABASE_CLIENT = () => supabaseClient;
+
   function initSupabase() {
     if (authReady) return !supabaseClient;
     authReady = true;
