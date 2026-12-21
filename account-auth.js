@@ -24,6 +24,8 @@
   let rankingSummary = null;
   let rankingSummaryPromise = null;
   let completedCourseCheckPromise = null;
+  let leaderboardPeriod = "weekly";
+  let leaderboardRequestId = 0;
   const MIDDLE_ADVANCED_LESSON_KEYS = [
     "manakuru-middle-advanced-lesson-01-v1",
     "manakuru-middle-advanced-lesson-02-v1",
@@ -122,6 +124,99 @@
     })();
     try { return await rankingSummaryPromise; }
     finally { rankingSummaryPromise = null; }
+  }
+
+  function setLeaderboardStatus(message, kind = "") {
+    const el = $("mkLeaderboardStatus");
+    if (!el) return;
+    el.textContent = message || "";
+    el.className = "mk-leaderboard-status" + (kind ? ` is-${kind}` : "");
+  }
+
+  function renderLeaderboardRows(rows) {
+    const list = $("mkLeaderboardList");
+    if (!list) return;
+    list.replaceChildren();
+    if (!rows.length) {
+      const empty = document.createElement("li");
+      empty.className = "mk-leaderboard-empty";
+      empty.textContent = "現在、ランキング参加者はいません。";
+      list.appendChild(empty);
+      return;
+    }
+    rows.forEach((row) => {
+      const item = document.createElement("li");
+      item.className = "mk-leaderboard-row" + (row.is_me === true ? " is-me" : "");
+      const rank = document.createElement("span");
+      rank.className = "mk-leaderboard-rank";
+      const rankNumber = Math.max(0, Number(row.rank_number) || 0);
+      rank.textContent = rankNumber <= 3 && rankNumber > 0
+        ? ["🥇", "🥈", "🥉"][rankNumber - 1]
+        : `${rankNumber}位`;
+      const name = document.createElement("span");
+      name.className = "mk-leaderboard-name";
+      name.textContent = String(row.nickname || "ユーザー").slice(0, 24);
+      const points = document.createElement("strong");
+      points.className = "mk-leaderboard-points";
+      points.textContent = `${Math.max(0, Number(row.points) || 0).toLocaleString("ja-JP")} pt`;
+      item.append(rank, name, points);
+      list.appendChild(item);
+    });
+  }
+
+  async function loadLeaderboard(period = leaderboardPeriod) {
+    if (!supabaseClient) return;
+    const panel = $("mkLeaderboardPanel");
+    if (!panel) return;
+    leaderboardPeriod = period === "lifetime" ? "lifetime" : "weekly";
+    const requestId = ++leaderboardRequestId;
+    const periodButtons = panel.querySelectorAll("[data-leaderboard-period]");
+    periodButtons.forEach((button) => {
+      const active = button.dataset.leaderboardPeriod === leaderboardPeriod;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    const refreshButton = $("mkRefreshLeaderboardBtn");
+    if (refreshButton) refreshButton.disabled = true;
+    setLeaderboardStatus("ランキングを読み込んでいます…");
+    const list = $("mkLeaderboardList");
+    if (list) list.replaceChildren();
+    try {
+      const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+      if (sessionError) throw sessionError;
+      if (!sessionData?.session) throw new Error("LOGIN_REQUIRED");
+      const { data, error } = await supabaseClient.rpc("manakuru_get_learning_leaderboard", {
+        p_period: leaderboardPeriod,
+        p_limit: 80
+      });
+      if (error) throw error;
+      if (requestId !== leaderboardRequestId) return;
+      const rows = Array.isArray(data) ? data : (data ? [data] : []);
+      renderLeaderboardRows(rows);
+      const statusMessage = leaderboardPeriod === "weekly"
+        ? "今週（月曜日〜日曜日）のランキングです。"
+        : "これまでに獲得した累計ポイントのランキングです。";
+      setLeaderboardStatus(`${statusMessage} ${rows.length}人を表示しています。`, "success");
+      const note = $("mkLeaderboardNote");
+      if (note) {
+        note.textContent = rankingOptIn
+          ? "あなたの行は黄色で表示されます。ランキング参加をOFFにすると、あなたの名前は表示されません。"
+          : "現在あなたはランキング不参加です。参加設定をONにすると、あなたもランキングに表示されます。閲覧は引き続き可能です。";
+      }
+    } catch (error) {
+      if (requestId !== leaderboardRequestId) return;
+      console.error("Manakuru leaderboard load error:", error);
+      const message = String(error?.message || "");
+      if (message.includes("LOGIN_REQUIRED")) {
+        setLeaderboardStatus("ランキングを見るにはログインしてください。", "error");
+      } else if (message.includes("manakuru_get_learning_leaderboard") || message.includes("function") || message.includes("schema cache")) {
+        setLeaderboardStatus("ランキング用SQLがまだ反映されていない可能性があります。STEP 5-A-3のSQLをSupabaseで実行してください。", "error");
+      } else {
+        setLeaderboardStatus("ランキングを取得できませんでした。通信状態とSupabaseの設定を確認してください。", "error");
+      }
+    } finally {
+      if (requestId === leaderboardRequestId && refreshButton) refreshButton.disabled = false;
+    }
   }
 
   function applyPointAwardResult(data) {
@@ -375,6 +470,8 @@
       signedOut.hidden = !!session || !!showingCodes;
       signedIn.hidden = !session || !!showingCodes;
       if (!session) {
+        const leaderboardPanel = $("mkLeaderboardPanel");
+        if (leaderboardPanel) leaderboardPanel.hidden = true;
         stopCloudRealtimeSubscription();
         cloudSyncUserId = "";
         if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
@@ -946,6 +1043,8 @@
       await loadRankingSummary(rankingUserId);
       showStatus(rankingOptIn ? "ランキングへの参加を開始しました。" : "ランキングへの参加を停止しました。学習データと獲得済みポイントは保持されています。", "success");
       if (rankingOptIn) checkCompletedOfficialCourses();
+      const leaderboardPanel = $("mkLeaderboardPanel");
+      if (leaderboardPanel && !leaderboardPanel.hidden) loadLeaderboard(leaderboardPeriod);
     } catch (error) {
       console.error("Manakuru ranking setting update error:", error);
       rankingOptIn = previous;
@@ -956,6 +1055,21 @@
     } finally {
       toggle.disabled = false;
     }
+  });
+
+  $("mkOpenLeaderboardBtn")?.addEventListener("click", () => {
+    const panel = $("mkLeaderboardPanel");
+    if (!panel) return;
+    panel.hidden = false;
+    loadLeaderboard(leaderboardPeriod);
+  });
+  $("mkCloseLeaderboardBtn")?.addEventListener("click", () => {
+    const panel = $("mkLeaderboardPanel");
+    if (panel) panel.hidden = true;
+  });
+  $("mkRefreshLeaderboardBtn")?.addEventListener("click", () => loadLeaderboard(leaderboardPeriod));
+  $("mkLeaderboardPanel")?.querySelectorAll("[data-leaderboard-period]").forEach((button) => {
+    button.addEventListener("click", () => loadLeaderboard(button.dataset.leaderboardPeriod));
   });
 
   $("mkCloudSyncNowBtn")?.addEventListener("click", () => runCloudSync("manual"));

@@ -16664,6 +16664,21 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           <div><strong id="mkRankingLifetimePoints">0</strong><span>累計</span></div>
         </div>
         <p class="mk-ranking-footnote">ポイントは問題への挑戦・正解・×直し・復習・講座修了で獲得します。1日の上限はありません。</p>
+        <button class="mk-account-secondary" type="button" id="mkOpenLeaderboardBtn">ランキングを見る</button>
+        <section id="mkLeaderboardPanel" class="mk-leaderboard-panel" aria-labelledby="mkLeaderboardTitle" hidden>
+          <div class="mk-leaderboard-heading">
+            <strong id="mkLeaderboardTitle">ランキング</strong>
+            <button class="mk-leaderboard-close" type="button" id="mkCloseLeaderboardBtn" aria-label="ランキングを閉じる">×</button>
+          </div>
+          <div class="mk-leaderboard-toolbar" role="group" aria-label="ランキング期間">
+            <button type="button" class="mk-leaderboard-period is-active" data-leaderboard-period="weekly" aria-pressed="true">週間</button>
+            <button type="button" class="mk-leaderboard-period" data-leaderboard-period="lifetime" aria-pressed="false">累計</button>
+            <button type="button" class="mk-leaderboard-refresh" id="mkRefreshLeaderboardBtn">更新</button>
+          </div>
+          <p id="mkLeaderboardStatus" class="mk-leaderboard-status" role="status" aria-live="polite">ランキングを読み込んでいます。</p>
+          <ol id="mkLeaderboardList" class="mk-leaderboard-list"></ol>
+          <p id="mkLeaderboardNote" class="mk-leaderboard-note"></p>
+        </section>
       </section>
       <div class="mk-cloud-sync-box" id="mkCloudSyncBox">
         <strong>学習データのクラウド同期</strong>

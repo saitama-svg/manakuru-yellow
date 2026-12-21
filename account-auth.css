@@ -77,3 +77,26 @@
 @media(max-width:390px){.mk-ranking-points-grid{gap:5px}.mk-ranking-points-grid>div{padding:9px 3px}.mk-ranking-points-grid strong{font-size:19px}}
 
 .mk-ranking-choice input[type="checkbox"]{padding:0!important;border:0!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important}
+
+
+/* STEP 5-A-3: weekly and lifetime leaderboard */
+.mk-leaderboard-panel{margin-top:12px;padding:12px;border:1px solid #e5dcae;border-radius:13px;background:#fffef9}
+.mk-leaderboard-panel[hidden]{display:none!important}
+.mk-leaderboard-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#51430d;font-size:14px;font-weight:900}
+.mk-leaderboard-close{width:30px;height:30px;border:0;border-radius:50%;background:#f2f0e7;color:#5c5338;font-size:21px;line-height:1;cursor:pointer}
+.mk-leaderboard-toolbar{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:10px}
+.mk-leaderboard-period,.mk-leaderboard-refresh{min-height:37px;border:1px solid #e4dfcc;border-radius:9px;background:#fff;color:#5b5542;font:inherit;font-size:12px;font-weight:850;cursor:pointer;padding:7px 10px}
+.mk-leaderboard-period.is-active{border-color:#dfbd36;background:#fff3b8;color:#493900}
+.mk-leaderboard-refresh:disabled{opacity:.55;cursor:wait}
+.mk-leaderboard-status{margin:9px 0;color:#6d674f;font-size:11px;line-height:1.55}
+.mk-leaderboard-status.is-success{color:#287340}
+.mk-leaderboard-status.is-error{color:#b42318}
+.mk-leaderboard-list{display:flex;flex-direction:column;gap:5px;margin:8px 0 0;padding:0;list-style:none;max-height:360px;overflow:auto}
+.mk-leaderboard-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:42px;padding:7px 9px;border:1px solid #ece8dc;border-radius:10px;background:#fff;color:#30343c}
+.mk-leaderboard-row.is-me{border-color:#e1bc2d;background:#fff6cf;box-shadow:inset 3px 0 0 #e1bc2d}
+.mk-leaderboard-rank{color:#766d55;font-size:12px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
+.mk-leaderboard-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:800}
+.mk-leaderboard-points{color:#51430d;font-size:12px;font-weight:950;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mk-leaderboard-empty{padding:18px 8px;text-align:center;color:#777;font-size:12px}
+.mk-leaderboard-note{margin:9px 0 0;color:#786f59;font-size:10px;line-height:1.55}
+@media(max-width:390px){.mk-leaderboard-panel{padding:9px}.mk-leaderboard-row{grid-template-columns:34px minmax(0,1fr) auto;gap:6px;padding:7px}.mk-leaderboard-points{font-size:11px}}
