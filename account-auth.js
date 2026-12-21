@@ -33,6 +33,15 @@
   let cloudRealtimeChannel = null;
   let cloudRealtimeUserId = "";
   let cloudSyncAgain = false;
+  // STEP 4-D: bounded retry + periodic reconciliation for missed Realtime events.
+  const CLOUD_SYNC_RETRY_BASE_MS = 2500;
+  const CLOUD_SYNC_RETRY_MAX_MS = 60000;
+  const CLOUD_SYNC_RETRY_LIMIT = 7;
+  const CLOUD_SYNC_RECONCILE_INTERVAL_MS = 60000;
+  let cloudSyncRetryTimer = null;
+  let cloudSyncRetryCount = 0;
+  let cloudSyncLastSuccessAt = 0;
+  let cloudSyncPeriodicTimer = null;
 
   function showStatus(message, kind = "") {
     if (!status) return;
@@ -150,6 +159,10 @@
       if (!session) {
         stopCloudRealtimeSubscription();
         cloudSyncUserId = "";
+        if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = null;
+        clearCloudSyncRetry(true);
+        cloudSyncAgain = false;
         clearCloudConflict();
         clearCloudAccountSwitch();
         cloudSyncStatus("ログインすると学習データを同期します。");
@@ -165,6 +178,11 @@
       $("mkAccountNickname").textContent = profile?.nickname || "ログイン中";
       $("mkAccountLoginId").textContent = profile?.login_id ? `ID：${profile.login_id}` : "プロフィールを確認できません";
       if (cloudSyncUserId !== session.user.id) {
+        if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = null;
+        clearCloudSyncRetry(true);
+        cloudSyncAgain = false;
+        stopCloudRealtimeSubscription();
         cloudSyncUserId = session.user.id;
         startCloudRealtimeSubscription(session.user.id);
         queueCloudSync(250, "login");
@@ -284,6 +302,17 @@
       throw new Error("CLOUD_DATA_BRIDGE_NOT_READY");
     }
     return bridge;
+  }
+
+  function isCloudStorageKey(key) {
+    // Storage hooks must never break the app's normal local save operation.
+    const bridge = window.MANAKURU_CLOUD_DATA_BRIDGE;
+    if (!bridge || typeof bridge.isCloudKey !== "function") return false;
+    try { return bridge.isCloudKey(String(key)); }
+    catch (error) {
+      console.warn("Manakuru cloud storage-key check warning:", error);
+      return false;
+    }
   }
 
   function cloudSnapshot(entries) {
@@ -480,6 +509,41 @@
     }
   }
 
+  function clearCloudSyncRetry(resetCount = false) {
+    if (cloudSyncRetryTimer) clearTimeout(cloudSyncRetryTimer);
+    cloudSyncRetryTimer = null;
+    if (resetCount) cloudSyncRetryCount = 0;
+  }
+
+  function isRetryableCloudSyncError(error) {
+    const status = Number(error?.status || error?.context?.status || error?.cause?.status || 0);
+    if (status === 408 || status === 425 || status === 429 || status >= 500) return true;
+    if (navigator.onLine === false) return true;
+    if (error instanceof TypeError) return true;
+    const message = [error?.message, error?.details, error?.hint, error?.cause?.message]
+      .filter(Boolean).join(" ");
+    return /failed to fetch|fetch failed|network|timeout|timed out|connection|load failed|temporar|gateway|service unavailable|aborted/i.test(message);
+  }
+
+  function scheduleCloudSyncRetry(error) {
+    if (!cloudSyncUserId || pendingCloudConflict || pendingCloudAccountSwitch || cloudSyncRetryTimer) return;
+    if (!isRetryableCloudSyncError(error)) return;
+    if (cloudSyncRetryCount >= CLOUD_SYNC_RETRY_LIMIT) {
+      cloudSyncStatus("通信が復旧しません。接続を確認してから「今すぐ同期」を押してください。", "error");
+      return;
+    }
+    const exponent = Math.min(cloudSyncRetryCount, 5);
+    const baseDelay = Math.min(CLOUD_SYNC_RETRY_BASE_MS * (2 ** exponent), CLOUD_SYNC_RETRY_MAX_MS);
+    const delay = Math.round(baseDelay * (0.85 + Math.random() * 0.3));
+    cloudSyncRetryCount += 1;
+    cloudSyncStatus(`通信が不安定です。約${Math.max(1, Math.round(delay / 1000))}秒後に自動で再試行します（${cloudSyncRetryCount}/${CLOUD_SYNC_RETRY_LIMIT}）。`, "warning");
+    cloudSyncRetryTimer = setTimeout(() => {
+      cloudSyncRetryTimer = null;
+      if (!cloudSyncUserId || pendingCloudConflict || pendingCloudAccountSwitch) return;
+      runCloudSync("auto");
+    }, delay);
+  }
+
   async function runCloudSync(mode = "auto") {
     if (cloudSyncPromise) {
       // A Realtime event can arrive while a sync is in progress. Do not lose it;
@@ -488,12 +552,18 @@
       return cloudSyncPromise;
     }
     const button = $("mkCloudSyncNowBtn");
-    if (button && mode === "auto") button.disabled = true;
+    if (mode === "manual") clearCloudSyncRetry(true);
+    if (button && (mode === "auto" || mode === "manual")) button.disabled = true;
     cloudSyncStatus("学習データを確認・同期しています…");
     cloudSyncPromise = syncCloudCore(mode)
+      .then(() => {
+        cloudSyncLastSuccessAt = Date.now();
+        clearCloudSyncRetry(true);
+      })
       .catch(error => {
         console.error("Manakuru cloud sync error:", error);
         cloudSyncStatus(`同期できませんでした：${String(error?.message || "通信状態とSupabaseの設定を確認してください。")}`, "error");
+        scheduleCloudSyncRetry(error);
       })
       .finally(() => {
         cloudSyncPromise = null;
@@ -508,66 +578,14 @@
 
   function queueCloudSync(delay = 1800, reason = "change") {
     if (!cloudSyncUserId || cloudSyncSuppressed || pendingCloudConflict || pendingCloudAccountSwitch) return;
+    // A fresh local change or a newly available connection should trigger a fresh attempt,
+    // rather than waiting for an older backoff timer.
+    if (reason !== "retry" && cloudSyncRetryTimer) clearCloudSyncRetry(false);
     if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
     cloudSyncTimer = setTimeout(() => {
       cloudSyncTimer = null;
       runCloudSync("auto");
-    }, delay);
-  }
-
-  function stopCloudRealtimeSubscription() {
-    const channel = cloudRealtimeChannel;
-    cloudRealtimeChannel = null;
-    cloudRealtimeUserId = "";
-    if (channel && supabaseClient) {
-      supabaseClient.removeChannel(channel).catch(error => {
-        console.warn("Manakuru Realtime channel cleanup warning:", error);
-      });
-    }
-  }
-
-  function startCloudRealtimeSubscription(userId) {
-    if (!supabaseClient || !userId) return;
-    if (cloudRealtimeChannel && cloudRealtimeUserId === userId) return;
-
-    stopCloudRealtimeSubscription();
-    cloudRealtimeUserId = userId;
-    const channel = supabaseClient
-      .channel(`manakuru-cloud-data-${userId}`)
-      .on("postgres_changes", {
-        event: "INSERT",
-        schema: "public",
-        table: "manakuru_user_cloud_data",
-        filter: `user_id=eq.${userId}`
-      }, payload => handleCloudRealtimeChange(payload, userId))
-      .on("postgres_changes", {
-        event: "UPDATE",
-        schema: "public",
-        table: "manakuru_user_cloud_data",
-        filter: `user_id=eq.${userId}`
-      }, payload => handleCloudRealtimeChange(payload, userId));
-
-    cloudRealtimeChannel = channel;
-    channel.subscribe((status, error) => {
-      if (cloudRealtimeChannel !== channel || cloudRealtimeUserId !== userId) return;
-      if (status === "SUBSCRIBED") {
-        // Re-fetch after every (re)connection. Realtime is a notification channel,
-        // not the source of truth, so a missed event is recovered by reading the row.
-        queueCloudSync(300, "realtime-connected");
-      } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
-        console.warn("Manakuru Realtime connection issue:", error || status);
-        cloudSyncStatus("リアルタイム同期が一時的に切断されています。再接続を試みます。手動同期も利用できます。", "warning");
-      }
-    });
-  }
-
-  function handleCloudRealtimeChange(payload, userId) {
-    if (cloudRealtimeUserId !== userId || cloudSyncUserId !== userId) return;
-    const changedUserId = payload?.new?.user_id || payload?.old?.user_id || "";
-    if (changedUserId && changedUserId !== userId) return;
-    // Never apply the event payload directly. Re-fetch, compare revisions and
-    // use the existing conflict UI before changing local learning data.
-    queueCloudSync(350, "realtime-change");
+    }, Math.max(0, Number(delay) || 0));
   }
 
   function installCloudSyncWatchers() {
@@ -577,28 +595,47 @@
     const originalRemoveItem = Storage.prototype.removeItem;
     Storage.prototype.setItem = function(key, value) {
       const result = originalSetItem.call(this, key, value);
-      if (this === localStorage && getCloudBridge().isCloudKey(String(key))) queueCloudSync();
+      if (this === localStorage && isCloudStorageKey(key)) queueCloudSync();
       return result;
     };
     Storage.prototype.removeItem = function(key) {
       const result = originalRemoveItem.call(this, key);
-      if (this === localStorage && getCloudBridge().isCloudKey(String(key))) queueCloudSync();
+      if (this === localStorage && isCloudStorageKey(key)) queueCloudSync();
       return result;
     };
     window.addEventListener("manakuru-local-data-changed", () => queueCloudSync(500, "bulk-change"));
     // Separate official-course pages share localStorage but do not load account-auth.js.
     // Their writes are detected by an already-open main-app tab through the storage event.
     window.addEventListener("storage", (event) => {
-      if (event.storageArea !== localStorage) return;
-      if (event.key === null || getCloudBridge().isCloudKey(event.key)) queueCloudSync(700, "other-tab");
+      let isLocalStorage = false;
+      try { isLocalStorage = event.storageArea === localStorage; } catch (_) {}
+      if (!isLocalStorage) return;
+      if (event.key === null || isCloudStorageKey(event.key)) queueCloudSync(700, "other-tab");
     });
-    window.addEventListener("online", () => queueCloudSync(300, "network-online"));
+    window.addEventListener("online", () => {
+      clearCloudSyncRetry(true);
+      queueCloudSync(300, "network-online");
+    });
     window.addEventListener("focus", () => {
       if (document.visibilityState === "visible") queueCloudSync(500, "window-focus");
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") queueCloudSync(300, "app-visible");
     });
+    window.addEventListener("pageshow", () => {
+      if (document.visibilityState === "visible") queueCloudSync(300, "page-show");
+    });
+
+    // Realtime is the fast path; this low-frequency check is the safety net for missed
+    // notifications, sleeping phones, suspended tabs, and temporary channel disconnects.
+    if (!cloudSyncPeriodicTimer) {
+      cloudSyncPeriodicTimer = setInterval(() => {
+        if (!cloudSyncUserId || document.visibilityState !== "visible" || pendingCloudConflict || pendingCloudAccountSwitch || cloudSyncPromise) return;
+        if (Date.now() - cloudSyncLastSuccessAt >= CLOUD_SYNC_RECONCILE_INTERVAL_MS) {
+          queueCloudSync(0, "periodic-reconcile");
+        }
+      }, CLOUD_SYNC_RECONCILE_INTERVAL_MS);
+    }
   }
 
   async function handleCloudAccountSwitch(choice) {
@@ -668,7 +705,7 @@
     recoveryCodesPanel.hidden = true;
     await refreshAccount();
   });
-  $("mkCloudSyncNowBtn")?.addEventListener("click", () => runCloudSync("auto"));
+  $("mkCloudSyncNowBtn")?.addEventListener("click", () => runCloudSync("manual"));
   $("mkCloudUseRemoteBtn")?.addEventListener("click", () => handleCloudConflict("use-cloud"));
   $("mkCloudUseLocalBtn")?.addEventListener("click", () => handleCloudConflict("use-local"));
   $("mkCloudSwitchToThisAccountBtn")?.addEventListener("click", () => handleCloudAccountSwitch("use-cloud").catch(error => {
