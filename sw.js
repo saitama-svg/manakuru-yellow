@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v151-battle-button-fix';
+const CACHE_NAME = 'manakuru-yellow-v152-battle-result-review';
 const APP_SHELL = [
   './',
   './index.html',

@@ -10,6 +10,29 @@
   const status = (message, kind="info") => {
     const el=$("battleStatus"); if(!el)return; el.textContent=message; el.dataset.kind=kind;
   };
+  function playerNickname(user){
+    // The canonical display name is profiles.nickname. Auth metadata is only a fallback.
+    return String(user?.user_metadata?.nickname || "プレイヤー").normalize("NFC").trim().slice(0,24) || "プレイヤー";
+  }
+  function orderedPlayers(players){
+    return [...(players||[])].sort((a,b)=>
+      Number(b.score||0)-Number(a.score||0) ||
+      Number(b.correct_count||0)-Number(a.correct_count||0) ||
+      new Date(a.joined_at||0)-new Date(b.joined_at||0)
+    );
+  }
+  function questionLeaderboardMarkup(data){
+    const ranked=orderedPlayers(data.players);
+    const mineIndex=ranked.findIndex(p=>p.user_id===data.userId);
+    const mine=mineIndex>=0?ranked[mineIndex]:null;
+    const top=ranked.slice(0,5);
+    const mineOutside=mine && mineIndex>=5;
+    const myAnswer=data.myAnswer;
+    const earned=Number(myAnswer?.points_awarded||0);
+    const resultLabel=myAnswer ? (myAnswer.is_correct?`正解 +${earned.toLocaleString("ja-JP")}点`:`不正解 +0点`) : "未回答・時間切れ +0点";
+    const row=(p,index)=>`<li class="battle-mini-rank-row ${p.user_id===data.userId?'is-me':''}"><span class="battle-mini-rank-number">${index+1}</span><strong>${esc(p.nickname||"プレイヤー")}${p.user_id===data.userId?'<small>あなた</small>':''}</strong><span>${Number(p.correct_count||0)}問正解</span><b>${Number(p.score||0).toLocaleString("ja-JP")}点</b></li>`;
+    return `<section class="battle-card battle-question-rank-card"><div class="battle-section-head"><div><span class="battle-kicker">QUESTION ${Number(data.room.currentQuestionIndex)+1} RESULT</span><h3>途中ランキング TOP ${Math.min(5,ranked.length)}</h3></div><span class="battle-my-rank">${mine?`${mineIndex+1}位`:"順位なし"}</span></div><div class="battle-my-score-strip"><div><small>あなたの今回の得点</small><strong>${esc(resultLabel)}</strong></div><div><small>現在の合計得点</small><strong>${Number(mine?.score||0).toLocaleString("ja-JP")}点</strong></div></div><ol class="battle-mini-rank-list">${top.map(row).join("")}</ol>${mineOutside?`<div class="battle-outside-rank-note">…</div><ol class="battle-mini-rank-list">${row(mine,mineIndex)}</ol>`:''}</section>`;
+  }
   function supabaseClient(){
     if (typeof window.MANAKURU_GET_SUPABASE_CLIENT === "function") return window.MANAKURU_GET_SUPABASE_CLIENT();
     return null;
@@ -141,7 +164,7 @@
       <section class="battle-question-card"><span class="battle-category">${esc(q.sectionTitle||q.category||'公式問題')}</span><h2>${esc(q.questionText)}</h2></section>
       <div class="battle-choices-grid">${choices}</div>
       <div class="battle-answer-feedback" id="battleAnswerFeedback" role="status" aria-live="polite">${answered?`回答済み：${data.myAnswer.isCorrect?'正解':'不正解'}・${data.myAnswer.points}点`:reveal?'時間切れ・0点':'選択肢を1つ選んでください。'}</div>
-      ${reveal?`<section class="battle-explanation"><strong>${esc(q.correctKey)}：${esc(q.correctText)} が正解</strong><p>${esc(q.explanation)}</p></section>`:''}
+      ${reveal?`<section class="battle-explanation"><strong>${esc(q.correctKey)}：${esc(q.correctText)} が正解</strong><p>${esc(q.explanation)}</p></section>${questionLeaderboardMarkup(data)}`:''}
       <div class="battle-play-footer"><span>回答済み ${q.answeredCount} / ${q.activeCount}人</span>${data.canAdvance?`<button class="battle-primary" id="battleAdvanceBtn" type="button">${room.currentQuestionIndex+1>=room.questionCount?'結果を見る':'次の問題へ'}</button>`:''}</div></div>`;
     root().querySelectorAll("[data-choice]").forEach(btn=>btn.addEventListener("click",()=>submitAnswer(btn.dataset.choice)));
     $("battleAdvanceBtn")?.addEventListener("click",async()=>{try{await invoke("advance",{roomId:state.roomId});await refreshState();}catch(e){status(e.message,"error");}});
@@ -167,7 +190,9 @@
   function renderResults(data){
     clearTimers();
     const results=data.results||[];
-    root().innerHTML=`<div class="battle-shell"><header class="battle-result-hero"><span>MANAKURU BATTLE</span><h2>対戦結果</h2><p>最後までお疲れさまでした。</p></header><section class="battle-card"><h3>最終ランキング</h3><ol class="battle-results-list">${results.map((p,i)=>`<li class="${p.user_id===data.userId?'is-me':''}"><span class="battle-rank-number">${i+1}</span><strong>${esc(p.nickname)}</strong><span>${p.correct_count}問正解</span><b>${p.score.toLocaleString('ja-JP')}点</b></li>`).join("")}</ol></section><section class="battle-card battle-summary-card"><h3>あなたの結果</h3><div class="battle-summary-grid"><div><strong>${(data.mySummary||[]).filter(x=>x.is_correct).length}</strong><span>正解数</span></div><div><strong>${(data.mySummary||[]).reduce((n,x)=>n+x.points_awarded,0).toLocaleString('ja-JP')}</strong><span>獲得点</span></div><div><strong>${data.mySummary?.length||0}</strong><span>回答数</span></div></div><button class="battle-primary" id="battleFinishBtn" type="button">対戦メニューへ戻る</button></section></div>`;
+    const mistakes=data.myMistakes||[];
+    const mistakeMarkup=mistakes.length?`<section class="battle-card battle-mistakes-card"><div class="battle-section-head"><div><span class="battle-kicker">REVIEW</span><h3>間違えた問題・未回答の問題</h3></div><span>${mistakes.length}問</span></div><p class="battle-review-lead">今回の対戦で復習したい問題です。正解と解説を確認しましょう。</p><div class="battle-mistake-list">${mistakes.map((m,i)=>`<article class="battle-mistake-item"><div class="battle-mistake-meta"><span>第${Number(m.questionIndex)+1}問</span><b class="${m.status==='unanswered'?'is-unanswered':'is-incorrect'}">${m.status==='unanswered'?'未回答':'不正解'}</b><span>${esc(m.subject==='history'?'歴史':'地理')}・${esc(m.difficulty||'')}</span></div><h4>${esc(m.questionText)}</h4><p class="battle-mistake-answer">あなたの回答：<strong>${esc(m.selectedText||'回答なし')}</strong></p><p class="battle-mistake-correct">正解：<strong>${esc(m.correctText)}</strong></p>${m.explanation?`<p class="battle-mistake-explanation">${esc(m.explanation)}</p>`:''}</article>`).join("")}</div></section>`:`<section class="battle-card battle-mistakes-card"><h3>復習する問題</h3><p>すべて正解しました。素晴らしい結果です！</p></section>`;
+    root().innerHTML=`<div class="battle-shell"><header class="battle-result-hero"><span>MANAKURU BATTLE</span><h2>対戦結果</h2><p>最後までお疲れさまでした。</p></header><section class="battle-card"><h3>最終ランキング</h3><ol class="battle-results-list">${results.map((p,i)=>`<li class="${p.user_id===data.userId?'is-me':''}"><span class="battle-rank-number">${i+1}</span><strong>${esc(p.nickname||"プレイヤー")}</strong><span>${p.correct_count}問正解</span><b>${Number(p.score||0).toLocaleString('ja-JP')}点</b></li>`).join("")}</ol></section><section class="battle-card battle-summary-card"><h3>あなたの結果</h3><div class="battle-summary-grid"><div><strong>${(data.mySummary||[]).filter(x=>x.is_correct).length}</strong><span>正解数</span></div><div><strong>${(data.mySummary||[]).reduce((n,x)=>n+Number(x.points_awarded||0),0).toLocaleString('ja-JP')}</strong><span>獲得点</span></div><div><strong>${data.room?.questionCount||data.mySummary?.length||0}</strong><span>出題数</span></div></div></section>${mistakeMarkup}<section class="battle-card battle-summary-card"><button class="battle-primary" id="battleFinishBtn" type="button">対戦メニューへ戻る</button></section></div>`;
     $("battleFinishBtn").addEventListener("click",()=>{cleanupRoom();renderHome();});
   }
   async function leaveRoom(){
