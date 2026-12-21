@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v138-email-free-registration -->
+<!-- MANAKURU-YELLOW-BUILD: v149-step5c-community-polish -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
@@ -3942,6 +3942,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
 
 <link rel="stylesheet" href="./mobile-ui.css">
 
+<link rel="stylesheet" href="./community-polish.css">
 </head>
 
 <body>
@@ -5164,6 +5165,11 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <div class="shared-library-hero-icon" aria-hidden="true">📚</div>
         <div><h3>みんなの知識を、みんなの学習に。</h3><p>共有されている問題集を確認し、自分の問題集にコピーできます。コピーした後は、自分用に編集しても元の問題集には影響しません。</p></div>
       </div>
+      <div class="mk-community-tabs" role="tablist" aria-label="コミュニティの表示">
+        <button type="button" class="mk-community-tab is-active" id="mkCommunitySetsTab" data-community-pane="sets" role="tab" aria-selected="true" aria-controls="mkSharedSetsPane">問題集を探す</button>
+        <button type="button" class="mk-community-tab" id="mkCommunityCreatorsTab" data-community-pane="creators" role="tab" aria-selected="false" aria-controls="mkCreatorDirectoryPane">クリエイター</button>
+      </div>
+      <section id="mkSharedSetsPane" class="mk-community-pane" role="tabpanel" aria-labelledby="mkCommunitySetsTab">
       <div class="shared-library-status" id="sharedLibraryStatus" role="status" aria-live="polite">共有ライブラリを読み込んでいます。</div>
       <div id="sharedLibraryControls" class="shared-library-controls" hidden>
         <label>問題集を検索<input id="sharedLibrarySearch" type="search" placeholder="問題集名・単元・説明で検索" autocomplete="off"></label>
@@ -5203,6 +5209,69 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         </section>
       </div>
       <div class="shared-library-note"><strong>掲載方針：</strong>初期サンプルと、公開許可を確認した投稿問題集を区別して掲載します。内容の誤りや権利上の問題が報告された場合は、管理者が確認・修正・取り下げを判断します。個人用の問題集が自動で公開されることはありません。</div>
+      </section>
+
+      <section id="mkCreatorDirectoryPane" class="mk-community-pane" role="tabpanel" aria-labelledby="mkCommunityCreatorsTab" hidden>
+        <div class="mk-creator-directory-head">
+          <div>
+            <p class="mk-community-eyebrow">MANAKURU COMMUNITY</p>
+            <h3>クリエイターを見つける</h3>
+            <p>公開が承認された問題集を作っている人を探せます。プロフィールと問題集の実績は、本人が公開を選んだ場合だけ表示されます。</p>
+          </div>
+          <button type="button" class="mk-community-action" id="mkCreatorEditProfileBtn">自分のプロフィール</button>
+        </div>
+        <div class="mk-creator-toolbar">
+          <label for="mkCreatorSort">並び順</label>
+          <select id="mkCreatorSort">
+            <option value="likes">いいねが多い順</option>
+            <option value="users">利用者が多い順</option>
+            <option value="sets">公開問題集が多い順</option>
+            <option value="newest">新しいクリエイター順</option>
+          </select>
+          <button type="button" class="mk-community-secondary" id="mkCreatorRefreshBtn">一覧を更新</button>
+        </div>
+        <p id="mkCreatorDirectoryStatus" class="mk-community-status" role="status" aria-live="polite">クリエイターを読み込んでいます。</p>
+        <div id="mkCreatorDirectoryGrid" class="mk-creator-grid"></div>
+        <p class="mk-community-privacy-note">公開名にはニックネームを使い、学校名・住所・連絡先など個人を特定できる情報は登録しないでください。</p>
+      </section>
+
+      <div id="mkCreatorProfileModal" class="mk-community-modal" hidden>
+        <button type="button" class="mk-community-backdrop" data-creator-profile-close aria-label="閉じる"></button>
+        <section class="mk-community-dialog" role="dialog" aria-modal="true" aria-labelledby="mkCreatorProfileTitle">
+          <header class="mk-community-dialog-head">
+            <div><p class="mk-community-eyebrow">CREATOR PROFILE</p><h3 id="mkCreatorProfileTitle">クリエイタープロフィール</h3></div>
+            <button type="button" class="mk-community-close" data-creator-profile-close aria-label="閉じる">×</button>
+          </header>
+          <div id="mkCreatorProfileContent" class="mk-creator-profile-content"></div>
+          <p id="mkCreatorProfileStatus" class="mk-community-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <div id="mkCreatorEditorModal" class="mk-community-modal" hidden>
+        <button type="button" class="mk-community-backdrop" data-creator-editor-close aria-label="閉じる"></button>
+        <section class="mk-community-dialog" role="dialog" aria-modal="true" aria-labelledby="mkCreatorEditorTitle">
+          <header class="mk-community-dialog-head">
+            <div><p class="mk-community-eyebrow">YOUR CREATOR PAGE</p><h3 id="mkCreatorEditorTitle">プロフィール設定</h3></div>
+            <button type="button" class="mk-community-close" data-creator-editor-close aria-label="閉じる">×</button>
+          </header>
+          <form id="mkCreatorEditorForm" class="mk-creator-editor-form">
+            <label for="mkCreatorDisplayName">公開する名前</label>
+            <input id="mkCreatorDisplayName" name="display-name" type="text" maxlength="24" required placeholder="表示したいニックネーム">
+            <label for="mkCreatorBio">ひとこと紹介 <span>任意・120文字まで</span></label>
+            <textarea id="mkCreatorBio" name="bio" rows="4" maxlength="120" placeholder="どんな問題集を作っているか紹介できます。"></textarea>
+            <label class="mk-creator-public-choice" for="mkCreatorPublicToggle">
+              <input id="mkCreatorPublicToggle" type="checkbox">
+              <span><strong>クリエイターページを公開する</strong><small>公開すると、公開済み問題集・いいね数・利用者数が他の利用者に表示されます。</small></span>
+            </label>
+            <p id="mkCreatorEditorEligibility" class="mk-community-help">公開には、運営者が作者を確認して問題集に紐付けている必要があります。</p>
+            <p id="mkCreatorEditorStatus" class="mk-community-status" role="status" aria-live="polite"></p>
+            <div class="mk-community-dialog-actions">
+              <button type="button" class="mk-community-secondary" data-creator-editor-close>キャンセル</button>
+              <button type="submit" class="mk-community-action" id="mkCreatorSaveBtn">保存する</button>
+            </div>
+          </form>
+        </section>
+      </div>
     </section>
 
     <section id="statsView" class="panel">
@@ -16758,6 +16827,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
 <script src="./account-auth.js"></script>
+<script src="./creator-community.js"></script>
 
 </body>
 </html>

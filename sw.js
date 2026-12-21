@@ -1,8 +1,9 @@
-const CACHE_NAME = 'manakuru-yellow-v148-shared-engagement';
+const CACHE_NAME = 'manakuru-yellow-v149-creator-community-polish';
 const APP_SHELL = [
   './',
   './index.html',
   './account-auth.css',
+  './community-polish.css',
   './account-auth.js',
   './supabase-config.js',
   './mobile-ui.css',
@@ -10,6 +11,7 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './shared-sets.json',
   './shared-library.js',
+  './creator-community.js',
   './announcements.css',
   './announcements.js',
   './announcements.json',

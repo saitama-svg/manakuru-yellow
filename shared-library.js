@@ -6,6 +6,7 @@ let sharedLibraryLoadPromise = null;
 let sharedLibrarySelectedSet = "";
 let sharedLibrarySelectedSetIds = new Set();
 let sharedLibraryEngagement = new Map();
+let sharedLibraryCreatorProfiles = new Map();
 let sharedLibraryUserId = null;
 let sharedLibraryEngagementPromise = null;
 let sharedLibraryActiveReportSetId = "";
@@ -30,6 +31,14 @@ async function refreshSharedLibraryEngagement(force=false){
       const {data,error}=await client.rpc("manakuru_get_shared_set_engagement",{p_set_ids:ids});
       if(error)throw error;
       sharedLibraryEngagement=new Map((Array.isArray(data)?data:[]).map(row=>[String(row.set_id),{likeCount:Number(row.like_count)||0,userCount:Number(row.user_count)||0,isLiked:row.is_liked===true,isFavorite:row.is_favorite===true}]));
+      try{
+        const {data:creatorData,error:creatorError}=await client.rpc("manakuru_get_shared_set_creators",{p_set_ids:ids});
+        if(creatorError)throw creatorError;
+        sharedLibraryCreatorProfiles=new Map((Array.isArray(creatorData)?creatorData:[]).map(row=>[String(row.set_id),{publicId:String(row.public_id),displayName:String(row.display_name||"クリエイター")}]));
+      }catch(creatorError){
+        console.warn("Shared set creator attribution could not be loaded:",creatorError);
+        sharedLibraryCreatorProfiles=new Map();
+      }
       const status=document.getElementById("sharedLibraryEngagementStatus");
       if(status)status.textContent=sharedLibraryUserId?"いいね・お気に入り・利用者数を表示しています。":"いいね数・利用者数を表示しています。いいねやお気に入りにはログインが必要です。";
       renderSharedLibraryCards();
@@ -254,8 +263,12 @@ function renderSharedLibraryCards(){
     const preview=isSelected?`<div class="shared-set-preview" aria-label="問題・解答・ポイントのプレビュー">${set.questions.slice(0,5).map((q,i)=>`<div class="shared-preview-row"><div class="shared-preview-q"><span class="shared-preview-index">${i+1}.</span>${escapeHtml(q.question)}</div><div class="shared-preview-a">答え：${escapeHtml(q.answer)}</div>${q.point?`<div class="shared-preview-point"><strong>核となるポイント</strong><span>${escapeHtml(q.point)}</span></div>`:""}</div>`).join("")}${set.questions.length>5?`<p>ほか${set.questions.length-5}問あります。</p>`:""}<p class="shared-library-count">作成：${escapeHtml(set.author||"不明")} · ${escapeHtml(set.rightsNote||"")}</p></div>`:"";
     const stats=sharedLibraryEngagement.get(set.id)||{likeCount:0,userCount:0,isLiked:false,isFavorite:false};
     const actionHint=sharedLibraryUserId?"":"ログインが必要";
+    const creator=sharedLibraryCreatorProfiles.get(set.id);
+    const creatorMarkup=creator
+      ? `<button class="shared-set-creator-link" type="button" data-shared-creator-public-id="${escapeHtml(creator.publicId)}">作者：${escapeHtml(creator.displayName)} ・プロフィールを見る</button>`
+      : `<p class="shared-set-author">作成：${escapeHtml(set.author||"不明")}</p>`;
     const engagement=`<div class="shared-set-engagement"><div class="shared-set-engagement-metrics"><span>♥ <strong>${stats.likeCount}</strong> いいね</span><span>👤 <strong>${stats.userCount}</strong> 利用者</span></div><div class="shared-set-engagement-actions"><button class="shared-set-engagement-button" type="button" data-shared-engagement-action="like" data-set-id="${escapeHtml(set.id)}" aria-pressed="${stats.isLiked?"true":"false"}" title="${actionHint}">${stats.isLiked?"♥ いいね済み":"♡ いいね"}</button><button class="shared-set-engagement-button" type="button" data-shared-engagement-action="favorite" data-set-id="${escapeHtml(set.id)}" aria-pressed="${stats.isFavorite?"true":"false"}" title="${actionHint}">${stats.isFavorite?"★ 保存済み":"☆ お気に入り"}</button><button class="shared-set-engagement-button" type="button" data-shared-engagement-action="report" data-set-id="${escapeHtml(set.id)}" title="${actionHint}">⚑ 問題を報告</button></div></div>`;
-    return `<article class="shared-set-card" data-shared-set="${escapeHtml(set.id)}"><div class="shared-set-select-row"><label class="shared-set-select"><input type="checkbox" data-shared-select data-set-id="${escapeHtml(set.id)}" ${isBulkSelected?"checked":""}>この問題集を選択</label></div><div class="shared-set-meta"><span class="shared-set-chip">${escapeHtml(set.subject||"その他")}</span><span class="shared-set-chip">${escapeHtml(set.grade||"学年指定なし")}</span><span class="shared-set-chip">${set.questions.length}問</span><span class="shared-set-chip ${badgeClass}">${badgeText}</span></div><h3>${escapeHtml(set.title)}</h3><p>${escapeHtml(set.description||"")}</p><p>単元：${escapeHtml(set.topic||"未分類")} · 難易度：${escapeHtml(set.level||"標準")}</p>${engagement}<div class="shared-set-actions"><button class="action sub" type="button" data-shared-action="preview" data-set-id="${escapeHtml(set.id)}">${isSelected?"プレビューを閉じる":"内容を確認"}</button><button class="action main" type="button" data-shared-action="copy" data-set-id="${escapeHtml(set.id)}">この問題集だけ追加</button></div>${preview}</article>`;
+    return `<article class="shared-set-card" data-shared-set="${escapeHtml(set.id)}"><div class="shared-set-select-row"><label class="shared-set-select"><input type="checkbox" data-shared-select data-set-id="${escapeHtml(set.id)}" ${isBulkSelected?"checked":""}>この問題集を選択</label></div><div class="shared-set-meta"><span class="shared-set-chip">${escapeHtml(set.subject||"その他")}</span><span class="shared-set-chip">${escapeHtml(set.grade||"学年指定なし")}</span><span class="shared-set-chip">${set.questions.length}問</span><span class="shared-set-chip ${badgeClass}">${badgeText}</span></div><h3>${escapeHtml(set.title)}</h3><p>${escapeHtml(set.description||"")}</p>${creatorMarkup}<p>単元：${escapeHtml(set.topic||"未分類")} · 難易度：${escapeHtml(set.level||"標準")}</p>${engagement}<div class="shared-set-actions"><button class="action sub" type="button" data-shared-action="preview" data-set-id="${escapeHtml(set.id)}">${isSelected?"プレビューを閉じる":"内容を確認"}</button><button class="action main" type="button" data-shared-action="copy" data-set-id="${escapeHtml(set.id)}">この問題集だけ追加</button></div>${preview}</article>`;
   }).join("");
   updateSharedLibraryBulkBar();
 }
@@ -403,6 +416,8 @@ document.getElementById("sharedLibraryGrid")?.addEventListener("change",event=>{
   updateSharedLibraryBulkBar();
 });
 document.getElementById("sharedLibraryGrid")?.addEventListener("click",event=>{
+  const creatorButton=event.target.closest("button[data-shared-creator-public-id]");
+  if(creatorButton){window.ManakuruCreatorCommunity?.openProfile?.(creatorButton.dataset.sharedCreatorPublicId);return;}
   const engagementButton=event.target.closest("button[data-shared-engagement-action]");
   if(engagementButton){handleSharedLibraryEngagementAction(engagementButton);return;}
   const button=event.target.closest("button[data-shared-action]");
@@ -429,3 +444,32 @@ document.getElementById("sharedLibraryBulkBar")?.addEventListener("click",event=
   }else if(action==="copy")copySelectedSharedSetsToPersonalLibrary();
 });
 
+
+// STEP 5-C: a small, read-only bridge lets creator pages open an approved set preview
+// without reaching into this file's internal variables from another script.
+window.ManakuruSharedLibraryBridge = Object.freeze({
+  ensureLoaded() {
+    return loadSharedLibraryData();
+  },
+  getSets() {
+    return sharedLibrarySets.slice();
+  },
+  async openSetPreview(setId) {
+    await loadSharedLibraryData();
+    const exists = sharedLibrarySets.some((set) => set.id === String(setId));
+    if (!exists) return false;
+    sharedLibrarySelectedSet = String(setId);
+    const search = document.getElementById("sharedLibrarySearch");
+    const favorites = document.getElementById("sharedLibraryFavoritesFilter");
+    const subject = document.getElementById("sharedLibrarySubject");
+    if (search) search.value = "";
+    if (favorites) favorites.value = "all";
+    if (subject) subject.value = "all";
+    ["sharedLibraryGrade", "sharedLibraryTopic", "sharedLibraryLevel", "sharedLibraryReview"].forEach((id) => {
+      const select = document.getElementById(id);
+      if (select) select.value = "all";
+    });
+    renderSharedLibraryCards();
+    return true;
+  }
+});
