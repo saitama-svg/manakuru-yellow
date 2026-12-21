@@ -5548,14 +5548,14 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
 <section id="dataManagementView" class="panel">
       <h2>📦 データ管理</h2>
       <p class="data-panel-intro">問題集・成績・学習履歴・タイムアタック記録を安全に持ち運ぶための機能です。問題集だけを共有する場合と、自分の学習データを全部移行する場合を分けて扱えます。</p>
-      <div class="data-warning" style="margin-top:-8px;margin-bottom:12px;">このHTMLファイルごとに保存先が分離されています。同じPC・同じブラウザで別のマナクル YELLOWHTMLを開いても、問題・成績などは共有されません。HTMLを別名で保存・移動したり、別のPCへ移したりする場合は「全データを保存」からバックアップを作成してください。ローカルファイル（file://）の保存動作はブラウザによって異なるため、大切なデータは定期的に外部へバックアップしてください。</div>
+      <div class="data-warning" style="margin-top:-8px;margin-bottom:12px;">ゲスト利用時の問題集・成績などは、このブラウザ内に保存されます。アカウントにログインすると、問題集・成績・学習履歴・設定・公式講座の進捗をクラウドへ自動同期し、別のPCやスマートフォンでも引き継げます。同期が競合した場合は、アカウント画面で残すデータを選択してください。大切なデータは引き続き外部バックアップもおすすめします。</div>
 
       <div class="data-overview" id="dataOverview"></div>
 
 
       <div class="autosave-manage-box">
         <h3>🛡️ 自動保存・直前の状態への復元</h3>
-        <p>問題集・成績などの変更は、このHTML専用のブラウザ保存領域へ自動保存されます。登録欄の未適用の入力も下書き保存します。変更前の状態は直前の1世代だけ自動で保護します。別のPCやブラウザへ移す場合は、上の「全データを保存」も利用してください。</p>
+        <p>問題集・成績などの変更は、まずこのブラウザへ自動保存されます。ログイン中は変更内容をクラウドへも自動同期します。登録欄の未適用の入力も下書き保存し、変更前の状態は直前の1世代だけ自動で保護します。</p>
         <div class="autosave-manage-line"><span id="autosaveBackupStatus" class="status">復元ポイントを確認中</span><button class="action sub" id="verifyStorageBtn" type="button">✓ 保存状態を確認</button><button class="action sub" id="restoreAutosaveBtn" type="button" disabled>↶ 直前の状態に復元</button></div>
         <p id="storageVerificationResult" class="backup-note" role="status" aria-live="polite">必要なときに「保存状態を確認」を押すと、ブラウザの保存領域と現在の問題集データを読み戻して確認します。</p>
         <p id="autosaveBackupDescription" style="margin-top:8px;">問題集を変更する前の状態を自動保存します。</p>
@@ -5590,7 +5590,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         </div>
       </div>
 
-      <div class="data-note">バックアップはJSONファイルとして保存されます。自動的にオンラインへ送信されることはありません。このページを閉じる前に、必要なバックアップファイルをOneDriveやUSBなどへ保存してください。</div>
+      <div class="data-note">バックアップはJSONファイルとして保存できます。ゲスト利用時は端末内保存のみですが、ログイン中はアカウントのクラウドにも同期されます。通信状況によって同期が遅れる場合があるため、重要なデータは外部バックアップも保管してください。</div>
     </section>
 
     <section id="usageView" class="panel usage-panel">
@@ -11245,6 +11245,9 @@ function verifyRestoredBackup(payload,expectedDecks,targetId){
   return true;
 }
 function rehydrateAfterStorageReplace(){
+  // Restore account-synced UI preferences as well as the study data.
+  userPreferences=readUserPreferences();
+  applyUserPreferences();
   loadDeckLibrary();
   if(storageRecoveryRequired) throw new Error(storageLoadWarning||"問題集データを再読み込みできませんでした。");
   const savedActive=nativeStorageGetItem.call(localStorage,ACTIVE_DECK_KEY)||"";
@@ -11341,6 +11344,7 @@ function restoreFullBackup(payload){
     const finalNotebookCount=typeof loadBlankStudyNotebooks==="function"?loadBlankStudyNotebooks().length:backupNotebookCount;
     alert(`全データを復元し、主要データの読み戻し確認まで完了しました。\n\n問題集：${normalizedDecks.length}個\n白紙勉強ノート：${finalNotebookCount}件\n${extra}`);
     switchView(normalizedDecks.length?"library":hasRestorableDrafts?"register":"blankStudy");
+    window.dispatchEvent(new Event("manakuru-local-data-changed"));
     return true;
   }catch(e){
     let rollbackOk=false;
@@ -11510,6 +11514,7 @@ function resetAllAppData(){
   setAutosaveStatus("saved","保存データなし");
   renderAutosaveBackupInfo();
   switchView("register");
+  window.dispatchEvent(new Event("manakuru-local-data-changed"));
   alert("マナクル YELLOWの保存データを削除しました。");
 }
 
@@ -14522,6 +14527,7 @@ function blankStudyPersist(showError=false){
     nativeStorageSetItem.call(localStorage,BLANK_STUDY_STORAGE_KEY,raw);
     const check=nativeStorageGetItem.call(localStorage,BLANK_STUDY_STORAGE_KEY);
     if(check!==raw) throw new Error("保存後の読み戻し内容が一致しません。");
+    window.dispatchEvent(new Event("manakuru-local-data-changed"));
     blankStudyLastError="";blankStudySetStatus(`保存済み · ${new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}`);
     return true;
   }catch(e){
@@ -16464,6 +16470,99 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 })();
 </script>
 
+<script id="manakuruCloudDataBridge">
+// STEP 4-B: main app storage + official course progress bridge for private cloud sync.
+(() => {
+  "use strict";
+  const COURSE_KEYS = new Set(["manakuru-addition-theorem-lesson-16-v1", "manakuru-addition-theorem-practice-lesson-17-v1", "manakuru-cosine-rule-lesson-10-v1", "manakuru-double-half-angle-lesson-18-v1", "manakuru-general-angle-lesson-5-v1", "manakuru-graph-transform-prep-acknowledged-v1", "manakuru-graph-transform-prep-completed-v1", "manakuru-graph-transform-prep-v1", "manakuru-middle-advanced-lesson-01-v1", "manakuru-middle-advanced-lesson-02-v1", "manakuru-middle-advanced-lesson-03-v1", "manakuru-middle-advanced-lesson-04-v1", "manakuru-middle-advanced-lesson-05-v1", "manakuru-middle-advanced-lesson-06-v1", "manakuru-middle-advanced-lesson-07-v1", "manakuru-middle-advanced-lesson-08-scope-v2", "manakuru-middle-advanced-lesson-09-scope-v2", "manakuru-middle-advanced-lesson-10-scope-v2", "manakuru-middle-advanced-lesson-11-v1", "manakuru-middle-advanced-lesson-12-v1", "manakuru-middle-advanced-lesson-13-v1", "manakuru-middle-advanced-lesson-14-v1", "manakuru-middle-advanced-lesson-15-v1", "manakuru-middle-advanced-lesson-16-v1", "manakuru-middle-advanced-lesson-17-v1", "manakuru-middle-advanced-lesson-18-v1", "manakuru-middle-advanced-lesson-19-v1", "manakuru-middle-advanced-lesson-20-v2", "manakuru-radian-lesson-6-v1", "manakuru-sine-rule-lesson-6-v1", "manakuru-special-angles-lesson-3-v3", "manakuru-triangle-area-lesson-5-v1", "manakuru-triangle-determination-lesson-11-v1", "manakuru-trig-composition-lesson-19-v1", "manakuru-trig-equations-lesson-20-v1", "manakuru-trig-extrema-lesson-23-v1", "manakuru-trig-inequalities-lesson-22-v1", "manakuru-trig-intro-prototype-v8", "manakuru-trig-lesson-10-v1", "manakuru-trig-lesson-11-v1", "manakuru-trig-lesson-2-v1", "manakuru-trig-lesson-8-v1", "manakuru-trig-lesson-9-v1", "manakuru-trig-periodic-modeling-lesson-24-v1", "manakuru-trig-quadratic-equations-lesson-21-v1", "manakuru-trig-relationships-lesson-4-v1", "manakuru-trigonometry-course-completed-v1", "manakuru-unit-circle-lesson-7-v1", "manakuru-yellow-course-math-probability-middle-high-completed-v3", "manakuru-yellow-course-math-probability-middle-high-progress-v3", "manakuru-yellow-course-math-probability-middle-high-review-v3", "manakuru-yellow-trig-review-v1"]);
+  const COURSE_ROLLBACK_KEY = "manakuru-yellow-cloud-course-rollback-v1";
+
+  function isCloudKey(key) {
+    if (typeof key !== "string") return false;
+    try {
+      if (key.startsWith(`${STORAGE_PREFIX}:`)) {
+        const isDraft = key.startsWith(AUTOSAVE_DRAFT_KEY_PREFIX);
+        return isDraft || (!key.startsWith(AUTOSAVE_INTERNAL_PREFIX) && key !== LEGACY_MIGRATION_MARKER);
+      }
+    } catch (_) {}
+    return COURSE_KEYS.has(key);
+  }
+
+  function collect() {
+    const entries = {};
+    // Use the app's own autosave collector so its backup / draft exclusions remain consistent.
+    const main = typeof collectAutosaveStorageEntries === "function" ? collectAutosaveStorageEntries() : {};
+    for (const [key, value] of Object.entries(main || {})) {
+      if (isCloudKey(key) && typeof value === "string") entries[key] = value;
+    }
+    for (const key of COURSE_KEYS) {
+      const value = localStorage.getItem(key);
+      if (value !== null) entries[key] = value;
+    }
+    return Object.fromEntries(Object.entries(entries).sort(([a], [b]) => a.localeCompare(b)));
+  }
+
+  function replace(entries) {
+    if (!entries || typeof entries !== "object" || Array.isArray(entries)) {
+      throw new Error("クラウドデータの形式が正しくありません。");
+    }
+    for (const [key, value] of Object.entries(entries)) {
+      if (!isCloudKey(key) || typeof value !== "string") {
+        throw new Error("クラウドデータに許可されていない保存項目が含まれています。");
+      }
+    }
+
+    const before = collect();
+    const mainBefore = Object.fromEntries(Object.entries(before).filter(([key]) => {
+      try { return key.startsWith(`${STORAGE_PREFIX}:`); } catch (_) { return false; }
+    }));
+    const courseBefore = Object.fromEntries(Object.entries(before).filter(([key]) => !Object.prototype.hasOwnProperty.call(mainBefore, key)));
+
+    // Preserve the main app's established one-generation recovery point before replacing data.
+    if (Object.keys(mainBefore).length && typeof storeAutosaveSnapshot === "function" && !storeAutosaveSnapshot(mainBefore, Date.now())) {
+      throw new Error("置き換え前の自動バックアップを作成できなかったため、同期を中止しました。");
+    }
+    // Official-course state uses separate legacy keys, so keep a small companion rollback copy too.
+    try {
+      nativeStorageSetItem.call(localStorage, COURSE_ROLLBACK_KEY, JSON.stringify({ format: "manakuru-course-rollback", version: 1, entries: courseBefore, savedAt: Date.now() }));
+    } catch (error) {
+      throw new Error("講座の進捗を置き換え前に保護できなかったため、同期を中止しました。");
+    }
+
+    const currentKeys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (isCloudKey(key)) currentKeys.push(key);
+    }
+    try {
+      for (const key of currentKeys) nativeStorageRemoveItem.call(localStorage, key);
+      for (const [key, value] of Object.entries(entries)) nativeStorageSetItem.call(localStorage, key, value);
+
+      // Confirm every entry and the complete key set before exposing the replacement.
+      const restored = collect();
+      if (JSON.stringify(restored) !== JSON.stringify(Object.fromEntries(Object.entries(entries).sort(([a], [b]) => a.localeCompare(b))))) {
+        throw new Error("クラウドデータを保存後に読み戻して確認できませんでした。");
+      }
+      if (typeof rehydrateAfterStorageReplace === "function") rehydrateAfterStorageReplace();
+      return true;
+    } catch (error) {
+      // Roll back all sync-managed keys if storage or the app's rehydration fails.
+      const nowKeys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (isCloudKey(key)) nowKeys.push(key);
+      }
+      for (const key of nowKeys) nativeStorageRemoveItem.call(localStorage, key);
+      for (const [key, value] of Object.entries(before)) nativeStorageSetItem.call(localStorage, key, value);
+      try { if (typeof rehydrateAfterStorageReplace === "function") rehydrateAfterStorageReplace(); } catch (_) {}
+      throw error;
+    }
+  }
+
+  window.MANAKURU_CLOUD_DATA_BRIDGE = { collect, replace, isCloudKey };
+})();
+</script>
+
 <!-- Manakuru YELLOW account dialog: registration is available after Supabase config is set. -->
 <div id="manakuruAccountModal" class="mk-account-modal" hidden>
   <div class="mk-account-backdrop" data-account-close></div>
@@ -16530,7 +16629,22 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           <p id="mkAccountLoginId"></p>
         </div>
       </div>
-      <p class="mk-account-description">この端末ではアカウントにログインしています。学習データのクラウド同期は、別の開発段階で追加します。</p>
+      <p class="mk-account-description">ログインすると、問題集・成績・学習履歴・設定・公式講座の進捗を、このアカウントのクラウドデータと同期できます。ゲスト利用時の端末内保存も引き続き利用できます。</p>
+      <div class="mk-cloud-sync-box" id="mkCloudSyncBox">
+        <strong>学習データのクラウド同期</strong>
+        <p id="mkCloudSyncStatus" role="status" aria-live="polite">ログイン状態を確認しています。</p>
+        <button class="mk-account-secondary" type="button" id="mkCloudSyncNowBtn">今すぐ同期</button>
+        <div id="mkCloudAccountSwitch" class="mk-cloud-sync-conflict" hidden>
+          <p>この端末には別のアカウントの学習データが残っています。データが別アカウントへ勝手に混ざらないよう、引き継ぎ方法を選んでください。</p>
+          <button class="mk-account-primary" type="button" id="mkCloudSwitchToThisAccountBtn">このアカウントのクラウドデータに切り替える</button>
+          <button class="mk-account-secondary" type="button" id="mkCloudAdoptLocalForThisAccountBtn">この端末のデータをこのアカウントへ引き継ぐ</button>
+        </div>
+        <div id="mkCloudSyncConflict" class="mk-cloud-sync-conflict" hidden>
+          <p>この端末とクラウドの両方に異なる学習データがあります。どちらを残すか選んでください。選んだ側のデータで、もう一方を置き換えます。</p>
+          <button class="mk-account-primary" type="button" id="mkCloudUseRemoteBtn">クラウドのデータをこの端末に反映</button>
+          <button class="mk-account-secondary" type="button" id="mkCloudUseLocalBtn">この端末のデータをクラウドに保存</button>
+        </div>
+      </div>
       <div class="mk-recovery-manage">
         <strong>パスワードを忘れたときの備え</strong>
         <p>復旧コードをなくした場合は、ログイン中に新しいコードへ更新できます。更新すると、以前のコードはすべて使えなくなります。</p>

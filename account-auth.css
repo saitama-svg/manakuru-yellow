@@ -46,3 +46,15 @@
 .mk-recovery-codes-list li{padding:7px 4px;color:#686f79;font-size:12px}
 .mk-recovery-codes-list code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:800;color:#222a36;letter-spacing:.02em;overflow-wrap:anywhere}
 @media(max-width:390px){.mk-recovery-codes-list{grid-template-columns:1fr}}
+
+/* STEP 4-B: account cloud sync controls */
+.mk-cloud-sync-box{margin-top:16px;padding:14px;border:1px solid #d8e2ef;border-radius:14px;background:#f7faff}
+.mk-cloud-sync-box>strong{display:block;font-size:13px;color:#24364c}
+.mk-cloud-sync-status{margin:6px 0 0;color:#526277;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.mk-cloud-sync-status.is-success{color:#16803c}
+.mk-cloud-sync-status.is-warning{color:#8a5a00}
+.mk-cloud-sync-status.is-error{color:#b42318}
+.mk-cloud-sync-conflict{margin-top:10px;padding-top:10px;border-top:1px solid #d8e2ef}
+.mk-cloud-sync-conflict[hidden]{display:none!important}
+.mk-cloud-sync-conflict p{margin:0;color:#6b4d16;font-size:12px;line-height:1.65}
+.mk-cloud-sync-conflict .mk-account-primary,.mk-cloud-sync-conflict .mk-account-secondary{font-size:12px;min-height:42px}
