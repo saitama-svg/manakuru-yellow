@@ -81,7 +81,9 @@
 
   function buildMenuSection(title, source) {
     if (!source) return null;
-    const buttons = [...source.querySelectorAll(':scope > button[data-view]')]
+    // Account is an action button (not a data-view navigation button),
+    // so include it explicitly in the smartphone drawer as well.
+    const buttons = [...source.querySelectorAll(':scope > button[data-view], :scope > #accountOpenBtn')]
       .filter(button => !button.hidden && button.dataset.view !== 'whiteRecall');
     if (!buttons.length) return null;
 
