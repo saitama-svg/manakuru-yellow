@@ -707,3 +707,224 @@
   flex-direction: column;
   align-items: flex-start;
 }
+
+
+/* =========================================================
+   ROOM CREATION SCREEN — focused visual redesign
+   CSS-only: keeps existing HTML IDs, controls and handlers.
+   ========================================================= */
+#battleView .battle-create-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "icon title"
+    "description description"
+    "subject subject"
+    "difficulty question"
+    "time players"
+    "submit submit";
+  align-content: start;
+  align-items: stretch;
+  gap: 0 12px;
+  overflow: hidden;
+  padding: clamp(20px, 2.5vw, 28px);
+  border: 1px solid #e7d98e;
+  border-top: 4px solid #f0c928;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 225, 105, .22), transparent 34%),
+    linear-gradient(180deg, #fffdf5 0%, #ffffff 38%);
+  box-shadow: 0 12px 30px rgba(105, 84, 17, .075), 0 2px 5px rgba(45, 61, 47, .025);
+}
+#battleView .battle-create-card::after {
+  content: "HOST ROOM";
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  z-index: -1;
+  padding: 6px 10px;
+  border: 1px solid rgba(195, 158, 31, .22);
+  border-radius: 999px;
+  background: rgba(255, 248, 214, .82);
+  color: #957617;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: .13em;
+  pointer-events: none;
+}
+#battleView .battle-create-card > .battle-card-icon {
+  grid-area: icon;
+  width: 50px;
+  height: 50px;
+  margin: 0;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #ffed9a, #ffd83d);
+  color: #5b4700;
+  font-size: 28px;
+  box-shadow: 0 5px 12px rgba(178, 139, 10, .13), inset 0 0 0 1px rgba(178, 139, 10, .10);
+}
+#battleView .battle-create-card > h3 {
+  grid-area: title;
+  align-self: center;
+  margin: 0;
+  color: #20372c;
+  font-size: clamp(21px, 2.2vw, 25px);
+  font-weight: 950;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+#battleView .battle-create-card > p {
+  grid-area: description;
+  margin: 13px 0 17px;
+  color: #647369;
+  font-size: 13px;
+  line-height: 1.7;
+}
+#battleView .battle-create-card > p::before {
+  content: "対戦の設定";
+  display: block;
+  margin-bottom: 4px;
+  color: #8a721c;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+}
+#battleView .battle-create-card > label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0 0 10px;
+  padding: 11px 12px 12px;
+  border: 1px solid #e7ece4;
+  border-radius: 14px;
+  background: rgba(248, 250, 246, .92);
+  color: #485a4e;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+#battleView .battle-create-card > label:nth-of-type(1) { grid-area: subject; }
+#battleView .battle-create-card > label:nth-of-type(2) { grid-area: difficulty; }
+#battleView .battle-create-card > label:nth-of-type(3) { grid-area: players; }
+#battleView .battle-create-card > .battle-form-row {
+  display: contents;
+}
+#battleView .battle-create-card > .battle-form-row > label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0 0 10px;
+  padding: 11px 12px 12px;
+  border: 1px solid #e7ece4;
+  border-radius: 14px;
+  background: rgba(248, 250, 246, .92);
+  color: #485a4e;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+#battleView .battle-create-card > .battle-form-row > label:first-child { grid-area: question; }
+#battleView .battle-create-card > .battle-form-row > label:last-child { grid-area: time; }
+#battleView .battle-create-card select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 36px 10px 12px;
+  border: 1px solid #dce5da;
+  border-radius: 11px;
+  background-color: #ffffff;
+  color: #20382c;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  box-shadow: 0 1px 2px rgba(34, 58, 42, .035);
+}
+#battleView .battle-create-card select:focus-visible {
+  border-color: #d3ae29;
+  outline: 3px solid rgba(255, 216, 61, .24);
+  outline-offset: 1px;
+}
+#battleView .battle-create-card > .battle-primary {
+  grid-area: submit;
+  position: relative;
+  min-height: 56px;
+  margin: 5px 0 0;
+  padding: 14px 46px 14px 18px;
+  border: 1px solid #e9c538;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #ffe775 0%, #ffd63e 100%);
+  color: #493900;
+  font-size: 15px;
+  font-weight: 950;
+  letter-spacing: .015em;
+  box-shadow: 0 4px 0 #d7b02a, 0 9px 17px rgba(166, 130, 13, .13);
+}
+#battleView .battle-create-card > .battle-primary::after {
+  content: "→";
+  position: absolute;
+  right: 17px;
+  top: 50%;
+  transform: translateY(-52%);
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: rgba(119, 87, 0, .10);
+  color: #634b00;
+  font-size: 17px;
+  font-weight: 900;
+}
+#battleView .battle-create-card > .battle-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #ffeb91 0%, #ffda4c 100%);
+  box-shadow: 0 6px 0 #d7b02a, 0 12px 20px rgba(166, 130, 13, .16);
+}
+#battleView .battle-create-card > .battle-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #d7b02a, 0 4px 9px rgba(166, 130, 13, .10);
+}
+#battleView .battle-create-card > .battle-primary:disabled {
+  opacity: .58;
+  cursor: wait;
+  filter: saturate(.72);
+}
+
+@media (max-width: 760px) {
+  #battleView .battle-create-card {
+    gap: 0 10px;
+    padding: 19px;
+    border-radius: 20px;
+  }
+  #battleView .battle-create-card::after { top: 22px; right: 19px; }
+  #battleView .battle-create-card > p { margin: 11px 0 14px; }
+  #battleView .battle-create-card > label,
+  #battleView .battle-create-card > .battle-form-row > label { padding: 10px; }
+}
+@media (max-width: 370px) {
+  #battleView .battle-create-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "icon"
+      "title"
+      "description"
+      "subject"
+      "difficulty"
+      "question"
+      "time"
+      "players"
+      "submit";
+  }
+  #battleView .battle-create-card > .battle-card-icon { margin-bottom: 8px; }
+  #battleView .battle-create-card > h3 { margin-bottom: 2px; }
+  #battleView .battle-create-card::after { top: 24px; }
+}
+
+/* Mobile header safety: avoid collision between title and decorative badge. */
+@media (max-width: 760px) {
+  #battleView .battle-create-card::after { display: none; }
+}
