@@ -10443,6 +10443,13 @@ function recordAnswer(result){
   recordProblemStat(index,outcome);
   recordSpacedAnswer(index,outcome);
 
+  // STEP 5-A: 初回挑戦・正解・×直しのポイント。通信に失敗しても学習処理は止めない。
+  const rankingPairForAnswer = pairs[index];
+  window.MANAKURU_RANKING?.awardQuestion(rankingPairForAnswer, outcome !== false);
+  if(outcome === true && ["spacedReview", "tagSpaced", "tagMixSpaced"].includes(studyMode)){
+    window.MANAKURU_RANKING?.awardReviewCycle(rankingPairForAnswer);
+  }
+
   if(outcome===true){
     roundCorrectIndices.push(index);
     currentStreak += 1;
@@ -11962,7 +11969,12 @@ function mockTestFinishAndSave(){
   if(mockTestState.questions.some(q=>q.verdict!==true&&q.verdict!==false)){alert("すべての問題で○・×を選んでください。");return;}
   const saved=mockTestDirectStatsPayload(mockTestState.deckId,mockTestState.questions);
   if(!saved.ok){alert("成績の保存に失敗しました。模擬テストの判定は保持しています。データ管理で保存状態を確認し、再試行してください。");return;}
-  mockTestState.phase="complete";mockTestState.savedResult=saved;mockTestClearDraft();mockTestRenderResult();
+  mockTestState.phase="complete";mockTestState.savedResult=saved;
+  // 模擬テストは○・×の保存が成功した後にのみポイントを送信する。
+  mockTestState.questions.forEach(q=>{
+    window.MANAKURU_RANKING?.awardQuestion([q.question,q.answer], q.verdict === true);
+  });
+  mockTestClearDraft();mockTestRenderResult();
   document.getElementById("mockTestSetup").hidden=true;document.getElementById("mockTestSession").hidden=true;document.getElementById("mockTestGrading").hidden=true;document.getElementById("mockTestResult").hidden=false;
   // v81: 結果画面でも内部要素へスクロールせず、ページ先頭を維持する。
   mockTestRestorePageViewport();
@@ -15457,6 +15469,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       try{updateDeckSpacedResult(item,outcome);}catch(spacedError){console.warn("まとめて勉強：復習予定は更新できませんでした",spacedError);}
     }catch(error){alert(`回答を記録できませんでした。\n${String(error?.message||error)}\n\n問題を飛ばさず、保存状態を確認してください。`);return;}
     session.outcomes[session.cursor]={result:outcome,answeredAt:now,durationMs};
+    // sourceQuestion/sourceAnswerは出題方向を反転しても元の組を保持する。
+    window.MANAKURU_RANKING?.awardQuestion([item.sourceQuestion || item.question, item.sourceAnswer || item.answer], outcome !== "wrong");
     clearHandwritingPad("multiStudy");
     session.cursor++;session.revealed=false;session.questionStartedAt=Date.now();
     persistSession();
@@ -16617,6 +16631,13 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         <input id="mkRegisterPassword" name="new-password" type="password" minlength="12" autocomplete="new-password" required placeholder="12文字以上を推奨">
         <label for="mkRegisterPasswordConfirm">パスワード（確認）</label>
         <input id="mkRegisterPasswordConfirm" name="new-password-confirm" type="password" minlength="12" autocomplete="new-password" required placeholder="同じパスワードをもう一度入力">
+        <div class="mk-ranking-optin-box">
+          <label class="mk-ranking-choice" for="mkRegisterRankingOptIn">
+            <input id="mkRegisterRankingOptIn" type="checkbox" value="yes">
+            <span>ランキングに参加する</span>
+          </label>
+          <p>参加すると、学習ポイントが週間ランキングに反映されます。参加しなくても通常の学習機能はすべて利用でき、あとから設定で変更できます。</p>
+        </div>
         <button class="mk-account-primary" type="submit" id="mkRegisterSubmit">アカウントを作成</button>
       </form>
     </div>
@@ -16630,6 +16651,20 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         </div>
       </div>
       <p class="mk-account-description">ログインすると、問題集・成績・学習履歴・設定・公式講座の進捗を、このアカウントのクラウドデータと同期できます。ゲスト利用時の端末内保存も引き続き利用できます。</p>
+      <section class="mk-ranking-box" aria-labelledby="mkRankingHeading">
+        <strong id="mkRankingHeading">学習ポイント・ランキング設定</strong>
+        <label class="mk-ranking-choice mk-ranking-setting-choice" for="mkRankingOptInToggle">
+          <input id="mkRankingOptInToggle" type="checkbox">
+          <span>ランキングに参加する</span>
+        </label>
+        <p id="mkRankingParticipationStatus" class="mk-ranking-status" role="status" aria-live="polite">ランキング設定を確認しています。</p>
+        <div class="mk-ranking-points-grid">
+          <div><strong id="mkRankingTodayPoints">0</strong><span>今日</span></div>
+          <div><strong id="mkRankingWeekPoints">0</strong><span>今週</span></div>
+          <div><strong id="mkRankingLifetimePoints">0</strong><span>累計</span></div>
+        </div>
+        <p class="mk-ranking-footnote">ポイントは問題への挑戦・正解・×直し・復習・講座修了で獲得します。1日の上限はありません。</p>
+      </section>
       <div class="mk-cloud-sync-box" id="mkCloudSyncBox">
         <strong>学習データのクラウド同期</strong>
         <p id="mkCloudSyncStatus" role="status" aria-live="polite">ログイン状態を確認しています。</p>

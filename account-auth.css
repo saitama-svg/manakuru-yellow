@@ -58,3 +58,22 @@
 .mk-cloud-sync-conflict[hidden]{display:none!important}
 .mk-cloud-sync-conflict p{margin:0;color:#6b4d16;font-size:12px;line-height:1.65}
 .mk-cloud-sync-conflict .mk-account-primary,.mk-cloud-sync-conflict .mk-account-secondary{font-size:12px;min-height:42px}
+
+
+/* STEP 5-A: ranking opt-in and learning points */
+.mk-ranking-optin-box{margin-top:7px;padding:12px;border:1px solid #e6dcae;border-radius:12px;background:#fffdf4}
+.mk-ranking-optin-box>p{margin:6px 0 0;color:#6d674f;font-size:11px;line-height:1.6}
+.mk-ranking-choice{display:flex;align-items:center;gap:10px;margin:0!important;color:#403713;font-size:13px;font-weight:850;cursor:pointer}
+.mk-ranking-choice input[type="checkbox"]{flex:0 0 20px;width:20px!important;min-width:20px;min-height:20px!important;height:20px;margin:0;accent-color:#b38a00;cursor:pointer}
+.mk-ranking-box{margin-top:16px;padding:14px;border:1px solid #eadb9a;border-radius:14px;background:#fffdf2}
+.mk-ranking-box>strong{display:block;color:#51430d;font-size:13px}
+.mk-ranking-setting-choice{margin-top:10px!important}
+.mk-ranking-status{margin:7px 0 0;color:#6d674f;font-size:11px;line-height:1.55}
+.mk-ranking-points-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.mk-ranking-points-grid>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 5px;border-radius:10px;background:#fff;border:1px solid #eee7cf}
+.mk-ranking-points-grid strong{color:#4b3b00;font-size:21px;font-weight:950;font-variant-numeric:tabular-nums}
+.mk-ranking-points-grid span{color:#766d55;font-size:10px;font-weight:750}
+.mk-ranking-footnote{margin:8px 0 0;color:#756d58;font-size:10px;line-height:1.55}
+@media(max-width:390px){.mk-ranking-points-grid{gap:5px}.mk-ranking-points-grid>div{padding:9px 3px}.mk-ranking-points-grid strong{font-size:19px}}
+
+.mk-ranking-choice input[type="checkbox"]{padding:0!important;border:0!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important}

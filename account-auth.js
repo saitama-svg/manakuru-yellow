@@ -18,6 +18,40 @@
   let authReady = false;
   let displayedRecoveryCodes = [];
 
+  // STEP 5-A: ranking participation and point summary.
+  let rankingUserId = "";
+  let rankingOptIn = false;
+  let rankingSummary = null;
+  let rankingSummaryPromise = null;
+  let completedCourseCheckPromise = null;
+  const MIDDLE_ADVANCED_LESSON_KEYS = [
+    "manakuru-middle-advanced-lesson-01-v1",
+    "manakuru-middle-advanced-lesson-02-v1",
+    "manakuru-middle-advanced-lesson-03-v1",
+    "manakuru-middle-advanced-lesson-04-v1",
+    "manakuru-middle-advanced-lesson-05-v1",
+    "manakuru-middle-advanced-lesson-06-v1",
+    "manakuru-middle-advanced-lesson-07-v1",
+    "manakuru-middle-advanced-lesson-08-scope-v2",
+    "manakuru-middle-advanced-lesson-09-scope-v2",
+    "manakuru-middle-advanced-lesson-10-scope-v2",
+    "manakuru-middle-advanced-lesson-11-v1",
+    "manakuru-middle-advanced-lesson-12-v1",
+    "manakuru-middle-advanced-lesson-13-v1",
+    "manakuru-middle-advanced-lesson-14-v1",
+    "manakuru-middle-advanced-lesson-15-v1",
+    "manakuru-middle-advanced-lesson-16-v1",
+    "manakuru-middle-advanced-lesson-17-v1",
+    "manakuru-middle-advanced-lesson-18-v1",
+    "manakuru-middle-advanced-lesson-19-v1",
+    "manakuru-middle-advanced-lesson-20-v2"
+  ];
+  const COURSE_COMPLETION_STORAGE_KEYS = new Set([
+    ...MIDDLE_ADVANCED_LESSON_KEYS,
+    "manakuru-yellow-course-math-probability-middle-high-completed-v3",
+    "manakuru-trigonometry-course-completed-v1"
+  ]);
+
   // STEP 4-B: authenticated cloud sync state.
   const CLOUD_META_PREFIX = "manakuru-yellow-cloud-sync-meta:v1:";
   const CLOUD_LOCAL_OWNER_KEY = "manakuru-yellow-cloud-local-owner:v1";
@@ -48,6 +82,190 @@
     status.textContent = message || "";
     status.className = "mk-account-status" + (kind ? ` is-${kind}` : "");
   }
+
+  function renderRankingSummary(summary = rankingSummary) {
+    if (!summary) return;
+    const today = $("mkRankingTodayPoints");
+    const week = $("mkRankingWeekPoints");
+    const lifetime = $("mkRankingLifetimePoints");
+    if (today) today.textContent = String(Math.max(0, Number(summary.today_points) || 0));
+    if (week) week.textContent = String(Math.max(0, Number(summary.week_points) || 0));
+    if (lifetime) lifetime.textContent = String(Math.max(0, Number(summary.lifetime_points) || 0));
+    const toggle = $("mkRankingOptInToggle");
+    if (toggle) toggle.checked = rankingOptIn;
+    const statusEl = $("mkRankingParticipationStatus");
+    if (statusEl) {
+      statusEl.textContent = rankingOptIn
+        ? "参加中です。学習ポイントが週間ランキングに反映されます。"
+        : "不参加です。学習記録やクラウド同期には影響せず、ランキングには表示されません。";
+    }
+  }
+
+  async function loadRankingSummary(userId) {
+    if (!supabaseClient || !userId) return null;
+    if (rankingSummaryPromise) return rankingSummaryPromise;
+    rankingSummaryPromise = (async () => {
+      const { data, error } = await supabaseClient.rpc("manakuru_get_my_learning_points");
+      if (error) throw error;
+      const row = Array.isArray(data) ? data[0] : data;
+      if (!row) throw new Error("RANKING_SUMMARY_EMPTY");
+      rankingUserId = userId;
+      rankingOptIn = row.ranking_opt_in === true;
+      rankingSummary = {
+        today_points: Number(row.today_points) || 0,
+        week_points: Number(row.week_points) || 0,
+        participation_points: Number(row.participation_points) || 0,
+        lifetime_points: Number(row.lifetime_points) || 0
+      };
+      renderRankingSummary();
+      return rankingSummary;
+    })();
+    try { return await rankingSummaryPromise; }
+    finally { rankingSummaryPromise = null; }
+  }
+
+  function applyPointAwardResult(data) {
+    const row = Array.isArray(data) ? data[0] : data;
+    if (!row) return 0;
+    const awarded = Math.max(0, Number(row.points_awarded) || 0);
+    if (!rankingSummary) rankingSummary = { today_points: 0, week_points: 0, participation_points: 0, lifetime_points: 0 };
+    if (awarded > 0) {
+      rankingSummary.today_points += awarded;
+      rankingSummary.week_points += awarded;
+    }
+    rankingSummary.participation_points = Math.max(0, Number(row.participation_points) || 0);
+    rankingSummary.lifetime_points = Math.max(0, Number(row.lifetime_points) || 0);
+    rankingOptIn = row.ranking_opt_in === true;
+    renderRankingSummary();
+    return awarded;
+  }
+
+  async function getCurrentRankingUser() {
+    if (!supabaseClient) return null;
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    const session = data?.session;
+    if (!session) return null;
+    if (rankingUserId !== session.user.id || !rankingSummary) {
+      await loadRankingSummary(session.user.id);
+    }
+    return session.user.id;
+  }
+
+  async function makeStableQuestionKey(pair) {
+    if (!Array.isArray(pair) || pair.length < 2) throw new Error("RANKING_QUESTION_PAIR_INVALID");
+    const sides = pair.slice(0, 2).map(value => String(value ?? "").normalize("NFKC").trim());
+    if (!sides[0] || !sides[1]) throw new Error("RANKING_QUESTION_PAIR_EMPTY");
+    // 出題方向を反転しても同じ問題として扱うため、2つの要素を並べ替えてハッシュ化。
+    sides.sort((a, b) => a.localeCompare(b, "ja"));
+    const bytes = new TextEncoder().encode(JSON.stringify(sides));
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function awardQuestionPoints(pair, isCorrect) {
+    try {
+      const userId = await getCurrentRankingUser();
+      if (!userId || !rankingOptIn) return null;
+      const questionKey = await makeStableQuestionKey(pair);
+      const { data, error } = await supabaseClient.rpc("manakuru_award_question_points", {
+        p_question_key: questionKey,
+        p_is_correct: isCorrect === true
+      });
+      if (error) throw error;
+      applyPointAwardResult(data);
+      return data;
+    } catch (error) {
+      console.warn("Manakuru ranking question point was not awarded:", error);
+      return null;
+    }
+  }
+
+  async function awardReviewCyclePoints(pair) {
+    try {
+      const userId = await getCurrentRankingUser();
+      if (!userId || !rankingOptIn) return null;
+      const questionKey = await makeStableQuestionKey(pair);
+      const { data, error } = await supabaseClient.rpc("manakuru_award_review_cycle", {
+        p_question_key: questionKey
+      });
+      if (error) throw error;
+      applyPointAwardResult(data);
+      return data;
+    } catch (error) {
+      console.warn("Manakuru ranking review point was not awarded:", error);
+      return null;
+    }
+  }
+
+  async function awardCourseCompletion(courseKey) {
+    try {
+      const userId = await getCurrentRankingUser();
+      if (!userId || !rankingOptIn) return null;
+      const { data, error } = await supabaseClient.rpc("manakuru_award_course_completion", {
+        p_course_key: courseKey
+      });
+      if (error) throw error;
+      applyPointAwardResult(data);
+      return data;
+    } catch (error) {
+      console.warn("Manakuru ranking course completion point was not awarded:", error);
+      return null;
+    }
+  }
+
+  function readStoredArray(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "null");
+      return Array.isArray(value) ? value : [];
+    } catch (_) { return []; }
+  }
+
+  function isMiddleAdvancedCourseComplete() {
+    return MIDDLE_ADVANCED_LESSON_KEYS.every(key => {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || "null");
+        return value && value.done === true;
+      } catch (_) { return false; }
+    });
+  }
+
+  function getCompletedOfficialCourseKeys() {
+    const completed = [];
+    if (isMiddleAdvancedCourseComplete()) completed.push("manakuru-middle-math-advanced-v1");
+    if (readStoredArray("manakuru-yellow-course-math-probability-middle-high-completed-v3").length >= 20) {
+      completed.push("manakuru-probability-middle-high-v3");
+    }
+    if (readStoredArray("manakuru-trigonometry-course-completed-v1").length >= 24) {
+      completed.push("manakuru-trigonometry-v1");
+    }
+    return completed;
+  }
+
+  async function checkCompletedOfficialCourses() {
+    if (completedCourseCheckPromise) return completedCourseCheckPromise;
+    completedCourseCheckPromise = (async () => {
+      const userId = await getCurrentRankingUser();
+      if (!userId || !rankingOptIn) return;
+      const keys = getCompletedOfficialCourseKeys();
+      for (const courseKey of keys) await awardCourseCompletion(courseKey);
+      if (keys.length) await loadRankingSummary(userId);
+    })();
+    try { await completedCourseCheckPromise; }
+    catch (error) { console.warn("Manakuru completed-course check failed:", error); }
+    finally { completedCourseCheckPromise = null; }
+  }
+
+  window.MANAKURU_RANKING = Object.freeze({
+    awardQuestion: awardQuestionPoints,
+    awardReviewCycle: awardReviewCyclePoints,
+    awardCourseCompletion,
+    refresh: async () => {
+      const userId = await getCurrentRankingUser();
+      if (userId) await loadRankingSummary(userId);
+      await checkCompletedOfficialCourses();
+    }
+  });
 
   function setBusy(form, busy) {
     if (!form) return;
@@ -177,6 +395,14 @@
       if (profileError) throw profileError;
       $("mkAccountNickname").textContent = profile?.nickname || "ログイン中";
       $("mkAccountLoginId").textContent = profile?.login_id ? `ID：${profile.login_id}` : "プロフィールを確認できません";
+      try {
+        await loadRankingSummary(session.user.id);
+        if (rankingOptIn) checkCompletedOfficialCourses();
+      } catch (rankingError) {
+        console.warn("Manakuru ranking summary could not be loaded:", rankingError);
+        const rankingStatus = $("mkRankingParticipationStatus");
+        if (rankingStatus) rankingStatus.textContent = "ポイント情報を読み込めませんでした。通信状態を確認してください。";
+      }
       if (cloudSyncUserId !== session.user.id) {
         if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
         cloudSyncTimer = null;
@@ -705,6 +931,33 @@
     recoveryCodesPanel.hidden = true;
     await refreshAccount();
   });
+  $("mkRankingOptInToggle")?.addEventListener("change", async (event) => {
+    if (initSupabase()) return;
+    const toggle = event.currentTarget;
+    const requested = toggle.checked === true;
+    const previous = rankingOptIn;
+    toggle.disabled = true;
+    try {
+      const { data, error } = await supabaseClient.rpc("manakuru_set_ranking_opt_in", {
+        p_opt_in: requested
+      });
+      if (error) throw error;
+      rankingOptIn = data === true || requested;
+      await loadRankingSummary(rankingUserId);
+      showStatus(rankingOptIn ? "ランキングへの参加を開始しました。" : "ランキングへの参加を停止しました。学習データと獲得済みポイントは保持されています。", "success");
+      if (rankingOptIn) checkCompletedOfficialCourses();
+    } catch (error) {
+      console.error("Manakuru ranking setting update error:", error);
+      rankingOptIn = previous;
+      toggle.checked = previous;
+      const rankingStatus = $("mkRankingParticipationStatus");
+      if (rankingStatus) rankingStatus.textContent = "設定を変更できませんでした。通信状態を確認してください。";
+      showStatus("ランキング設定を保存できませんでした。もう一度お試しください。", "error");
+    } finally {
+      toggle.disabled = false;
+    }
+  });
+
   $("mkCloudSyncNowBtn")?.addEventListener("click", () => runCloudSync("manual"));
   $("mkCloudUseRemoteBtn")?.addEventListener("click", () => handleCloudConflict("use-cloud"));
   $("mkCloudUseLocalBtn")?.addEventListener("click", () => handleCloudConflict("use-local"));
@@ -725,6 +978,7 @@
     const nickname = $("mkRegisterNickname").value.trim();
     const password = $("mkRegisterPassword").value;
     const confirmPassword = $("mkRegisterPasswordConfirm").value;
+    const rankingOptInAtSignup = $("mkRegisterRankingOptIn")?.checked === true;
 
     if (!/^[a-z0-9][a-z0-9_-]{3,23}$/.test(loginId)) {
       showStatus("マナクルIDは半角英数字・ハイフン・アンダースコアを使い、4〜24文字で入力してください。", "error");
@@ -755,7 +1009,7 @@
       const { data, error } = await supabaseClient.auth.signUp({
         email: internalEmail,
         password,
-        options: { data: { login_id: loginId, nickname } }
+        options: { data: { login_id: loginId, nickname, ranking_opt_in: rankingOptInAtSignup } }
       });
       if (error) throw error;
 
@@ -918,6 +1172,17 @@
     } finally {
       $("mkSignOutBtn").disabled = false;
     }
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key && COURSE_COMPLETION_STORAGE_KEYS.has(event.key)) {
+      checkCompletedOfficialCourses();
+    }
+  });
+  window.addEventListener("focus", () => checkCompletedOfficialCourses());
+  window.addEventListener("pageshow", () => checkCompletedOfficialCourses());
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkCompletedOfficialCourses();
   });
 
   initSupabase();
