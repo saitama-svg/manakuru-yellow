@@ -12451,6 +12451,7 @@ document.querySelectorAll("[data-library-subview]").forEach(button=>{
   button.addEventListener("click",()=>switchView(button.dataset.librarySubview));
 });
 timeAttackTab.onclick=()=>switchView("timeAttack");
+document.getElementById("battleTab")?.addEventListener("click",()=>switchView("battle"));
 document.getElementById("mockTestTab").onclick=()=>switchView("mockTest");
 whiteRecallTab.onclick=()=>switchView("whiteRecall");
 dataManagementTab.onclick=()=>switchView("dataManagement");
