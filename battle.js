@@ -250,7 +250,7 @@
           <section class="battle-card battle-create-card">
             <div class="battle-card-icon">＋</div><h3>ルームを作る</h3><p>問題・難易度・時間を選んで、対戦ルームを作成します。</p>
             <label>教科<select id="battleSubject"><option value="history">中学歴史</option><option value="geography">中学地理</option><option value="mixed">歴史＋地理</option></select></label>
-            <label>難易度<select id="battleDifficulty"><option value="all">すべて</option><option value="基本">基本</option><option value="標準">標準</option><option value="入試" disabled>入試（問題数準備中）</option></select></label>
+            <label>難易度<select id="battleDifficulty"><option value="all">すべて</option><option value="基本">基本</option><option value="標準">標準</option><option value="入試">入試</option></select></label>
             <div class="battle-form-row"><label>問題数<select id="battleQuestionCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label><label>制限時間<select id="battleTimeLimit"><option value="15">15秒</option><option value="20" selected>20秒</option><option value="30">30秒</option></select></label></div><p id="battleQuestionAvailability" class="battle-hint" aria-live="polite"></p>
             <label>最大人数<select id="battleMaxPlayers"><option value="2">2人</option><option value="4">4人</option><option value="6">6人</option><option value="8" selected>8人</option></select></label>
             <button class="battle-primary" id="battleCreateBtn" type="button">ルームを作成</button>
@@ -261,7 +261,10 @@
             <button class="battle-secondary" id="battleJoinBtn" type="button">ルームに参加</button>
           </section>
         </div>
-        <div class="battle-home-tools"><button class="battle-history-open" id="battleHistoryOpenBtn" type="button"><span aria-hidden="true">↺</span><span><strong>対戦履歴を見る</strong><small>過去の結果と復習問題を確認</small></span><b aria-hidden="true">›</b></button></div>
+        <div class="battle-home-tools">
+          <button class="battle-history-open" id="battleAnalyticsOpenBtn" type="button"><span aria-hidden="true">🏆</span><span><strong>対戦成績・ランキング</strong><small>レーティング、勝率、最近の対戦を確認</small></span><b aria-hidden="true">›</b></button>
+          <button class="battle-history-open" id="battleHistoryOpenBtn" type="button"><span aria-hidden="true">↺</span><span><strong>対戦履歴を見る</strong><small>過去の結果と復習問題を確認</small></span><b aria-hidden="true">›</b></button>
+        </div>
         <section class="battle-howto"><h3>対戦の流れ</h3><div class="battle-steps"><span><b>1</b> ルーム作成</span><span><b>2</b> コード共有</span><span><b>3</b> 同時に4択</span><span><b>4</b> 結果発表</span></div></section>
         <div class="battle-note"><strong>参加条件</strong><p>オンライン対戦にはログインが必要です。初期版は2〜8人の招待コード式個人戦です。ゲスト利用や通常の学習機能には影響しません。</p></div>
         <p id="battleStatus" class="battle-status" role="status" aria-live="polite">対戦する教科と設定を選んでください。</p>
@@ -270,6 +273,7 @@
     $("battleCreateBtn").addEventListener("click",createRoom);
     $("battleJoinBtn").addEventListener("click",joinRoom);
     $("battleHistoryOpenBtn")?.addEventListener("click",renderHistory);
+    $("battleAnalyticsOpenBtn")?.addEventListener("click",renderAnalytics);
     $("battleJoinCode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6));
     $("battleSubject").addEventListener("change",updateQuestionCountOptions);
     $("battleDifficulty").addEventListener("change",updateQuestionCountOptions);
@@ -279,8 +283,28 @@
     if(state.busy)return;
     try{
       const user=await requireUser();
-      const history=loadBattleHistory(user.id);
-      root().innerHTML=`<div class="battle-shell"><header class="battle-subhead"><button class="battle-back" id="battleHistoryBack" type="button">← 対戦メニュー</button><span class="battle-kicker">BATTLE HISTORY</span><h2>対戦履歴</h2><p>これまでの対戦結果と、間違えた問題を「今日の復習」に追加できます。</p></header>${history.length?`<section class="battle-history-list">${history.map((item,index)=>`<article class="battle-card battle-history-card"><div class="battle-history-head"><div><span class="battle-kicker">${new Date(item.finishedAt||Date.now()).toLocaleDateString("ja-JP")}</span><h3>${item.subject==="history"?"中学歴史":item.subject==="geography"?"中学地理":"歴史＋地理"}・${Number(item.questionCount||0)}問</h3></div><strong>${Number(item.myRank||0)>0?`${item.myRank}位`:"順位なし"}</strong></div><div class="battle-history-stats"><span><b>${Number(item.myScore||0).toLocaleString("ja-JP")}</b><small>得点</small></span><span><b>${Number(item.myCorrectCount||0)}</b><small>正解</small></span><span><b>${(item.myMistakes||[]).length}</b><small>復習問題</small></span><span><b>${Number(item.playerCount||0)}</b><small>参加者</small></span></div>${item.myMistakes?.length?`<button class="battle-secondary" type="button" data-history-review="${index}">今日の復習に追加</button>`:`<p class="battle-history-perfect">全問正解しました。</p>`}</article>`).join("")}</section>`:`<section class="battle-card battle-history-empty"><div class="battle-empty-icon">↺</div><h3>対戦履歴はまだありません</h3><p>対戦を最後まで完了すると、ここに結果が保存されます。</p></section>`}<p id="battleStatus" class="battle-status" role="status" aria-live="polite"></p></div>`;
+      const localHistory=loadBattleHistory(user.id);
+      let remoteHistory=[];
+      try{
+        const analytics=await invoke("analytics");
+        remoteHistory=(analytics.recentMatches||[]).map(item=>({
+          roomId:String(item.roomId),userId:user.id,finishedAt:new Date(item.finishedAt||Date.now()).getTime(),
+          subject:String(item.subject||"mixed"),difficulty:String(item.difficulty||"all"),
+          questionCount:Number(item.questionCount||0),myRank:Number(item.myRank||0),
+          playerCount:Number(item.playerCount||0),myScore:Number(item.myScore||0),
+          myCorrectCount:Number(item.myCorrectCount||0),ratingDelta:Number(item.ratingDelta||0),
+          myMistakes:Array.isArray(item.myMistakes)?item.myMistakes:[],
+          players:Array.isArray(item.opponents)?item.opponents:[]
+        }));
+      }catch(remoteError){
+        console.warn("Server battle history is unavailable; showing device history.",remoteError);
+      }
+      const byRoom=new Map();
+      [...remoteHistory,...localHistory].forEach(item=>{
+        if(item?.roomId && !byRoom.has(item.roomId))byRoom.set(item.roomId,item);
+      });
+      const history=[...byRoom.values()].sort((a,b)=>Number(b.finishedAt||0)-Number(a.finishedAt||0)).slice(0,BATTLE_HISTORY_LIMIT);
+      root().innerHTML=`<div class="battle-shell"><header class="battle-subhead"><button class="battle-back" id="battleHistoryBack" type="button">← 対戦メニュー</button><span class="battle-kicker">BATTLE HISTORY</span><h2>対戦履歴</h2><p>アカウントに保存された過去の対戦結果と、間違えた問題を「今日の復習」に追加できます。</p></header>${history.length?`<section class="battle-history-list">${history.map((item,index)=>`<article class="battle-card battle-history-card"><div class="battle-history-head"><div><span class="battle-kicker">${new Date(item.finishedAt||Date.now()).toLocaleDateString("ja-JP")}</span><h3>${item.subject==="history"?"中学歴史":item.subject==="geography"?"中学地理":"歴史＋地理"}・${Number(item.questionCount||0)}問</h3></div><strong>${Number(item.myRank||0)>0?`${item.myRank}位`:"順位なし"}</strong></div><div class="battle-history-stats"><span><b>${Number(item.myScore||0).toLocaleString("ja-JP")}</b><small>得点</small></span><span><b>${Number(item.myCorrectCount||0)}</b><small>正解</small></span><span><b>${(item.myMistakes||[]).length}</b><small>復習問題</small></span><span><b>${Number(item.playerCount||0)}</b><small>参加者</small></span></div>${Number.isFinite(Number(item.ratingDelta))?`<p class="battle-history-rating-delta">レーティング変動：<strong class="${Number(item.ratingDelta)>=0?'is-positive':'is-negative'}">${Number(item.ratingDelta)>0?'+':''}${Number(item.ratingDelta)} RP</strong></p>`:''}${item.myMistakes?.length?`<button class="battle-secondary" type="button" data-history-review="${index}">今日の復習に追加</button>`:`<p class="battle-history-perfect">全問正解しました。</p>`}</article>`).join("")}</section>`:`<section class="battle-card battle-history-empty"><div class="battle-empty-icon">↺</div><h3>対戦履歴はまだありません</h3><p>対戦を最後まで完了すると、アカウントに結果が保存されます。</p></section>`}<p id="battleStatus" class="battle-status" role="status" aria-live="polite"></p></div>`;
       $("battleHistoryBack")?.addEventListener("click",renderHome);
       root().querySelectorAll("[data-history-review]").forEach(button=>button.addEventListener("click",()=>{
         const item=history[Number(button.dataset.historyReview)];
@@ -296,12 +320,55 @@
     }
   }
 
-  // Counts are synchronized with the 120-question STEP 5-D seed. Keep this map updated
+  async function renderAnalytics(){
+    if(state.busy)return;
+    state.busy=true;
+    try{
+      const data=await invoke("analytics");
+      const s=data.stats||{};
+      const matches=Number(s.matches_played||0);
+      const wins=Number(s.wins||0),draws=Number(s.draws||0),losses=Number(s.losses||0);
+      const answered=Number(s.total_answered||0),correct=Number(s.total_correct||0);
+      const winRate=matches?Math.round(wins/matches*1000)/10:0;
+      const accuracy=answered?Math.round(correct/answered*1000)/10:0;
+      const averageScore=matches?Math.round(Number(s.total_score||0)/matches):0;
+      const leaderboard=data.leaderboard||[];
+      const rows=leaderboard.length?leaderboard.map(item=>`<li class="battle-analytics-rank-row ${item.userId===data.currentUserId?'is-me':''}"><span class="battle-analytics-rank-number">${item.rank}</span><strong>${esc(item.nickname)}${item.userId===data.currentUserId?'<small>あなた</small>':''}</strong><span>${item.matchesPlayed}試合</span><b>${Number(item.rating).toLocaleString('ja-JP')}</b></li>`).join(""):'<div class="battle-analytics-empty">ランキング参加者の対戦記録はまだありません。</div>';
+      const recent=data.recentMatches||[];
+      const recentMarkup=recent.length?recent.slice(0,10).map(item=>{
+        const delta=Number(item.ratingDelta||0);
+        const deltaLabel=delta>0?`+${delta}`:String(delta);
+        const outcomeLabel=item.outcome==='win'?'勝利':item.outcome==='draw'?'引き分け':'敗北';
+        const subjectLabel=item.subject==='history'?'歴史':item.subject==='geography'?'地理':'歴史＋地理';
+        return `<article class="battle-analytics-match"><div class="battle-analytics-match-top"><strong>${subjectLabel}・${Number(item.questionCount)}問</strong><span>${new Date(item.finishedAt).toLocaleDateString('ja-JP')}</span></div><div class="battle-analytics-match-stats"><span><b>${Number(item.myRank)}位</b><small>${outcomeLabel}</small></span><span><b>${Number(item.myScore).toLocaleString('ja-JP')}</b><small>得点</small></span><span><b>${Number(item.accuracyPercent).toFixed(1)}%</b><small>正答率</small></span><span class="${delta>=0?'is-positive':'is-negative'}"><b>${deltaLabel}</b><small>レート変動</small></span></div></article>`;
+      }).join(""):'<div class="battle-analytics-empty">対戦を完了すると、ここに成績が記録されます。</div>';
+      const myRankText=data.rankingOptIn?(data.myRank?`${data.myRank}位`:'順位集計中'):'ランキング不参加';
+      root().innerHTML=`<div class="battle-shell battle-analytics-shell">
+        <header class="battle-subhead"><button class="battle-back" id="battleAnalyticsBack" type="button">← 対戦メニュー</button><span class="battle-kicker">BATTLE PERFORMANCE</span><h2>対戦成績・ランキング</h2><p>対戦の実績とレーティングを確認できます。</p></header>
+        <section class="battle-analytics-rating-card"><div><span class="battle-kicker">CURRENT RATING</span><div class="battle-analytics-rating-value">${Number(s.rating||1000).toLocaleString('ja-JP')}<small> RP</small></div><p>${data.rankingOptIn?'ランキングに参加しています。':'現在ランキングには表示されていません。アカウント設定から参加できます。'}</p></div><div class="battle-analytics-my-rank"><small>現在の順位</small><strong>${esc(myRankText)}</strong></div></section>
+        <section class="battle-analytics-stat-grid">
+          <article class="battle-card"><span>対戦数</span><strong>${matches}</strong><small>試合</small></article>
+          <article class="battle-card"><span>勝率</span><strong>${winRate.toFixed(1)}%</strong><small>${wins}勝・${draws}分・${losses}敗</small></article>
+          <article class="battle-card"><span>平均得点</span><strong>${averageScore.toLocaleString('ja-JP')}</strong><small>1試合あたり</small></article>
+          <article class="battle-card"><span>正答率</span><strong>${accuracy.toFixed(1)}%</strong><small>${correct} / ${answered}回答</small></article>
+        </section>
+        <section class="battle-card battle-analytics-board"><div class="battle-section-head"><div><span class="battle-kicker">BATTLE RANKING</span><h3>対戦レーティング TOP 20</h3></div><span>参加設定ONの人のみ</span></div><ol class="battle-analytics-rank-list">${rows}</ol></section>
+        <section class="battle-card battle-analytics-recent"><div class="battle-section-head"><div><span class="battle-kicker">RECENT MATCHES</span><h3>最近の対戦</h3></div><span>最大10試合</span></div>${recentMarkup}<button class="battle-secondary" id="battleAnalyticsHistoryBtn" type="button">すべての対戦履歴を見る</button></section>
+        <p id="battleStatus" class="battle-status" role="status" aria-live="polite"></p>
+      </div>`;
+      $("battleAnalyticsBack")?.addEventListener("click",renderHome);
+      $("battleAnalyticsHistoryBtn")?.addEventListener("click",renderHistory);
+    }catch(error){
+      renderHome();status(error.message||"対戦成績を読み込めませんでした。SQLとEdge Functionの更新状態を確認してください。","error");
+    }finally{state.busy=false;}
+  }
+
+  // Counts are synchronized with the 300-question STEP 4-D bank. Keep this map updated
   // whenever the official battle question bank is expanded.
   const BANK_COUNTS = {
-    history: { all: 60, "基本": 39, "標準": 19, "入試": 2 },
-    geography: { all: 60, "基本": 16, "標準": 44, "入試": 0 },
-    mixed: { all: 120, "基本": 55, "標準": 63, "入試": 2 }
+    history: { all: 150, "基本": 89, "標準": 51, "入試": 10 },
+    geography: { all: 150, "基本": 25, "標準": 118, "入試": 7 },
+    mixed: { all: 300, "基本": 114, "標準": 169, "入試": 17 }
   };
   function updateQuestionCountOptions(){
     const subject=$("battleSubject"), difficulty=$("battleDifficulty"), countSelect=$("battleQuestionCount");
@@ -518,7 +585,7 @@
     const results=data.results||[];
     const mistakes=data.myMistakes||[];
     const mistakeMarkup=mistakes.length?`<section class="battle-card battle-mistakes-card"><div class="battle-section-head"><div><span class="battle-kicker">REVIEW</span><h3>間違えた問題・未回答の問題</h3></div><span>${mistakes.length}問</span></div><p class="battle-review-lead">今回の対戦で復習したい問題です。正解と解説を確認しましょう。</p><div class="battle-mistake-list">${mistakes.map((m,i)=>`<article class="battle-mistake-item"><div class="battle-mistake-meta"><span>第${Number(m.questionIndex)+1}問</span><b class="${m.status==='unanswered'?'is-unanswered':'is-incorrect'}">${m.status==='unanswered'?'未回答':'不正解'}</b><span>${esc(m.subject==='history'?'歴史':'地理')}・${esc(m.difficulty||'')}</span></div><h4>${esc(m.questionText)}</h4><p class="battle-mistake-answer">あなたの回答：<strong>${esc(m.selectedText||'回答なし')}</strong></p><p class="battle-mistake-correct">正解：<strong>${esc(m.correctText)}</strong></p>${m.explanation?`<p class="battle-mistake-explanation">${esc(m.explanation)}</p>`:''}</article>`).join("")}</div></section>`:`<section class="battle-card battle-mistakes-card"><h3>復習する問題</h3><p>すべて正解しました。素晴らしい結果です！</p></section>`;
-    root().innerHTML=`<div class="battle-shell"><header class="battle-result-hero battle-animate-in"><span>MANAKURU BATTLE</span><h2>対戦結果</h2><p>最後までお疲れさまでした。</p></header><section class="battle-card battle-animate-in"><h3>最終ランキング</h3><ol class="battle-results-list">${results.map((p,i)=>`<li class="${p.user_id===data.userId?'is-me':''}"><span class="battle-rank-number">${i+1}</span><strong>${esc(p.nickname||"プレイヤー")}</strong><span>${p.correct_count}問正解</span><b>${Number(p.score||0).toLocaleString('ja-JP')}点</b></li>`).join("")}</ol></section><section class="battle-card battle-summary-card battle-animate-in"><h3>あなたの結果</h3><div class="battle-summary-grid"><div><strong>${(data.mySummary||[]).filter(x=>x.is_correct===true).length}</strong><span>正解数</span></div><div><strong>${(data.mySummary||[]).filter(x=>x.is_correct===false).length}</strong><span>不正解数</span></div><div><strong>${(data.mySummary||[]).reduce((n,x)=>n+Number(x.points_awarded||0),0).toLocaleString('ja-JP')}</strong><span>獲得点</span></div></div>${historySaved?'<p class="battle-history-saved-note">対戦結果をこのアカウントの履歴に保存しました。</p>':'<p class="battle-history-save-warning">対戦結果の履歴保存に失敗しました。通信・保存容量を確認してください。</p>'}</section>${mistakeMarkup}${mistakes.length?`<section class="battle-card battle-review-actions battle-animate-in"><div><span class="battle-kicker">NEXT STUDY</span><h3>間違えた問題を復習しましょう</h3><p>間違い・未回答の問題を保存し、マナクル既存の「今日の復習」で取り組めます。正解と解説も一緒に保存します。</p></div><div class="battle-review-action-row"><button class="battle-primary" id="battleAddToReviewBtn" type="button">今日の復習に追加</button><button class="battle-secondary" id="battleOpenReviewBtn" type="button" disabled>今日の復習を始める</button></div><p id="battleReviewSaveStatus" class="battle-review-save-status" role="status" aria-live="polite"></p></section>`:''}<section class="battle-card battle-summary-card"><button class="battle-primary" id="battleFinishBtn" type="button">対戦メニューへ戻る</button></section></div>`;
+    root().innerHTML=`<div class="battle-shell"><header class="battle-result-hero battle-animate-in"><span>MANAKURU BATTLE</span><h2>対戦結果</h2><p>最後までお疲れさまでした。</p></header><section class="battle-card battle-animate-in"><h3>最終ランキング</h3><ol class="battle-results-list">${results.map((p,i)=>`<li class="${p.user_id===data.userId?'is-me':''}"><span class="battle-rank-number">${i+1}</span><strong>${esc(p.nickname||"プレイヤー")}</strong><span>${p.correct_count}問正解</span><b>${Number(p.score||0).toLocaleString('ja-JP')}点</b></li>`).join("")}</ol></section><section class="battle-card battle-summary-card battle-animate-in"><h3>あなたの結果</h3><div class="battle-summary-grid"><div><strong>${(data.mySummary||[]).filter(x=>x.is_correct===true).length}</strong><span>正解数</span></div><div><strong>${(data.mySummary||[]).filter(x=>x.is_correct===false).length}</strong><span>不正解数</span></div><div><strong>${(data.mySummary||[]).reduce((n,x)=>n+Number(x.points_awarded||0),0).toLocaleString('ja-JP')}</strong><span>獲得点</span></div></div>${data.matchRating?.rated?`<div class="battle-rating-change"><div><small>対戦レーティング</small><strong>${Number(data.matchRating.ratingAfter).toLocaleString('ja-JP')} RP</strong></div><div class="${Number(data.matchRating.ratingDelta)>=0?'is-positive':'is-negative'}"><small>今回の変動</small><strong>${Number(data.matchRating.ratingDelta)>0?'+':''}${Number(data.matchRating.ratingDelta)} RP</strong></div></div>`:data.matchRating?.reason?`<p class="battle-history-save-warning">${esc(data.matchRating.reason)}</p>`:''}${historySaved?'<p class="battle-history-saved-note">対戦結果をこのアカウントの履歴に保存しました。</p>':'<p class="battle-history-save-warning">対戦結果の履歴保存に失敗しました。通信・保存容量を確認してください。</p>'}</section>${mistakeMarkup}${mistakes.length?`<section class="battle-card battle-review-actions battle-animate-in"><div><span class="battle-kicker">NEXT STUDY</span><h3>間違えた問題を復習しましょう</h3><p>間違い・未回答の問題を保存し、マナクル既存の「今日の復習」で取り組めます。正解と解説も一緒に保存します。</p></div><div class="battle-review-action-row"><button class="battle-primary" id="battleAddToReviewBtn" type="button">今日の復習に追加</button><button class="battle-secondary" id="battleOpenReviewBtn" type="button" disabled>今日の復習を始める</button></div><p id="battleReviewSaveStatus" class="battle-review-save-status" role="status" aria-live="polite"></p></section>`:''}<section class="battle-card battle-summary-card"><button class="battle-primary" id="battleFinishBtn" type="button">対戦メニューへ戻る</button></section></div>`;
     $("battleFinishBtn").addEventListener("click",()=>{cleanupRoom();renderHome();});
     $("battleAddToReviewBtn")?.addEventListener("click",()=>{
       const button=$("battleAddToReviewBtn"),openButton=$("battleOpenReviewBtn"),note=$("battleReviewSaveStatus");
@@ -578,6 +645,7 @@
     open:()=>{renderHome();if(state.roomId)refreshState(true);else restoreRoomIfPossible();},
     cleanup:cleanupRoom,
     openHistory:renderHistory,
+    openAnalytics:renderAnalytics,
     getHistory:async()=>{const user=await requireUser();return loadBattleHistory(user.id);},
     addMistakesToReviewDeck
   };
