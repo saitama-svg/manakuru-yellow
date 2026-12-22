@@ -4,8 +4,16 @@
   const root = () => $("battleView");
   if (!root()) return;
 
-  const state = { client:null, roomId:null, roomCode:null, channel:null, pollTimer:null, tickTimer:null, snapshot:null, busy:false, refreshing:false, answered:false };
+  const state = {
+    client:null, roomId:null, roomCode:null, channel:null, pollTimer:null, tickTimer:null,
+    snapshot:null, busy:false, refreshing:false, answered:false, lastRenderedKey:"",
+    rankByQuestionIndex:new Map()
+  };
   const ROOM_STORAGE_KEY = "manakuru-yellow-battle-room";
+  const BATTLE_HISTORY_SUFFIX = ":battleHistory:v1";
+  const BATTLE_REVIEW_DECK_ID_PREFIX = "manakuru-battle-review-v2-";
+  const BATTLE_HISTORY_LIMIT = 40;
+  const BATTLE_REVIEW_DECK_LIMIT = 500;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const status = (message, kind="info") => {
     let el=$("battleStatus");
@@ -28,6 +36,159 @@
     // The canonical display name is profiles.nickname. Auth metadata is only a fallback.
     return String(user?.user_metadata?.nickname || "プレイヤー").normalize("NFC").trim().slice(0,24) || "プレイヤー";
   }
+  function battleHistoryKey(){
+    try { return `${STORAGE_PREFIX}${BATTLE_HISTORY_SUFFIX}`; }
+    catch (_) { return `manakuru-yellow:${BATTLE_HISTORY_SUFFIX}`; }
+  }
+  function loadBattleHistory(userId=""){
+    try{
+      const raw=localStorage.getItem(battleHistoryKey());
+      const parsed=raw?JSON.parse(raw):[];
+      if(!Array.isArray(parsed))return [];
+      return parsed.filter(item=>item&&typeof item==="object"&&(!userId||item.userId===userId)).slice(0,BATTLE_HISTORY_LIMIT);
+    }catch(error){
+      console.warn("Battle history could not be read:",error);
+      return [];
+    }
+  }
+  function saveBattleHistory(data){
+    try{
+      if(!data?.room?.roomId||!data.userId)return false;
+      const current=loadBattleHistory();
+      if(current.some(item=>item.roomId===data.room.roomId&&item.userId===data.userId))return true;
+      const results=orderedPlayers(data.results||data.players||[]);
+      const meIndex=results.findIndex(player=>player.user_id===data.userId);
+      const mistakes=Array.isArray(data.myMistakes)?data.myMistakes:[];
+      const summary=Array.isArray(data.mySummary)?data.mySummary:[];
+      const record={
+        roomId:String(data.room.roomId), userId:String(data.userId), finishedAt:Date.now(),
+        subject:String(data.room.subject||"mixed"), difficulty:String(data.room.difficulty||"all"),
+        questionCount:Number(data.room.questionCount||summary.length||0),
+        timeLimitSeconds:Number(data.room.timeLimitSeconds||20),
+        myRank:meIndex>=0?meIndex+1:null,
+        playerCount:results.length,
+        myScore:Number(results[meIndex]?.score||0),
+        myCorrectCount:summary.filter(answer=>answer?.is_correct===true||answer?.isCorrect===true).length,
+        myMistakes:mistakes.map(item=>({
+          questionIndex:Number(item.questionIndex)||0, subject:String(item.subject||""),
+          sectionTitle:String(item.sectionTitle||""), category:String(item.category||""),
+          difficulty:String(item.difficulty||""), questionText:String(item.questionText||""),
+          status:item.status==="unanswered"?"unanswered":"incorrect",
+          selectedText:String(item.selectedText||""), correctText:String(item.correctText||""),
+          explanation:String(item.explanation||"")
+        })),
+        players:results.map(player=>({
+          nickname:String(player.nickname||"プレイヤー").slice(0,24),
+          score:Number(player.score||0), correctCount:Number(player.correct_count||0)
+        }))
+      };
+      const own=[record,...current.filter(item=>item.userId===data.userId)].slice(0,BATTLE_HISTORY_LIMIT);
+      const others=current.filter(item=>item.userId!==data.userId);
+      // Keep a bounded history for several accounts on a shared device.
+      const next=[...own,...others].slice(0,BATTLE_HISTORY_LIMIT*5);
+      localStorage.setItem(battleHistoryKey(),JSON.stringify(next));
+      return true;
+    }catch(error){
+      console.warn("Battle history could not be saved:",error);
+      return false;
+    }
+  }
+  function sanitizeReviewLine(value){
+    return String(value??"").replace(/[\t\r\n]+/g," ").replace(/\s{2,}/g," ").trim().slice(0,2000);
+  }
+  function getBattleReviewDeckId(userId){
+    const safeUserId=String(userId||"").replace(/[^a-zA-Z0-9_-]/g,"");
+    if(!safeUserId)throw new Error("アカウントを確認できません。もう一度ログインしてください。");
+    return `${BATTLE_REVIEW_DECK_ID_PREFIX}${safeUserId}`;
+  }
+  function addMistakesToReviewDeck(mistakes,userId){
+    if(typeof deckLibrary==="undefined"||typeof saveDeckLibrary!=="function"){
+      throw new Error("今日の復習と連携する機能を読み込めませんでした。マナクルを再読み込みしてください。");
+    }
+    const valid=(Array.isArray(mistakes)?mistakes:[]).map(item=>({
+      question:sanitizeReviewLine(item?.questionText),
+      answer:sanitizeReviewLine(item?.correctText),
+      explanation:String(item?.explanation||"").trim().slice(0,3000),
+      subject:String(item?.subject||""),
+      section:String(item?.sectionTitle||item?.category||"")
+    })).filter(item=>item.question&&item.answer);
+    if(!valid.length)throw new Error("復習に追加できる問題がありません。");
+
+    const deckId=getBattleReviewDeckId(userId);
+    const originalDecks=deckLibrary.slice();
+    const existing=deckLibrary.find(deck=>deck.id===deckId)||null;
+    const now=Date.now();
+    const deck=existing||{
+      id:deckId, title:"オンライン対戦の復習", words:"", direction:"forward",
+      questionCount:"all", testDate:"", spacedReviewEnabled:true, spacedReviewPausedAt:0,
+      hints:{}, answerPoints:{}, redParts:{}, redSheetPrintEdits:{}, folder:"",
+      archived:false, sortOrder:typeof getNewDeckSortOrder==="function"?getNewDeckSortOrder(""):-now,
+      createdAt:now, updatedAt:now
+    };
+    const existingPairs=String(deck.words||"").split(/\r?\n/).filter(line=>line.trim()).map(line=>{
+      const tab=line.indexOf("\t");return tab<0?[line.trim(),""]:[line.slice(0,tab).trim(),line.slice(tab+1).trim()];
+    }).filter(pair=>pair[0]&&pair[1]);
+    const seen=new Set(existingPairs.map(pair=>`${pair[0]}\u0000${pair[1]}`));
+    const answerPoints={...(deck.answerPoints||{})};
+    const spacedItems={};
+    let added=0,refreshed=0;
+    for(const item of valid){
+      const key=`${item.question}\u0000${item.answer}`;
+      if(!seen.has(key)){
+        if(existingPairs.length>=BATTLE_REVIEW_DECK_LIMIT)continue;
+        existingPairs.push([item.question,item.answer]);seen.add(key);added++;
+      }else refreshed++;
+      if(item.explanation)answerPoints[key]=item.explanation;
+      spacedItems[key]={stage:0,nextReviewAt:now,lastReviewedAt:now,lastResult:false};
+    }
+    if(!added&&!refreshed)throw new Error("今日の復習に追加できる新しい問題がありません。");
+    deck.words=existingPairs.map(pair=>`${pair[0]}\t${pair[1]}`).join("\n");
+    deck.answerPoints=answerPoints;deck.updatedAt=now;
+    if(!existing){deckLibrary.push(deck);}
+
+    const spacedKey=`${SPACED_KEY_PREFIX}${deck.id}`;
+    let previousSpaced=null;
+    try{previousSpaced=localStorage.getItem(spacedKey);}catch(_e){}
+    try{
+      if(!saveDeckLibrary())throw new Error("問題集の保存に失敗しました。端末の保存容量を確認してください。");
+      const previousItems={};
+      try{
+        const parsed=previousSpaced?JSON.parse(previousSpaced):null;
+        if(parsed?.items&&typeof parsed.items==="object")Object.assign(previousItems,parsed.items);
+      }catch(_e){}
+      Object.assign(previousItems,spacedItems);
+      localStorage.setItem(spacedKey,JSON.stringify({version:1,items:previousItems,savedAt:now}));
+      if(typeof renderLibrary==="function")renderLibrary();
+      return {deck,added,refreshed,total:existingPairs.length};
+    }catch(error){
+      deckLibrary.splice(0,deckLibrary.length,...originalDecks);
+      try{localStorage.setItem(`${STORAGE_PREFIX}:decks`,JSON.stringify(originalDecks));if(previousSpaced===null)localStorage.removeItem(spacedKey);else localStorage.setItem(spacedKey,previousSpaced);}catch(_rollbackError){console.error("Battle review rollback failed:",_rollbackError);}
+      throw error;
+    }
+  }
+  function openBattleReviewDeck(userId){
+    const deckId=getBattleReviewDeckId(userId);
+    const deck=deckLibrary.find(item=>item.id===deckId);
+    if(!deck)throw new Error("オンライン対戦の復習問題集が見つかりません。");
+    if(typeof openDeck!=="function"||typeof switchView!=="function")throw new Error("「今日の復習」を開けませんでした。再読み込みしてください。");
+    openDeck(deck,false);
+    const due=typeof getSpacedDueIndices==="function"?getSpacedDueIndices():[];
+    if(due.length&&typeof beginRound==="function"){
+      switchView("roulette");
+      beginRound(due,"spacedReview");
+    }else{
+      renderSpacedReviewPage?.();
+      switchView("spaced");
+    }
+  }
+  function resultRenderKey(data){
+    const room=data?.room||{};
+    const players=(data?.players||[]).map(p=>[p.user_id,p.nickname,p.score,p.correct_count,p.is_ready,p.is_active]);
+    const q=data?.question||{};
+    const my=data?.myAnswer||null;
+    const results=data?.results||[];
+    return JSON.stringify({status:room.status,index:room.currentQuestionIndex,players,q:[q.questionId,q.reveal,q.answeredCount,q.activeCount],my,results,roomId:room.roomId});
+  }
   function orderedPlayers(players){
     return [...(players||[])].sort((a,b)=>
       Number(b.score||0)-Number(a.score||0) ||
@@ -44,8 +205,16 @@
     const myAnswer=data.myAnswer;
     const earned=Number(myAnswer?.points||0);
     const resultLabel=myAnswer ? (myAnswer.isCorrect?`正解 +${earned.toLocaleString("ja-JP")}点`:`不正解 +0点`) : "未回答・時間切れ +0点";
+    const questionIndex=Number(data.room.currentQuestionIndex||0);
+    const previousRank=state.rankByQuestionIndex.get(questionIndex-1);
+    if(!state.rankByQuestionIndex.has(questionIndex))state.rankByQuestionIndex.set(questionIndex,mine?mineIndex+1:null);
+    let movement="";
+    if(mine&&Number.isFinite(previousRank)&&previousRank>0){
+      const delta=previousRank-(mineIndex+1);
+      movement=delta>0?`<span class="battle-rank-movement is-up">↑ ${delta} UP</span>`:delta<0?`<span class="battle-rank-movement is-down">↓ ${Math.abs(delta)} DOWN</span>`:`<span class="battle-rank-movement is-same">順位キープ</span>`;
+    }
     const row=(p,index)=>`<li class="battle-mini-rank-row ${p.user_id===data.userId?'is-me':''}"><span class="battle-mini-rank-number">${index+1}</span><strong>${esc(p.nickname||"プレイヤー")}${p.user_id===data.userId?'<small>あなた</small>':''}</strong><span>${Number(p.correct_count||0)}問正解</span><b>${Number(p.score||0).toLocaleString("ja-JP")}点</b></li>`;
-    return `<section class="battle-card battle-question-rank-card"><div class="battle-section-head"><div><span class="battle-kicker">QUESTION ${Number(data.room.currentQuestionIndex)+1} RESULT</span><h3>途中ランキング TOP ${Math.min(5,ranked.length)}</h3></div><span class="battle-my-rank">${mine?`${mineIndex+1}位`:"順位なし"}</span></div><div class="battle-my-score-strip"><div><small>あなたの今回の得点</small><strong>${esc(resultLabel)}</strong></div><div><small>現在の合計得点</small><strong>${Number(mine?.score||0).toLocaleString("ja-JP")}点</strong></div></div><ol class="battle-mini-rank-list">${top.map(row).join("")}</ol>${mineOutside?`<div class="battle-outside-rank-note">…</div><ol class="battle-mini-rank-list">${row(mine,mineIndex)}</ol>`:''}</section>`;
+    return `<section class="battle-card battle-question-rank-card battle-animate-in"><div class="battle-section-head"><div><span class="battle-kicker">QUESTION ${questionIndex+1} RESULT</span><h3>途中ランキング TOP ${Math.min(5,ranked.length)}</h3></div><div class="battle-rank-summary"><span class="battle-my-rank">${mine?`${mineIndex+1}位`:"順位なし"}</span>${movement}</div></div><div class="battle-my-score-strip"><div><small>あなたの今回の得点</small><strong>${esc(resultLabel)}</strong></div><div><small>現在の合計得点</small><strong>${Number(mine?.score||0).toLocaleString("ja-JP")}点</strong></div></div><ol class="battle-mini-rank-list">${top.map(row).join("")}</ol>${mineOutside?`<div class="battle-outside-rank-note">…</div><ol class="battle-mini-rank-list">${row(mine,mineIndex)}</ol>`:''}</section>`;
   }
   function supabaseClient(){
     if (typeof window.MANAKURU_GET_SUPABASE_CLIENT === "function") return window.MANAKURU_GET_SUPABASE_CLIENT();
@@ -92,17 +261,41 @@
             <button class="battle-secondary" id="battleJoinBtn" type="button">ルームに参加</button>
           </section>
         </div>
+        <div class="battle-home-tools"><button class="battle-history-open" id="battleHistoryOpenBtn" type="button"><span aria-hidden="true">↺</span><span><strong>対戦履歴を見る</strong><small>過去の結果と復習問題を確認</small></span><b aria-hidden="true">›</b></button></div>
         <section class="battle-howto"><h3>対戦の流れ</h3><div class="battle-steps"><span><b>1</b> ルーム作成</span><span><b>2</b> コード共有</span><span><b>3</b> 同時に4択</span><span><b>4</b> 結果発表</span></div></section>
         <div class="battle-note"><strong>参加条件</strong><p>オンライン対戦にはログインが必要です。初期版は2〜8人の招待コード式個人戦です。ゲスト利用や通常の学習機能には影響しません。</p></div>
         <p id="battleStatus" class="battle-status" role="status" aria-live="polite">対戦する教科と設定を選んでください。</p>
       </div>`;
+    state.lastRenderedKey="";
     $("battleCreateBtn").addEventListener("click",createRoom);
     $("battleJoinBtn").addEventListener("click",joinRoom);
+    $("battleHistoryOpenBtn")?.addEventListener("click",renderHistory);
     $("battleJoinCode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6));
     $("battleSubject").addEventListener("change",updateQuestionCountOptions);
     $("battleDifficulty").addEventListener("change",updateQuestionCountOptions);
     updateQuestionCountOptions();
   }
+  async function renderHistory(){
+    if(state.busy)return;
+    try{
+      const user=await requireUser();
+      const history=loadBattleHistory(user.id);
+      root().innerHTML=`<div class="battle-shell"><header class="battle-subhead"><button class="battle-back" id="battleHistoryBack" type="button">← 対戦メニュー</button><span class="battle-kicker">BATTLE HISTORY</span><h2>対戦履歴</h2><p>これまでの対戦結果と、間違えた問題を「今日の復習」に追加できます。</p></header>${history.length?`<section class="battle-history-list">${history.map((item,index)=>`<article class="battle-card battle-history-card"><div class="battle-history-head"><div><span class="battle-kicker">${new Date(item.finishedAt||Date.now()).toLocaleDateString("ja-JP")}</span><h3>${item.subject==="history"?"中学歴史":item.subject==="geography"?"中学地理":"歴史＋地理"}・${Number(item.questionCount||0)}問</h3></div><strong>${Number(item.myRank||0)>0?`${item.myRank}位`:"順位なし"}</strong></div><div class="battle-history-stats"><span><b>${Number(item.myScore||0).toLocaleString("ja-JP")}</b><small>得点</small></span><span><b>${Number(item.myCorrectCount||0)}</b><small>正解</small></span><span><b>${(item.myMistakes||[]).length}</b><small>復習問題</small></span><span><b>${Number(item.playerCount||0)}</b><small>参加者</small></span></div>${item.myMistakes?.length?`<button class="battle-secondary" type="button" data-history-review="${index}">今日の復習に追加</button>`:`<p class="battle-history-perfect">全問正解しました。</p>`}</article>`).join("")}</section>`:`<section class="battle-card battle-history-empty"><div class="battle-empty-icon">↺</div><h3>対戦履歴はまだありません</h3><p>対戦を最後まで完了すると、ここに結果が保存されます。</p></section>`}<p id="battleStatus" class="battle-status" role="status" aria-live="polite"></p></div>`;
+      $("battleHistoryBack")?.addEventListener("click",renderHome);
+      root().querySelectorAll("[data-history-review]").forEach(button=>button.addEventListener("click",()=>{
+        const item=history[Number(button.dataset.historyReview)];
+        if(!item?.myMistakes?.length)return;
+        try{
+          const added=addMistakesToReviewDeck(item.myMistakes,user.id);
+          status(`${added.added}問を「今日の復習」に追加しました。問題集「オンライン対戦の復習」に保存されています。`,"success");
+          button.textContent="今日の復習に追加済み";button.disabled=true;
+        }catch(error){status(error.message,"error");}
+      }));
+    }catch(error){
+      renderHome();status(error.message||"対戦履歴を表示できませんでした。","error");
+    }
+  }
+
   // Counts are synchronized with the 120-question STEP 5-D seed. Keep this map updated
   // whenever the official battle question bank is expanded.
   const BANK_COUNTS = {
@@ -170,6 +363,8 @@
   async function enterRoom(){
     clearTimers();
     state.answered=false;
+    state.lastRenderedKey="";
+    state.rankByQuestionIndex.clear();
     try { localStorage.setItem(ROOM_STORAGE_KEY, JSON.stringify({roomId:state.roomId,roomCode:state.roomCode})); } catch(_e) {}
     try{
       if(state.channel){await state.client.removeChannel(state.channel);state.channel=null;}
@@ -190,11 +385,15 @@
     try{
       const data=await invoke("state",{roomId:state.roomId});
       state.snapshot=data;
-      if(data.room.status==="lobby")renderLobby(data);
-      else if(data.room.status==="active")renderQuestion(data);
-      else if(data.room.status==="finished")renderResults(data);
-      else if(["cancelled","expired"].includes(data.room.status))renderRoomClosed(data.room.status);
-      else renderHome();
+      const nextKey=resultRenderKey(data);
+      if(force||nextKey!==state.lastRenderedKey){
+        state.lastRenderedKey=nextKey;
+        if(data.room.status==="lobby")renderLobby(data);
+        else if(data.room.status==="active")renderQuestion(data);
+        else if(data.room.status==="finished")renderResults(data);
+        else if(["cancelled","expired"].includes(data.room.status))renderRoomClosed(data.room.status);
+        else renderHome();
+      }
     }catch(e){status(e.message,"error");}
     finally{state.refreshing=false;}
   }
@@ -248,16 +447,24 @@
     const remaining=Math.max(0,deadline-Date.now());
     const seconds=Math.ceil(remaining/1000);
     const reveal=!!q?.reveal;
-    const choices=(q?.choices||[]).map(c=>`<button class="battle-choice" data-choice="${esc(c.key)}" type="button" ${answered||reveal?'disabled':''}><span>${esc(c.key)}</span><strong>${esc(c.text)}</strong></button>`).join("");
+    const selectedKey=data.myAnswer?.selectedPosition||"";
+    const choices=(q?.choices||[]).map(c=>{
+      const isCorrect=reveal&&c.key===q.correctKey;
+      const isSelectedWrong=reveal&&selectedKey===c.key&&!isCorrect;
+      const isSelected=!reveal&&selectedKey===c.key;
+      const choiceClass=["battle-choice","battle-choice-enter",isCorrect?"is-correct":"",isSelectedWrong?"is-selected-wrong":"",isSelected?"is-selected":""].filter(Boolean).join(" ");
+      return `<button class="${choiceClass}" data-choice="${esc(c.key)}" type="button" ${answered||reveal?'disabled':''}><span>${esc(c.key)}</span><strong>${esc(c.text)}</strong>${isCorrect?'<b class="battle-choice-mark" aria-label="正解">✓</b>':isSelectedWrong?'<b class="battle-choice-mark" aria-label="あなたの回答">×</b>':''}</button>`;
+    }).join("");
     const answerFeedback=answered
-      ? `回答済み：${data.myAnswer.isCorrect?'正解':'不正解'}・${Number(data.myAnswer.points||0).toLocaleString("ja-JP")}点`
-      : reveal ? "未回答・時間切れ 0点" : "選択肢を1つ選んでください。";
+      ? `${data.myAnswer.isCorrect?'正解！':'不正解'}　${Number(data.myAnswer.points||0).toLocaleString("ja-JP")}点${!reveal?'　ほかの参加者の回答を待っています。':''}`
+      : reveal ? "未回答・時間切れ　0点" : "選択肢を1つ選んでください。";
+    const feedbackClass=answered?(data.myAnswer.isCorrect?"is-correct":"is-incorrect"):reveal?"is-timeout":"";
     root().innerHTML=`<div class="battle-shell battle-play-shell"><div class="battle-play-top"><span class="battle-kicker">${q.subject==='history'?'中学歴史':'中学地理'} / ${esc(q.difficulty)}</span><span class="battle-progress">第${Number(room.currentQuestionIndex)+1}問 / ${room.questionCount}問</span></div>
-      <div class="battle-timer-card"><strong id="battleTimer">${seconds}</strong><span>秒</span><div class="battle-timer-track"><i id="battleTimerFill" style="width:${room.timeLimitSeconds>0?remaining/(room.timeLimitSeconds*1000)*100:0}%"></i></div></div>
-      <section class="battle-question-card"><span class="battle-category">${esc(q.sectionTitle||q.category||'公式問題')}</span><h2>${esc(q.questionText)}</h2></section>
+      <div class="battle-timer-card ${seconds<=5?'is-urgent':''}"><strong id="battleTimer">${seconds}</strong><span>秒</span><div class="battle-timer-track"><i id="battleTimerFill" style="width:${room.timeLimitSeconds>0?remaining/(room.timeLimitSeconds*1000)*100:0}%"></i></div></div>
+      <section class="battle-question-card battle-animate-in"><span class="battle-category">${esc(q.sectionTitle||q.category||'公式問題')}</span><h2>${esc(q.questionText)}</h2></section>
       <div class="battle-choices-grid">${choices}</div>
-      <div class="battle-answer-feedback" id="battleAnswerFeedback" role="status" aria-live="polite">${esc(answerFeedback)}</div>
-      ${reveal?`<section class="battle-explanation"><strong>${esc(q.correctKey)}：${esc(q.correctText)} が正解</strong><p>${esc(q.explanation)}</p></section>${questionLeaderboardMarkup(data)}`:''}
+      <div class="battle-answer-feedback ${feedbackClass}" id="battleAnswerFeedback" role="status" aria-live="polite">${esc(answerFeedback)}</div>
+      ${reveal?`<section class="battle-explanation battle-animate-in"><strong>${esc(q.correctKey)}：${esc(q.correctText)} が正解</strong><p>${esc(q.explanation)}</p></section>${questionLeaderboardMarkup(data)}`:''}
       <p id="battleStatus" class="battle-status" role="status" aria-live="polite"></p>
       <div class="battle-play-footer"><span>回答済み ${Number(q.answeredCount||0)} / ${Number(q.activeCount||0)}人</span>${data.canAdvance?`<button class="battle-primary" id="battleAdvanceBtn" type="button">${Number(room.currentQuestionIndex)+1>=Number(room.questionCount)?'結果を見る':'次の問題へ'}</button>`:''}</div></div>`;
     root().querySelectorAll("[data-choice]").forEach(btn=>btn.addEventListener("click",()=>submitAnswer(btn.dataset.choice)));
@@ -282,8 +489,9 @@
       let timeoutRefreshRequested=false;
       state.tickTimer=setInterval(()=>{
         const left=Math.max(0,deadline-Date.now());
-        const timer=$("battleTimer"),fill=$("battleTimerFill");
+        const timer=$("battleTimer"),fill=$("battleTimerFill"),timerCard=root().querySelector(".battle-timer-card");
         if(timer)timer.textContent=String(Math.ceil(left/1000));
+        if(timerCard)timerCard.classList.toggle("is-urgent",left<=5000);
         if(fill)fill.style.width=`${room.timeLimitSeconds>0?Math.max(0,left/(room.timeLimitSeconds*1000)*100):0}%`;
         if(left<=0 && !timeoutRefreshRequested){
           timeoutRefreshRequested=true;
@@ -306,11 +514,30 @@
   function renderResults(data){
     clearTimers();
     detachRealtime();
+    const historySaved=saveBattleHistory(data);
     const results=data.results||[];
     const mistakes=data.myMistakes||[];
     const mistakeMarkup=mistakes.length?`<section class="battle-card battle-mistakes-card"><div class="battle-section-head"><div><span class="battle-kicker">REVIEW</span><h3>間違えた問題・未回答の問題</h3></div><span>${mistakes.length}問</span></div><p class="battle-review-lead">今回の対戦で復習したい問題です。正解と解説を確認しましょう。</p><div class="battle-mistake-list">${mistakes.map((m,i)=>`<article class="battle-mistake-item"><div class="battle-mistake-meta"><span>第${Number(m.questionIndex)+1}問</span><b class="${m.status==='unanswered'?'is-unanswered':'is-incorrect'}">${m.status==='unanswered'?'未回答':'不正解'}</b><span>${esc(m.subject==='history'?'歴史':'地理')}・${esc(m.difficulty||'')}</span></div><h4>${esc(m.questionText)}</h4><p class="battle-mistake-answer">あなたの回答：<strong>${esc(m.selectedText||'回答なし')}</strong></p><p class="battle-mistake-correct">正解：<strong>${esc(m.correctText)}</strong></p>${m.explanation?`<p class="battle-mistake-explanation">${esc(m.explanation)}</p>`:''}</article>`).join("")}</div></section>`:`<section class="battle-card battle-mistakes-card"><h3>復習する問題</h3><p>すべて正解しました。素晴らしい結果です！</p></section>`;
-    root().innerHTML=`<div class="battle-shell"><header class="battle-result-hero"><span>MANAKURU BATTLE</span><h2>対戦結果</h2><p>最後までお疲れさまでした。</p></header><section class="battle-card"><h3>最終ランキング</h3><ol class="battle-results-list">${results.map((p,i)=>`<li class="${p.user_id===data.userId?'is-me':''}"><span class="battle-rank-number">${i+1}</span><strong>${esc(p.nickname||"プレイヤー")}</strong><span>${p.correct_count}問正解</span><b>${Number(p.score||0).toLocaleString('ja-JP')}点</b></li>`).join("")}</ol></section><section class="battle-card battle-summary-card"><h3>あなたの結果</h3><div class="battle-summary-grid"><div><strong>${(data.mySummary||[]).filter(x=>x.is_correct).length}</strong><span>正解数</span></div><div><strong>${(data.mySummary||[]).reduce((n,x)=>n+Number(x.points_awarded||0),0).toLocaleString('ja-JP')}</strong><span>獲得点</span></div><div><strong>${data.room?.questionCount||data.mySummary?.length||0}</strong><span>出題数</span></div></div></section>${mistakeMarkup}<section class="battle-card battle-summary-card"><button class="battle-primary" id="battleFinishBtn" type="button">対戦メニューへ戻る</button></section></div>`;
+    root().innerHTML=`<div class="battle-shell"><header class="battle-result-hero battle-animate-in"><span>MANAKURU BATTLE</span><h2>対戦結果</h2><p>最後までお疲れさまでした。</p></header><section class="battle-card battle-animate-in"><h3>最終ランキング</h3><ol class="battle-results-list">${results.map((p,i)=>`<li class="${p.user_id===data.userId?'is-me':''}"><span class="battle-rank-number">${i+1}</span><strong>${esc(p.nickname||"プレイヤー")}</strong><span>${p.correct_count}問正解</span><b>${Number(p.score||0).toLocaleString('ja-JP')}点</b></li>`).join("")}</ol></section><section class="battle-card battle-summary-card battle-animate-in"><h3>あなたの結果</h3><div class="battle-summary-grid"><div><strong>${(data.mySummary||[]).filter(x=>x.is_correct===true).length}</strong><span>正解数</span></div><div><strong>${(data.mySummary||[]).filter(x=>x.is_correct===false).length}</strong><span>不正解数</span></div><div><strong>${(data.mySummary||[]).reduce((n,x)=>n+Number(x.points_awarded||0),0).toLocaleString('ja-JP')}</strong><span>獲得点</span></div></div>${historySaved?'<p class="battle-history-saved-note">対戦結果をこのアカウントの履歴に保存しました。</p>':'<p class="battle-history-save-warning">対戦結果の履歴保存に失敗しました。通信・保存容量を確認してください。</p>'}</section>${mistakeMarkup}${mistakes.length?`<section class="battle-card battle-review-actions battle-animate-in"><div><span class="battle-kicker">NEXT STUDY</span><h3>間違えた問題を復習しましょう</h3><p>間違い・未回答の問題を保存し、マナクル既存の「今日の復習」で取り組めます。正解と解説も一緒に保存します。</p></div><div class="battle-review-action-row"><button class="battle-primary" id="battleAddToReviewBtn" type="button">今日の復習に追加</button><button class="battle-secondary" id="battleOpenReviewBtn" type="button" disabled>今日の復習を始める</button></div><p id="battleReviewSaveStatus" class="battle-review-save-status" role="status" aria-live="polite"></p></section>`:''}<section class="battle-card battle-summary-card"><button class="battle-primary" id="battleFinishBtn" type="button">対戦メニューへ戻る</button></section></div>`;
     $("battleFinishBtn").addEventListener("click",()=>{cleanupRoom();renderHome();});
+    $("battleAddToReviewBtn")?.addEventListener("click",()=>{
+      const button=$("battleAddToReviewBtn"),openButton=$("battleOpenReviewBtn"),note=$("battleReviewSaveStatus");
+      if(state.busy||!button||button.disabled)return;
+      state.busy=true;button.disabled=true;button.textContent="保存しています…";
+      try{
+        const saved=addMistakesToReviewDeck(mistakes,data.userId);
+        if(note)note.textContent=`${saved.added}問を「今日の復習」に追加しました。問題集「オンライン対戦の復習」に保存しました（合計${saved.total}問）。`;
+        button.textContent="今日の復習に追加済み";
+        if(openButton)openButton.disabled=false;
+      }catch(error){
+        if(note)note.textContent=error.message||"復習問題集に保存できませんでした。";
+        button.disabled=false;button.textContent="もう一度追加する";
+      }finally{state.busy=false;}
+    });
+    $("battleOpenReviewBtn")?.addEventListener("click",()=>{
+      try{openBattleReviewDeck(data.userId);}
+      catch(error){const note=$("battleReviewSaveStatus");if(note)note.textContent=error.message||"「今日の復習」を開けませんでした。";}
+    });
   }
   async function leaveRoom(){
     if(state.busy || !confirm("対戦ルームから退出しますか？"))return;
@@ -328,6 +555,7 @@
   }
   function cleanupRoom(){
     clearTimers();
+    state.lastRenderedKey="";
     if(state.channel&&state.client){state.client.removeChannel(state.channel).catch(()=>{});}
     state.channel=null;state.roomId=null;state.roomCode=null;state.snapshot=null;state.answered=false;
     try { localStorage.removeItem(ROOM_STORAGE_KEY); } catch(_e) {}
@@ -346,6 +574,12 @@
       status("前回の対戦ルームを再開できませんでした。"+e.message,"error");
     }
   }
-  window.MANAKURU_BATTLE={open:()=>{renderHome();if(state.roomId)refreshState(true);else restoreRoomIfPossible();},cleanup:cleanupRoom};
+  window.MANAKURU_BATTLE={
+    open:()=>{renderHome();if(state.roomId)refreshState(true);else restoreRoomIfPossible();},
+    cleanup:cleanupRoom,
+    openHistory:renderHistory,
+    getHistory:async()=>{const user=await requireUser();return loadBattleHistory(user.id);},
+    addMistakesToReviewDeck
+  };
   renderHome();
 })();

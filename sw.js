@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v154-battle-full-audit-fix';
+const CACHE_NAME = 'manakuru-yellow-v156-battle-step2-3-today-review-account-notice';
 const APP_SHELL = [
   './',
   './index.html',
