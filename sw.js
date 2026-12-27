@@ -1,7 +1,10 @@
-const CACHE_NAME = 'manakuru-yellow-v165-sync-safety';
+const CACHE_NAME = 'manakuru-yellow-v166-game-hub';
 const APP_SHELL = [
   './',
   './index.html',
+  './game-hub.js',
+  './game-hub.css',
+  './game-observatory.webp',
   './progression.js',
   './wallet.js',
   './progression.css',
