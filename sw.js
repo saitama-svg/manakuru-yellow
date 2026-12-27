@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v164-wallet';
+const CACHE_NAME = 'manakuru-yellow-v165-sync-safety';
 const APP_SHELL = [
   './',
   './index.html',

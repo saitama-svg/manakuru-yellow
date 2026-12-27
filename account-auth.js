@@ -661,6 +661,18 @@
     for (const [key, entry] of Object.entries(value.entries)) {
       if (!bridge.isCloudKey(key) || typeof entry !== "string") throw new Error("クラウドデータに不正な保存項目が含まれています。");
     }
+    for (const [key, entry] of Object.entries(value.entries)) {
+      if (key.endsWith(":progression-v1")) {
+        const xp = JSON.parse(entry);
+        const valid = n => Number.isSafeInteger(n) && n >= 0;
+        if (!xp || xp.version !== 1 || !valid(xp.total) || !valid(xp.legacy) || xp.legacy > xp.total ||
+            !Array.isArray(xp.courses) || !xp.courses.every(k => typeof k === "string") ||
+            !xp.daily || typeof xp.daily !== "object" || Array.isArray(xp.daily) ||
+            (xp.coin !== undefined && (!valid(xp.coin) || !valid(xp.coinLegacy) || xp.coinLegacy > xp.coin))) {
+          throw new Error("クラウドのXP・仮MCの形式が不正です。端末データは保持しました。");
+        }
+      }
+    }
     return cloudSnapshot(value.entries);
   }
 
@@ -718,6 +730,7 @@
   }
 
   async function saveCloudSnapshot(userId, snapshot, expectedRevision, guard, resetLocal = false) {
+    validateCloudSnapshot(snapshot);
     const serialized = JSON.stringify(snapshot);
     const byteLength = new TextEncoder().encode(serialized).byteLength;
     if (byteLength > CLOUD_MAX_BYTES) throw new Error("クラウド保存上限の8MiBを超えています。白紙勉強ノートや不要なデータを整理してから再試行してください。");
@@ -1048,6 +1061,25 @@
     }
   }
 
+  // Export both sides before a destructive conflict resolution. Never include wallet receipts or auth tokens.
+  async function downloadCloudSafetyCopy() {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    const uid = data?.session?.user?.id;
+    if (!uid) throw new Error("ログインが必要です。");
+    const guard = beginCloudCheck(uid);
+    const row = await fetchCloudRow(uid);
+    await guard.check();
+    const remote = row ? validateCloudSnapshot(row.data) : null;
+    const payload = {format:"manakuru-sync-safety-copy",version:1,savedAt:new Date().toISOString(),local:guard.snapshot,remote,remoteRevision:row?.revision??null};
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], {type:"application/json"}));
+    const a = document.createElement("a");
+    a.href=url; a.download="manakuru-sync-safety-"+Date.now()+".json";
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    cloudSyncStatus("保護用ファイルのダウンロードを開始しました。保存先を確認してください。", "warning");
+  }
+
   async function handleCloudConflict(choice) {
     if (!pendingCloudConflict) return;
     if (choice === "use-cloud") {
@@ -1121,6 +1153,12 @@
     button.addEventListener("click", () => loadLeaderboard(button.dataset.leaderboardPeriod));
   });
 
+  for (const id of ["mkCloudSafetyCopyBtn", "mkCloudSwitchSafetyCopyBtn"]) {
+    $(id)?.addEventListener("click", () => downloadCloudSafetyCopy().catch(error => {
+      cloudSyncStatus("保護用ファイルを作成できませんでした。同期の選択は変更していません。", "error");
+      console.warn("Cloud safety copy", error);
+    }));
+  }
   $("mkCloudSyncNowBtn")?.addEventListener("click", () => runCloudSync("manual"));
   $("mkCloudUseRemoteBtn")?.addEventListener("click", () => handleCloudConflict("use-cloud"));
   $("mkCloudUseLocalBtn")?.addEventListener("click", () => handleCloudConflict("use-local"));

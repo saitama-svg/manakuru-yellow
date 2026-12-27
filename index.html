@@ -16998,11 +16998,13 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         <button class="mk-account-secondary" type="button" id="mkCloudSyncNowBtn">今すぐ同期</button>
         <div id="mkCloudAccountSwitch" class="mk-cloud-sync-conflict" hidden>
           <p>この端末には別のアカウントの学習データが残っています。データが別アカウントへ勝手に混ざらないよう、引き継ぎ方法を選んでください。</p>
+          <button class="mk-account-secondary" type="button" id="mkCloudSwitchSafetyCopyBtn">両方のデータを保護用ファイルに保存</button>
           <button class="mk-account-primary" type="button" id="mkCloudSwitchToThisAccountBtn">このアカウントのクラウドデータに切り替える</button>
           <button class="mk-account-secondary" type="button" id="mkCloudAdoptLocalForThisAccountBtn">この端末のデータをこのアカウントへ引き継ぐ</button>
         </div>
         <div id="mkCloudSyncConflict" class="mk-cloud-sync-conflict" hidden>
           <p>この端末とクラウドの両方に異なる学習データがあります。どちらを残すか選んでください。選んだ側のデータで、もう一方を置き換えます。</p>
+          <button class="mk-account-secondary" type="button" id="mkCloudSafetyCopyBtn">両方のデータを保護用ファイルに保存</button>
           <button class="mk-account-primary" type="button" id="mkCloudUseRemoteBtn">クラウドのデータをこの端末に反映</button>
           <button class="mk-account-secondary" type="button" id="mkCloudUseLocalBtn">この端末のデータをクラウドに保存</button>
         </div>
