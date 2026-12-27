@@ -1,3 +1,187 @@
-#mkGameOpen{background:#ffd83d;color:#302600;border:1px solid #c6a329;border-radius:12px;padding:9px 15px;font-weight:800;cursor:pointer}#mkGameHub{box-sizing:border-box;width:min(900px,calc(100% - 20px));height:min(650px,calc(100dvh - 20px));max-width:none;max-height:none;margin:auto;padding:clamp(10px,2vw,24px);border:1px solid #c4a75b;border-radius:20px;background:linear-gradient(180deg,#08132e44,#08132ef2),url('./game-observatory.webp') center/cover;color:#fff;font-family:inherit;overflow:auto}#mkGameHub[open]{display:flex;flex-direction:column;gap:12px}#mkGameHub::backdrop{background:#050a18c9}#mkGameHub *{box-sizing:border-box}#mkGameHub button{font:inherit;cursor:pointer}#mkGameHub button:focus-visible{outline:3px solid #ffd83d;outline-offset:2px}.gh-top,.gh-bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gh-top strong{margin-right:auto;color:#ffe17b}.gh-close,.gh-back{border:1px solid #ffffff55;background:#142449;color:white;border-radius:10px;padding:8px 12px}.gh-hero{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:70px}.gh-hero h2{font-size:clamp(22px,4vw,40px);margin:0;color:#fff}.gh-hero p{margin:4px 0;color:#e1e9ff}.gh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gh-tile{min-width:0;text-align:left;border:1px solid #e4c66b77;border-radius:12px;background:#13264de8;color:#fff;padding:14px;display:flex;flex-direction:column;gap:4px}.gh-tile strong{color:#ffe17b}.gh-tile small{font-size:12px;color:#dce5ff}.gh-pending{padding:20px;background:#142449;border-radius:12px}.gh-bottom{font-size:12px;color:#dce5ff}.gh-back[hidden]{display:none}@media(max-width:540px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-tile{padding:9px}.gh-top{font-size:12px;gap:6px}.gh-hero p{font-size:13px}}@media(max-height:450px){#mkGameHub[open]{gap:5px}.gh-hero{min-height:40px}.gh-tile{padding:5px}.gh-hero h2{font-size:20px}.gh-hero p,.gh-tile small{display:none}}
-
-.gp-panel{display:grid;gap:8px;max-width:650px;margin:auto}.gp-preview{border:1px solid #eac75f88;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:10px;color:white}.gp-avatar{display:grid;place-items:center;border:4px solid;border-radius:50%;width:64px;height:64px;background:#08132e;color:#ffe17b;font-size:34px}.gp-preview small,.gp-status{font-size:12px;color:#dce5ff}.gp-tabs,.gp-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gp-tab,.gp-option{background:#142449;color:white;border:1px solid #ffffff55;border-radius:9px;padding:8px;min-width:0}.gp-tab[aria-pressed=true],.gp-option[aria-pressed=true]{border:2px solid #ffd83d;background:#293b60}.gp-option{display:flex;flex-direction:column;align-items:center;gap:4px}.gp-sample{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#ffe17b;font-size:24px}.gp-status{margin:0}.gp-option:disabled{opacity:.5}@media(max-height:550px){.gp-preview{flex-direction:row;padding:5px}.gp-avatar{width:40px;height:40px;font-size:22px}.gp-option{padding:4px}.gp-sample{width:22px;height:22px;font-size:18px}}
+/* v168 – dialog scoped styles. Avoid inheriting desktop study button colours. */
+#mkGameOpen{background:#ffd83d;color:#302600;border:1px solid #c6a329;border-radius:12px;padding:9px 15px;font-weight:800;cursor:pointer;white-space:nowrap}
+#mkGameHub {
+  --gold:#ffd83d; --cream:#ffe69e; --muted:#b7c8e2; --line:#b6d9ff38;
+  --serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
+  width:min(890px,calc(100% - 22px)); height:min(680px,calc(100vh - 24px));height:min(680px,calc(100dvh - 24px));
+  max-width:none;max-height:none;box-sizing:border-box;margin:auto;padding:0;
+  font:15px/1.45 "Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  background:linear-gradient(#06102670,transparent 48%,#04112beb 87%),#091932 url('./game-observatory.webp') 68% 60%/cover;
+  color:#fff;border:1px solid #a2bde459;border-radius:23px;box-shadow:0 28px 100px #0007;
+  overflow:auto;overscroll-behavior:contain;color-scheme:dark;
+}
+#mkGameHub[open]{display:flex;flex-direction:column}
+#mkGameHub::backdrop{background:#030a1dd9;backdrop-filter:blur(6px)}
+#mkGameHub *{box-sizing:border-box}
+#mkGameHub [hidden]{display:none!important}
+#mkGameHub button{
+  cursor:pointer;touch-action:manipulation;min-width:0;min-height:40px;
+  margin:0;padding:0;border:0;box-shadow:none;background:none;color:inherit;
+  font:inherit;font-weight:650;letter-spacing:normal;transition:background .16s,border-color .16s;
+}
+#mkGameHub button:focus-visible{outline:3px solid white;outline-offset:-4px}
+#mkGameHub button:disabled{opacity:.6;cursor:default}
+.gh-top,.gh-bottom,.gp-note{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px}
+.gh-top{padding:11px 26px;border-bottom:1px solid var(--line);background:#071126a3}
+.gh-top strong{margin-right:auto;color:var(--cream);font:700 12px/1.4 Georgia,serif;letter-spacing:.12em}
+.gh-top strong:before{content:"✦";font-size:18px;margin-right:9px;color:var(--gold)}
+.gh-level{font-weight:bold}
+.gh-coins{color:var(--cream);overflow-wrap:anywhere}
+#mkGameHub .gh-close,#mkGameHub .gh-back{border:1px solid var(--line);background:#142648a3;border-radius:22px;padding:5px 16px;font-size:13px}
+.gh-close:after{content:" ×";font-size:17px;margin-left:4px}
+.gh-back:before{content:"‹";font:21px/1 Georgia;margin-right:8px}
+.gh-hero{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:100px;padding:14px 5%;text-shadow:0 2px 14px #000}
+#mkGameHub .gh-hero h2{font:700 clamp(26px,4vw,44px)/1.4 var(--serif);letter-spacing:.06em;margin:0;color:white;padding:0;border:0}
+.gh-hero p{margin:6px 0;color:#ffefc4;letter-spacing:.06em;font-size:14px}
+.gh-main,.gh-bottom{padding:0 4%}
+.gh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#mkGameHub .gh-tile{display:grid;grid-template-columns:32px 1fr;gap:5px 10px;align-items:center;text-align:left;border:1px solid #adcdf540;border-radius:14px;padding:20px 14px;background:linear-gradient(130deg,#162f50f5,#0a1932f7)}
+.gh-tile svg{width:27px;fill:none;stroke:#ffdf80;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;grid-row:span 2}
+.gh-tile strong{color:#fff}
+.gh-tile small{font-size:11px;color:var(--muted);font-weight:500}
+#mkGameHub [data-dest="profile"]{border-color:#ffd474c9;background:linear-gradient(120deg,#2c4262,#142445)}
+.gh-pending{padding:20px;background:#142449;border-radius:12px}
+.gh-bottom{padding-block:14px;justify-content:space-between;color:#d3e3ff;font-size:12px}
+#mkGameHub[data-page="profile"]{background:radial-gradient(ellipse at top left,#182d4e,#081429 70%)}
+[data-page="profile"] .gh-top strong,[data-page="profile"] .gh-bottom span,[data-page="profile"] .gh-hero p{display:none}
+[data-page="profile"] .gh-top{padding-left:210px;justify-content:flex-end}
+[data-page="profile"] .gh-hero{position:absolute;top:0;left:24px;pointer-events:none;padding:0;min-height:63px}
+#mkGameHub[data-page="profile"] h2{font-size:22px}
+[data-page="profile"] .gh-main{flex:auto;display:flex;padding:0}
+[data-page="profile"] .gh-bottom{padding:0 3% 16px;justify-content:center}
+#mkGameHub .gh-back{min-width:180px}
+.gp-panel{flex:auto;min-width:0;display:flex;flex-direction:column}
+.gp-defs{position:absolute;width:0;height:0;overflow:hidden}
+[data-scene]{position:relative;background-color:#13335b;isolation:isolate;overflow:hidden}
+[data-scene]:before{content:"";position:absolute;z-index:-2;inset:0;background:url('./game-observatory.webp') center 64%/cover}
+[data-scene="dawn"]:before,[data-scene="forest"]:before{
+  top:50%;left:75%;right:auto;bottom:auto;width:102%;width:max(102%,206cqh);height:auto;
+  aspect-ratio:1;background:url('./game-landscapes.webp') center/cover;
+  transform:translate(-75%,-25%)
+}
+[data-scene="forest"]:before{transform:translate(-75%,-75%)}
+.gp-card,.gp-land{container-type:size}
+.gp-land[data-scene="night"]:before{background-position:93% 70%}
+@media(min-width:840px) and (min-height:665px){.gp-card[data-scene="dawn"]:before{top:60%}}
+@supports not (width:1cqh){
+  [data-scene="dawn"]:before,[data-scene="forest"]:before{width:100%;height:204%;background-size:100% 100%}
+}
+.gp-card{flex:1 0 210px;display:flex;align-items:center;border-bottom:1px solid #cfae746e}
+.gp-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#040d21c9,#06143192 38%,transparent 70%),linear-gradient(0deg,#050d21bd,transparent 31%)}
+.gp-identity{display:flex;align-items:center;gap:22px;padding:0 5%;width:100%}
+.gp-crest{width:min(23%,72cqh,170px);flex:none;filter:drop-shadow(0 4px 13px #04112ed6)}
+.gp-medal{display:block;width:100%;aspect-ratio:1}
+.gp-info{display:flex;flex-direction:column;align-items:start;text-shadow:0 2px 7px #081124;min-width:0}
+.gp-owner{color:var(--cream);font-size:12px;font-weight:700;letter-spacing:.1em}
+.gp-rank{font:700 clamp(23px,4vw,35px)/1.55 var(--serif);letter-spacing:.04em;overflow-wrap:anywhere}
+.gp-bar{height:6px;background:#021024cc;width:clamp(165px,24vw,210px);max-width:100%;border-radius:9px;margin:9px 0;overflow:hidden;outline:1px solid #d2ecff41}
+.gp-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffbb48,#fff49f);border-radius:inherit}
+.gp-next{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.gp-caption{position:absolute;right:21px;bottom:16px;font-size:12px;letter-spacing:.1em;text-shadow:0 2px 4px #000}
+.gp-tabs,.gp-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 4%}
+.gp-tabs{border-bottom:1px solid var(--line);margin-bottom:16px}
+#mkGameHub [data-tab]{color:var(--muted);border-radius:0;font-size:15px;min-height:54px;position:relative}
+#mkGameHub [data-tab][aria-pressed="true"]{color:var(--cream)}
+[data-tab][aria-pressed="true"]:after{content:"";position:absolute;inset:auto 14% -1px;height:3px;border-radius:6px;background:var(--gold);box-shadow:0 -4px 18px #ffd83d70}
+#mkGameHub [data-item]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;overflow:hidden;border-radius:15px;min-height:136px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 22%,#223e60,#0f203b 80%)}
+#mkGameHub [data-item][aria-pressed="true"]{border:2px solid var(--gold);color:var(--cream);box-shadow:inset 0 0 22px #ffcf5019}
+[data-item][aria-pressed="true"]:after{content:"✓";position:absolute;right:7px;top:7px;background:var(--gold);color:#12203b;font:bold 14px/21px sans-serif;border-radius:50%;width:21px;height:21px;text-align:center}
+[data-item] .gp-medal{width:87px}
+.gp-label{font-size:14px;font-weight:650;position:relative}
+.gp-land{position:absolute;inset:0;z-index:0}
+.gp-land:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07152e 0%,#07152ebb 19%,transparent 60%)}
+.gp-land+.gp-label{margin-top:auto;margin-bottom:13px;text-shadow:0 1px 6px #000}
+.gp-note{justify-content:center;color:var(--muted);min-height:42px;gap:5px;font-size:12px;text-align:center;padding:2px 8px}
+.gp-error .gp-status,#mkGameHub .gp-retry{color:var(--cream)}
+#mkGameHub .gp-retry{text-decoration:underline}
+@media(hover:hover){
+  #mkGameHub button:hover:not(:disabled){border-color:#ffe39a;filter:brightness(1.18)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .gp-crest .gp-medal{animation:gp-light .36s ease-out}
+  @keyframes gp-light{from{filter:brightness(1.5);transform:scale(.95)}to{filter:brightness(1);transform:scale(1)}}
+}
+@media(max-width:680px){
+  #mkGameHub{width:calc(100% - 12px);height:min(760px,calc(100dvh - 14px));border-radius:16px}
+  .gh-top{padding:8px 12px;gap:8px;font-size:12px}
+  #mkGameHub[data-page="home"]{background:#081429}
+  [data-page="home"] .gh-hero{background:linear-gradient(0deg,#081429,transparent 18%),linear-gradient(90deg,#04112996,transparent 80%),url('./game-observatory.webp') 92% 70%/cover}
+  [data-page="home"] .gh-hero p{font-size:12px}
+  .gh-top strong{display:none}
+  #mkGameHub .gh-close{margin-left:auto;font-size:12px;padding:5px 10px}
+  .gh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #mkGameHub .gh-tile{display:flex;gap:5px;flex-direction:column;justify-content:center;text-align:center;padding:12px 2px;font-size:14px}
+  .gh-tile svg{width:23px}
+  .gh-tile small{font-size:10px}
+  .gh-bottom{justify-content:center}
+  [data-page="profile"] .gh-top{padding-left:12px}
+  [data-page="profile"] .gh-hero{position:static;min-height:0;flex:none;padding:8px 4%;text-align:center;border-bottom:1px solid var(--line)}
+  #mkGameHub[data-page="profile"] h2{font-size:18px}
+  .gp-card{flex-basis:188px;align-items:flex-end}
+  .gp-card:before{background-position:84% 55%}
+  .gp-card:after{background:linear-gradient(0deg,#030d22f7,#08152bb0 27%,transparent 65%)}
+  .gp-identity{gap:11px;padding:0 4% 6%}
+  .gp-caption{top:12px;left:15px;bottom:auto;right:auto;font-size:11px;background:#040f2670;padding:4px 9px;border-radius:15px}
+  .gp-crest{width:33%;max-width:145px}
+  .gp-bar{width:145px;margin:6px 0}
+  .gp-next,.gp-owner{font-size:11px}
+  .gp-tabs,.gp-options{gap:6px;margin-inline:3%}
+  .gp-tabs{margin-bottom:11px}
+  #mkGameHub [data-tab]{min-height:48px;font-size:14px}
+  #mkGameHub [data-item]{min-height:clamp(105px,16dvh,146px);border-radius:11px;gap:3px}
+  [data-item] .gp-medal{width:min(84%,84px)}
+  [data-item][aria-pressed="true"]:after{right:3px;top:3px;font-size:12px;line-height:17px;width:17px}
+  .gp-label{font-size:clamp(11px,3vw,14px)}
+  .gp-note{min-height:40px;font-size:11px}
+  [data-page="profile"] .gh-bottom{padding-bottom:10px}
+  #mkGameHub .gh-back{width:94%}
+}
+@media(max-height:625px){
+  .gh-top{padding-block:4px}
+  .gh-hero{min-height:65px;padding-block:4px}
+  .gh-bottom{padding-block:6px}
+  .gp-card{flex-basis:145px}
+  #mkGameHub [data-tab]{min-height:42px}
+  #mkGameHub [data-item]{min-height:96px}
+  [data-item] .gp-medal{width:65px}
+  .gp-note{min-height:32px}
+  .gp-tabs{margin-bottom:8px}
+  .gh-tile small{display:none}
+  #mkGameHub .gh-tile{padding-block:10px}
+  [data-page="profile"] .gh-hero{min-height:0}
+  [data-page="profile"] .gh-hero h2{line-height:48px}
+}
+@media(max-height:490px) and (min-width:520px){
+  #mkGameHub{height:calc(100dvh - 8px);width:calc(100% - 10px)}
+  .gh-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #mkGameHub .gh-tile{display:flex;padding:8px;flex-direction:row;font-size:13px;gap:6px}
+  .gh-hero p,.gh-bottom span,.gp-caption,.gh-top strong{display:none}
+  .gh-top{justify-content:flex-end}
+  .gh-tile svg{width:18px}
+  #mkGameHub[data-page="profile"] .gh-top{padding:3px 12px 3px 165px}
+  [data-page="profile"] .gh-hero{display:none}
+  [data-page="profile"] .gh-bottom{position:absolute;top:3px;left:9px;padding:0}
+  #mkGameHub .gh-back{min-width:130px;width:auto;padding-inline:8px}
+  .gp-panel{display:grid;grid-template-columns:43% 57%;grid-template-rows:auto 1fr auto}
+  .gp-card{grid-row:1/4;min-height:204px;align-items:center}
+  .gp-card:after{background:linear-gradient(0deg,#06132bf7,transparent)}
+  .gp-identity{flex-direction:column;gap:3px;padding:0}
+  .gp-crest{width:min(29vh,102px)}
+  .gp-info{align-items:center}
+  .gp-rank{font-size:19px}
+  .gp-bar{margin:3px}
+  .gp-options,.gp-tabs{gap:5px;margin-inline:3%}
+  .gp-options{align-self:center}
+  #mkGameHub [data-item]{min-height:min(35dvh,132px)}
+  .gp-label{font-size:11px}
+  .gp-note{font-size:11px}
+  #mkGameHub [data-tab]{font-size:13px}
+}
+/* Keep controls clear of phone cutouts and the home indicator in installed mode. */
+@supports (padding:env(safe-area-inset-bottom)){
+  #mkGameHub{
+    max-width:calc(100% - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)) - 6px);
+    max-height:calc(100dvh - 2 * max(env(safe-area-inset-top),env(safe-area-inset-bottom)) - 6px)
+  }
+}
+.gs-panel{display:grid;justify-items:center;text-align:center;gap:4px;color:#fff;background:#0b1737d9;border:1px solid #b6a45d;border-radius:14px;padding:8px}.gs-panel h3,.gs-panel p{margin:0}.gs-panel svg{width:min(100%,320px);height:min(24dvh,180px)}.gs-panel p,.gs-panel small{font-size:12px}

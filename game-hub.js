@@ -1,11 +1,83 @@
-(()=>{'use strict';
-const pages=[['stars','記憶の星図','覚えた知識を星空に描く'],['profile','プロフィール','自分らしい装飾を楽しむ'],['achievements','実績','学びの足跡を残す'],['missions','ミッション','自分のペースで目標を選ぶ'],['shop','ショップ・図鑑','アイテムを集める'],['companion','相棒','学びを共にする仲間']];
-const d=document.getElementById('mkGameHub'), launch=document.getElementById('mkGameOpen');
-const main=d.querySelector('.gh-main'), heading=d.querySelector('h2'), back=d.querySelector('.gh-back');
-function render(id){heading.textContent=id==='home'?'知識の観測所':pages.find(p=>p[0]===id)[1];back.hidden=id==='home';main.replaceChildren();if(id==='home'){const grid=document.createElement('div');grid.className='gh-grid';for(const [key,title,desc] of pages){const b=document.createElement('button');b.type='button';b.className='gh-tile';const strong=document.createElement('strong');strong.textContent=title;const small=document.createElement('small');small.textContent=desc;b.append(strong,small);b.onclick=()=>render(key);grid.append(b);}main.append(grid);}else if(id==='profile'){window.ManakuruGameProfile.render(main);back.focus();}else{const p=document.createElement('p');p.className='gh-pending';p.textContent='この機能は今後の更新で追加予定です。';main.append(p);back.focus();}}
-function update(){d.querySelector('.gh-level').textContent=document.getElementById('xpMini')?.textContent||'Lv. —';const signed=window.ManakuruWallet?.signed();const source=document.getElementById(signed?'mcAmount':'mcProfile');d.querySelector('.gh-coins').textContent=source?.textContent||'MC 確認中';}
-launch.addEventListener('click',()=>{render('home');update();d.showModal();});back.onclick=()=>{render('home');main.querySelector('button')?.focus();};d.querySelector('.gh-close').onclick=()=>d.close();d.addEventListener('close',()=>launch.focus());
-// Prevent existing document-level study shortcuts while the modal is open.
-d.addEventListener('keydown',e=>e.stopPropagation());
-const observer=new MutationObserver(()=>{if(d.open)update();});for(const id of ['xpMini','mcAmount','mcProfile']){const n=document.getElementById(id);if(n)observer.observe(n,{childList:true,subtree:true,characterData:true});}window.addEventListener('manakuru-auth-state-changed',()=>{if(d.open)update();});
+// マナクル YELLOW – 観測所
+(() => {
+  'use strict';
+  const pages = [
+    ['stars','記憶の星図','覚えた知識を星空に描く','M4 7l8-3 8 9-9 7z M4 7l16 6 M2 7h4M12 2v4M18 13h4M11 18v4'],
+    ['profile','プロフィール','アイコン・フレーム・背景','M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 0 1 16 0'],
+    ['achievements','実績','学びの足跡を残す','M7 3h10v6a5 5 0 1 1-10 0z M7 5H3q0 6 4 6 M17 5h4q0 6-4 6 M12 14v6M8 21h8'],
+    ['missions','ミッション','自分のペースで目標を選ぶ','M9 5H5v16h14V5h-4 M9 3h6v4H9z M8 14l3 3 5-6'],
+    ['shop','ショップ・図鑑','アイテムを集める','M4 11v10h16V11M5 3h14l3 6a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2z M10 21v-6h4v6'],
+    ['companion','相棒','学びを共にする仲間','M3 21l14-14M6 18Q4 4 21 3q0 7-3 10l-6 1 4 2q-3 3-10 2']
+  ];
+  const get = id => document.getElementById(id);
+  const d = get('mkGameHub'), launch = get('mkGameOpen');
+  const main = d.querySelector('.gh-main'), heading = d.querySelector('h2'), back = d.querySelector('.gh-back');
+  let dispose, lastPage;
+  function render(id) {
+    dispose?.();
+    dispose = null;
+    d.dataset.page = id;
+    d.scrollTop = 0;
+    heading.textContent = id === 'home' ? '知識の観測所' : pages.find(p => p[0] === id)[1];
+    back.hidden = id === 'home';
+    main.replaceChildren();
+    if (id === 'home') {
+      const grid = document.createElement('div');
+      grid.className = 'gh-grid';
+      for (const [key,title,desc,path] of pages) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gh-tile';
+        b.dataset.dest = key;
+        // Fixed menu artwork and captions. No user content.
+        b.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg><strong>${title}</strong><small>${desc}</small>`;
+        b.onclick = () => render(key);
+        grid.append(b);
+      }
+      main.append(grid);
+    } else {
+      lastPage = id;
+      if (id === 'stars' && window.ManakuruStars) {
+        dispose = window.ManakuruStars.render(main);
+      } else if (id === 'profile' && window.ManakuruGameProfile) {
+        dispose = window.ManakuruGameProfile.render(main);
+      } else {
+        const p = document.createElement('p');
+        p.className = 'gh-pending';
+        p.textContent = id === 'profile' ? 'プロフィールを読み込めません。ページを再読み込みしてください。' : 'この機能は今後の更新で追加予定です。';
+        main.append(p);
+      }
+      back.focus({preventScroll:true});
+    }
+  }
+  function update() {
+    d.querySelector('.gh-level').textContent = get('xpMini')?.textContent || 'Lv. —';
+    const signed = window.ManakuruWallet?.signed();
+    d.querySelector('.gh-coins').textContent = get(signed ? 'mcAmount' : 'mcProfile')?.textContent || 'MC 確認中';
+  }
+  launch.addEventListener('click', () => {
+    if (d.open) return;
+    render('home');
+    update();
+    d.showModal();
+  });
+  back.onclick = () => {
+    render('home');
+    main.querySelector('[data-dest="'+lastPage+'"]')?.focus({preventScroll:true});
+  };
+  d.querySelector('.gh-close').onclick = () => d.close();
+  d.addEventListener('close', () => {
+    if (d.open) return;
+    dispose?.();
+    dispose = null;
+    main.replaceChildren();
+    (launch.getClientRects().length ? launch : get('mobileMenuToggle'))?.focus({preventScroll:true});
+  });
+  d.addEventListener('keydown', e => e.stopPropagation());
+  const observer = new MutationObserver(() => { if (d.open) update(); });
+  for (const id of ['xpMini','mcAmount','mcProfile']) {
+    const n = get(id);
+    if (n) observer.observe(n, {childList:true,subtree:true,characterData:true});
+  }
+  window.addEventListener('manakuru-auth-state-changed', () => { if (d.open) update(); });
 })();

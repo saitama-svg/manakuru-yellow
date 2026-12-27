@@ -10705,6 +10705,7 @@ function recordAnswer(result){
   const xpBest=outcome===true && currentStreak+1>savedBestStreak;
   const xpSaved=recordProblemStat(index,outcome);
   if(xpSaved) window.ManakuruXP?.answer({pair:pairs[index],result:outcome,recovered:xpWasWeak&&!isWeakProblem(index),due:xpDue,best:xpBest});
+  if(xpSaved) window.ManakuruStars?.record([{pair:pairs[index],result:outcome,due:xpDue,reviewDisabled:!isSpacedReviewEnabled()}]);
   recordSpacedAnswer(index,outcome);
 
   // STEP 5-A: 初回挑戦・正解・×直しのポイント。通信に失敗しても学習処理は止めない。
@@ -12215,7 +12216,7 @@ function mockTestDirectStatsPayload(deckId,questions){
     const prevDue=spaced.items[key]?.nextReviewAt;
     xpEvents.push({pair:[q.question,q.answer],result:wasCorrect,
       recovered:["retry","low"].includes(weaknessOf(old))&&weaknessOf(stats.items[key])==="steady",
-      due:deck?.spacedReviewEnabled!==false&&prevDue>0&&prevDue<=now});
+      due:deck?.spacedReviewEnabled!==false&&prevDue>0&&prevDue<=now,reviewDisabled:deck?.spacedReviewEnabled===false});
     if(deck&&deck.spacedReviewEnabled!==false){
       const prior=normalizeSpacedItem(spaced.items[key]||emptySpacedItem());
       if(wasCorrect){prior.stage=Math.min(SPACED_INTERVALS.length,prior.stage+1);prior.nextReviewAt=now+SPACED_INTERVALS[Math.max(0,prior.stage-1)]*86400000;prior.lastResult=true;}
@@ -12243,6 +12244,7 @@ function mockTestFinishAndSave(){
   mockTestState.phase="complete";mockTestState.savedResult=saved;
   saved.xp={};
   window.ManakuruXP?.award(saved.xpEvents,saved.xp);
+  window.ManakuruStars?.record(saved.xpEvents);
   delete saved.xpEvents;
   // 模擬テストは○・×の保存が成功した後にのみポイントを送信する。
   mockTestState.questions.forEach(q=>{
@@ -15758,6 +15760,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       if(!session.xp||typeof session.xp!=="object")session.xp={};
       window.ManakuruXP?.award([{pair:[item.sourceQuestion||item.question,item.sourceAnswer||item.answer],
         result:outcome==="unsure"?"unsure":outcome==="correct",recovered,due}],session.xp);
+      window.ManakuruStars?.record([{pair:[item.sourceQuestion||item.question,item.sourceAnswer||item.answer],result:outcome==="correct",due,reviewDisabled:deckLibrary.find(d=>d.id===item.deckId)?.spacedReviewEnabled===false}]);
     }catch(error){alert(`回答を記録できませんでした。\n${String(error?.message||error)}\n\n問題を飛ばさず、保存状態を確認してください。`);return;}
     session.outcomes[session.cursor]={result:outcome,answeredAt:now,durationMs};
     // sourceQuestion/sourceAnswerは出題方向を反転しても元の組を保持する。
@@ -17041,6 +17044,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <script src="./battle.js"></script>
 <script src="./study-trends.js"></script>
 
-<dialog id="mkGameHub" aria-labelledby="ghTitle"><div class="gh-top"><strong>MANAKURU / YELLOW</strong><span class="gh-level"></span><span class="gh-coins"></span><button type="button" class="gh-close">学習に戻る</button></div><div class="gh-hero"><h2 id="ghTitle">知識の観測所</h2><p>あなたの学びが、星になる。</p></div><div class="gh-main"></div><div class="gh-bottom"><button type="button" class="gh-back" hidden>観測所へ戻る</button><span>ゲーム機能は順次追加予定です。</span></div></dialog><script src="./game-profile.js"></script><script src="./game-hub.js"></script>
+<dialog id="mkGameHub" aria-labelledby="ghTitle"><div class="gh-top"><strong>MANAKURU / YELLOW</strong><span class="gh-level"></span><span class="gh-coins"></span><button type="button" class="gh-close">学習に戻る</button></div><div class="gh-hero"><h2 id="ghTitle">知識の観測所</h2><p>あなたの学びが、星になる。</p></div><div class="gh-main"></div><div class="gh-bottom"><button type="button" class="gh-back" hidden>観測所へ戻る</button><span>ゲーム機能は順次追加予定です。</span></div></dialog><script src="./game-profile.js"></script><script src="./game-stars.js"></script><script src="./game-hub.js"></script>
 </body>
 </html>
