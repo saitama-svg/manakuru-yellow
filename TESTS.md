@@ -10,3 +10,5 @@ Node.js 18以上。リポジトリ最上位に tests/ を置き `node --test tes
 - SW更新、旧キャッシュ、告知履歴、ZIP差分を確認。
 
 今回の実施範囲: XP単体テストのみ。ブラウザ・実機・Supabaseの再検証は未実施。
+
+仮MCの倍率・移行・ボーナス・レベル・講座テストを追加。node --test tests/progression.test.cjs

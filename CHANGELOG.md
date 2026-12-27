@@ -6,3 +6,6 @@
 - v161: モバイルUI（mobile-ui.js/css）、告知、SW。
 - v162: XP・レベル・ランク（progression.js/css）、index、account-auth、告知、SW。
 - 5-A-2.5: 開発資料7点とXP自動テストを追加。本体の変更なし。アプリバージョンはv162のまま。
+
+## v163
+5-A-3a: 端末内仮MC、表示、単体テスト追加。

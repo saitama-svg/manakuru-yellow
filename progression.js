@@ -24,6 +24,19 @@
     if(s.day!==today()){s.day=today();s.daily={};s.best=false;}
     return s;
   }
+  function coinInit(s){
+    if(s.coin!==undefined){if(count(s.coin)!==s.coin||count(s.coinLegacy)!==s.coinLegacy)throw Error("MC形式エラー");return;}
+    let legacy=0;
+    for(const deck of deckLibrary){
+      const raw=localStorage.getItem(getDeckStatsStorageKey(deck.id));if(!raw)continue;
+      for(const entry of Object.values(JSON.parse(raw)?.items||{})){
+        const correct=count(Number(entry?.correct)),unsure=Math.min(correct,count(Number(entry?.unsureCorrect)));
+        legacy+=5*(2*(correct-unsure)+unsure);
+      }
+    }
+    legacy+=250*finished().length;
+    s.coin=s.coinLegacy=legacy;
+  }
   function write(s){
     if(count(s.total)!==s.total||!writeAndVerifyStorage(key,JSON.stringify(s)))throw Error("XPを保存できません");
     paint(s);
@@ -50,9 +63,9 @@
         s.legacy+=s.courses.length*500;
         s.total=s.legacy;
         // Avoid creating sync data on a completely empty browser.
-        if(s.total>0)write(s);
+        
       }
-      paint(s);
+      if(s.coin===undefined){coinInit(s);write(s);}else paint(s);
     }catch(err){warn(err);}
   }
   function paint(s){
@@ -69,20 +82,22 @@
     find("xpTotal").textContent="累計 "+fmt(s.total)+" XP";
     find("xpLeft").textContent="Lv."+(l+1)+" まで "+fmt(hi-s.total)+" XP";
     find("xpLegacy").textContent=s.legacy?"引き継ぎ分 "+fmt(s.legacy)+" XP を含みます。":"";
+    for(const id of ["mcHome","mcProfile"]){const node=find(id);if(node)node.textContent="仮残高 "+fmt(s.coin||0)+" MC";}
     find("xpError").hidden=true;
   }
   function courses(){
     try{
-      const s=read(),fresh=finished().filter(k=>!s.courses.includes(k));
+      const s=read();coinInit(s);const fresh=finished().filter(k=>!s.courses.includes(k));
       if(!fresh.length)return;
       s.courses.push(...fresh);
-      s.total+=1000*fresh.length;
+      const before=level(s.total);s.total+=1000*fresh.length;
+      s.coin+=500*fresh.length+200*(level(s.total)-before);
       write(s);
     }catch(err){warn(err);}
   }
   function award(events,summary){
     try{
-      const s=read(),before=s.total;
+      const s=read();coinInit(s);const before=s.total,coinBefore=s.coin;
       let bonus=0;
       for(const e of events){
         const id=questionId(e.pair);
@@ -90,16 +105,19 @@
         const flags=Number(s.daily[id])||0,n=flags&3;
         const base=e.result===true?5:e.result==="unsure"?3:1;
         s.total+=base*[10,6,4,2][n];
+        s.coin+=(e.result===true?2:e.result==="unsure"?1:0)*[10,6,4,2][n];
         let recovered=flags&4;
         if(e.result===true){
-          if(e.recovered&&!recovered){bonus+=150;recovered=4;}
-          if(e.due)bonus+=100;
+          if(e.recovered&&!recovered){bonus+=150;s.coin+=50;recovered=4;}
+          if(e.due){bonus+=100;if(!(flags&8)){s.coin+=30;}}
           if(e.best&&!s.best){bonus+=200;s.best=true;}
         }
-        s.daily[id]=recovered|Math.min(3,n+1);
+        s.daily[id]=recovered|Math.min(3,n+1)|(flags&8)|(e.result===true&&e.due?8:0);
       }
       s.total+=bonus;
+      s.coin+=200*(level(s.total)-level(before));
       write(s);
+      summary.coin=count(summary.coin)+s.coin-coinBefore;
       summary.gain=count(summary.gain)+s.total-before;
       summary.bonus=count(summary.bonus)+bonus;
       summary.start=count(summary.start)||level(before);
@@ -121,6 +139,7 @@
       (up?"Lv."+summary.start+" → ":"")+"Lv."+(summary.end||1)+"　"+rank(summary.end||1)+
       (summary.bonus?"（ボーナス "+fmt(summary.bonus)+" XP 込み）":"");
     box.append(strong,desc);
+    if(summary.coin!==undefined){const mc=document.createElement("span");mc.textContent="仮コイン +"+fmt(count(summary.coin))+" MC";box.append(mc);}
   }
   window.ManakuruXP={
     begin(saved){round=saved&&typeof saved==="object"&&!Array.isArray(saved)?saved:{};show("xpRound",null);},

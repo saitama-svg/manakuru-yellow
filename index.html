@@ -3996,7 +3996,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
 <div class="app">
   <div class="mode-switcher-shell" aria-label="学習モード">
     <div class="mode-intro">
-      <span class="mode-eyebrow">YOUR STUDY SPACE</span>
+      <span class="mode-eyebrow">YOUR STUDY SPACE</span><span id="mcHome" class="mc-balance" aria-label="端末内マナコイン仮残高"></span>
       <strong>学習モード</strong>
       <span id="modeCaption">答えを思い出して、理解度を確かめましょう。</span>
     </div>
@@ -16883,7 +16883,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
     <section id="xpProfile" hidden aria-label="学習プロフィール">
       <div><strong><span id="xpLevel"></span><span id="xpRank"></span></strong><b id="xpTotal"></b></div>
-      <span id="xpTrack"></span>
+      <span id="xpTrack"></span><p id="mcProfile" class="mc-balance"></p><p class="mc-note">端末内の仮コインです。正式残高への移行・購入は今後対応します。</p>
       <div><b id="xpLeft"></b><details><summary>XPのしくみ</summary>
         ○ 5 XP・△ 3 XP・× 1 XP。同じ日の同じ問題は2回目60％、3回目40％、4回目から20％です。逆向きも合算します。<br>
         弱点卒業 +15（各問1日1回）、復習時期の○ +10、連続正解の自己ベスト更新 +20（1日1回）、対象講座の初回修了 +100。<br>
