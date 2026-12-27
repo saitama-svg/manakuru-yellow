@@ -399,3 +399,59 @@
   syncMainSectionScroll();
   queueMobileOutputQuestionSync();
 })();
+
+// v161: leave the original nodes, event handlers and form data in place.
+(() => {
+  const phone = matchMedia('(max-width: 900px) and (hover: none) and (pointer: coarse)');
+  function install() {
+    if (!phone.matches) return;
+    const overview = document.querySelector('#statsOverview');
+    const history = document.querySelector('#statsView .history-title');
+    if (overview && history) {
+      for (const [id, text, after, target] of [
+        ['phoneHistoryJump','学習履歴へ ↓',overview,history],
+        ['phoneStatsJump','成績の先頭へ ↑',history,document.querySelector('#statsView h2')]
+      ]) {
+        let link = document.getElementById(id);
+        if (!link) {
+          link = document.createElement('button');
+          link.type = 'button';
+          link.id = id;
+          link.className = 'mk-phone-jump';
+          link.textContent = text;
+          after.after(link);
+        }
+        link.onclick = () => {
+          target.tabIndex = -1;
+          target.focus({preventScroll:true});
+          target.scrollIntoView({block:'start'});
+        };
+      }
+    }
+    for (const [selector, id, title] of [
+      ['#registerView .import-box', 'phoneImport', 'AIで作った問題を貼り付け'],
+      ['#libraryView .library-submission-callout','phoneSubmit','みんなの問題集への投稿申請'],
+      ['#libraryView .library-panel-intro','phoneLibraryHelp','問題集の管理方法'],
+      ['#statsView .stats-panel-intro','phoneStatsHelp','正答率の見方']
+    ]) {
+      const panel = document.querySelector(selector);
+      if (!panel) continue;
+      panel.id ||= id;
+      let btn = panel.previousElementSibling;
+      if (!btn?.classList.contains('mk-phone-fold')) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mk-phone-fold';
+        btn.hidden = false;
+        btn.textContent = title;
+        btn.setAttribute('aria-controls', panel.id);
+        btn.setAttribute('aria-expanded', String(!!panel.querySelector('textarea')?.value));
+        panel.before(btn);
+      }
+      btn.onclick = () => btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+    }
+  }
+  install();
+  if (phone.addEventListener) phone.addEventListener('change', install);
+  else phone.addListener(install);
+})();

@@ -2340,3 +2340,96 @@
 }
 
 /* Keep the drawer keyboard-accessible when it behaves as a modal panel. */
+
+/* v161: phone-only panels. A missing trigger always leaves the original content visible. */
+.mk-phone-fold {display:none!important}
+@media screen and (max-width:900px) and (hover:none) and (pointer:coarse) {
+  body .app main > :is(#statsView,#registerView,#spacedView) {
+    width:100%!important;max-width:100%;margin:0!important;padding:12px 12px 22px!important;
+    border-radius:0;box-sizing:border-box;min-height:0!important;border:none;
+  }
+  :is(#statsView,#registerView,#spacedView)>h2 {font-size:19px;line-height:1.35;margin:0 0 8px}
+  body .app main .mk-phone-fold {
+    display:flex!important;justify-content:space-between;align-items:center;width:100%;
+    font:inherit;font-size:13px;font-weight:750;color:#105f55;background:#edf7f4;
+    min-height:40px;padding:8px 11px;border-radius:10px;border:1px solid #d7eae4;margin:0 0 7px;
+  }
+  .mk-phone-fold::after{content:"＋";font-size:16px}
+  .mk-phone-fold[aria-expanded=true]::after{content:"−"}
+  body .app main .mk-phone-fold[aria-expanded=false]+* {display:none!important}
+  #statsView .stats-panel-intro,#spacedView .spaced-panel-intro,#statsView .review-rule{font-size:12px;line-height:1.55;margin:6px 0 9px}
+  #statsOverview {grid-template-columns:repeat(6,minmax(0,1fr));margin:8px 0;gap:5px}
+  #statsOverview .overview-card {grid-column:span 2;padding:7px 3px;border-radius:11px;box-shadow:none;min-width:0}
+  #statsOverview .overview-card:nth-child(n+4){grid-column:span 3}
+  #statsOverview .label,#statsOverview .sub{font-size:11px;line-height:1.35;margin:0;color:#51655f}
+  #statsOverview .value{font-size:19px;margin:3px 0}
+  #statsView #studyTrends{margin:8px 0}
+  #statsView #studyTrends summary{padding:9px 10px;font-size:14px}
+  #statsView .smart-study-box{margin-bottom:10px}
+  #statsView .stats-actions{gap:6px;margin:8px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #statsView .stats-actions button,#registerView .registration-actions-row button{
+    width:100%;min-width:0;min-height:44px;padding:7px 5px;font-size:13px;white-space:normal;line-height:1.4
+  }
+  #statsView #resetSavedStatsBtn{grid-column:1/-1}
+  #statsView .stats-difficulty-controls{padding:9px;gap:6px}
+  #statsView .stats-table-wrap{border:0;max-height:none;overflow:visible}
+  #statsView .stats-table{display:block;min-width:0;width:100%}
+  #statsView .stats-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  #statsTableBody{display:grid;gap:9px}
+  #statsTableBody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:10px;gap:5px 2px;border:1px solid #dce8e4;border-radius:12px}
+  #statsTableBody tr.weak-row{border-left:4px solid #f1bf25}
+  #statsTableBody tr td{background:transparent;min-width:0;width:auto;border:0;padding:0;white-space:normal;text-align:left;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+  #statsTableBody td:nth-child(1){grid-column:1/3;grid-row:1;color:#627570}
+  #statsTableBody td:nth-child(1)::before{content:"問題 "}
+  #statsTableBody td:nth-child(2),#statsTableBody td:nth-child(3){grid-column:1/-1;font-size:15px;white-space:pre-wrap}
+  #statsTableBody td:nth-child(3)::before{content:"答え　";font-size:12px;color:#146a5b}
+  #statsTableBody td:nth-child(n+4):nth-child(-n+7){text-align:center;background:#f2f7f5;border-radius:6px;padding:4px 0}
+  #statsTableBody td:nth-child(4)::before{content:"回答 "}
+  #statsTableBody td:nth-child(5)::before{content:"○ "}
+  #statsTableBody td:nth-child(6)::before{content:"△ "}
+  #statsTableBody td:nth-child(7)::before{content:"× "}
+  #statsTableBody td:nth-child(8){grid-column:3/-1;grid-row:1;text-align:right;font-weight:800}
+  #statsTableBody td:nth-child(8)::before{content:"正答率 "}
+  #statsTableBody td:nth-child(9){grid-column:1/-1;font-size:12px}
+  #statsTableBody td:nth-child(9)::before{content:"最終回答　"}
+  #statsTableBody td:nth-child(10),#statsTableBody td:nth-child(11){grid-column:span 2}
+  #statsTableBody td:nth-child(10)::before{content:"累計 ";font-size:11px}
+  #statsTableBody td:nth-child(11){text-align:right}
+  #registerView :is(input,textarea,select),#librarySearch{font-size:16px!important;max-width:100%;min-width:0}
+  #registerView #dataInput{height:clamp(125px,23dvh,220px);min-height:125px}
+  #registerView :is(.registration-audit,.registration-target-box,.import-box){padding:10px;margin:9px 0}
+  #registerView .registration-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+  #registerView :is(.note,#registrationModeHelp,.registration-audit-message){font-size:12px;line-height:1.5;margin:5px 0}
+  #libraryView .library-tools{gap:6px;margin:7px 0;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #libraryView .library-tools :is(input,select,button){min-height:41px;padding:6px;font-size:12px}
+  #libraryView .library-tools label{min-width:0;margin:0;gap:3px}
+  #libraryView .library-actions,#libraryView #libraryFolderManager{margin:7px 0}
+  body[data-mobile-view="roulette"] #rouletteView #rouletteDeckName{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  body[data-mobile-view="roulette"] #rouletteView #rouletteModeName{max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body[data-mobile-view="roulette"] #rouletteContext .roulette-context-mode:last-child{display:none}
+  body[data-mobile-view="roulette"] #rouletteView .check-btn{font-size:clamp(11px,3.1vw,14px);min-height:44px;padding-inline:2px}
+  body[data-mobile-view="roulette"] #rouletteView:has(#roundSummary.visible) #outputWritingLayout{display:none!important}
+  #rouletteView #roundSummary.visible{padding:7px 3px calc(10px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+  #roundSummary .summary-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+  #roundSummary .summary-btn{min-width:0;width:100%;min-height:43px;padding:7px 4px;font-size:13px;white-space:normal;line-height:1.4}
+  #roundSummary #nextRoundBtn{grid-column:1/-1}
+  #roundSummary #summaryResult,#roundSummary #summaryResult span{font-size:13px!important;line-height:1.55}
+}
+.mk-phone-jump{display:none!important}
+@media screen and (max-width:900px) and (hover:none) and (pointer:coarse){
+ #statsView .mk-phone-jump{display:block!important;min-height:40px;padding:5px 12px;font:inherit;font-size:13px;font-weight:800;color:#145f55;background:#eff8f5;border:1px solid #d7ebe6;border-radius:10px;margin:4px 0 6px auto}
+ #statsView .history-title{scroll-margin-top:8px}
+ #statsView .history-table{display:block;min-width:0;width:100%}
+ #statsView .history-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #historyTableBody{display:block}
+ #historyTableBody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 2px;padding:10px;border-bottom:1px solid #dbe8e5}
+ #historyTableBody tr td{font-size:13px;white-space:normal;min-width:0;padding:0;border:none;text-align:center;overflow-wrap:anywhere}
+ #historyTableBody tr td:first-child,#historyTableBody tr td:nth-child(2){grid-column:span 2;text-align:left}
+ #historyTableBody tr td:nth-child(3)::after{content:"問"}
+ #historyTableBody tr td:nth-child(4)::before{content:"○ "}
+ #historyTableBody tr td:nth-child(5)::before{content:"△ "}
+ #historyTableBody tr td:nth-child(6)::before{content:"× "}
+ #historyTableBody tr td:nth-child(n+7){grid-column:span 2;background:#eef7f4;padding:4px}
+ #historyTableBody tr td:nth-child(7)::before{content:"正答率 "}
+ #historyTableBody tr td:nth-child(8)::before{content:"時間 "}
+}
