@@ -3971,6 +3971,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
 
 <link rel="stylesheet" href="./mobile-ui.css">
 <link rel="stylesheet" href="./study-trends.css">
+<link rel="stylesheet" href="./progression.css">
 
 <link rel="stylesheet" href="./community-polish.css">
 <link rel="stylesheet" href="./battle.css">
@@ -4282,7 +4283,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
         </div>
       </div>
       <div class="roulette-context" id="rouletteContext" aria-live="polite">
-        <span class="roulette-context-deck" id="rouletteDeckName">📚 問題集未選択</span>
+        <span id="xpMini" hidden></span><span class="roulette-context-deck" id="rouletteDeckName">📚 問題集未選択</span>
         <span class="roulette-context-mode" id="rouletteModeName">通常モード</span><span class="roulette-context-mode" title="このHTMLファイル専用の保存領域">🔒 ファイル別保存</span>
       </div>
       <div class="resume-session-notice" id="resumeSessionNotice" hidden role="status" aria-live="polite">
@@ -4339,6 +4340,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
       </div>
       <div class="round-summary" id="roundSummary">
         <div class="summary-title" id="summaryTitle">🎉 1周終了！</div>
+        <div class="xp-finish" id="xpRound" role="status" hidden></div>
         <div class="summary-result" id="summaryResult"></div>
         <div class="summary-actions">
           <button class="summary-btn" id="retryWrongBtn">間違えた問題だけ解き直す</button>
@@ -5498,6 +5500,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       </div>
 
       <div id="multiStudyResult" class="multi-study-result" hidden>
+        <div class="xp-finish" id="xpMulti" role="status" hidden></div>
         <div class="multi-study-result-heading" id="multiStudyResultHeading">🎉 まとめて勉強 完了！</div>
         <div id="multiStudyOverallResult" class="multi-study-overall-result"></div>
         <h3>問題集ごとの結果</h3>
@@ -5702,6 +5705,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       <div><small>正答率</small><strong id="mockTestResultRate">0%</strong></div>
       <div><small>問題数</small><strong id="mockTestResultTotal">0</strong></div>
     </div>
+        <div class="xp-finish" id="xpMock" role="status" hidden></div>
     <p id="mockTestResultSavedStatus" class="mock-test-result-saved">個別の成績と復習予定に反映しました。</p>
     <div id="mockTestWrongList" class="mock-test-wrong-list"></div>
     <div class="mock-test-result-actions"><button type="button" class="action main" id="mockTestRetryWrongBtn">間違えた問題を通常学習で復習</button><button type="button" class="action sub" id="mockTestNewBtn">新しい模擬テスト</button><button type="button" class="action sub" id="mockTestStatsBtn">成績・弱点を見る</button></div>
@@ -6553,6 +6557,7 @@ function restoreAutosaveSnapshot(){
     autosaveDataSaveFailed=false;autosaveLastFailedKey="";
     writeAutosaveMeta({lastSavedAt:Date.now(),lastSaveError:"",lastFailedStorageKey:""});
     setAutosaveStatus("saved",`復元しました · ${autosaveFormatTime(Date.now())}`);
+    window.ManakuruXP?.initialize();
     alert("直前の状態を復元しました。復元前の内容も、次の復元ポイントとして保存されています。");
   }catch(e){
     // 復元処理で問題が起きた場合は、復元前に確保した状態へ戻す。
@@ -8592,7 +8597,7 @@ function loadProblemStats(){
 function saveProblemStats(){
   if(!currentStatsKey) return;
   try{
-    localStorage.setItem(currentStatsKey,JSON.stringify({version:2,items:problemStats,bestStreak:savedBestStreak,savedAt:Date.now()}));
+    return writeAndVerifyStorage(currentStatsKey,JSON.stringify({version:2,items:problemStats,bestStreak:savedBestStreak,savedAt:Date.now()}));
   }catch(e){}
 }
 
@@ -9339,7 +9344,7 @@ function recordProblemStat(indexValue,result){
     stat.lastCorrect=false;
   }
   stat.lastAnswered=Date.now();
-  saveProblemStats();
+  return saveProblemStats();
 }
 
 function clearSavedProblemStats(){
@@ -10321,6 +10326,7 @@ function buildPresentationModes(){
 }
 
 function beginRound(indices, mode="normal"){
+  window.ManakuruXP?.begin();
   studyMode = mode;
   updateRouletteContext();
   roundStartedAt = Date.now();
@@ -10564,7 +10570,7 @@ function saveRoundCheckpoint(){
   const key=getRoundCheckpointStorageKey();
   if(!key) return;
   const payload={
-    format:"word-roulette-round-checkpoint",version:2,deckId:currentDeckId,
+    format:"word-roulette-round-checkpoint",version:2,deckId:currentDeckId,xp:window.ManakuruXP?.checkpoint(),
     problemFingerprint:hashText(pairs.map(([q,a])=>`${q}\t${a}`).join("\n")),
     savedAt:Date.now(),elapsedMs:roundStartedAt?Math.max(0,Date.now()-roundStartedAt):0,
     activeIndices:[...activeIndices],remainingIndices:[...remainingIndices],index,lastIndex,
@@ -10612,6 +10618,7 @@ function renderRoundCheckpointNotice(){
 function resumeSavedRoundCheckpoint(){
   const cp=readValidRoundCheckpoint();
   if(!cp){renderRoundCheckpointNotice();return;}
+  window.ManakuruXP?.begin(cp.xp);
   activeIndices=[...cp.activeIndices];remainingIndices=[...cp.remainingIndices];index=cp.index;lastIndex=Number.isInteger(cp.lastIndex)?cp.lastIndex:index;
   roundCorrectIndices=[...cp.roundCorrectIndices];roundUnsureIndices=Array.isArray(cp.roundUnsureIndices)?[...cp.roundUnsureIndices]:[];roundWrongIndices=[...cp.roundWrongIndices];presentationModes={...(cp.presentationModes||{})};
   studyMode=cp.studyMode;selectedTag=String(cp.selectedTag||"");
@@ -10691,7 +10698,11 @@ function recordAnswer(result){
   playSoundEffect(outcome===true?"correct":outcome==="unsure"?"unsure":"wrong");
   clearRoundCheckpointForDeck(currentDeckId);
 
-  recordProblemStat(index,outcome);
+  const xpWasWeak=isWeakProblem(index);
+  const xpDue=isSpacedReviewEnabled() && getSpacedItem(index).nextReviewAt>0 && getSpacedItem(index).nextReviewAt<=Date.now();
+  const xpBest=outcome===true && currentStreak+1>savedBestStreak;
+  const xpSaved=recordProblemStat(index,outcome);
+  if(xpSaved) window.ManakuruXP?.answer({pair:pairs[index],result:outcome,recovered:xpWasWeak&&!isWeakProblem(index),due:xpDue,best:xpBest});
   recordSpacedAnswer(index,outcome);
 
   // STEP 5-A: 初回挑戦・正解・×直しのポイント。通信に失敗しても学習処理は止めない。
@@ -10763,6 +10774,7 @@ function renderWrongList(){
 }
 
 function showRoundSummary(){
+  window.ManakuruXP?.finish();
   playSoundEffect("complete",{delay:0.44});
   clearHandwritingPad("output");
   showingQuestion=false;
@@ -11518,6 +11530,7 @@ function rehydrateAfterStorageReplace(){
   }
   loadTimeAttackRecords();renderDataManagement();renderStatsPage();renderTagPage();
   try{if(typeof loadBlankStudyNotebooks==="function")loadBlankStudyNotebooks();}catch(_e){}
+  queueMicrotask(()=>window.ManakuruXP?.initialize());
 }
 
 function restoreFullBackup(payload){
@@ -12190,12 +12203,17 @@ function mockTestDirectStatsPayload(deckId,questions){
   const stats=oldStats&&typeof oldStats==="object"&&!Array.isArray(oldStats)?{...oldStats,items:oldStats.items&&typeof oldStats.items==="object"&&!Array.isArray(oldStats.items)?{...oldStats.items}:{}}:{version:2,items:{},bestStreak:0};
   const history=oldHistory&&Array.isArray(oldHistory.items)?{...oldHistory,items:[...oldHistory.items]}:{version:1,items:[]};
   const spaced=oldSpaced&&oldSpaced.items&&typeof oldSpaced.items==="object"?{...oldSpaced,items:{...oldSpaced.items}}:{version:1,items:{}};
+  const xpEvents=[];
   let correct=0,wrong=0;const now=Date.now();
   for(const q of questions){
     const key=q.pairKey;if(!key)continue;const wasCorrect=q.verdict===true;if(wasCorrect)correct++;else wrong++;
     const old=stats.items[key]&&typeof stats.items[key]==="object"?stats.items[key]:{};
     stats.items[key]={correct:Math.max(0,Number(old.correct)||0)+(wasCorrect?1:0),unsureCorrect:Math.max(0,Number(old.unsureCorrect)||0),wrong:Math.max(0,Number(old.wrong)||0)+(wasCorrect?0:1),lastAnswered:now,lastCorrect:wasCorrect,recent:nextAnswerTrail(old,wasCorrect)};
     const deck=deckLibrary.find(d=>d.id===deckId);
+    const prevDue=spaced.items[key]?.nextReviewAt;
+    xpEvents.push({pair:[q.question,q.answer],result:wasCorrect,
+      recovered:["retry","low"].includes(weaknessOf(old))&&weaknessOf(stats.items[key])==="steady",
+      due:deck?.spacedReviewEnabled!==false&&prevDue>0&&prevDue<=now});
     if(deck&&deck.spacedReviewEnabled!==false){
       const prior=normalizeSpacedItem(spaced.items[key]||emptySpacedItem());
       if(wasCorrect){prior.stage=Math.min(SPACED_INTERVALS.length,prior.stage+1);prior.nextReviewAt=now+SPACED_INTERVALS[Math.max(0,prior.stage-1)]*86400000;prior.lastResult=true;}
@@ -12213,7 +12231,7 @@ function mockTestDirectStatsPayload(deckId,questions){
   for(const [key,value] of writes){if(!writeAndVerifyStorage(key,value)){failed=true;break;}}
   if(failed){for(const [key,value] of oldValues){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch(_e){}}return {ok:false,correct,wrong,total,accuracy};}
   if(currentDeckId===deckId){loadProblemStats();renderStatsPage();renderSpacedReviewPage();renderLibrary();}
-  return {ok:true,correct,wrong,total,accuracy,durationMs};
+  return {ok:true,correct,wrong,total,accuracy,durationMs,xpEvents};
 }
 function mockTestFinishAndSave(){
   if(!mockTestState||mockTestState.phase!=="grading")return;
@@ -12221,6 +12239,9 @@ function mockTestFinishAndSave(){
   const saved=mockTestDirectStatsPayload(mockTestState.deckId,mockTestState.questions);
   if(!saved.ok){alert("成績の保存に失敗しました。模擬テストの判定は保持しています。データ管理で保存状態を確認し、再試行してください。");return;}
   mockTestState.phase="complete";mockTestState.savedResult=saved;
+  saved.xp={};
+  window.ManakuruXP?.award(saved.xpEvents,saved.xp);
+  delete saved.xpEvents;
   // 模擬テストは○・×の保存が成功した後にのみポイントを送信する。
   mockTestState.questions.forEach(q=>{
     window.MANAKURU_RANKING?.awardQuestion([q.question,q.answer], q.verdict === true);
@@ -12234,6 +12255,7 @@ function mockTestRenderResult(){
   if(!mockTestState||mockTestState.phase!=="complete")return;
   const q=mockTestState.questions,res=mockTestState.savedResult||{correct:q.filter(x=>x.verdict===true).length,wrong:q.filter(x=>x.verdict===false).length,total:q.length};
   const accuracy=res.total?Math.round(res.correct/res.total*1000)/10:0;
+  window.ManakuruXP?.show("xpMock",res.xp);
   document.getElementById("mockTestResultTitle").textContent=accuracy===100?"満点です！":"模擬テスト終了";
   document.getElementById("mockTestResultDeck").textContent=`${mockTestState.deckTitle} · ${new Date(mockTestState.createdAt).toLocaleString("ja-JP")}`;
   document.getElementById("mockTestResultCorrect").textContent=String(res.correct);document.getElementById("mockTestResultWrong").textContent=String(res.wrong);document.getElementById("mockTestResultRate").textContent=`${accuracy}%`;document.getElementById("mockTestResultTotal").textContent=String(res.total);
@@ -12421,6 +12443,7 @@ document.querySelectorAll("[data-quick-view]").forEach(button=>button.addEventLi
 }));
 
 function switchView(view){
+  window.ManakuruXP?.courses();
   // v78: 白紙勉強法と白紙勉強ノートを「白紙勉強法」に統合。旧リンクも新画面へ案内する。
   if(view==="whiteRecall") view="blankStudy";
   const blankStudyViewEl=document.getElementById("blankStudyView");
@@ -15692,6 +15715,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if(raw){parsed=JSON.parse(raw);if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)||!parsed.items||typeof parsed.items!=="object"||Array.isArray(parsed.items))throw new Error(`「${item.deckTitle}」の成績データを読み取れないため、安全のため更新を止めました。`);}
     const stat=parsed.items[item.pairKey]&&typeof parsed.items[item.pairKey]==="object"?{...parsed.items[item.pairKey]}:{correct:0,unsureCorrect:0,wrong:0,lastAnswered:0,lastCorrect:null};
     stat.correct=Math.max(0,Number(stat.correct)||0);stat.unsureCorrect=Math.max(0,Number(stat.unsureCorrect)||0);stat.wrong=Math.max(0,Number(stat.wrong)||0);
+    const wasWeak=["retry","low"].includes(weaknessOf(stat));
     stat.recent=nextAnswerTrail(stat,outcome==="unsure"?"unsure":outcome==="correct");
     if(outcome==="correct"){stat.correct++;stat.lastCorrect=true;}
     else if(outcome==="unsure"){stat.correct++;stat.unsureCorrect++;stat.lastCorrect="unsure";}
@@ -15701,6 +15725,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const serialized=JSON.stringify(next);localStorage.setItem(key,serialized);
     if(localStorage.getItem(key)!==serialized)throw new Error(`「${item.deckTitle}」の成績保存を確認できませんでした。`);
     if(item.deckId===currentDeckId)problemStats[item.pairKey]=stat;
+    return wasWeak&&weaknessOf(stat)==="steady";
   }
   function updateDeckSpacedResult(item,outcome){
     const deck=deckLibrary.find(d=>d.id===item.deckId);if(!deck||deck.spacedReviewEnabled===false)return;
@@ -15717,6 +15742,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const serialized=JSON.stringify({version:1,items:parsed.items,savedAt:now});localStorage.setItem(key,serialized);
     if(localStorage.getItem(key)!==serialized)throw new Error(`「${item.deckTitle}」の復習予定を保存できませんでした。`);
     if(item.deckId===currentDeckId)spacedState[item.pairKey]=normalizeSpacedItem(parsed.items[item.pairKey]);
+    return current.nextReviewAt>0&&current.nextReviewAt<=now;
   }
   function saveOutcome(outcome){
     if(!session||session.completed||session.revealed!==true)return;
@@ -15724,8 +15750,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const now=Date.now();const durationMs=Math.max(0,now-(Number(session.questionStartedAt)||now));
     try{playSoundEffect(outcome==="correct"?"correct":outcome==="unsure"?"unsure":"wrong");}catch(_e){}
     try{
-      updateDeckProblemStat(item,outcome);
-      try{updateDeckSpacedResult(item,outcome);}catch(spacedError){console.warn("まとめて勉強：復習予定は更新できませんでした",spacedError);}
+      const recovered=updateDeckProblemStat(item,outcome);
+      let due=false;
+      try{due=updateDeckSpacedResult(item,outcome);}catch(spacedError){console.warn("まとめて勉強：復習予定は更新できませんでした",spacedError);}
+      if(!session.xp||typeof session.xp!=="object")session.xp={};
+      window.ManakuruXP?.award([{pair:[item.sourceQuestion||item.question,item.sourceAnswer||item.answer],
+        result:outcome==="unsure"?"unsure":outcome==="correct",recovered,due}],session.xp);
     }catch(error){alert(`回答を記録できませんでした。\n${String(error?.message||error)}\n\n問題を飛ばさず、保存状態を確認してください。`);return;}
     session.outcomes[session.cursor]={result:outcome,answeredAt:now,durationMs};
     // sourceQuestion/sourceAnswerは出題方向を反転しても元の組を保持する。
@@ -15783,6 +15813,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if(session.sessionType==="wrongReview"&&totalWrong===0)reviewNote.textContent="間違えた問題をすべて正解できました。よく復習できています！";
     else if(session.sessionType==="wrongReview")reviewNote.textContent="まだ不正解の問題があります。もう一度解き直せます。";
     $("multiStudyOverallResult").append(strong,line,reviewNote);
+    window.ManakuruXP?.show("xpMulti",session.xp);
     const heading=$("multiStudyResultHeading");if(heading)heading.textContent=session.sessionType==="wrongReview"?"🔁 間違い直し 完了！":"🎉 まとめて勉強 完了！";
     const wrongReviewButton=$("multiStudyWrongReviewBtn");
     if(wrongReviewButton){wrongReviewButton.hidden=totalWrong===0;wrongReviewButton.textContent=session.sessionType==="wrongReview"?`× 残った間違いをもう一度解く（${totalWrong}問）`:`× 間違えた問題を解き直す（${totalWrong}問）`;}
@@ -16850,6 +16881,16 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       <button type="button" class="mk-account-close" id="mkAccountClose" aria-label="閉じる">×</button>
     </header>
 
+    <section id="xpProfile" hidden aria-label="学習プロフィール">
+      <div><strong><span id="xpLevel"></span><span id="xpRank"></span></strong><b id="xpTotal"></b></div>
+      <span id="xpTrack"></span>
+      <div><b id="xpLeft"></b><details><summary>XPのしくみ</summary>
+        ○ 5 XP・△ 3 XP・× 1 XP。同じ日の同じ問題は2回目60％、3回目40％、4回目から20％です。逆向きも合算します。<br>
+        弱点卒業 +15（各問1日1回）、復習時期の○ +10、連続正解の自己ベスト更新 +20（1日1回）、対象講座の初回修了 +100。<br>
+        更新前の回答と確認できた講座修了の基本XPは50％で引き継ぎます。<span id="xpLegacy"></span>
+      </details></div>
+      <p id="xpError" hidden>XPを読み書きできませんでした。端末の保存容量をご確認ください。</p>
+    </section>
     <div id="mkAccountSignedOut">
       <div class="mk-account-tabs" role="tablist" aria-label="アカウント操作">
         <button type="button" class="mk-account-tab is-active" id="mkLoginTab" role="tab" aria-selected="true">ログイン</button>
@@ -16980,6 +17021,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
 <script src="./account-auth.js"></script>
+<script src="./progression.js"></script>
 <script src="./creator-community.js"></script>
 <script src="./battle.js"></script>
 <script src="./study-trends.js"></script>

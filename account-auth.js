@@ -355,6 +355,7 @@
     awardQuestion: awardQuestionPoints,
     awardReviewCycle: awardReviewCyclePoints,
     awardCourseCompletion,
+    completedCourseKeys: getCompletedOfficialCourseKeys,
     refresh: async () => {
       const userId = await getCurrentRankingUser();
       if (userId) await loadRankingSummary(userId);
@@ -1337,6 +1338,7 @@
 
   window.addEventListener("storage", (event) => {
     if (event.key && COURSE_COMPLETION_STORAGE_KEYS.has(event.key)) {
+      window.ManakuruXP?.courses();
       checkCompletedOfficialCourses();
     }
   });

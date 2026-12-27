@@ -1,0 +1,27 @@
+#xpMini,#xpProfile{--xp-fill:0%;font-variant-numeric:tabular-nums}
+#rouletteView #xpMini{flex:0 0 auto;color:#584205;font-size:12px;line-height:1.25;font-weight:850;min-width:48px;padding:2px 6px 6px;position:relative;background:#fff6cd;border-radius:8px;text-align:center;white-space:nowrap}
+#xpMini::after,#xpTrack{background:linear-gradient(to right,#f2b600 var(--xp-fill),#eee7cb var(--xp-fill));border-radius:8px}
+#xpMini::after{content:"";position:absolute;bottom:2px;left:5px;right:5px;height:3px}
+#xpProfile{border:1px solid #e6d8a1;border-radius:15px;background:linear-gradient(115deg,#fff5c6,#fffdf4);padding:13px 15px;margin:10px 0 14px;color:#26352e}
+#xpProfile>div,.xp-finish{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;justify-content:space-between}
+#xpLevel{font-size:18px;margin-right:7px}
+#xpRank{font-size:16px;font-weight:850}
+#xpTrack{display:block;height:8px;margin:10px 0 6px}
+#xpProfile #xpLeft,#xpProfile summary{font-size:12px;color:#66531a}
+#xpProfile summary{cursor:pointer;padding:7px 0;font-weight:bold}
+#xpProfile details{font-size:13px;line-height:1.65}
+#xpError{color:#963812;font-size:13px}
+.xp-finish:not([hidden]){display:flex;justify-content:center;box-sizing:border-box;max-width:100%;border-radius:12px;padding:7px 10px;margin:6px auto;background:#fff4bf;color:#584205;font-weight:700;font-size:13px;line-height:1.4}
+.xp-finish[hidden]{display:none!important}
+.xp-finish strong{font-size:17px}
+.xp-finish.xp-up{background:#ffd83d;color:#382903}
+@media(prefers-reduced-motion:no-preference){
+ .xp-up:not([hidden]) strong{animation:mkLevel .55s ease-out}
+ @keyframes mkLevel{0%{transform:scale(.8)}50%{transform:scale(1.14)}100%{transform:scale(1)}}
+}
+@media(max-width:900px) and (hover:none) and (pointer:coarse){
+ #rouletteView #xpMini{font-size:10px;min-width:40px}
+ body[data-mobile-view="roulette"] #rouletteView #rouletteModeName{max-width:42%}
+ #roundSummary .xp-finish{padding:4px 6px;margin:3px auto;gap:2px 6px;margin-inline:auto;font-size:12px}
+ #roundSummary .xp-finish strong{font-size:14px}
+}
