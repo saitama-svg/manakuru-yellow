@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v157-battle-analytics-step5';
+const CACHE_NAME = 'manakuru-yellow-v158-sync-guard';
 const APP_SHELL = [
   './',
   './index.html',
