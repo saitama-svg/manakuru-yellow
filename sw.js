@@ -1,7 +1,9 @@
-const CACHE_NAME = 'manakuru-yellow-v158-sync-guard';
+const CACHE_NAME = 'manakuru-yellow-v159-study-trends';
 const APP_SHELL = [
   './',
   './index.html',
+  './study-trends.js',
+  './study-trends.css',
   './account-auth.css',
   './community-polish.css',
   './account-auth.js',

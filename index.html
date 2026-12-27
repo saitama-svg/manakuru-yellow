@@ -3941,6 +3941,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
 </style>
 
 <link rel="stylesheet" href="./mobile-ui.css">
+<link rel="stylesheet" href="./study-trends.css">
 
 <link rel="stylesheet" href="./community-polish.css">
 <link rel="stylesheet" href="./battle.css">
@@ -5280,6 +5281,17 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       <h2>📊 成績・弱点</h2>
       <p class="stats-panel-intro">この問題集での正解・自信がなかった正解・不正解を問題ごとに保存します。「正解・自信なし」は正答率では正解として数えますが、定着度が低い復習候補として優先します。</p>
       <div class="stats-overview" id="statsOverview"></div>
+      <details id="studyTrends" hidden>
+        <summary>学習の推移 <span>日別・問題集別</span></summary>
+        <div class="tr-controls">
+          <select aria-label="分析する範囲"></select>
+          <div role="group" aria-label="集計期間">
+            <button type="button" aria-pressed="true" data-days="7">7日間</button>
+            <button type="button" aria-pressed="false" data-days="30">30日間</button>
+          </div>
+        </div>
+        <div class="tr-result"></div>
+      </details>
 
       <div class="smart-study-box">
         <div class="smart-study-head">
@@ -9557,6 +9569,7 @@ function renderStatsPage(){
     });
   }
   renderHistory();
+  window.refreshStudyTrends?.();
 }
 
 function exportStudyData(){
@@ -16840,6 +16853,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <script src="./account-auth.js"></script>
 <script src="./creator-community.js"></script>
 <script src="./battle.js"></script>
+<script src="./study-trends.js"></script>
 
 </body>
 </html>
