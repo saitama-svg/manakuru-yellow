@@ -23,3 +23,8 @@ account-auth.js には profiles, manakuru_user_cloud_data へのアクセス、m
 新規機能は可能な限り独立JS/CSS/JSONへ。コインはクライアントのXPや残高をそのまま信用しない。サーバー側で認証・付与根拠・一意イベント・残高更新を検証し、原子的に処理する。SQL実装前に現行スキーマ/RLSを確認。公開データと個人学習データを分離。キャッシュ更新時はsw.jsのバージョンと対象ファイルを確認。
 
 仮MCは既存XP保存オブジェクトに追加。信頼できるサーバー残高ではない。
+
+## v164
+導入用の manakuru-v164.sql はGitHub Pages用ZIPと別配布。非公開スキーマ manakuru_mc164 に manakuru_wallets、manakuru_coin_events、manakuru_coin_migrations を作成。RLS有効、クライアントにテーブル権限なし。公開RPC manakuru_wallet_v164(p_owner uuid,p_events jsonb) の実行は authenticated に付与。auth.uid() 一致必須。行ロック、ユーザー別イベントUUID主キー、講座と移行の部分一意索引で再送を処理。初回移行・付与・履歴・残高を同一トランザクションで更新する。1回40件まで。履歴は直近5件の増減を返す。
+wallet.js は account-auth.js の既存クライアントと問題ダイジェストを利用。progression.js の保存成功後、ログイン中のみUUIDと問題ダイジェスト・判定・期限フラグまたは講座IDを保存。送信待ちは mc164:端末領域ID:ユーザーID:UUID。既存の学習データ同期・完全バックアップには含めない。サーバー確認分だけ除去し、通信失敗時に同じIDを再送。正式残高はメモリ表示のみ。端末側の仮MCとXPは従来の同期対象。
+制約は V164.md を参照。将来の購入は別のサーバー検証を設計する。

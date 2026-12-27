@@ -24,8 +24,9 @@
     if(s.day!==today()){s.day=today();s.daily={};s.best=false;}
     return s;
   }
-  function coinInit(s){
+  function coinInit(s,initial=false){
     if(s.coin!==undefined){if(count(s.coin)!==s.coin||count(s.coinLegacy)!==s.coinLegacy)throw Error("MC形式エラー");return;}
+    if(!initial){s.coin=s.coinLegacy=0;return;}
     let legacy=0;
     for(const deck of deckLibrary){
       const raw=localStorage.getItem(getDeckStatsStorageKey(deck.id));if(!raw)continue;
@@ -65,7 +66,7 @@
         // Avoid creating sync data on a completely empty browser.
         
       }
-      if(s.coin===undefined){coinInit(s);write(s);}else paint(s);
+      if(s.coin===undefined){coinInit(s,true);if(s.total||s.coin)write(s);else paint(s);}else paint(s);
     }catch(err){warn(err);}
   }
   function paint(s){
@@ -84,6 +85,7 @@
     find("xpLegacy").textContent=s.legacy?"引き継ぎ分 "+fmt(s.legacy)+" XP を含みます。":"";
     for(const id of ["mcHome","mcProfile"]){const node=find(id);if(node)node.textContent="仮残高 "+fmt(s.coin||0)+" MC";}
     find("xpError").hidden=true;
+    window.ManakuruWallet?.draw();
   }
   function courses(){
     try{
@@ -93,6 +95,7 @@
       const before=level(s.total);s.total+=1000*fresh.length;
       s.coin+=500*fresh.length+200*(level(s.total)-before);
       write(s);
+      window.ManakuruWallet?.record(fresh.map(course=>({course})));
     }catch(err){warn(err);}
   }
   function award(events,summary){
@@ -117,6 +120,7 @@
       s.total+=bonus;
       s.coin+=200*(level(s.total)-level(before));
       write(s);
+      window.ManakuruWallet?.record(events);
       summary.coin=count(summary.coin)+s.coin-coinBefore;
       summary.gain=count(summary.gain)+s.total-before;
       summary.bonus=count(summary.bonus)+bonus;
@@ -139,7 +143,7 @@
       (up?"Lv."+summary.start+" → ":"")+"Lv."+(summary.end||1)+"　"+rank(summary.end||1)+
       (summary.bonus?"（ボーナス "+fmt(summary.bonus)+" XP 込み）":"");
     box.append(strong,desc);
-    if(summary.coin!==undefined){const mc=document.createElement("span");mc.textContent="仮コイン +"+fmt(count(summary.coin))+" MC";box.append(mc);}
+    if(summary.coin!==undefined){const mc=document.createElement("span");mc.textContent=(window.ManakuruWallet?.signed()?"目安 +":"仮コイン +")+fmt(count(summary.coin))+" MC";box.append(mc);}
   }
   window.ManakuruXP={
     begin(saved){round=saved&&typeof saved==="object"&&!Array.isArray(saved)?saved:{};show("xpRound",null);},

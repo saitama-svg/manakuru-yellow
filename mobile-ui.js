@@ -22,6 +22,7 @@
         <strong>マナクル YELLOW</strong>
         <span>STUDY SPACE</span>
       </div>
+      <span id="mcMobile" class="mc-balance"></span>
       <span class="mobile-save-state" id="mobileSaveState" role="img" aria-label="自動保存状態"></span>
     </div>
     <div class="mobile-mode-switcher" role="group" aria-label="学習モードの切り替え">

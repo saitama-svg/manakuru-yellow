@@ -1,8 +1,9 @@
-const CACHE_NAME = 'manakuru-yellow-v163-local-mc';
+const CACHE_NAME = 'manakuru-yellow-v164-wallet';
 const APP_SHELL = [
   './',
   './index.html',
   './progression.js',
+  './wallet.js',
   './progression.css',
   './study-trends.js',
   './study-trends.css',

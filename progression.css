@@ -26,4 +26,13 @@
  #roundSummary .xp-finish strong{font-size:14px}
 }
 
+#mcProfile[hidden],#mcOfficial[hidden],#mcGuest[hidden],#mcMobile:empty{display:none!important}
+#mcOfficial{margin:8px 0;border-top:1px solid #e1d3a0;padding-top:8px;font-size:12px}
+#mcOfficial header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+#mcAmount{font-size:16px;color:#694700}
+#mcRetry{font:inherit;padding:7px 12px;min-height:34px;border:1px solid #dbba43;border-radius:10px;background:#fff;color:#594100;cursor:pointer}
+#mcOfficial p,#mcGuest{margin:5px 0;line-height:1.5}
+#mcHistory{padding:0;list-style:none;font-variant-numeric:tabular-nums}
+#mcMobile{max-width:41vw;flex:0 1 auto;min-width:0;font-size:11px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#mcHome{align-self:flex-start;text-shadow:none}
 .mc-balance{display:inline-block;color:#76520a;background:#fff3b8;border-radius:9px;padding:4px 8px;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}.mc-note{font-size:12px;color:#66531a}

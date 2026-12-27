@@ -16883,7 +16883,17 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
     <section id="xpProfile" hidden aria-label="学習プロフィール">
       <div><strong><span id="xpLevel"></span><span id="xpRank"></span></strong><b id="xpTotal"></b></div>
-      <span id="xpTrack"></span><p id="mcProfile" class="mc-balance"></p><p class="mc-note">端末内の仮コインです。正式残高への移行・購入は今後対応します。</p>
+      <span id="xpTrack"></span><p id="mcProfile" class="mc-balance"></p><p class="mc-note" id="mcGuest">仮MCは学習の目安です。ログインすると、サーバーで確認できた分だけが正式残高に反映されます。</p>
+      <section id="mcOfficial" hidden aria-label="マナコイン">
+        <header><strong id="mcAmount"></strong><button id="mcRetry" type="button">再確認</button></header>
+        <p id="mcState" role="status"></p>
+        <details><summary>MCの履歴としくみ</summary>
+          <p id="mcMigrated"></p><ol id="mcHistory"></ol>
+          <p>直近5件の増減を表示します。正式MCはログイン中の回答と講座修了をサーバーで集計します。学習終了時の値は目安です。端末の仮MCとは合算しません。</p>
+          <p>導入前のランキング記録にある初回正解は1問1日0.5 MC、合計500 MCまで移行します。記録のないゲスト学習は対象外です。</p>
+          <p>日本時間の受付日で1日1,000 MCまたは2,000件まで。復習・弱点・レベル報酬は正式記録で判定するため、端末と差が出ることがあります。</p>
+        </details>
+      </section>
       <div><b id="xpLeft"></b><details><summary>XPのしくみ</summary>
         ○ 5 XP・△ 3 XP・× 1 XP。同じ日の同じ問題は2回目60％、3回目40％、4回目から20％です。逆向きも合算します。<br>
         弱点卒業 +15（各問1日1回）、復習時期の○ +10、連続正解の自己ベスト更新 +20（1日1回）、対象講座の初回修了 +100。<br>
@@ -17022,6 +17032,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <script src="./supabase-config.js"></script>
 <script src="./account-auth.js"></script>
 <script src="./progression.js"></script>
+<script src="./wallet.js"></script>
 <script src="./creator-community.js"></script>
 <script src="./battle.js"></script>
 <script src="./study-trends.js"></script>

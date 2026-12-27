@@ -356,6 +356,7 @@
     awardReviewCycle: awardReviewCyclePoints,
     awardCourseCompletion,
     completedCourseKeys: getCompletedOfficialCourseKeys,
+    questionDigest: makeStableQuestionKey,
     refresh: async () => {
       const userId = await getCurrentRankingUser();
       if (userId) await loadRankingSummary(userId);
