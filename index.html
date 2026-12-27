@@ -485,6 +485,35 @@ main{
 .smart-study-field select:focus{border-color:#55c8b8;box-shadow:0 0 0 3px rgba(38,185,168,.12)}
 .smart-study-summary{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.72);border:1px solid rgba(207,234,225,.9);color:#5f6d69;font-size:12px;line-height:1.65}
 .smart-study-summary strong{color:var(--navy)}
+#statsView .review-rule{font-size:13px;line-height:1.65;margin:0 0 12px;color:#495c59}
+#statsView .review-recent{white-space:nowrap;font-size:13px;font-weight:bold}
+#statsView .review-recent small{display:block;color:#4b615d;font-weight:500}
+#statsView .smart-study-lead{margin-bottom:4px}
+#statsView .smart-study-head{margin-bottom:6px}
+#statsView .smart-study-summary{color:#334d48;font-size:13px}
+#reviewPreview{margin-top:8px;border-radius:12px;background:#fff;color:#233c38;font-size:13px;line-height:1.55}
+#reviewPreview summary{padding:11px 12px;font-weight:800;cursor:pointer;background:#fff5c5;border-radius:12px}
+#reviewPreview[open] summary{border-radius:12px 12px 0 0}
+#reviewPreview p{padding:8px 12px;margin:0;color:#51625e;font-size:12px}
+#reviewList{padding:0 12px;list-style:none;margin:0;max-height:260px;overflow:auto}
+#reviewList li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;border-top:1px solid #e3ece8;padding:9px 0;overflow-wrap:anywhere}
+#reviewList b{color:#096453;font-size:12px}
+#reviewList small{grid-column:1/-1;color:#526661;font-size:12px}
+#reviewMore{font:inherit;color:#105e50;background:#ebf7f2;border:0;border-radius:9px;margin:6px 12px;padding:10px 16px;cursor:pointer}
+#reviewMore[hidden],#reviewPreview[hidden]{display:none!important}
+@media(max-width:600px){
+ #reviewList li{grid-template-columns:minmax(0,1fr)}
+ #statsView .stats-difficulty-field{max-width:100%;min-width:0;width:100%}
+ #statsView .stats-difficulty-field select{min-width:0;max-width:100%;padding-inline:6px}
+ #statsView .smart-study-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(74px,30%);gap:6px}
+ #statsView .smart-study-field select{width:100%;min-width:0;padding:8px 4px;height:42px;font-size:14px}
+ #statsView #startSmartStudyBtn{grid-column:1/-1;min-width:0;width:100%;white-space:normal}
+ #statsView .smart-study-box{padding:10px}
+}
+@media(max-width:370px){
+ #statsView .smart-study-controls{grid-template-columns:1fr}
+ #statsView .smart-study-field{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center}
+}
 .smart-study-tip{margin-top:8px;color:#7b8582;font-size:11px;line-height:1.6}
 @media(max-width:700px){.smart-study-head{flex-direction:column}.smart-study-field{min-width:0;flex:1}.smart-study-controls{align-items:stretch}}
 
@@ -5281,6 +5310,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       <h2>📊 成績・弱点</h2>
       <p class="stats-panel-intro">この問題集での正解・自信がなかった正解・不正解を問題ごとに保存します。「正解・自信なし」は正答率では正解として数えますが、定着度が低い復習候補として優先します。</p>
       <div class="stats-overview" id="statsOverview"></div>
+      <p class="review-rule">前回の×・△は弱点に。○が2回続くと弱点から外れます。未学習は別に集計します。直近の記録が2回未満なら累計正答率80％未満も弱点です。</p>
       <details id="studyTrends" hidden>
         <summary>学習の推移 <span>日別・問題集別</span></summary>
         <div class="tr-controls">
@@ -5297,7 +5327,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <div class="smart-study-head">
           <div>
             <h3 class="smart-study-title">🧠 おまかせ学習</h3>
-            <p class="smart-study-lead">今までの正誤・正答率・最終回答日などから、今の自分に合いそうな問題を自動で選びます。選ばれた問題は通常のルーレットと同じように1周します。</p>
+            <p class="smart-study-lead">直近の結果や復習予定から、目的に合わせて問題を選びます。</p>
           </div>
         </div>
         <div class="smart-study-controls">
@@ -5312,6 +5342,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           <div class="smart-study-field">
             <label for="smartStudyCountSelect">問題数</label>
             <select id="smartStudyCountSelect">
+              <option value="5">5問</option>
               <option value="10">10問</option>
               <option value="20" selected>20問</option>
               <option value="30">30問</option>
@@ -5322,6 +5353,12 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           <button class="action main" id="startSmartStudyBtn" type="button">🧠 おまかせ学習を開始</button>
         </div>
         <div class="smart-study-summary" id="smartStudySummary">現在の成績を分析すると、ここに今回の出題候補が表示されます。</div>
+        <details id="reviewPreview" hidden>
+          <summary>出題候補と理由</summary>
+          <p>直近5回までを左から古い順に表示。○は自信あり、△は自信なし、×は不正解です。出題順はランダムです。</p>
+          <ol id="reviewList"></ol>
+          <button type="button" id="reviewMore" hidden></button>
+        </details>
         <div class="smart-study-tip">※ おまかせ学習の結果は通常の成績・弱点判定に記録されます。タイムアタックのような別成績ではありません。</div>
       </div>
       <div class="stats-actions">
@@ -5333,7 +5370,11 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <div class="stats-difficulty-field">
           <label for="statsDifficultyFilter">苦手度で表示・出題を絞り込む</label>
           <select id="statsDifficultyFilter">
-            <option value="all">すべての問題を表示（出題は従来の弱点候補）</option>
+            <option value="all">すべて表示（出題は現在の弱点）</option>
+            <option value="weak">現在の弱点だけ（優先順）</option>
+            <option value="wrong">前回 × 不正解</option>
+            <option value="unsure">前回 △ 自信なし</option>
+            <option value="legacy">以前の弱点条件（未学習を含む）</option>
             <option value="20">😣 正答率20％以下（とても苦手）</option>
             <option value="50">😟 正答率50％以下（苦手）</option>
             <option value="80">😐 正答率80％以下（要復習）</option>
@@ -5351,7 +5392,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       <div class="stats-table-wrap">
         <table class="stats-table">
           <thead>
-            <tr><th class="num">#</th><th>問題</th><th>答え</th><th class="num">回答</th><th class="num">○ 自信あり</th><th class="num">△ 自信なし</th><th class="num">×</th><th class="num">正答率</th><th>最終回答</th><th>状態</th></tr>
+            <tr><th class="num">#</th><th>問題</th><th>答え</th><th class="num">回答</th><th class="num">○ 自信あり</th><th class="num">△ 自信なし</th><th class="num">×</th><th class="num">正答率</th><th>最終回答</th><th>累計の目安</th><th>直近の結果・判定</th></tr>
           </thead>
           <tbody id="statsTableBody"></tbody>
         </table>
@@ -5816,9 +5857,10 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           <summary><span class="usage-details-number">04</span><span class="usage-details-label"><strong>成績・弱点・おまかせ学習</strong><small>苦手を見つけて、今やる問題を自動で選ぶ</small></span></summary>
           <div class="usage-details-body">
             <p>「成績・弱点」では、問題ごとの回答回数、正解（自信あり／なし）、不正解、正答率、最終回答日、学習履歴を確認できます。「未学習だけ解く」や「弱点問題を解く」から、対象を絞って練習できます。</p>
-            <p>「おまかせ学習」は、今までの回答結果などをもとに問題を選びます。</p>
-            <ul><li><strong>弱点克服：</strong>苦手な問題を重点的に練習</li><li><strong>バランス学習：</strong>苦手とそれ以外を組み合わせて練習</li><li><strong>総復習：</strong>広い範囲をもう一度確認</li></ul>
-            <p>問題数は10・20・30・50・全問から選べます。おまかせ学習の結果は、通常の成績に記録されます。</p>
+            <p>「おまかせ学習」では「出題候補と理由」から問題と判定理由を確認できます。○は自信あり、△は自信なし、×は不正解です。</p>
+            <p>前回の×・△は弱点になり、その後○が2回続くと弱点から外れます。直近の記録が少ないときは累計正答率80％未満も対象です。更新前の成績は最後の回答から引き継ぎます。以前の弱点条件は絞り込みで選べます。</p>
+            <ul><li><strong>弱点克服：</strong>前回×、前回△、克服途中の順で優先。足りない分は他の問題で補います</li><li><strong>バランス学習：</strong>弱点・復習時期・未学習・定着確認を組み合わせて練習</li><li><strong>総復習：</strong>復習時期に達した問題や最後の回答が古い問題を優先</li></ul>
+            <p>問題数は5・10・20・30・50・全問から選べます。おまかせ学習の結果は、通常の成績に記録されます。</p>
             <p>「タイムアタック」は別枠の記録です。通常の成績・弱点判定には影響しません。</p>
           </div>
         </details>
@@ -8129,7 +8171,8 @@ function remapProblemStatsPreservingUnchanged(oldPairs,newPairs){
       unsureCorrect:Math.max(0,Number(oldStats[key].unsureCorrect)||0),
       wrong:Math.max(0,Number(oldStats[key].wrong)||0),
       lastAnswered:Math.max(0,Number(oldStats[key].lastAnswered)||0),
-      lastCorrect:normalizeLastCorrect(oldStats[key].lastCorrect)
+      lastCorrect:normalizeLastCorrect(oldStats[key].lastCorrect),
+      ...(oldStats[key].recent ? {recent:recentAnswers(oldStats[key])} : {})
     };
   }
   problemStats=next;
@@ -8510,7 +8553,8 @@ function loadProblemStats(){
             unsureCorrect:Number(value?.unsureCorrect)||0,
             wrong:Number(value?.wrong)||0,
             lastAnswered:Number(value?.lastAnswered)||0,
-            lastCorrect:normalizeLastCorrect(value?.lastCorrect)
+            lastCorrect:normalizeLastCorrect(value?.lastCorrect),
+            ...(value?.recent ? {recent:recentAnswers(value)} : {})
           };
         }
       }
@@ -9203,19 +9247,46 @@ function getProblemAccuracy(stat){
   return attempts ? Math.round((stat.correct/attempts)*1000)/10 : null;
 }
 
+// v160: C = confident, U = unsure, W = wrong. Only observed answers, oldest first.
+// Old saves know the last answer but not the order of earlier answers.
+function answerCode(result){
+  return result===true?"C":result===false?"W":result==="unsure"?"U":"";
+}
+function recentAnswers(stat){
+  const last=answerCode(stat?.lastCorrect);
+  if(!last)return "";
+  const trail=stat?.recent;
+  if(typeof trail!=="string"||!/^[CUW]{1,5}$/.test(trail)||!trail.endsWith(last))return last;
+  return trail;
+}
+function nextAnswerTrail(stat,result){
+  return (recentAnswers(stat)+answerCode(result)).slice(-5);
+}
+function showAnswerTrail(trail){
+  return [...trail].map(c=>c==="C"?"○":c==="U"?"△":"×").join(" ");
+}
+function weaknessOf(stat,trail=recentAnswers(stat)){
+  if(!getProblemAttempts(stat))return "new";
+  if(trail.endsWith("W"))return "wrong";
+  if(trail.endsWith("U"))return "unsure";
+  if(trail.endsWith("CC"))return "steady";
+  if(/[WU]C$/.test(trail))return "retry";
+  // For old data use the overall ratio only when recent evidence is missing.
+  return getProblemAccuracy(stat)<80?"low":"steady";
+}
 function isWeakProblem(indexValue){
-  const stat=getProblemStat(indexValue);
-  const attempts=getProblemAttempts(stat);
-  const accuracy=getProblemAccuracy(stat);
-  return attempts===0 || (accuracy!==null && accuracy<80) || stat.wrong>=2 || stat.lastCorrect==="unsure";
+  const kind=weaknessOf(getProblemStat(indexValue));
+  return kind!=="steady" && kind!=="new";
 }
 
-// 成績表専用の正答率フィルター。ほかの復習機能で使う従来の弱点判定は変更しない。
 function getStatsDifficultyIndices(filterValue){
+  if(filterValue==="weak")return getWeakIndices();
   return pairs.map((_,i)=>i).filter(i=>{
     const stat=getProblemStat(i);
     const attempts=getProblemAttempts(stat);
     const accuracy=getProblemAccuracy(stat);
+    if(filterValue==="legacy")return attempts===0 || (accuracy!==null && accuracy<80) || stat.wrong>=2 || stat.lastCorrect==="unsure";
+    if(filterValue==="wrong"||filterValue==="unsure")return weaknessOf(stat)===filterValue;
     if(filterValue==="20") return accuracy!==null && accuracy<=20;
     if(filterValue==="50") return accuracy!==null && accuracy<=50;
     if(filterValue==="80") return accuracy!==null && accuracy<=80;
@@ -9246,19 +9317,7 @@ function getStatsDifficultyInfo(indexValue){
 }
 
 function getWeakIndices(){
-  const indices=pairs.map((_,i)=>i).filter(isWeakProblem);
-  return indices.sort((a,b)=>{
-    const sa=getProblemStat(a), sb=getProblemStat(b);
-    const aa=getProblemAccuracy(sa), ab=getProblemAccuracy(sb);
-    const ua=getProblemAttempts(sa)===0, ub=getProblemAttempts(sb)===0;
-    if(ua!==ub) return ua ? -1 : 1;
-    const usa=sa.lastCorrect==="unsure", usb=sb.lastCorrect==="unsure";
-    if(usa!==usb) return usa ? -1 : 1;
-    if((aa ?? 101)!==(ab ?? 101)) return (aa ?? 101)-(ab ?? 101);
-    if(sa.wrong!==sb.wrong) return sb.wrong-sa.wrong;
-    return (sa.lastAnswered||0)-(sb.lastAnswered||0);
-  });
-  return indices;
+  return rankedReviewItems().filter(row=>row.weak).sort(compareWeak).map(row=>row.index);
 }
 
 function getUnseenIndices(){
@@ -9267,6 +9326,7 @@ function getUnseenIndices(){
 
 function recordProblemStat(indexValue,result){
   const stat=getProblemStat(indexValue);
+  stat.recent=nextAnswerTrail(stat,result);
   if(result==="unsure"){
     stat.correct += 1; // 正答率では正解として数える
     stat.unsureCorrect=(Number(stat.unsureCorrect)||0)+1;
@@ -9338,48 +9398,93 @@ function getSmartStudyCount(){
   return Number.isFinite(n) ? Math.min(Math.max(1,n),pairs.length) : Math.min(20,pairs.length);
 }
 
-function daysSince(ts){
-  if(!ts) return 999;
-  return Math.max(0,(Date.now()-ts)/86400000);
+// Ranking is independent of the randomized order used by beginRound.
+function rankedReviewItems(now=Date.now()){
+  const enabled=isSpacedReviewEnabled();
+  return pairs.map((pair,index)=>{
+    const stat=getProblemStat(index);
+    const trail=recentAnswers(stat);
+    const kind=weaknessOf(stat,trail);
+    const next=enabled?spacedState[getPairKey(pair)]?.nextReviewAt:0;
+    const due=kind!=="new" && next>0 && next<=now;
+    const age=stat.lastAnswered?Math.max(0,Math.floor((now-stat.lastAnswered)/86400000)):0;
+    const accuracy=getProblemAccuracy(stat);
+    const weak=kind!=="new" && kind!=="steady";
+    const group=weak?"weak":kind==="new"?"new":due?"due":"other";
+    const label={wrong:"前回 ×",unsure:"前回 △",retry:"あと1回 ○ で卒業",low:"累計80％未満",new:"未学習",steady:due?"復習時期":age>=7?age+"日ぶり":"定着確認"}[kind];
+    // The latest result dominates. Within a tier, favour due items,
+    // repeated recent misses, lower accuracy, then longer gaps.
+    const priority={wrong:4,unsure:3,retry:2,low:1,new:0,steady:0}[kind];
+    const misses=[...trail].reduce((n,c)=>n+(c==="W"?2:c==="U"?1:0),0);
+    return {index,kind,weak,group,priority,misses,age,accuracy,trail,due,
+      label:weak&&due?label+"・復習時期":label,last:stat.lastAnswered||0};
+  });
 }
-
-function getSmartCandidateInfo(indexValue,mode){
-  const stat=getProblemStat(indexValue);
-  const attempts=getProblemAttempts(stat);
-  const accuracy=getProblemAccuracy(stat);
-  const unseen=attempts===0;
-  const lowAccuracy=unseen ? 0 : Math.max(0,(80-(accuracy ?? 100))/80);
-  const recentWrong=stat.lastCorrect===false ? Math.max(0,1-Math.min(daysSince(stat.lastAnswered)/7,1)) : 0;
-  const recentUnsure=stat.lastCorrect==="unsure" ? Math.max(0,1-Math.min(daysSince(stat.lastAnswered)/7,1)) : 0;
-  const wrongPressure=Math.min(stat.wrong,5)/5;
-  const stale=unseen ? 0 : Math.min(daysSince(stat.lastAnswered)/14,1);
-  const random=Math.random();
-  let score=0;
-  if(mode === "smartWeak"){
-    score = unseen*0.75 + lowAccuracy*2.2 + recentWrong*1.65 + recentUnsure*1.8 + wrongPressure*0.8 + stale*0.25 + random*0.12;
-  }else if(mode === "smartReview"){
-    score = unseen*1.35 + lowAccuracy*0.75 + recentWrong*0.45 + recentUnsure*0.35 + wrongPressure*0.25 + stale*1.35 + random*0.15;
+function compareWeak(a,b){
+  return b.priority-a.priority||Number(b.due)-Number(a.due)||b.misses-a.misses||
+    a.accuracy-b.accuracy||a.last-b.last||a.index-b.index;
+}
+function getSmartStudySelection(mode,count){
+  if(!pairs.length)return {indices:[],summary:null,selected:[]};
+  const rows=rankedReviewItems();
+  const groups={weak:[],due:[],new:[],other:[]};
+  for(const row of rows)groups[row.group].push(row);
+  groups.weak.sort(compareWeak);
+  const byAge=(a,b)=>a.last-b.last||a.index-b.index;
+  groups.due.sort(byAge);
+  groups.other.sort(byAge);
+  const limit=Math.min(count,rows.length),selected=[];
+  if(mode==="smartReview"){
+    // Include overdue weak questions in the same queue as other due items.
+    rows.sort((a,b)=>Number(b.due)-Number(a.due)||
+      Number(a.kind==="new")-Number(b.kind==="new")||byAge(a,b));
+    selected.push(...rows.slice(0,limit));
+  }else if(mode==="smartWeak"){
+    selected.push(...groups.weak.concat(groups.due,groups.new,groups.other).slice(0,limit));
   }else{
-    score = unseen*1.15 + lowAccuracy*1.25 + recentWrong*0.95 + recentUnsure*1.0 + wrongPressure*0.45 + stale*0.85 + random*0.2;
+    // Interleave categories. Empty slots go to the next available category.
+    const slots=["weak","due","new","weak","other"];
+    const offsets={weak:0,due:0,new:0,other:0};
+    for(let n=0;selected.length<limit;n++){
+      const key=slots[n%slots.length];
+      if(offsets[key]<groups[key].length)selected.push(groups[key][offsets[key]++]);
+    }
   }
-  return {score,unseen,lowAccuracy,recentWrong,recentUnsure,stale,wrongPressure,accuracy,attempts};
+  const summary={weak:0,due:0,new:0,other:0};
+  for(const r of selected)summary[r.group]++;
+  return {indices:selected.map(r=>r.index),selected,summary};
 }
 
-function getSmartStudySelection(mode, count){
-  if(!pairs.length) return {indices:[],summary:null};
-  const rows=pairs.map((_,i)=>({index:i,info:getSmartCandidateInfo(i,mode)}));
-  rows.sort((a,b)=>b.info.score-a.info.score);
-  const selected=rows.slice(0,Math.min(count,pairs.length));
-  shuffleArray(selected);
-  const summary={
-    total:selected.length,
-    unseen:selected.filter(r=>r.info.unseen).length,
-    weak:selected.filter(r=>!r.info.unseen && ((r.info.accuracy ?? 100)<80 || r.info.wrongPressure>=0.4)).length,
-    recentWrong:selected.filter(r=>r.info.recentWrong>0 && !r.info.unseen).length,
-    recentUnsure:selected.filter(r=>r.info.recentUnsure>0 && !r.info.unseen).length,
-    stale:selected.filter(r=>r.info.stale>=0.5 && !r.info.unseen).length
-  };
-  return {indices:selected.map(r=>r.index),summary};
+function renderReviewPreview(result){
+  const details=document.getElementById("reviewPreview");
+  const list=document.getElementById("reviewList");
+  list.replaceChildren();
+  details.hidden=!result?.selected.length;
+  if(details.hidden)return;
+  const items=result.selected;
+  let shown=0;
+  const more=document.getElementById("reviewMore");
+  function page(){
+    const end=Math.min(shown+20,items.length);
+    for(;shown<end;shown++){
+      const row=items[shown];
+      const line=document.createElement("li");
+      const q=document.createElement("span");
+      q.textContent=(row.index+1)+". "+pairs[row.index][0];
+      const why=document.createElement("b");
+      why.textContent=row.label;
+      const sub=document.createElement("small");
+      const history=row.trail?showAnswerTrail(row.trail):"記録なし";
+      sub.textContent=history+(row.accuracy===null?"":"　累計 "+row.accuracy+"%");
+      line.append(q,why,sub);
+      list.append(line);
+    }
+    more.hidden=shown>=items.length;
+    more.textContent="次の"+Math.min(20,items.length-shown)+"問を見る";
+  }
+  more.onclick=page;
+  list.scrollTop=0;
+  page();
 }
 
 function getSmartModeLabel(mode){
@@ -9390,6 +9495,7 @@ function renderSmartStudySummary(){
   if(!smartStudySummary || !smartStudyModeSelect || !smartStudyCountSelect) return;
   if(!pairs.length){
     smartStudySummary.textContent="まず問題を登録すると、現在の成績からおまかせ出題を作れます。";
+    renderReviewPreview(null);
     if(startSmartStudyBtn) startSmartStudyBtn.disabled=true;
     return;
   }
@@ -9399,7 +9505,13 @@ function renderSmartStudySummary(){
   const s=result.summary;
   const label=getSmartModeLabel(mode);
   if(startSmartStudyBtn) startSmartStudyBtn.disabled=!result.indices.length;
-  smartStudySummary.innerHTML=`<strong>${label}・${result.indices.length}問</strong>を選択予定：未学習 <strong>${s.unseen}問</strong> ・ 弱点傾向 <strong>${s.weak}問</strong> ・ 最近の不正解 <strong>${s.recentWrong}問</strong> ・ 自信なし <strong>${s.recentUnsure}問</strong> ・ 久しぶり <strong>${s.stale}問</strong>`;
+  const breakdown=[["弱点",s.weak],["復習時期",s.due],["未学習",s.new],["定着確認",s.other]]
+    .filter(([,n])=>n>0).map(([name,n])=>name+" "+n+"問").join(" ／ ");
+  smartStudySummary.textContent=label+"・計"+result.indices.length+"問　"+breakdown;
+  if(mode==="smartWeak" && s.weak<result.indices.length){
+    smartStudySummary.textContent+=s.weak===0?"。現在の弱点がないため、他の問題で練習します。":"。不足分は他の問題で補います。弱点だけ解くには、下の絞り込みで「現在の弱点だけ」を選択してください。";
+  }
+  renderReviewPreview(result);
 }
 
 function startSmartStudy(modeOverride){
@@ -9485,7 +9597,7 @@ function renderStatsPage(){
     ["学習済み",total-unseen,"問",`未学習 ${unseen}問`],
     ["累計正答率",accuracy===null?"—":accuracy,"%",attempts?`${attempts}回回答・自信なし ${unsureCorrect}回`:"まだ回答なし"],
     ["自己ベスト",savedBestStreak,"問",studyHistory.length?`${studyHistory.length}回学習` : "まだ学習なし"],
-    ["弱点候補",weak,"問","未学習・正答率80%未満など"]
+    ["弱点候補",weak,"問","直近の×・△や克服途中の問題"]
   ];
   for(const [label,value,unit,sub] of cards){
     const card=document.createElement("div");
@@ -9503,7 +9615,10 @@ function renderStatsPage(){
   const studyIndices=getStatsStudyIndices();
   if(statsDifficultySummary){
     if(filterValue==="all"){
-      statsDifficultySummary.textContent=`全${total}問を表示中。出題ボタンでは従来の弱点候補 ${studyIndices.length}問を解きます。`;
+      statsDifficultySummary.textContent=`全${total}問を表示中。出題ボタンでは現在の弱点 ${studyIndices.length}問を解きます。`;
+    }else if(["weak","wrong","unsure","legacy"].includes(filterValue)){
+      const name={weak:"現在の弱点",wrong:"前回が不正解",unsure:"前回が自信なし",legacy:"以前の条件（未学習・正答率80％未満・累計不正解2回以上・前回△のいずれか）"}[filterValue];
+      statsDifficultySummary.textContent=name+"に当てはまる"+displayedIndices.length+"問を表示・出題します。";
     }else if(filterValue==="unseen"){
       statsDifficultySummary.textContent=`未学習の問題を${displayedIndices.length}問表示中。この条件の問題だけを出題します。`;
     }else{
@@ -9513,7 +9628,7 @@ function renderStatsPage(){
   if(startWeakBtn){
     startWeakBtn.textContent=filterValue==="all"?`弱点問題を解く（${studyIndices.length}問）`:`この条件の問題を解く（${studyIndices.length}問）`;
     startWeakBtn.disabled=studyIndices.length===0;
-    startWeakBtn.title=filterValue==="all"?"従来の弱点候補（未学習・正答率80％未満など）を出題します。":"選択した正答率・学習状態に該当する問題だけを出題します。";
+    startWeakBtn.title=filterValue==="all"?"直近の不正解や自信なし、克服途中の問題を出題します。":"選択した正答率・学習状態に該当する問題だけを出題します。";
   }
   statsEmpty.style.display=displayedIndices.length?"none":"block";
   if(!total){
@@ -9530,7 +9645,7 @@ function renderStatsPage(){
       const tr=document.createElement("tr");
       const difficulty=getStatsDifficultyInfo(i);
       if(attemptsForRow===0) tr.classList.add("unseen-row");
-      else if(difficulty.className!=="difficulty-good") tr.classList.add("weak-row");
+      else if(isWeakProblem(i)) tr.classList.add("weak-row");
 
       const cells=[];
       cells.push(["num",String(i+1)]);
@@ -9565,6 +9680,15 @@ function renderStatsPage(){
       badge.setAttribute("aria-label",`${difficulty.label}：${difficulty.description}`);
       statusTd.appendChild(badge);
       tr.appendChild(statusTd);
+      const recentTd=document.createElement("td");
+      recentTd.className="review-recent";
+      const kind=weaknessOf(stat);
+      const verdict={new:"未学習",wrong:"弱点・前回 ×",unsure:"弱点・前回 △",retry:"弱点・あと1回 ○",low:"弱点・累計80％未満",steady:"弱点対象外"}[kind];
+      recentTd.textContent=showAnswerTrail(recentAnswers(stat));
+      const note=document.createElement("small");
+      note.textContent=verdict;
+      recentTd.append(note);
+      tr.appendChild(recentTd);
       statsTableBody.appendChild(tr);
     });
   }
@@ -9628,7 +9752,8 @@ function importStudyData(file){
             unsureCorrect:Math.max(0,Number(value?.unsureCorrect)||0),
             wrong:Math.max(0,Number(value?.wrong)||0),
             lastAnswered:Math.max(0,Number(value?.lastAnswered)||0),
-            lastCorrect:normalizeLastCorrect(value?.lastCorrect)
+            lastCorrect:normalizeLastCorrect(value?.lastCorrect),
+            ...(value?.recent ? {recent:recentAnswers(value)} : {})
           };
         }
       }
@@ -10146,7 +10271,7 @@ function resetVisualState(){
   const isTestPlan=studyMode === "testPlan";
   reviewBadge.textContent = isInputUnsureTest ? "インプットで「まだ不安」とした問題"
     : isWrongReview ? "復習モード：前回の不正解だけ"
-    : isWeakReview ? "弱点モード：未学習・正答率80%未満など"
+    : isWeakReview ? "成績・弱点からの絞り込み練習"
     : studyMode === "smartWeak" ? "おまかせ：弱点克服"
     : studyMode === "smartBalanced" ? "おまかせ：バランス学習"
     : studyMode === "smartReview" ? "おまかせ：総復習"
@@ -10715,7 +10840,7 @@ retryWrongBtn.addEventListener("click",()=>{
 weakRoundBtn.addEventListener("click",()=>{
   const weakIndices=getWeakIndices();
   if(!weakIndices.length){
-    alert("現在、未学習または正答率80%未満などの弱点候補はありません。");
+    alert("現在の弱点はありません。未学習の問題は「未学習だけ解く」から練習できます。");
     return;
   }
   switchView("roulette");
@@ -12069,7 +12194,7 @@ function mockTestDirectStatsPayload(deckId,questions){
   for(const q of questions){
     const key=q.pairKey;if(!key)continue;const wasCorrect=q.verdict===true;if(wasCorrect)correct++;else wrong++;
     const old=stats.items[key]&&typeof stats.items[key]==="object"?stats.items[key]:{};
-    stats.items[key]={correct:Math.max(0,Number(old.correct)||0)+(wasCorrect?1:0),unsureCorrect:Math.max(0,Number(old.unsureCorrect)||0),wrong:Math.max(0,Number(old.wrong)||0)+(wasCorrect?0:1),lastAnswered:now,lastCorrect:wasCorrect};
+    stats.items[key]={correct:Math.max(0,Number(old.correct)||0)+(wasCorrect?1:0),unsureCorrect:Math.max(0,Number(old.unsureCorrect)||0),wrong:Math.max(0,Number(old.wrong)||0)+(wasCorrect?0:1),lastAnswered:now,lastCorrect:wasCorrect,recent:nextAnswerTrail(old,wasCorrect)};
     const deck=deckLibrary.find(d=>d.id===deckId);
     if(deck&&deck.spacedReviewEnabled!==false){
       const prior=normalizeSpacedItem(spaced.items[key]||emptySpacedItem());
@@ -12612,7 +12737,7 @@ startWeakBtn.addEventListener("click",()=>{
   const filterValue=statsDifficultyFilter?.value||"all";
   const selectedIndices=getStatsStudyIndices();
   if(!selectedIndices.length){
-    alert(filterValue==="all"?"現在、未学習または正答率80%未満などの弱点候補はありません。":"選択した条件に当てはまる問題はありません。別の苦手度を選んでください。");
+    alert(filterValue==="all"?"現在の弱点はありません。未学習の問題は「未学習だけ解く」から練習できます。":"選択した条件に当てはまる問題はありません。別の苦手度を選んでください。");
     return;
   }
   switchView("roulette");
@@ -15567,6 +15692,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if(raw){parsed=JSON.parse(raw);if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)||!parsed.items||typeof parsed.items!=="object"||Array.isArray(parsed.items))throw new Error(`「${item.deckTitle}」の成績データを読み取れないため、安全のため更新を止めました。`);}
     const stat=parsed.items[item.pairKey]&&typeof parsed.items[item.pairKey]==="object"?{...parsed.items[item.pairKey]}:{correct:0,unsureCorrect:0,wrong:0,lastAnswered:0,lastCorrect:null};
     stat.correct=Math.max(0,Number(stat.correct)||0);stat.unsureCorrect=Math.max(0,Number(stat.unsureCorrect)||0);stat.wrong=Math.max(0,Number(stat.wrong)||0);
+    stat.recent=nextAnswerTrail(stat,outcome==="unsure"?"unsure":outcome==="correct");
     if(outcome==="correct"){stat.correct++;stat.lastCorrect=true;}
     else if(outcome==="unsure"){stat.correct++;stat.unsureCorrect++;stat.lastCorrect="unsure";}
     else{stat.wrong++;stat.lastCorrect=false;}
@@ -15574,6 +15700,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const next={version:2,items:parsed.items,bestStreak:Math.max(0,Number(parsed.bestStreak)||0),savedAt:Date.now()};
     const serialized=JSON.stringify(next);localStorage.setItem(key,serialized);
     if(localStorage.getItem(key)!==serialized)throw new Error(`「${item.deckTitle}」の成績保存を確認できませんでした。`);
+    if(item.deckId===currentDeckId)problemStats[item.pairKey]=stat;
   }
   function updateDeckSpacedResult(item,outcome){
     const deck=deckLibrary.find(d=>d.id===item.deckId);if(!deck||deck.spacedReviewEnabled===false)return;
@@ -15589,6 +15716,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     next.lastReviewedAt=now;parsed.items[item.pairKey]=next;
     const serialized=JSON.stringify({version:1,items:parsed.items,savedAt:now});localStorage.setItem(key,serialized);
     if(localStorage.getItem(key)!==serialized)throw new Error(`「${item.deckTitle}」の復習予定を保存できませんでした。`);
+    if(item.deckId===currentDeckId)spacedState[item.pairKey]=normalizeSpacedItem(parsed.items[item.pairKey]);
   }
   function saveOutcome(outcome){
     if(!session||session.completed||session.revealed!==true)return;
@@ -15626,6 +15754,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       parsed.items=parsed.items.filter(item=>item&&Number(item.total)>0).slice(-100);
       const serialized=JSON.stringify({version:1,items:parsed.items,savedAt:timestamp});localStorage.setItem(key,serialized);
       if(localStorage.getItem(key)!==serialized)throw new Error(`「${g.title}」の学習履歴を保存できませんでした。`);
+      if(deckId===currentDeckId)studyHistory=parsed.items;
     }
   }
   function completeSession(){
