@@ -286,3 +286,4 @@ body.mky-notice-open { overflow: hidden; }
   background: #ffe4d8;
   color: #9d351e;
 }
+.mky-notice-tabs{display:flex;gap:8px;padding:8px 16px;flex-shrink:0}.mky-notice-tabs button,.mky-notice-more{font:inherit;padding:9px 12px;border:1px solid #d7c77d;border-radius:10px;background:#fff;color:#403814;cursor:pointer}.mky-notice-tabs button[aria-pressed=true]{background:#ffd83d;font-weight:700}.mky-notice-history-day{border:1px solid #e5dfcb;border-radius:10px;margin:8px 0;padding:10px}.mky-notice-history-day summary{cursor:pointer;font-weight:700}.mky-notice-history-content{display:grid;gap:8px;margin-top:10px}.mky-notice-card.is-compact-feature{border-color:#e4c334;background:#fff9df}.mky-notice-more{width:100%}
