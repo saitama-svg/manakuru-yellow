@@ -5,6 +5,14 @@
   "note": "過去の履歴は削除せず historyOnly を指定。今後の主要更新は新規IDで追加。",
   "announcements": [
     {
+      "id": "2026-12-29-v203-social-check",
+      "date": "2026-12-29",
+      "type": "update",
+      "title": "交流・星結びの安定性改善",
+      "body": "アカウント切替時の確認と混合コースの連続出題を改善。",
+      "historyOnly": true
+    },
+    {
       "id": "2026-12-29-v202-star-link",
       "date": "2026-12-29",
       "type": "update",

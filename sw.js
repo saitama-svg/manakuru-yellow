@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v202-star-link';
+const CACHE_NAME = 'manakuru-yellow-v203-social-check';
 const APP_SHELL = [
   './',
   './index.html',

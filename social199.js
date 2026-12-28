@@ -79,6 +79,7 @@ function render(parent){
    const client=bridge.getSupabaseClient();const isCoop=action.startsWith('coop:');const r=await client.rpc('manakuru_social199',{p_action:isCoop?'list':action,p_id:isCoop?null:id,p_group:isCoop?null:g,p_kind:isCoop?null:k});
    if(!valid()||token!==epoch)return;
    if(r.error)throw Error('操作できません。人数制限・フレンド関係・SQL設定を確認してください。');
+   const beforeFriend=await bridge.getCurrentUserId();if(!valid()||token!==epoch)return;if(uid!==beforeFriend){clear();throw Error('アカウントが変わりました。更新してください。');}
    const f=await client.rpc('manakuru_friend198',{p_action:'list'});if(f.error)throw Error('フレンド情報を取得できません。');
    const beforeCoop=await bridge.getCurrentUserId();if(!valid()||token!==epoch)return;if(uid!==beforeCoop){clear();throw Error('アカウントが変わりました。更新してください。');}
    if(!valid()||token!==epoch)return;

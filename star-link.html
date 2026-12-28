@@ -139,7 +139,7 @@ function selectGroup(mode,demo){
  const pool=mode===1?history:mode===2?geography:[...history,...geography];
  const shuffled=[...pool];for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
  let selected=shuffled.filter(i=>!lastGroups[mode].includes(i)).slice(0,3);
- if(mode===0){if(!selected.some(i=>history.includes(i)))selected[2]=shuffled.find(i=>history.includes(i));if(!selected.some(i=>geography.includes(i)))selected[2]=shuffled.find(i=>geography.includes(i));}
+ if(mode===0){if(!selected.some(i=>history.includes(i)))selected[2]=shuffled.find(i=>history.includes(i)&&!lastGroups[mode].includes(i));if(!selected.some(i=>geography.includes(i)))selected[2]=shuffled.find(i=>geography.includes(i)&&!lastGroups[mode].includes(i));}
  lastGroups[mode]=selected;return selected;
 }
 function start(demo){
