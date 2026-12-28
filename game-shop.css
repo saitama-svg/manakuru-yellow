@@ -336,3 +336,4 @@
 @keyframes ys-light{0%,28%{opacity:0}45%,100%{opacity:1}}
 @keyframes ys-last{0%,60%{opacity:0}85%,100%{opacity:1}}
 #mkGameHub .ys-feature-note{display:block;font-size:11px;line-height:1.35;color:inherit;opacity:.9;margin:2px 0 4px}
+.ys-goals{padding:9px;border:1px solid #8092a866;border-radius:10px;margin:8px 0;display:grid;gap:6px}.ys-goal-head,.ys-goal-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.ys-series-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}.ys-series-grid>div{display:grid;gap:3px;min-width:0;font-size:12px}.ys-series-grid progress{width:100%;height:7px;accent-color:#e6bc32}.ys-goals button{font:inherit;cursor:pointer;padding:4px 8px;border-radius:6px;border:1px solid #8092a8;background:transparent;color:inherit}

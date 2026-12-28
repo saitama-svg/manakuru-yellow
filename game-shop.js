@@ -190,6 +190,15 @@
   const starters=[['star','icon','導きの星'],['moon','icon','月のゆりかご'],['book','icon','知識の書'],['gold','frame','黄金の翼'],['silver','frame','銀の月桂樹'],['blue','frame','蒼の結晶'],['night','background','星降る天文台'],['dawn','background','黎明の空'],['forest','background','月明かりの森']].map(([id,type,name])=>({id,type,name,rank:'N',price:0,series:'初期装備'}));
   const all=[...products,...starters];
   const find=id=>all.find(x=>x.id===id);
+  // Collection rewards are derived display-only badges, never wallet credits.
+  function collectionProgress(owned=[]){
+    const ids=new Set(owned);
+    return series.map(name=>{const items=products.filter(x=>x.series===name), count=items.filter(x=>ids.has(x.id)).length;return {name,count,total:items.length,complete:count===items.length};});
+  }
+  function goalProgress(id,owned=[],balance=null){
+    const item=products.find(x=>x.id===id);if(!item)return null;
+    return {item,owned:owned.includes(id),remaining: Number.isSafeInteger(balance)&&balance>=0?Math.max(0,item.price*10-balance)/10:null};
+  }
   function equipStarter(raw,draft){
     if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('invalid profile');
     const next={...raw};
@@ -219,7 +228,7 @@
     if(next[item.type]===id)delete next[item.type];else next[item.type]=id;
     return next;
   }
-  if(typeof module!=='undefined')module.exports={products,toggle,catalog,starters,equipStarter,equipOwned,featured};
+  if(typeof module!=='undefined')module.exports={products,toggle,catalog,starters,equipStarter,equipOwned,featured,collectionProgress,goalProgress};
   if(!root)return;
   // Construct the artwork only when the shop opens.
   let artwork;
@@ -258,7 +267,7 @@
     artwork=artwork||root.ManakuruShopArt.create();
     let expanded=false,zoom=false,sample='マナクル';
     let ending='',draft={},base,preview=true,page=0,category='all',available,owner=null,favorites=[],filters={},storageError=false;
-    let owned=starters.map(x=>x.id), shopBalance=null, shopBusy=false, shopEpoch=0; let inventory=false, notice="", shelf="all";
+    let owned=starters.map(x=>x.id), shopBalance=null, shopBusy=false, shopEpoch=0; let inventory=false, notice="", shelf="all", goal="", collectionOpen=false;
     async function shopRequest(item=null){
       const current=owner, token=++shopEpoch; if(!current?.startsWith("user:")||shopBusy)return;
       const uid=current.slice(5); shopBusy=true; draw();
@@ -271,12 +280,14 @@
       }catch{if(token===shopEpoch){verified.delete(current);owned=starters.map(x=>x.id);shopBalance=null;readBase();notice="購入状況を確認できません。再取得してください。";}}finally{if(token===shopEpoch&&current===root.ManakuruStars.owner()){shopBusy=false;draw();}}
     }
     const favKey=()=> 'manakuru.shop.favorites.v1.'+owner;
+    const goalKey=()=>"manakuru.shop.goal.v1."+owner;
+    function readGoal(){try{const id=localStorage.getItem(goalKey());return products.some(x=>x.id===id)?id:"";}catch{return "";}}
     function readFav(){try{const a=JSON.parse(localStorage.getItem(favKey()));return Array.isArray(a)?[...new Set(a.filter(x=>find(x)))]:[];}catch{return [];}}
     function load(){
       sample='マナクル';zoom=false;
       const nextOwner=root.ManakuruStars.owner();
-      if(owner!==nextOwner){verified.clear();shopEpoch++;shopBusy=false;shopBalance=null;owned=starters.map(x=>x.id);expanded=false;owner=nextOwner;filters={};category='all';page=0;inventory=false;shelf='all';notice='';}
-      favorites=owner?readFav():[];storageError=false;notice='';
+      if(owner!==nextOwner){verified.clear();shopEpoch++;shopBusy=false;shopBalance=null;owned=starters.map(x=>x.id);expanded=false;owner=nextOwner;filters={};category='all';page=0;inventory=false;shelf='all';notice='';collectionOpen=false;}
+      goal=owner?readGoal():"";favorites=owner?readFav():[];storageError=false;notice='';
       ending='';draft={};preview=true;
       readBase();
       draw(); if(owner?.startsWith("user:")&&!shopBusy)shopRequest();
@@ -307,9 +318,13 @@
       const tally=filters.series?filters.series+' '+shown.filter(x=>x.series===filters.series).length+'点':inventory?'所持品 '+owned.length+'点':'全'+shown.length+'点';
       const namePreview=wear.nameDecor?nameplate(wear.nameDecor,`<input aria-label="試着用の名前（保存されません）" maxlength="24" value="${esc(sample)}" placeholder="名前を入力" data-sample="true" autocomplete="off" spellcheck="false">`):'';
       const sum=chosen.reduce((n,x)=>n+x.price,0);
+      const target=goalProgress(goal,owned,shopBalance), confirmed=shopBalance!==null;
+      const collection=collectionProgress(owned);
+      const collectionHtml=`<section class="ys-goals"><div class="ys-goal-head"><b>収集ノート</b>${btn('collection',collectionOpen?'閉じる':'シリーズを見る','aria-expanded="'+collectionOpen+'"')}</div>${target?`<div class="ys-goal-line"><span>目標：${esc(target.item.name)} · ${target.owned?'所持済み':target.remaining===null?'残高確認後に表示':target.remaining===0?'購入可能':'あと '+target.remaining.toLocaleString('ja-JP')+' MC'}</span>${btn('goal-clear','解除')}</div>`:'<small>商品を試着して目標に設定できます。</small>'}${collectionOpen?`<small>${confirmed?'完成したシリーズには収集記念章が表示されます。':'ログインして所持品を取得すると収集状況を確認できます。'}</small><div class="ys-series-grid">${collection.map(c=>`<div><b>${c.name}</b><span>${confirmed?c.count+' / '+c.total:'未確認'} ${confirmed&&c.complete?'✦ 収集記念章':''}</span>${confirmed?`<progress max="${c.total}" value="${c.count}" aria-label="${c.name}の収集状況"></progress>`:''}</div>`).join('')}</div>`:''}</section>`;
       host.innerHTML=gp.defs+artwork.defs+`<header><div><small>YELLOW　✦　BOUTIQUE</small><h3>星空の商店街</h3></div><span>${shopBalance!==null?'正式 '+(shopBalance/10).toLocaleString('ja-JP')+' MC':inventory?'所持品':'試着・ログインで購入'}</span></header>
       <div class="ys-shop"><div class="ys-tabs">${btn('inventory',inventory?'ショップへ':'所持品 '+owned.length+'点')}${inventory?Object.keys(types).filter(k=>k==='all'||all.some(x=>x.type===k&&owned.includes(x.id))).map(k=>btn(k,types[k],'aria-pressed="'+(k===category)+'"')).join(''):`<select aria-label="商品カテゴリ" data-filter="category">${opts(Object.entries(types),category)}</select>${['title','correctFx','theme'].map(k=>btn(k,types[k],'aria-pressed="'+(k===category)+'"')).join('')}`}</div>
       ${inventory?'':`<div class="ys-tabs" aria-label="特集">${[['all','全商品'],['daily','今日のおすすめ'],['seasonal',picks.month+'月の特集']].map(([k,l])=>btn('shelf-'+k,l,'aria-pressed="'+(shelf===k)+'"')).join('')}</div><small class="ys-feature-note">特集の商品は全商品からいつでも購入できます。価格は共通です。</small>`}
+      ${collectionHtml}
       <div class="ys-filter">
         <input aria-label="商品検索" type="search" data-filter="q" placeholder="商品を検索" value="${esc(filters.q)}">
         <select aria-label="シリーズ" data-filter="series">${opts([['','全シリーズ'],...[...new Set(inventory?['初期装備',...series]:series)].map(r=>[r,r])],filters.series||'')}</select>
@@ -331,13 +346,15 @@
       ${namePreview||title?'':'<small>'+(preview&&chosen.length?'試着中':available?'現在の装備':'初期装備')+'</small>'}
       <strong>${preview&&chosen.length?!zoom&&chosen.length>1?(find(activated)||chosen[chosen.length-1]).name+' ほか'+(chosen.length-1)+'点':chosen.map(x=>x.name).join(' · '):'商品を選んで試着'}</strong>
       <span>${preview&&chosen.length?inventory?'所持済み装備':'合計 '+sum.toLocaleString('ja-JP')+' MC':inventory?'所持品を組み合わせ可能':'7種類を組み合わせ可能'}</span>${mix}</div></div>
-      <div class="ys-actions">${btn('compare',preview?'元と比較':'試着に戻る',chosen.length?'':'disabled')}${btn('reset','リセット',chosen.length?'':'disabled')}${btn('zoom',zoom?'一覧へ':'拡大','aria-pressed="'+zoom+'"')}${!inventory?btn('refresh','残高確認',shopBusy?'disabled':'')+chosen.filter(x=>!owned.includes(x.id)).map(x=>btn('buy-'+x.id,'購入 '+x.name+' '+x.price+' MC',shopBusy||shopBalance===null||shopBalance<x.price*10?'disabled':'')).join(''):''}${inventory?btn('equip','装備を保存',available&&chosen.length&&chosen.every(x=>owned.includes(x.id))&&!shopBusy?'':'disabled'):''}</div></aside>
+      <div class="ys-actions">${btn('compare',preview?'元と比較':'試着に戻る',chosen.length?'':'disabled')}${btn('reset','リセット',chosen.length?'':'disabled')}${btn('zoom',zoom?'一覧へ':'拡大','aria-pressed="'+zoom+'"')}${!inventory?chosen.filter(x=>!owned.includes(x.id)).map(x=>btn('goal-'+x.id,goal===x.id?'目標設定済み':'目標：'+x.name,owner?'':'disabled')).join('')+btn('refresh','残高確認',shopBusy?'disabled':'')+chosen.filter(x=>!owned.includes(x.id)).map(x=>btn('buy-'+x.id,'購入 '+x.name+' '+x.price+' MC',shopBusy||shopBalance===null||shopBalance<x.price*10?'disabled':'')).join(''):''}${inventory?btn('equip','装備を保存',available&&chosen.length&&chosen.every(x=>owned.includes(x.id))&&!shopBusy?'':'disabled'):''}</div></aside>
       <footer role="status" class="${storageError||notice?'ys-message':''}">${storageError?'お気に入りを保存できませんでした。':notice|| (inventory?'所持品の装備をこの端末に保存できます。テーマ・正解演出は商店街内で表示します。':mix?'別の称号の後半を選ぶと、2点分を合計します。':correct?'✓ をタップで再生。音は鳴りません。':title?'「拡大」で称号の後半を変更できます。':namePreview?'名前をタップして試着用の文字を変更できます。保存されません。':'もう一度選ぶと外せます。試着は保存されず、MCも減りません。')}</footer>`;
     }
     host.onclick=e=>{
       const b=e.target.closest('[data-ys]');if(!b||b.disabled)return;
       if(owner!==root.ManakuruStars.owner()){load();return;}
       const a=b.dataset.ys;
+      if(a==='collection'){collectionOpen=!collectionOpen;draw();return;}
+      if(a.startsWith('goal-')){const id=a.slice(5);if(owner&&(id==='clear'||products.some(x=>x.id===id))){try{if(id==='clear')localStorage.removeItem(goalKey());else localStorage.setItem(goalKey(),id);goal=id==='clear'?'':id;notice='目標を更新しました。';}catch{notice='目標を保存できませんでした。';}}draw();return;}
       if(a==='refresh'){shopRequest();return;}
       if(a.startsWith('buy-')){const x=find(a.slice(4));if(!shopBusy&&shopBalance!==null&&x&&!owned.includes(x.id)&&shopBalance>=x.price*10&&root.confirm(x.name+' を '+x.price+' MC で購入しますか？'))shopRequest(x.id);return;}
       if(a==='replay'){draw(a);host.querySelector('.ys-replay')?.focus({preventScroll:true});return;}
@@ -368,7 +385,7 @@
       if(e.target.dataset.filter!=='q'||e.isComposing)return;const pos=e.target.selectionStart;filters.q=e.target.value;page=0;draw();const input=host.querySelector('[data-filter=q]');input.focus();input.setSelectionRange(pos,pos);};
     host.addEventListener('keydown',e=>{if(e.target.dataset.sample&&e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.blur();}});
     host.addEventListener('compositionend',e=>{if(e.target.dataset.filter==='q'){filters.q=e.target.value;page=0;draw();host.querySelector('[data-filter=q]').focus();}});
-    const sync=e=>{if(owner!==root.ManakuruStars.owner())load();else if(e.key===favKey()){favorites=readFav();draw();}else if(!e.key||e.key==='manakuru.game.profile.v1.'+root.ManakuruStars.owner())load();};
+    const sync=e=>{if(owner!==root.ManakuruStars.owner())load();else if(e.key===goalKey()){goal=readGoal();draw();}else if(e.key===favKey()){favorites=readFav();draw();}else if(!e.key||e.key==='manakuru.game.profile.v1.'+root.ManakuruStars.owner())load();};
     root.addEventListener('manakuru-stars-changed',load);root.addEventListener('storage',sync);
     load();
     return ()=>{shopEpoch++;root.removeEventListener('manakuru-stars-changed',load);root.removeEventListener('storage',sync);};
