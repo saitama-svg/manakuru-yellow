@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v195-shop';
+const CACHE_NAME = 'manakuru-yellow-v196-shop';
 const APP_SHELL = [
   './',
   './index.html',

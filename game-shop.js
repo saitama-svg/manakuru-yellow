@@ -275,9 +275,9 @@
         const {data,error}=await api.rpc("manakuru_shop_v193",{p_owner:uid,p_item:item});
         if(token!==shopEpoch||current!==root.ManakuruStars.owner())return;
         if(error||data?.owner!==uid||!Number.isSafeInteger(data.balance)||data.balance<0||!Array.isArray(data.owned)||data.owned.some(id=>!products.some(x=>x.id===id)))throw Error();
-        owned=[...starters.map(x=>x.id),...data.owned]; verified.set(current,data.owned); shopBalance=data.balance; readBase();
+        owned=[...starters.map(x=>x.id),...data.owned]; verified.set(current,data.owned); refreshStudy(); shopBalance=data.balance; readBase();
         if(item){notice=({purchased:"購入しました。",owned:"購入済みです。",insufficient:"正式MCが不足しています。"})[data.status]||"購入結果を確認してください。"; root.ManakuruWallet?.refresh?.();}
-      }catch{if(token===shopEpoch){verified.delete(current);owned=starters.map(x=>x.id);shopBalance=null;readBase();notice="購入状況を確認できません。再取得してください。";}}finally{if(token===shopEpoch&&current===root.ManakuruStars.owner()){shopBusy=false;draw();}}
+      }catch{if(token===shopEpoch){verified.delete(current);refreshStudy();owned=starters.map(x=>x.id);shopBalance=null;readBase();notice="購入状況を確認できません。再取得してください。";}}finally{if(token===shopEpoch&&current===root.ManakuruStars.owner()){shopBusy=false;draw();}}
     }
     const favKey=()=> 'manakuru.shop.favorites.v1.'+owner;
     const goalKey=()=>"manakuru.shop.goal.v1."+owner;
@@ -363,7 +363,7 @@
       else if(a==='zoom'){zoom=!zoom;}
       else if(a==='options'){expanded=!expanded;}
       else if(a==='inventory'){sample='マナクル';zoom=false;expanded=false;inventory=!inventory;shelf='all';storageError=false;filters={};category='all';page=0;draft={};notice='';preview=true;}
-      else if(a==='equip'){try{if(!available||!owner||owner!==root.ManakuruStars.owner())throw Error();const key='manakuru.game.profile.v1.'+owner;const raw=JSON.parse(localStorage.getItem(key));const next=equipOwned(raw===null?{}:raw,draft,owned,ending);localStorage.setItem(key,JSON.stringify(next));readBase();draft={};ending='';notice='装備を保存しました。';}catch{notice='保存できませんでした。元の装備を保持しています。';}}
+      else if(a==='equip'){try{if(!available||!owner||owner!==root.ManakuruStars.owner())throw Error();const key='manakuru.game.profile.v1.'+owner;const raw=JSON.parse(localStorage.getItem(key));const next=equipOwned(raw===null?{}:raw,draft,owned,ending);localStorage.setItem(key,JSON.stringify(next));refreshStudy();readBase();draft={};ending='';notice='装備を保存しました。';}catch{notice='保存できませんでした。元の装備を保持しています。';}}
       else if(a.startsWith('fav-')){const id=a.slice(4);if(owner&&owner===root.ManakuruStars.owner()&&find(id)){const next=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem(favKey(),JSON.stringify(next));favorites=next;storageError=false;}catch{storageError=true;}}}
       else if(a==='favorites'){filters.favorite=!filters.favorite;page=0;}
       else if(a==='clear'){expanded=false;filters={};category='all';page=0;}
@@ -390,5 +390,30 @@
     load();
     return ()=>{shopEpoch++;root.removeEventListener('manakuru-stars-changed',load);root.removeEventListener('storage',sync);};
   }
-  root.ManakuruShop=Object.freeze({render,savedGear,profileArt(raw,owner){const g=savedGear(raw,owner);if(!Object.keys(g).length)return null;artwork=artwork||root.ManakuruShopArt.create();const gp=root.ManakuruGameProfile,b=gp.normalize(raw);return {crest:artwork.defs+svg(border(g.frame||b.frame)+(artwork.icons[g.icon]||gp.icons[b.icon])),background:g.background?landscape(g.background):null,name:g.background?find(g.background).name:null,title:g.title?find(g.title).prefix+find(g.titleEnd||g.title).suffix:null};}});
+  // Apply only server-verified, account-scoped equipment; never preview state.
+  function studyGear(){
+    try{const owner=root.ManakuruStars.owner();if(!owner?.startsWith('user:'))return {};return savedGear(JSON.parse(localStorage.getItem('manakuru.game.profile.v1.'+owner)),owner);}catch{return {};}
+  }
+  function refreshStudy(){
+    const card=root.document?.getElementById('display');if(!card)return;
+    const theme=find(studyGear().theme);
+    for(const key of ['--shop-study-paper','--shop-study-ink','--shop-study-accent'])card.style.removeProperty(key);
+    card.classList.toggle('shop-study-themed',!!theme);
+    if(theme){card.style.setProperty('--shop-study-paper',theme.surface);card.style.setProperty('--shop-study-ink',theme.ink);card.style.setProperty('--shop-study-accent',theme.colors[1]);}
+  }
+  let fxTimer;
+  function studyCorrect(){
+    try{const card=document.getElementById('display'),fx=find(studyGear().correctFx);if(!card||!fx||root.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      card.querySelector('.shop-study-fx')?.remove();clearTimeout(fxTimer);
+      const node=document.createElement('span');node.className='shop-study-fx';node.setAttribute('aria-hidden','true');node.innerHTML=effect(fx,true);card.append(node);fxTimer=setTimeout(()=>node.remove(),Math.min(700,fx.durationMs+180));
+    }catch{}
+  }
+  function clearStudy(){root.document?.querySelector('#display .shop-study-fx')?.remove();refreshStudy();}
+  if(root.document){
+  root.addEventListener('manakuru-stars-changed',refreshStudy);
+  root.addEventListener('storage',clearStudy);
+  root.addEventListener('manakuru-auth-state-changed',()=>{verified.clear();clearStudy();});
+  root.addEventListener('DOMContentLoaded',refreshStudy);
+  }
+  root.ManakuruShop=Object.freeze({render,savedGear,refreshStudy,studyCorrect,profileArt(raw,owner){const g=savedGear(raw,owner);if(!Object.keys(g).length)return null;artwork=artwork||root.ManakuruShopArt.create();const gp=root.ManakuruGameProfile,b=gp.normalize(raw);return {crest:artwork.defs+svg(border(g.frame||b.frame)+(artwork.icons[g.icon]||gp.icons[b.icon])),background:g.background?landscape(g.background):null,name:g.background?find(g.background).name:null,title:g.title?find(g.title).prefix+find(g.titleEnd||g.title).suffix:null};}});
 })(typeof window==='undefined'?null:window);

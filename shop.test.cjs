@@ -105,7 +105,7 @@ test('guide, announcement and offline shell are present',()=>{
  const index=source('index.html'),sw=source('sw.js'),ann=JSON.parse(source('announcements.json'));
  assert.ok(index.includes('アイコン50点・枠30点')&&!index.includes('見本12点'));
  assert.ok(index.indexOf('./game-shop-art.js')>=0&&index.indexOf('./game-shop-art.js')<index.indexOf('./game-shop.js'));
- assert.ok(sw.includes('v194-shop')&&sw.includes('./game-shop-art.js'));
+ assert.ok(sw.includes('v196-shop')&&sw.includes('./game-shop-art.js'));
  assert.ok(ann.announcements.some(x=>x.id==='2026-12-28-v191-observatory'));
 });
 test('v191 sheets have 20 distinct bounded crops, name ornaments have 15 different SVGs',()=>{
@@ -209,7 +209,7 @@ test('each effect has a distinct static rendering and a short one-shot replay',(
  }
  assert.equal(icons.size,10);
  assert.match(source('game-shop.css'),/prefers-reduced-motion:no-preference/);
- assert.equal(JSON.parse(source('announcements.json')).announcements[0].id,'2026-12-28-v194-shop');
+ assert.ok(JSON.parse(source('announcements.json')).announcements.some(x=>x.id==='2026-12-28-v194-shop'));
 });
 
 test('paid equipment checks both title halves and preserves achievement data',()=>{const {equipOwned}=require('../game-shop.js');const raw={title:['a','b'],badges:['c']};const ids=['fox','shop-yellow-t1','shop-yellow-t2'];assert.throws(()=>equipOwned(raw,{icon:'fox'},[]));assert.throws(()=>equipOwned(raw,{frame:'fox'},ids));assert.throws(()=>equipOwned(raw,{title:'shop-yellow-t1'},ids.slice(0,2),'shop-yellow-t2'));assert.deepEqual(equipOwned(raw,{icon:'fox',title:'shop-yellow-t1'},ids,'shop-yellow-t2'),{...raw,shopGear:{icon:'fox',title:'shop-yellow-t1',titleEnd:'shop-yellow-t2'}});});
