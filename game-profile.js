@@ -218,7 +218,9 @@
       $('.gp-owner').textContent = !owner ? 'プロフィール' : owner === prefix+'guest' ? 'ゲスト' : 'マイプロフィール';
       $('.gp-card').dataset.scene = state.background;
       $('.gp-caption').textContent = '✦  '+catalog.background.find(([id])=>id===state.background)[1];
-      $('.gp-crest').innerHTML = medal(state.icon,state.frame);
+      const shop=window.ManakuruShop?.profileArt(state,owner?.slice(prefix.length));
+      $('.gp-crest').innerHTML = shop?.crest||medal(state.icon,state.frame);
+      if(shop?.background){$('.gp-caption').textContent='✦  '+shop.name;$('.gp-crest').insertAdjacentHTML('afterbegin',shop.background);}
       progress();
       panel.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed',String(tab===b.dataset.tab)));
       let stars=[];
@@ -241,6 +243,7 @@
       panel.classList.toggle('gp-editing',!!draft);
       $('.gp-display').disabled=!available||!!draft;
       showOutfit(draft||outfit(state,items),items);
+      if(!draft&&shop?.title) $('.gp-nameplate strong').textContent=shop.title;
       $('.gp-editor').hidden=!draft;
       $('.gp-tabs').hidden=$('.gp-options').hidden=!!draft;
       if(draft){
@@ -305,7 +308,7 @@
       if(tab==='stars'){try{if(id!=='none'&&!window.ManakuruStars.completed(owner===prefix+'guest'?null:owner.slice((prefix+'user:').length)).some(x=>x.id===id))return;}catch{return;}}else if (!catalog[tab].some(([value])=>id===value)) return;
       try {
         const state = read();
-        localStorage.setItem(owner,JSON.stringify({...state,[tab]:id}));
+        const next={...state,[tab]:id};if(next.shopGear&&tab!=='stars'){next.shopGear={...next.shopGear};delete next.shopGear[tab];}localStorage.setItem(owner,JSON.stringify(next));
       } catch {
         message('保存できません。空き容量や保存設定をご確認ください。',true);
         return;
