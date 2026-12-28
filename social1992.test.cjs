@@ -1,0 +1,3 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+test('v199.2 compact tabs and bounded stamp history',()=>{const s=read('social199.js');assert.match(s,/social199-tabs/);assert.match(s,/stampPage\*6/);assert.match(s,/aria-pressed/);assert.match(s,/token!==epoch/);assert.match(s,/uid!==current/);});
+test('v199.2 does not create unread patch notification or replace previous summary',()=>{const a=JSON.parse(read('announcements.json')).announcements;assert.ok(a.find(x=>x.id==='2026-12-28-v199.2-safety').historyOnly);assert.ok(a.some(x=>x.id==='2026-12-28-v199.1-summary'));});

@@ -30,6 +30,7 @@ function render(parent,opts={}){
  function input(label,value,cls,readonly=false){const l=text('label',label),i=document.createElement('input');i.className=cls;i.value=value;i.readOnly=readonly;i.autocomplete='off';i.spellcheck=false;i.maxLength=512;l.append(i);return l;}
  function draw(){
   if(!valid())return;
+  section.dataset.mfActive=state&&uid?tab:'';
   for(const b of section.querySelectorAll('[data-mf-tab]')){b.setAttribute('aria-pressed',String(tab===b.dataset.mfTab));const count=b.dataset.mfTab==='requests'?(state?.relations||[]).filter(x=>x.state==='incoming').length:0;b.textContent=({invite:'招待',friend:'一覧',requests:'申請',profile:'公開設定',blocks:'ブロック',social:'仲間'})[b.dataset.mfTab]+(count?' '+count:'');}
   body.replaceChildren();
   if(!state||!uid){body.append(text('p',uid?'最新の情報を読み込んでください。':'ログイン後に利用できます。ログイン後、再読み込みしてください。'));controls();return;}

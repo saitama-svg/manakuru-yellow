@@ -58,3 +58,6 @@ Node 84件合格。ローカル版と体験版をChromiumで320×568、375×667�
 
 ## v198
 Node単体テスト: node --test tests/*.test.cjs。DB統合テストは別添SQLとPGliteを利用（V198.md参照）。本番ではテスト用の2～3アカウントで承認・拒否・解除・ブロック・公開範囲・招待期限・旧API・ゲスト動作を確認。
+
+## v199.2
+交流DBテストは tests/social1992-sql.cjs（PGlite、v197・v198・v199・v199.2 SQL）。詳細は V199.2.md。本番・実機未確認。

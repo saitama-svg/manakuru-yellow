@@ -31,3 +31,6 @@ wallet.js は account-auth.js の既存クライアントと問題ダイジェ�
 
 ## v198
 public-profile.js は観測所の friends ページに移動。friends198.css、同梱QRライブラリを使用。manakuru_friend198 RPC は認証UIDから本人の関係を取得し、テーブル直アクセスを拒否。旧プロフィールRPCを更新。
+
+## v199.2
+既存RPCの署名・テーブルを維持。social199.jsのUIは3タブ、アカウント切替時に応答を無効化。既存のRLS・認証を維持。
