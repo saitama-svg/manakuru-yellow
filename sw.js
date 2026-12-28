@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v196-shop';
+const CACHE_NAME = 'manakuru-yellow-v197-profile';
 const APP_SHELL = [
   './',
   './index.html',
@@ -22,6 +22,7 @@ const APP_SHELL = [
   './game-catalog.js',
   './game-achievements.js',
   './game-profile.js',
+  './public-profile.js',
   './game-landscapes.webp',
   './game-hub.css',
   './game-observatory.webp',

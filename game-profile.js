@@ -120,6 +120,7 @@
       <div class="gp-options" role="group" aria-label="無料の初期装備"></div>
       <div class="gp-note"><span class="gp-status" role="status"></span><button type="button" class="gp-retry" hidden>再試行</button></div>`;
     root.append(panel);
+    const disposePublic=window.ManakuruPublicProfile?.mount(panel);
     const $ = selector => panel.querySelector(selector);
     const status = $('.gp-status'), retry = $('.gp-retry');
     const get = id => document.getElementById(id);
@@ -329,6 +330,7 @@
     resolve();
     return () => {
       generation++;
+      disposePublic?.();
       xp.disconnect();
       window.removeEventListener('manakuru-auth-state-changed',onAuth);
       window.removeEventListener('storage',sync);window.removeEventListener('manakuru-stars-changed',refreshStars);
