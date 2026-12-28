@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const normalize=s=>String(s||'').normalize('NFKC').toLowerCase().trim();
-const aliases={rouletteTab:'暗記 アウトプット ルーレット',spacedTab:'忘却曲線 期限',statsTab:'分析 成績 正答率 苦手',libraryTab:'教材 デッキ',registerTab:'作成 入力',inputCardTab:'インプット 暗記',inputListTab:'インプット 覚える',dataManagementTab:'バックアップ 復元 保存',accountOpenBtn:'ログイン 同期',usageTab:'ヘルプ 説明 ガイド',mkGameOpen:'ゲーム 観測所 着せ替え プロフィール 背景 名前装飾 アイコン フレーム シーズン 星図 実績 ミッション ショップ 称号 バッジ コイン 所持品',appearanceTab:'テーマ 色',urlTab:'URL インポート',mockTestTab:'試験 テスト'};
+const aliases={rouletteTab:'暗記 アウトプット ルーレット',spacedTab:'忘却曲線 期限',statsTab:'分析 成績 正答率 苦手',libraryTab:'教材 デッキ',registerTab:'作成 入力',inputCardTab:'インプット 暗記',inputListTab:'インプット 覚える',dataManagementTab:'バックアップ 復元 保存',accountOpenBtn:'ログイン 同期',usageTab:'ヘルプ 説明 ガイド',mkGameOpen:'ゲーム 観測所 着せ替え プロフィール 背景 名前装飾 正解演出 テーマ アイコン フレーム シーズン 星図 実績 ミッション ショップ 称号 バッジ コイン 所持品',appearanceTab:'テーマ 色',urlTab:'URL インポート',mockTestTab:'試験 テスト'};
 function matches(query,text){return normalize(query).split(/\s+/).every(word=>normalize(text).includes(word));}
 if(typeof module!=='undefined')module.exports={matches};
 if(typeof document==='undefined')return;

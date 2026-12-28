@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {products,toggle}=require('../game-shop.js');
-test('115 distinct preview items and positive sample prices',()=>{
-  assert.equal(new Set(products.map(p=>p.id)).size,115);
+test('165 distinct preview items and positive sample prices',()=>{
+  assert.equal(new Set(products.map(p=>p.id)).size,165);
   assert.ok(products.every(p=>Number.isInteger(p.price)&&p.price>0));
 });
 test('replace and remove only the chosen type without mutating saved gear',()=>{
@@ -17,7 +17,7 @@ const {catalog}=require('../game-shop.js');
 test('catalog combines filters and favorites',()=>{assert.deepEqual(catalog(products,{category:'icon',rank:'SSR',favorite:true},['fox']).map(x=>x.id),['fox']);assert.equal(catalog(products,{q:'白狐'}).length,1);assert.equal(catalog(products,{ownership:'owned'}).length,0);});
 test('catalog sorting preserves original order and supports larger catalogs',()=>{const ids=products.map(x=>x.id);const sorted=catalog(products,{sort:'price'});assert.ok(sorted.every((x,i)=>!i||x.price>=sorted[i-1].price));assert.deepEqual(products.map(x=>x.id),ids);assert.equal(catalog(Array.from({length:165},(_,i)=>({...products[i%products.length],id:String(i)}))).length,165);});
 const {starters,equipStarter}=require('../game-shop.js');
-test('starter inventory is distinct and free',()=>{assert.equal(starters.length,9);assert.equal(new Set([...starters,...products].map(x=>x.id)).size,124);assert.ok(starters.every(x=>x.price===0));});
+test('starter inventory is distinct and free',()=>{assert.equal(starters.length,9);assert.equal(new Set([...starters,...products].map(x=>x.id)).size,174);assert.ok(starters.every(x=>x.price===0));});
 test('equip preserves existing profile fields',()=>{const raw={icon:'star',badges:['a'],stars:'b'};assert.deepEqual(equipStarter(raw,{icon:'moon',frame:'silver'}),{...raw,icon:'moon',frame:'silver'});assert.equal(raw.icon,'star');});
 test('reject unowned and wrong slot and malformed profile',()=>{for(const draft of [{icon:'fox'},{frame:'moon'},{unknown:'star'}])assert.throws(()=>equipStarter({},draft));assert.throws(()=>equipStarter([],{}));});
 const {create}=require('../game-shop-art.js');
@@ -26,7 +26,7 @@ const source=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
 test('all v190 drawings map to one product, all 10 series complete, only UR/LR have lights',()=>{
   const {icons,frames,lights,defs}=create();
   const ids=Object.keys({...icons,...frames});
-  assert.equal(new Set(products.map(x=>x.name)).size,115);
+  assert.equal(new Set(products.map(x=>x.name)).size,165);
   assert.deepEqual(ids.sort(),products.filter(x=>['icon','frame'].includes(x.type)).map(x=>x.id).sort());
   assert.equal(new Set(Object.values(icons)).size,50);
   assert.equal(new Set(Object.values(frames)).size,30);
@@ -42,7 +42,7 @@ test('all v190 drawings map to one product, all 10 series complete, only UR/LR h
     assert.equal(!!lights[x.id],['UR','LR'].includes(x.rank));
   }
   assert.equal(catalog(products,{q:'ファンタジー'}).length,catalog(products,{series:'幻想'}).length);
-  assert.equal(catalog(products,{q:'yellow'}).length,12);
+  assert.equal(catalog(products,{q:'yellow'}).length,17);
 });
 test('1,500 icon + frame pairs keep the background, cannot be saved as free',()=>{
  for(const icon of catalog(products,{category:'icon'}))for(const frame of catalog(products,{category:'frame'})){
@@ -66,10 +66,10 @@ function fixture(){
 test('shop render path, every product, all pages, highlights, compare, resets and empty states',()=>{
  const {db,click,filter,html,preview}=fixture();
  const ids=[];
- for(let i=1;i<=20;i++){
-  assert.ok(html().includes(i+' / 20　·　115点'));
+ for(let i=1;i<=28;i++){
+  assert.ok(html().includes(i+' / 28　·　165点'));
   ids.push(...Array.from(html().matchAll(/data-ys="([^"]+)" style="--ink:/g),m=>m[1]));
-  if(i<20)click('next');
+  if(i<28)click('next');
  }
  assert.deepEqual(ids,products.map(x=>x.id));
  for(const x of products){
@@ -105,7 +105,7 @@ test('guide, announcement and offline shell are present',()=>{
  const index=source('index.html'),sw=source('sw.js'),ann=JSON.parse(source('announcements.json'));
  assert.ok(index.includes('アイコン50点・枠30点')&&!index.includes('見本12点'));
  assert.ok(index.indexOf('./game-shop-art.js')>=0&&index.indexOf('./game-shop-art.js')<index.indexOf('./game-shop.js'));
- assert.ok(sw.includes('v191-observatory')&&sw.includes('./game-shop-art.js'));
+ assert.ok(sw.includes('v192-observatory')&&sw.includes('./game-shop-art.js'));
  assert.ok(ann.announcements.some(x=>x.id==='2026-12-28-v191-observatory'));
 });
 test('v191 sheets have 20 distinct bounded crops, name ornaments have 15 different SVGs',()=>{
@@ -167,4 +167,47 @@ test('mobile and desktop triggers open the same dialog and return focus after cl
  assert.ok(source('nav-finder.js').includes("mkGameOpen:'ゲーム 観測所"));
  assert.ok(source('mobile-ui.js').includes('id="mkGameMobile"'));
  assert.ok(source('index.html').includes('画面上部 → 観測所'));
+});
+test('v192 extras respect inventory boundaries and theme reset',()=>{
+ const {click,filter,host,html,preview,db}=fixture();
+ for(const [category,n] of [['title',30],['correctFx',10],['theme',10]]){
+  const items=catalog(products,{category});
+  assert.equal(items.length,n);
+  filter('category',category);
+  assert.ok(html().includes('·　'+n+'点'));
+  for(const x of items)assert.throws(()=>equipStarter({}, {[category]:x.id}));
+  click(items[0].id);
+ }
+ assert.ok(host.className.includes('ys-themed'));
+ click('replay');assert.ok(preview().includes('ys-play'));
+ click('compare');assert.ok(!host.className.includes('ys-themed'));
+ click('compare');assert.ok(!preview().includes('ys-play'));
+ click('reset');assert.ok(!host.className.includes('ys-themed'));
+ assert.equal(db.size,0);
+});
+test('title halves and totals, all seven slots, inventory and user isolation',()=>{
+ const {click,filter,preview,html,db,owner,events}=fixture();
+ const chosen=[...new Set(products.map(x=>x.type))].map(type=>products.find(x=>x.type===type));
+ chosen.forEach(x=>click(x.id));click('zoom');
+ const [a,b]=products.filter(x=>x.type==='title');
+ filter('ending',b.id);
+ assert.ok(preview().includes(a.prefix+'<em>'+b.suffix));
+ const sum=chosen.reduce((n,x)=>n+x.price,0);
+ assert.ok(preview().includes((sum+b.price).toLocaleString('ja-JP')+' MC'));
+ filter('ending',a.id);assert.ok(preview().includes(sum.toLocaleString('ja-JP')+' MC'));
+ filter('ending',b.id);owner('next');events['manakuru-stars-changed']();
+ click(a.id);assert.ok(preview().includes(a.prefix+'<em>'+a.suffix));
+ click('inventory');assert.ok(!html().includes('data-ys="theme"'));assert.equal(db.size,0);
+});
+test('each effect has a distinct static rendering and a short one-shot replay',()=>{
+ const {click,preview,filter}=fixture(),icons=new Set();
+ for(const x of products.filter(x=>x.type==='correctFx')){
+  click(x.id);assert.ok(preview().includes('ys-play'));
+  assert.ok(x.durationMs>=140&&x.durationMs<=220);
+  filter('sort','price');assert.ok(!preview().includes('ys-play'));
+  icons.add(preview().split('ys-mark')[1].split('</svg>')[0]);
+ }
+ assert.equal(icons.size,10);
+ assert.match(source('game-shop.css'),/prefers-reduced-motion:no-preference/);
+ assert.equal(JSON.parse(source('announcements.json')).announcements[0].id,'2026-12-28-v192-observatory');
 });

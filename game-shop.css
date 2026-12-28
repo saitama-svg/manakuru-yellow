@@ -297,3 +297,41 @@
   .ys-large .ys-window>svg{width:28%;max-height:76%}
   .ys-large .ys-window>div{width:56%;background:#03142ca3;padding:6px;border-radius:12px}
 }
+
+/* v192 — scoped to the fitting room */
+#mkGameHub .ys-tabs select,#mkGameHub .ys-mix select{min-width:0;flex:1.6;width:0;background:#142e50;color:#fff3bf;border:1px solid #91bddb88;border-radius:10px;font:600 13px system-ui;padding:0 5px;height:36px}
+#mkGameHub .ys-mix select{width:auto;max-width:100%;font-size:14px}
+.ys-mix{margin-top:5px;color:white}
+#mkGameHub .ys-panel.ys-themed{background:linear-gradient(135deg,color-mix(in srgb,var(--tint) 16%,transparent),transparent 44%),var(--paper);color:#f0f6ff}
+#mkGameHub .ys-themed :is(header,footer,header small,h3,.ys-collection,.ys-nav span){color:var(--print);text-shadow:none}
+#mkGameHub .ys-themed :is(.ys-window,.ys-item>button:first-child,.ys-tabs select,.ys-tabs button){border-radius:var(--round);border-color:var(--tint)}
+#mkGameHub .ys-themed .ys-tabs button[aria-pressed=true]{background:#ffd83d;color:#101b35}
+.ys-label{display:inline-flex;align-items:center;justify-self:center;white-space:nowrap;font:700 14px/1.4 var(--serif);color:var(--tip);text-shadow:0 1px 4px #000}
+.ys-label em{font-style:normal;color:#fff}
+.ys-label:before,.ys-label:after{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--tip);margin:0 8px;box-shadow:0 0 9px var(--tip)}
+.ys-label:after{background:var(--edge)}
+#mkGameHub .ys-window .ys-replay{position:absolute;top:12px;right:12px;width:64px;height:64px;min-height:0;background:#07192f;border:1px solid #9ae7d7;border-radius:50%;padding:0;box-shadow:0 4px 14px #00153288}
+#mkGameHub .ys-replay svg{display:block;width:100%;height:100%;max-height:none}
+@media(max-width:680px){
+ #mkGameHub .ys-tabs select{font-size:11px;height:32px;padding:0 1px}
+ .ys-panel:not(.ys-large) .ys-label{font-size:12px;justify-self:start}
+ #mkGameHub .ys-panel:not(.ys-large) .ys-replay{inset:auto auto 3px 5px;width:40px;height:40px}
+}
+@media(max-height:610px){#mkGameHub .ys-tabs select{height:28px}}
+@media(prefers-reduced-motion:no-preference){
+ .ys-play{transform-origin:center;animation:ys-pop var(--speed) ease-out both}
+ .ys-play.ys-yellow{animation-name:ys-jump}
+ .ys-play.ys-wa{animation-name:ys-turn}
+ .ys-play:is(.ys-royal,.ys-element,.ys-fable){animation-name:ys-open}
+ .ys-play:is(.ys-space,.ys-study,.ys-crystal){animation-name:ys-trace}
+ .ys-play.ys-cyber path,.ys-play.ys-fauna g{animation:ys-light var(--speed) both}
+ .ys-play.ys-cyber path:first-child{animation:none}
+ .ys-play.ys-cyber path:last-child{animation-name:ys-last}
+}
+@keyframes ys-pop{0%{transform:scale(.65)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes ys-jump{from{transform:translateY(20px)}65%{transform:translateY(-6px)}}
+@keyframes ys-turn{from{transform:rotate(-34deg)}}
+@keyframes ys-open{from{transform:scaleX(.15)}}
+@keyframes ys-trace{from{stroke-dasharray:0 100}to{stroke-dasharray:100 100}}
+@keyframes ys-light{0%,28%{opacity:0}45%,100%{opacity:1}}
+@keyframes ys-last{0%,60%{opacity:0}85%,100%{opacity:1}}

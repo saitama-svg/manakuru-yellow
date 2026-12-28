@@ -1,7 +1,57 @@
-/* v191 | 試着は一時状態。保存できるのは所持品の無料装備のみ。 */
+/* v192 | 試着は一時状態。保存できるのは所持品の無料装備のみ。 */
 (function(root){
   'use strict';
   const products=[
+    ["shop-yellow-t1","title","余白の住人","N",30,"黄色",{"seriesKey":"yellow","colors":["#FFD83D","#FF9556","#29203D"],"prefix":"余白の","suffix":"住人","durationMs":0}],
+    ["shop-yellow-t2","title","朝を綴る製本家","R",120,"黄色",{"seriesKey":"yellow","colors":["#FFD83D","#FF9556","#29203D"],"prefix":"朝を綴る","suffix":"製本家","durationMs":0}],
+    ["shop-yellow-t3","title","ひだまりの紙飛行士","SR",300,"黄色",{"seriesKey":"yellow","colors":["#FFD83D","#FF9556","#29203D"],"prefix":"ひだまりの","suffix":"紙飛行士","durationMs":0}],
+    ["shop-yellow-pop","correctFx","紙片のジャンプ","R",180,"黄色",{"seriesKey":"yellow","colors":["#FFD83D","#FF9556","#29203D"],"durationMs":180}],
+    ["shop-yellow-theme","theme","レモンの製本室","SR",350,"黄色",{"seriesKey":"yellow","colors":["#FFD83D","#FF9556","#29203D"],"durationMs":0,"surface":"#FFF9E6","ink":"#29203D"}],
+    ["shop-fauna-t1","title","木漏れ日の手紙屋","N",40,"動物",{"seriesKey":"fauna","colors":["#FFCF8F","#EF807A","#232745"],"prefix":"木漏れ日の","suffix":"手紙屋","durationMs":0}],
+    ["shop-fauna-t2","title","真夜中の郵便屋","R",150,"動物",{"seriesKey":"fauna","colors":["#FFCF8F","#EF807A","#232745"],"prefix":"真夜中の","suffix":"郵便屋","durationMs":0}],
+    ["shop-fauna-t3","title","森を渡る風読み","SR",280,"動物",{"seriesKey":"fauna","colors":["#FFCF8F","#EF807A","#232745"],"prefix":"森を渡る","suffix":"風読み","durationMs":0}],
+    ["shop-fauna-stamp","correctFx","ぽんと肉球","R",200,"動物",{"seriesKey":"fauna","colors":["#FFCF8F","#EF807A","#232745"],"durationMs":160}],
+    ["shop-fauna-theme","theme","森の便箋","SR",400,"動物",{"seriesKey":"fauna","colors":["#FFCF8F","#EF807A","#232745"],"durationMs":0,"surface":"#FFF5EC","ink":"#232745"}],
+    ["shop-element-t1","title","雨粒の細工師","N",50,"元素",{"seriesKey":"element","colors":["#FFB56A","#62DFE0","#132F44"],"prefix":"雨粒の","suffix":"細工師","durationMs":0}],
+    ["shop-element-t2","title","風待ちの帆船長","R",120,"元素",{"seriesKey":"element","colors":["#FFB56A","#62DFE0","#132F44"],"prefix":"風待ちの","suffix":"帆船長","durationMs":0}],
+    ["shop-element-t3","title","雷雲を運ぶ鍛冶師","SR",350,"元素",{"seriesKey":"element","colors":["#FFB56A","#62DFE0","#132F44"],"prefix":"雷雲を運ぶ","suffix":"鍛冶師","durationMs":0}],
+    ["shop-element-ripple","correctFx","一滴の波紋","SR",300,"元素",{"seriesKey":"element","colors":["#FFB56A","#62DFE0","#132F44"],"durationMs":210}],
+    ["shop-element-theme","theme","晴雨計","SSR",500,"元素",{"seriesKey":"element","colors":["#FFB56A","#62DFE0","#132F44"],"durationMs":0,"surface":"#ECF9FA","ink":"#132F44"}],
+    ["shop-space-t1","title","宵空の記録係","N",30,"宇宙",{"seriesKey":"space","colors":["#FFE294","#9DB9FF","#181939"],"prefix":"宵空の","suffix":"記録係","durationMs":0}],
+    ["shop-space-t2","title","星砂の航海士","R",160,"宇宙",{"seriesKey":"space","colors":["#FFE294","#9DB9FF","#181939"],"prefix":"星砂の","suffix":"航海士","durationMs":0}],
+    ["shop-space-t3","title","夜を測る天文官","SR",400,"宇宙",{"seriesKey":"space","colors":["#FFE294","#9DB9FF","#181939"],"prefix":"夜を測る","suffix":"天文官","durationMs":0}],
+    ["shop-space-join","correctFx","三点の星座","SR",350,"宇宙",{"seriesKey":"space","colors":["#FFE294","#9DB9FF","#181939"],"durationMs":220}],
+    ["shop-space-theme","theme","深夜の観測室","SSR",650,"宇宙",{"seriesKey":"space","colors":["#FFE294","#9DB9FF","#181939"],"durationMs":0,"surface":"#F0F4FF","ink":"#181939"}],
+    ["shop-royal-t1","title","石畳の鍵番","N",50,"王宮",{"seriesKey":"royal","colors":["#FFD382","#F78296","#391F39"],"prefix":"石畳の","suffix":"鍵番","durationMs":0}],
+    ["shop-royal-t2","title","夕鐘の楽長","R",150,"王宮",{"seriesKey":"royal","colors":["#FFD382","#F78296","#391F39"],"prefix":"夕鐘の","suffix":"楽長","durationMs":0}],
+    ["shop-royal-t3","title","黄昏を告げる宮廷詩人","SR",350,"王宮",{"seriesKey":"royal","colors":["#FFD382","#F78296","#391F39"],"prefix":"黄昏を告げる","suffix":"宮廷詩人","durationMs":0}],
+    ["shop-royal-chime","correctFx","鐘のひと振り","SR",400,"王宮",{"seriesKey":"royal","colors":["#FFD382","#F78296","#391F39"],"durationMs":200}],
+    ["shop-royal-theme","theme","紅茶色の謁見室","SSR",750,"王宮",{"seriesKey":"royal","colors":["#FFD382","#F78296","#391F39"],"durationMs":0,"surface":"#FFF6E9","ink":"#391F39"}],
+    ["shop-wa-t1","title","川風の折り手","N",40,"和風",{"seriesKey":"wa","colors":["#FFE2AD","#FF8B79","#192F47"],"prefix":"川風の","suffix":"折り手","durationMs":0}],
+    ["shop-wa-t2","title","宵祭りの笛吹き","R",140,"和風",{"seriesKey":"wa","colors":["#FFE2AD","#FF8B79","#192F47"],"prefix":"宵祭りの","suffix":"笛吹き","durationMs":0}],
+    ["shop-wa-t3","title","水面を照らす灯守","SR",280,"和風",{"seriesKey":"wa","colors":["#FFE2AD","#FF8B79","#192F47"],"prefix":"水面を照らす","suffix":"灯守","durationMs":0}],
+    ["shop-wa-flutter","correctFx","ひらり短冊","R",200,"和風",{"seriesKey":"wa","colors":["#FFE2AD","#FF8B79","#192F47"],"durationMs":180}],
+    ["shop-wa-theme","theme","夕涼み","SR",400,"和風",{"seriesKey":"wa","colors":["#FFE2AD","#FF8B79","#192F47"],"durationMs":0,"surface":"#F1F8FA","ink":"#192F47"}],
+    ["shop-cyber-t1","title","始発の乗客","N",30,"サイバー",{"seriesKey":"cyber","colors":["#6DF6E1","#B4A4FF","#101F39"],"prefix":"始発の","suffix":"乗客","durationMs":0}],
+    ["shop-cyber-t2","title","高架の信号手","R",150,"サイバー",{"seriesKey":"cyber","colors":["#6DF6E1","#B4A4FF","#101F39"],"prefix":"高架の","suffix":"信号手","durationMs":0}],
+    ["shop-cyber-t3","title","零時を越える機関士","SR",320,"サイバー",{"seriesKey":"cyber","colors":["#6DF6E1","#B4A4FF","#101F39"],"prefix":"零時を越える","suffix":"機関士","durationMs":0}],
+    ["shop-cyber-signal","correctFx","通過信号","SR",250,"サイバー",{"seriesKey":"cyber","colors":["#6DF6E1","#B4A4FF","#101F39"],"durationMs":150}],
+    ["shop-cyber-theme","theme","ミント急行","SSR",600,"サイバー",{"seriesKey":"cyber","colors":["#6DF6E1","#B4A4FF","#101F39"],"durationMs":0,"surface":"#EDF6FB","ink":"#101F39"}],
+    ["shop-fable-t1","title","木の根の店主","N",40,"幻想",{"seriesKey":"fable","colors":["#96F1BB","#E6BAFF","#143739"],"prefix":"木の根の","suffix":"店主","durationMs":0}],
+    ["shop-fable-t2","title","星苔の採集家","R",130,"幻想",{"seriesKey":"fable","colors":["#96F1BB","#E6BAFF","#143739"],"prefix":"星苔の","suffix":"採集家","durationMs":0}],
+    ["shop-fable-t3","title","道なき森の地図師","SR",330,"幻想",{"seriesKey":"fable","colors":["#96F1BB","#E6BAFF","#143739"],"prefix":"道なき森の","suffix":"地図師","durationMs":0}],
+    ["shop-fable-sprout","correctFx","ふた葉の合図","SR",300,"幻想",{"seriesKey":"fable","colors":["#96F1BB","#E6BAFF","#143739"],"durationMs":210}],
+    ["shop-fable-theme","theme","木陰の地図帳","SSR",550,"幻想",{"seriesKey":"fable","colors":["#96F1BB","#E6BAFF","#143739"],"durationMs":0,"surface":"#F1F9EE","ink":"#143739"}],
+    ["shop-study-t1","title","窓際の本の虫","N",30,"学問",{"seriesKey":"study","colors":["#FFD296","#87CCF2","#1F3451"],"prefix":"窓際の","suffix":"本の虫","durationMs":0}],
+    ["shop-study-t2","title","青インクの筆記係","R",100,"学問",{"seriesKey":"study","colors":["#FFD296","#87CCF2","#1F3451"],"prefix":"青インクの","suffix":"筆記係","durationMs":0}],
+    ["shop-study-t3","title","水上の図書委員","SR",260,"学問",{"seriesKey":"study","colors":["#FFD296","#87CCF2","#1F3451"],"prefix":"水上の","suffix":"図書委員","durationMs":0}],
+    ["shop-study-tick","correctFx","添削の一筆","R",150,"学問",{"seriesKey":"study","colors":["#FFD296","#87CCF2","#1F3451"],"durationMs":140}],
+    ["shop-study-theme","theme","方眼の午後","SR",300,"学問",{"seriesKey":"study","colors":["#FFD296","#87CCF2","#1F3451"],"durationMs":0,"surface":"#F5F8FB","ink":"#1F3451"}],
+    ["shop-crystal-t1","title","潮騒の拾い手","N",40,"結晶",{"seriesKey":"crystal","colors":["#97F5FE","#C9B3FF","#20284B"],"prefix":"潮騒の","suffix":"拾い手","durationMs":0}],
+    ["shop-crystal-t2","title","氷海の潜水士","R",160,"結晶",{"seriesKey":"crystal","colors":["#97F5FE","#C9B3FF","#20284B"],"prefix":"氷海の","suffix":"潜水士","durationMs":0}],
+    ["shop-crystal-t3","title","光を分ける研磨師","SR",350,"結晶",{"seriesKey":"crystal","colors":["#97F5FE","#C9B3FF","#20284B"],"prefix":"光を分ける","suffix":"研磨師","durationMs":0}],
+    ["shop-crystal-split","correctFx","小さな分光","SR",380,"結晶",{"seriesKey":"crystal","colors":["#97F5FE","#C9B3FF","#20284B"],"durationMs":190}],
+    ["shop-crystal-theme","theme","極夜のプリズム","SSR",700,"結晶",{"seriesKey":"crystal","colors":["#97F5FE","#C9B3FF","#20284B"],"durationMs":0,"surface":"#F0F4FF","ink":"#20284B"}],
     ["shop-wa-river","background","灯り流し","SSR",700,"和風"],
     ["shop-study-library","background","海に浮かぶ大書庫","LR",2100,"学問"],
     ["shop-crystal-cave","background","潮鳴りの晶洞","SSR",780,"結晶"],
@@ -117,7 +167,7 @@
     ["shop-crystal-prism","frame","虹を割る鉱脈","UR",1200,"結晶"],
     ["shop-crystal-shore","background","ガラスの磯","R",190,"結晶"],
     ["shop-crystal-facet","nameDecor","切子の両端","R",170,"結晶"]
-  ].map(([id,type,name,rank,price,series])=>({id,type,name,rank,price,series}));
+  ].map(([id,type,name,rank,price,series,meta])=>({id,type,name,rank,price,series,...meta}));
   const accents={"黄色":"#FFD83D","動物":"#FFCF8F","元素":"#FFB56A","宇宙":"#FFE294","王宮":"#FFD382","和風":"#FFE2AD","サイバー":"#6DF6E1","幻想":"#96F1BB","学問":"#FFD296","結晶":"#97F5FE"};
   const series=Object.keys(accents);
   const ranks=['N','R','SR','SSR','UR','LR','EX'];
@@ -138,7 +188,7 @@
     for(const [type,id] of Object.entries(draft)){if(!starters.some(x=>x.type===type&&x.id===id))throw Error('not owned');next[type]=id;}
     return next;
   }
-  const types={all:'すべて',icon:'アイコン',frame:'フレーム',background:'背景',nameDecor:'名前装飾'};
+  const types={all:'すべて',icon:'アイコン',frame:'フレーム',background:'背景',nameDecor:'名前装飾',title:'称号',correctFx:'正解演出',theme:'テーマ'};
   const scenes=root?.ManakuruScenes;
   const colors={N:'#dfebff',R:'#8ef3c3',SR:'#84dfff',SSR:'#deb0ff',UR:'#ffda71',LR:'#ffb8a7',EX:'#fff9cc'};
   function toggle(draft,id){
@@ -157,7 +207,26 @@
   const nameplate=(id,content)=>`<span class="ys-nameplate">${scenes.trim(id)}${content}</span>`;
   const backing='<circle r="39" fill="url(#gp-ink)"/>';
   const border=id=>artwork.frames[id]?backing+artwork.frames[id]:root.ManakuruGameProfile.rim(id);
-  const art=x=>x.type==='nameDecor'?nameplate(x.id,'<span>マナクル</span>'):x.type==='background'?landscape(x.id):svg(x.type==='frame'?border(x.id):'<g transform="scale(1.45)">'+(artwork.icons[x.id]||root.ManakuruGameProfile.icons[x.id])+'</g>');
+  const marks={
+    yellow:'<path d="M18 -27l6 -15 11 11-7 11zM34 -13l8 -8 4 11-9 4z"/>',
+    fauna:'<path d="M24 13q8 -22 17 -4q8 13 -6 10q-17 5 -11 -6"/><g><circle cx="21" cy="1" r="3"/><circle cx="28" cy="-6" r="4"/><circle cx="37" cy="-7" r="4"/><circle cx="45" cy="-1" r="3"/></g>',
+    element:'<ellipse cy="29" rx="17" ry="4"/><ellipse cy="29" rx="37" ry="10" fill="none" stroke="currentColor" stroke-width="3"/>',
+    space:'<path d="M13 -30L30 -18L41 -41" fill="none" stroke="currentColor" stroke-width="3"/><g><circle cx="13" cy="-30" r="4"/><circle cx="30" cy="-18" r="4"/><circle cx="41" cy="-41" r="5"/></g>',
+    royal:'<path d="M-27 -14Q-35 0 -27 14M-36 -21Q-48 0 -36 21M27 -14Q35 0 27 14M36 -21Q48 0 36 21" stroke="currentColor" stroke-width="5" fill="none"/>',
+    wa:'<path d="M24 -25h10l-2 32h-9z"/><path d="M40 -10h8l-3 33h-8z"/>',
+    cyber:'<path d="M-36 25h21v7h-21z"/><path d="M-10 25h21v7h-21z"/><path d="M16 25h21v7h-21z"/>',
+    fable:'<path d="M30 35l-3 -15" stroke="currentColor" stroke-width="4"/><path d="M28 25Q7 24 8 6Q26 6 28 25M28 25Q27 4 47 4Q46 22 28 25"/>',
+    study:'<path d="M-33 31Q0 20 33 25M-24 37Q0 32 21 33" stroke="#87cdff" stroke-width="4" fill="none"/>',
+    crystal:'<path d="M21 4h10" stroke="white" stroke-width="4"/><path d="M30 4l16 -15" stroke="#87deff" stroke-width="5"/><path d="M30 4l16 13" stroke="#d7aaff" stroke-width="5"/>'
+  };
+  const effect=(x,play=false)=>svg(`<circle r="49" fill="#0a1c38"/><path d="M-16 0l10 11 20 -23" stroke="#a1ffda" stroke-width="8" fill="none"/><g class="ys-mark ys-${x.seriesKey} ${play?'ys-play':''}" style="--speed:${x.durationMs}ms;color:${x.colors[0]}" fill="currentColor">${marks[x.seriesKey]}</g>`);
+  const label=(x,end=x)=>`<span class="ys-label" style="--tip:${x.colors[0]};--edge:${end.colors[1]}">${x.prefix}<em>${end.suffix}</em></span>`;
+  function tile(x){
+    if(x.type==='correctFx')return effect(x);
+    if(x.type==='title')return svg(`<path d="M-45 0H45" stroke="${x.colors[1]}" stroke-width="2"/><g fill="${x.colors[0]}" transform="translate(-32 0)">${[0,1,2].map(i=>`<path transform="translate(${32*i} 0) scale(${i+1===Number(x.id.slice(-1))?1:.42})" d="M0 -24Q4 -5 18 0Q4 5 0 24Q-4 5 -18 0Q-4 -5 0 -24"/>`).join('')}</g>`);
+    return svg(`<rect x="-48" y="-37" width="96" height="74" rx="12" fill="${x.surface}"/><path d="M-33 -21H-5M-33 -7H21" stroke="${x.ink}" stroke-width="6"/><circle cx="31" cy="-21" r="8" fill="${x.colors[1]}"/><rect x="-34" y="9" width="68" height="16" rx="7" fill="${x.colors[0]}"/>`);
+  }
+  const art=x=>x.seriesKey?tile(x):x.type==='nameDecor'?nameplate(x.id,'<span>マナクル</span>'):x.type==='background'?landscape(x.id):svg(x.type==='frame'?border(x.id):'<g transform="scale(1.45)">'+(artwork.icons[x.id]||root.ManakuruGameProfile.icons[x.id])+'</g>');
   function render(parent){
     const gp=root.ManakuruGameProfile,host=document.createElement('section');
     parent.append(host);host.className='ys-panel';
@@ -167,7 +236,7 @@
     }
     artwork=artwork||root.ManakuruShopArt.create();
     let expanded=false,zoom=false,sample='マナクル';
-    let draft={},base,preview=true,page=0,category='all',available,owner=null,favorites=[],filters={},storageError=false;
+    let ending='',draft={},base,preview=true,page=0,category='all',available,owner=null,favorites=[],filters={},storageError=false;
     const owned=starters.map(x=>x.id); let inventory=false, notice="";
     const favKey=()=> 'manakuru.shop.favorites.v1.'+owner;
     function readFav(){try{const a=JSON.parse(localStorage.getItem(favKey()));return Array.isArray(a)?[...new Set(a.filter(x=>find(x)))]:[];}catch{return [];}}
@@ -176,7 +245,7 @@
       const nextOwner=root.ManakuruStars.owner();
       if(owner!==nextOwner){expanded=false;owner=nextOwner;filters={};category='all';page=0;inventory=false;notice='';}
       favorites=owner?readFav():[];storageError=false;notice='';
-      draft={};preview=true;
+      ending='';draft={};preview=true;
       try{if(!owner)throw Error();const raw=JSON.parse(localStorage.getItem('manakuru.game.profile.v1.'+owner));if(raw!==null&&(!raw||typeof raw!=='object'||Array.isArray(raw)))throw Error();base=gp.normalize(raw);available=true;}
       catch{base=gp.normalize(null);available=false;}
       draw();
@@ -188,6 +257,12 @@
       const opts=(values,current)=>values.map(([v,l])=>`<option value="${v}" ${v===current?'selected':''}>${l}</option>`).join('');
       const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
       const chosen=Object.values(draft).map(find),wear=preview?draft:{};
+      const title=find(wear.title),theme=find(wear.theme),correct=find(wear.correctFx);
+      if(draft.title&&ending&&ending!==draft.title)chosen.push(find(ending));
+      if(theme)host.className+=' ys-themed';
+      host.setAttribute?.('style',theme?`--paper:${theme.surface};--print:${theme.ink};--tint:${theme.colors[1]};--round:${[4,18,10,22,5,8,2,16,0,12][series.indexOf(theme.series)]}px`:'');
+      const mix=title&&zoom?`<label class="ys-mix">称号の後半 <select data-filter="ending">${opts(products.filter(x=>x.type==='title').map(x=>[x.id,x.suffix+(x===title?'（元の称号）':'')]),ending||title.id)}</select></label>`:'';
+      const replay=correct?btn('replay',effect(correct,activated===correct.id||activated==='replay'),'class="ys-replay" aria-label="正解演出を再生"'):'';
       // Only a deliberate try-on plays the short highlight, never filtering or paging.
       const light=activated&&preview&&Object.values(wear).includes(activated)&&artwork.lights[activated];
       const fx=light?'<g class="ys-flash ys-'+find(activated).rank+'">'+light+'</g>':'';
@@ -198,7 +273,7 @@
       const namePreview=wear.nameDecor?nameplate(wear.nameDecor,`<input aria-label="試着用の名前（保存されません）" maxlength="24" value="${esc(sample)}" placeholder="名前を入力" data-sample="true" autocomplete="off" spellcheck="false">`):'';
       const sum=chosen.reduce((n,x)=>n+x.price,0);
       host.innerHTML=gp.defs+artwork.defs+`<header><div><small>YELLOW　✦　BOUTIQUE</small><h3>星空の商店街</h3></div><span>${inventory?'所持品 · 無料装備':'試着専用 · 参考価格'}</span></header>
-      <div class="ys-shop"><div class="ys-tabs">${btn('inventory',inventory?'ショップへ':'所持品 9点')}${Object.keys(types).filter(k=>!inventory||k!=='nameDecor').map(k=>btn(k,types[k],'aria-pressed="'+(k===category)+'"')).join('')}</div>
+      <div class="ys-shop"><div class="ys-tabs">${btn('inventory',inventory?'ショップへ':'所持品 9点')}${inventory?['all','icon','frame','background'].map(k=>btn(k,types[k],'aria-pressed="'+(k===category)+'"')).join(''):`<select aria-label="商品カテゴリ" data-filter="category">${opts(Object.entries(types),category)}</select>${['title','correctFx','theme'].map(k=>btn(k,types[k],'aria-pressed="'+(k===category)+'"')).join('')}`}</div>
       <div class="ys-filter">
         <input aria-label="商品検索" type="search" data-filter="q" placeholder="商品を検索" value="${esc(filters.q)}">
         <select aria-label="シリーズ" data-filter="series">${opts([['','全シリーズ'],...[...new Set(inventory?['初期装備']:series)].map(r=>[r,r])],filters.series||'')}</select>
@@ -216,17 +291,19 @@
         <i>${x.rank}</i>${art(x)}<div><b>${x.name}</b><span>${x.price?x.price.toLocaleString('ja-JP')+' MC':'所持済み'+(base[x.type]===x.id?' · 装備中':'')}</span></div>`,
         `style="--ink:${colors[x.rank]};--accent:${accents[x.series]||'#9abdee'}" data-grade="${x.rank}" title="${x.name}（${x.series}）" aria-pressed="${draft[x.type]===x.id}"`)+btn('fav-'+x.id,favorites.includes(x.id)?'★':'☆',`class="ys-fav" aria-label="${x.name}のお気に入り" aria-pressed="${favorites.includes(x.id)}" ${owner?'':'disabled'}`)+'</div>').join(''):'<p class="ys-empty">該当する商品がありません。条件を変更してください。</p>'}</div>
       <div class="ys-nav">${btn('prev','‹','aria-label="前のページ" '+(page?'':'disabled'))}<span>${page+1} / ${pages}　·　${items.length}点</span>${btn('next','›','aria-label="次のページ" '+(page+1<pages?'':'disabled'))}</div></div>
-      <aside><div class="ys-window">${landscape(wear.background||base.background,!!activated&&activated===wear.background)}${image}<div aria-live="polite">${namePreview}
-      ${namePreview?'':'<small>'+(preview&&chosen.length?'試着中':available?'現在の装備':'初期装備')+'</small>'}
-      <strong>${preview&&chosen.length?chosen.map(x=>x.name).join(' · '):'商品を選んで試着'}</strong>
-      <span>${preview&&chosen.length?inventory?'無料装備':'合計 '+sum.toLocaleString('ja-JP')+' MC':inventory?'3種類を組み合わせ可能':'4種類を組み合わせ可能'}</span></div></div>
+      <aside><div class="ys-window">${landscape(wear.background||base.background,!!activated&&activated===wear.background)}${image}${replay}<div aria-live="polite">${title?label(title,find(ending)||title):''}${namePreview}
+      ${namePreview||title?'':'<small>'+(preview&&chosen.length?'試着中':available?'現在の装備':'初期装備')+'</small>'}
+      <strong>${preview&&chosen.length?!zoom&&chosen.length>1?(find(activated)||chosen[chosen.length-1]).name+' ほか'+(chosen.length-1)+'点':chosen.map(x=>x.name).join(' · '):'商品を選んで試着'}</strong>
+      <span>${preview&&chosen.length?inventory?'無料装備':'合計 '+sum.toLocaleString('ja-JP')+' MC':inventory?'3種類を組み合わせ可能':'7種類を組み合わせ可能'}</span>${mix}</div></div>
       <div class="ys-actions">${btn('compare',preview?'元と比較':'試着に戻る',chosen.length?'':'disabled')}${btn('reset','リセット',chosen.length?'':'disabled')}${!inventory?btn('zoom',zoom?'一覧へ':'拡大','aria-pressed="'+zoom+'"'):''}${inventory?btn('equip','装備を保存',available&&chosen.length&&chosen.every(x=>owned.includes(x.id))?'':'disabled'):''}</div></aside>
-      <footer role="status" class="${storageError||notice?'ys-message':''}">${storageError?'お気に入りを保存できませんでした。':notice|| (inventory?'無料装備を選び、装備を保存。':namePreview?'名前をタップして試着用の文字を変更できます。保存されません。':'もう一度選ぶと外せます。試着は保存されず、MCも減りません。')}</footer>`;
+      <footer role="status" class="${storageError||notice?'ys-message':''}">${storageError?'お気に入りを保存できませんでした。':notice|| (inventory?'無料装備を選び、装備を保存。':mix?'別の称号の後半を選ぶと、2点分を合計します。':correct?'✓ をタップで再生。音は鳴りません。':title?'「拡大」で称号の後半を変更できます。':namePreview?'名前をタップして試着用の文字を変更できます。保存されません。':'もう一度選ぶと外せます。試着は保存されず、MCも減りません。')}</footer>`;
     }
     host.onclick=e=>{
       const b=e.target.closest('[data-ys]');if(!b||b.disabled)return;
       if(owner!==root.ManakuruStars.owner()){load();return;}
       const a=b.dataset.ys;
+      if(a==='replay'){draw(a);host.querySelector('.ys-replay')?.focus({preventScroll:true});return;}
+      if(a==='reset'||a==='inventory'||find(a)?.type==='title')ending='';
       if(a==='zoom'){zoom=!zoom;}
       else if(a==='options'){expanded=!expanded;}
       else if(a==='inventory'){sample='マナクル';zoom=false;expanded=false;inventory=!inventory;storageError=false;filters={};category='all';page=0;draft={};notice='';preview=true;}
@@ -241,7 +318,12 @@
       draw(a);
       if(!e.detail)(host.querySelector('[data-ys="'+a+'"]:enabled')||host.querySelector('.ys-products button')||host.querySelector('[data-filter=q]')).focus({preventScroll:true});
     };
-    host.onchange=e=>{const k=e.target.dataset.filter;if(!k)return;filters[k]=e.target.value;page=0;draw();host.querySelector(`[data-filter="${k}"]`)?.focus();};
+    host.onchange=e=>{const k=e.target.dataset.filter;if(!k)return;
+      if(owner!==root.ManakuruStars.owner()){load();return;}
+      const v=e.target.value;
+      if(k==='ending'){if(!draft.title||find(v)?.type!=='title')return;ending=v;}
+      else{if(k==='category')category=v;else filters[k]=v;page=0;}
+      draw();host.querySelector(`[data-filter="${k}"]`)?.focus();};
     host.oninput=e=>{
       if(e.target.dataset.sample){sample=e.target.value.slice(0,24);return;}
       if(e.target.dataset.filter!=='q'||e.isComposing)return;const pos=e.target.selectionStart;filters.q=e.target.value;page=0;draw();const input=host.querySelector('[data-filter=q]');input.focus();input.setSelectionRange(pos,pos);};
