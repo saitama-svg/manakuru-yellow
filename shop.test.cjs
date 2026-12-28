@@ -105,7 +105,7 @@ test('guide, announcement and offline shell are present',()=>{
  const index=source('index.html'),sw=source('sw.js'),ann=JSON.parse(source('announcements.json'));
  assert.ok(index.includes('アイコン50点・枠30点')&&!index.includes('見本12点'));
  assert.ok(index.indexOf('./game-shop-art.js')>=0&&index.indexOf('./game-shop-art.js')<index.indexOf('./game-shop.js'));
- assert.ok(sw.includes('v199.2-safety')&&sw.includes('./game-shop-art.js'));
+ assert.ok(sw.includes('v205-home')&&sw.includes('./home205.js')&&sw.includes('./game-shop-art.js'));
  assert.ok(ann.announcements.some(x=>x.id==='2026-12-28-v191-observatory'));
 });
 test('v191 sheets have 20 distinct bounded crops, name ornaments have 15 different SVGs',()=>{
@@ -166,7 +166,8 @@ test('mobile and desktop triggers open the same dialog and return focus after cl
  }
  assert.ok(source('nav-finder.js').includes("mkGameOpen:'ゲーム 観測所"));
  assert.ok(source('mobile-ui.js').includes('id="mkGameMobile"'));
- assert.ok(source('index.html').includes('画面上部 → 観測所'));
+ assert.ok(source('index.html').includes('ホーム → 知識の観測所'));
+ assert.ok(source('home205.js').includes("by('mkGameOpen').click()"));
 });
 test('v192 extras respect inventory boundaries and theme reset',()=>{
  const {click,filter,host,html,preview,db}=fixture();

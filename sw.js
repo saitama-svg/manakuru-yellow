@@ -1,7 +1,10 @@
-const CACHE_NAME = 'manakuru-yellow-v203-social-check';
+const CACHE_NAME = 'manakuru-yellow-v205-home';
 const APP_SHELL = [
   './',
   './index.html',
+  './home205.js',
+  './home205.css',
+  './home-study205.webp',
   './star-link.html',
   './registration-tools.js',
   './settings-navigation.js',
