@@ -1,0 +1,15 @@
+/* In-flow header: no fixed-height reservation for wrapping metadata. */
+#rouletteView.stage,#rouletteView.stage:has(> #dailyGoalCard:not([hidden])),#rouletteView.stage:has(> .output-writing-layout > .handwriting-output-card .handwriting-details[open]){padding-top:clamp(14px,2vw,24px)!important;}
+#rouletteView .study-header2001{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;width:100%;min-width:0;margin:0 0 16px;}
+#rouletteView .study-header2001 .roulette-context{position:static;inset:auto;flex:1 1 220px;flex-wrap:wrap;gap:6px;min-width:0;}
+#rouletteView .study-header2001 .roulette-context-deck{max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+#rouletteView .study-header2001 .reset-study-btn{position:static;inset:auto;flex:0 0 auto;margin:0;}
+#rouletteView #totalAnsweredText{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;line-height:1.5;}
+#rouletteView #totalAnsweredText span{white-space:nowrap;}
+#rouletteView .handwriting-toolbar{flex-wrap:wrap;min-width:0;}
+#rouletteView .handwriting-control,#rouletteView .handwriting-tool-button{max-width:100%;min-width:0;}
+#rouletteView .output-writing-layout > *{min-width:0;}
+.mky-notice-mobile-direct{flex:0 0 44px;min-height:44px;position:relative;border:1px solid #d9e5df;border-radius:12px;background:#fff;color:#24433d;font-size:19px;cursor:pointer;}
+.mky-notice-mobile-direct [data-mky-notice-badge]{position:absolute;top:0;right:0;}
+.mobile-appbar-top{min-width:0;}.mobile-brand{min-width:0;}.mobile-brand strong{overflow:hidden;text-overflow:ellipsis;}
+@media(max-width:620px){#rouletteView .study-header2001{margin-bottom:12px;}#rouletteView .study-header2001 .roulette-context{flex-basis:100%;}#rouletteView .study-header2001 .reset-study-btn{margin-left:auto;}#rouletteView .study-stats{gap:4px;}#rouletteView .study-stat .stat-label{line-height:1.4;white-space:normal;}}

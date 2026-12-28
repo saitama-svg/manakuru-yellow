@@ -3981,6 +3981,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
 <link rel="stylesheet" href="./community-polish.css">
 <link rel="stylesheet" href="./battle.css">
 <link rel="stylesheet" href="./settings-navigation.css">
+<link rel="stylesheet" href="./layout-v200.1.css">
 </head>
 
 <body>
@@ -4227,6 +4228,13 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
     </section>
 
     <section id="rouletteView" class="stage">
+      <div class="study-header2001">
+      <div class="roulette-context" id="rouletteContext" aria-live="polite">
+        <span id="xpMini" hidden></span><span class="roulette-context-deck" id="rouletteDeckName">📚 問題集未選択</span>
+        <span class="roulette-context-mode" id="rouletteModeName">通常モード</span><span class="roulette-context-mode" title="このHTMLファイル専用の保存領域">🔒 ファイル別保存</span>
+      </div>
+      <button class="reset-study-btn" id="resetStudyBtn" type="button" aria-label="学習をリセット">↻ リセット</button>
+      </div>
       <div class="daily-goal-card" id="dailyGoalCard" hidden aria-labelledby="dailyGoalHeading">
         <div class="daily-goal-compact" id="dailyGoalCompact" hidden>
           <div class="daily-goal-compact-main">
@@ -4290,15 +4298,10 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
           <button class="action main" type="button" id="todayReviewStartBtn" disabled>今日の復習を始める</button>
         </div>
       </div>
-      <div class="roulette-context" id="rouletteContext" aria-live="polite">
-        <span id="xpMini" hidden></span><span class="roulette-context-deck" id="rouletteDeckName">📚 問題集未選択</span>
-        <span class="roulette-context-mode" id="rouletteModeName">通常モード</span><span class="roulette-context-mode" title="このHTMLファイル専用の保存領域">🔒 ファイル別保存</span>
-      </div>
       <div class="resume-session-notice" id="resumeSessionNotice" hidden role="status" aria-live="polite">
         <div class="resume-session-copy"><strong>前回の学習が途中です</strong><span id="resumeSessionDescription">中断した問題から再開できます。</span></div>
         <div class="resume-session-actions"><button type="button" id="resumeSessionBtn">続きから再開</button><button type="button" id="discardResumeSessionBtn">再開情報を削除</button></div>
       </div>
-      <button class="reset-study-btn" id="resetStudyBtn" type="button" aria-label="学習をリセット">↻ リセット</button>
       <div class="output-writing-layout" id="outputWritingLayout">
       <div class="display" id="display">
         <div class="word" id="screen"><span class="placeholder">問題を読み込んでください</span></div>
@@ -10171,7 +10174,7 @@ function updateStudyStats(){
     const confidentNow=Math.max(0,totalCorrect-unsureNow);
     accuracyPercent.textContent=String(rate);
     accuracyUnit.textContent="%";
-    totalAnsweredText.textContent=`累計 ${totalAnswered}問　｜　○ ${confidentNow}　△ ${unsureNow}　× ${totalWrong}`;
+    totalAnsweredText.replaceChildren(...[`累計 ${totalAnswered}問`,`○ ${confidentNow}`,`△ ${unsureNow}`,`× ${totalWrong}`].map(t=>{const span=document.createElement("span");span.textContent=t;return span;}));
   }
 
   streakSub.textContent=currentStreak===0 ? "正解すると記録開始" : "今の連続記録";

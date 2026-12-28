@@ -405,6 +405,15 @@
       else settingsView.insertBefore(card, settingsView.children[1] || null);
     }
 
+    const mobileTop = document.querySelector('.mobile-appbar-top');
+    if (mobileTop && !document.getElementById('mkyNoticeMobileDirect')) {
+      const button = makeOpenButton('mky-notice-mobile-direct', '🔔', '');
+      button.id = 'mkyNoticeMobileDirect';
+      button.setAttribute('aria-label', 'お知らせ');
+      button.title = 'お知らせ';
+      mobileTop.insertBefore(button, mobileTop.querySelector('.mobile-save-state'));
+    }
+
     const mobileContent = document.querySelector('.mobile-sheet-content');
     if (mobileContent && !document.getElementById('mkyNoticeMobileButton')) {
       const group = makeElement('section', 'mobile-menu-group');

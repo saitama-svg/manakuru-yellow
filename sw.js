@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v200-coop';
+const CACHE_NAME = 'manakuru-yellow-v200.1-layout';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const APP_SHELL = [
   './settings-navigation.js',
   './settings-navigation.css',
   './study-compact.css',
+  './layout-v200.1.css',
   './nav-finder.css',
   './nav-finder.js',
   './game-hub.js',
