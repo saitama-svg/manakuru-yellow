@@ -1,7 +1,8 @@
-const CACHE_NAME = 'manakuru-yellow-v200.2-stability';
+const CACHE_NAME = 'manakuru-yellow-v202-star-link';
 const APP_SHELL = [
   './',
   './index.html',
+  './star-link.html',
   './registration-tools.js',
   './settings-navigation.js',
   './settings-navigation.css',
