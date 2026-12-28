@@ -237,23 +237,34 @@
     artwork=artwork||root.ManakuruShopArt.create();
     let expanded=false,zoom=false,sample='マナクル';
     let ending='',draft={},base,preview=true,page=0,category='all',available,owner=null,favorites=[],filters={},storageError=false;
-    const owned=starters.map(x=>x.id); let inventory=false, notice="";
+    let owned=starters.map(x=>x.id), shopBalance=null, shopBusy=false, shopEpoch=0; let inventory=false, notice="";
+    async function shopRequest(item=null){
+      const current=owner, token=++shopEpoch; if(!current?.startsWith("user:"))return;
+      const uid=current.slice(5); shopBusy=true; draw();
+      try { const api=root.MANAKURU_GET_SUPABASE_CLIENT?.(); const session=await api.auth.getSession(); if(session.error||session.data?.session?.user?.id!==uid||token!==shopEpoch||current!==root.ManakuruStars.owner())throw Error();
+        const {data,error}=await api.rpc("manakuru_shop_v193",{p_owner:uid,p_item:item});
+        if(token!==shopEpoch||current!==root.ManakuruStars.owner())return;
+        if(error||data?.owner!==uid||!Number.isSafeInteger(data.balance)||data.balance<0||!Array.isArray(data.owned)||data.owned.some(id=>!products.some(x=>x.id===id)))throw Error();
+        owned=[...starters.map(x=>x.id),...data.owned]; shopBalance=data.balance;
+        if(item){notice=({purchased:"購入しました。",owned:"購入済みです。",insufficient:"正式MCが不足しています。"})[data.status]||"購入結果を確認してください。"; root.ManakuruWallet?.refresh?.();}
+      }catch{if(token===shopEpoch){shopBalance=null;notice="購入状況を確認できません。再取得してください。";}}finally{if(token===shopEpoch&&current===root.ManakuruStars.owner()){shopBusy=false;draw();}}
+    }
     const favKey=()=> 'manakuru.shop.favorites.v1.'+owner;
     function readFav(){try{const a=JSON.parse(localStorage.getItem(favKey()));return Array.isArray(a)?[...new Set(a.filter(x=>find(x)))]:[];}catch{return [];}}
     function load(){
       sample='マナクル';zoom=false;
       const nextOwner=root.ManakuruStars.owner();
-      if(owner!==nextOwner){expanded=false;owner=nextOwner;filters={};category='all';page=0;inventory=false;notice='';}
+      if(owner!==nextOwner){shopEpoch++;shopBusy=false;shopBalance=null;owned=starters.map(x=>x.id);expanded=false;owner=nextOwner;filters={};category='all';page=0;inventory=false;notice='';}
       favorites=owner?readFav():[];storageError=false;notice='';
       ending='';draft={};preview=true;
       try{if(!owner)throw Error();const raw=JSON.parse(localStorage.getItem('manakuru.game.profile.v1.'+owner));if(raw!==null&&(!raw||typeof raw!=='object'||Array.isArray(raw)))throw Error();base=gp.normalize(raw);available=true;}
       catch{base=gp.normalize(null);available=false;}
-      draw();
+      draw(); if(owner?.startsWith("user:")&&!shopBusy)shopRequest();
     }
     const btn=(act,html,props='')=>`<button type="button" data-ys="${act}" ${props}>${html}</button>`;
     function draw(activated){
       host.className='ys-panel'+(zoom?' ys-large':'');
-      const items=catalog(inventory?starters:products,{...filters,category},favorites,owned),pages=Math.max(1,Math.ceil(items.length/6));page=Math.max(0,Math.min(page,pages-1));
+      const items=catalog(inventory?all.filter(x=>owned.includes(x.id)):products,{...filters,category},favorites,owned),pages=Math.max(1,Math.ceil(items.length/6));page=Math.max(0,Math.min(page,pages-1));
       const opts=(values,current)=>values.map(([v,l])=>`<option value="${v}" ${v===current?'selected':''}>${l}</option>`).join('');
       const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
       const chosen=Object.values(draft).map(find),wear=preview?draft:{};
@@ -268,15 +279,15 @@
       const fx=light?'<g class="ys-flash ys-'+find(activated).rank+'">'+light+'</g>':'';
       const image=svg(border(wear.frame||base.frame)+(artwork.icons[wear.icon]||gp.icons[wear.icon]||gp.icons[base.icon])+fx);
       const detailsActive=!!(filters.rank||filters.ownership||filters.sort);
-      const shown=inventory?starters:products;
-      const tally=filters.series?filters.series+' '+shown.filter(x=>x.series===filters.series).length+'点':inventory?'初期装備 9点':'全'+products.length+'点';
+      const shown=inventory?all.filter(x=>owned.includes(x.id)):products;
+      const tally=filters.series?filters.series+' '+shown.filter(x=>x.series===filters.series).length+'点':inventory?'所持品 '+owned.length+'点':'全'+products.length+'点';
       const namePreview=wear.nameDecor?nameplate(wear.nameDecor,`<input aria-label="試着用の名前（保存されません）" maxlength="24" value="${esc(sample)}" placeholder="名前を入力" data-sample="true" autocomplete="off" spellcheck="false">`):'';
       const sum=chosen.reduce((n,x)=>n+x.price,0);
-      host.innerHTML=gp.defs+artwork.defs+`<header><div><small>YELLOW　✦　BOUTIQUE</small><h3>星空の商店街</h3></div><span>${inventory?'所持品 · 無料装備':'試着専用 · 参考価格'}</span></header>
-      <div class="ys-shop"><div class="ys-tabs">${btn('inventory',inventory?'ショップへ':'所持品 9点')}${inventory?['all','icon','frame','background'].map(k=>btn(k,types[k],'aria-pressed="'+(k===category)+'"')).join(''):`<select aria-label="商品カテゴリ" data-filter="category">${opts(Object.entries(types),category)}</select>${['title','correctFx','theme'].map(k=>btn(k,types[k],'aria-pressed="'+(k===category)+'"')).join('')}`}</div>
+      host.innerHTML=gp.defs+artwork.defs+`<header><div><small>YELLOW　✦　BOUTIQUE</small><h3>星空の商店街</h3></div><span>${shopBalance!==null?'正式 '+(shopBalance/10).toLocaleString('ja-JP')+' MC':inventory?'所持品':'試着・ログインで購入'}</span></header>
+      <div class="ys-shop"><div class="ys-tabs">${btn('inventory',inventory?'ショップへ':'所持品 '+owned.length+'点')}${inventory?Object.keys(types).map(k=>btn(k,types[k],'aria-pressed="'+(k===category)+'"')).join(''):`<select aria-label="商品カテゴリ" data-filter="category">${opts(Object.entries(types),category)}</select>${['title','correctFx','theme'].map(k=>btn(k,types[k],'aria-pressed="'+(k===category)+'"')).join('')}`}</div>
       <div class="ys-filter">
         <input aria-label="商品検索" type="search" data-filter="q" placeholder="商品を検索" value="${esc(filters.q)}">
-        <select aria-label="シリーズ" data-filter="series">${opts([['','全シリーズ'],...[...new Set(inventory?['初期装備']:series)].map(r=>[r,r])],filters.series||'')}</select>
+        <select aria-label="シリーズ" data-filter="series">${opts([['','全シリーズ'],...[...new Set(inventory?['初期装備',...series]:series)].map(r=>[r,r])],filters.series||'')}</select>
         ${btn('options','条件'+(detailsActive?' ●':'')+(expanded?' ▴':' ▾'),'aria-label="レアリティ・所持状況・並べ替え" aria-expanded="'+expanded+'"')}
         ${btn('favorites','★','aria-label="お気に入りのみ" aria-pressed="'+!!filters.favorite+'"')}
         ${btn('clear','解除','aria-label="検索と絞り込みを解除"')}
@@ -288,20 +299,22 @@
       </div>
       <div class="ys-collection" role="status">${tally} · お気に入り ${favorites.length}点</div>
       <div class="ys-products">${items.length?items.slice(page*6,page*6+6).map(x=>'<div class="ys-item">'+btn(x.id,`
-        <i>${x.rank}</i>${art(x)}<div><b>${x.name}</b><span>${x.price?x.price.toLocaleString('ja-JP')+' MC':'所持済み'+(base[x.type]===x.id?' · 装備中':'')}</span></div>`,
+        <i>${x.rank}</i>${art(x)}<div><b>${x.name}</b><span>${!owned.includes(x.id)?x.price.toLocaleString('ja-JP')+' MC':'所持済み'+(base[x.type]===x.id?' · 装備中':'')}</span></div>`,
         `style="--ink:${colors[x.rank]};--accent:${accents[x.series]||'#9abdee'}" data-grade="${x.rank}" title="${x.name}（${x.series}）" aria-pressed="${draft[x.type]===x.id}"`)+btn('fav-'+x.id,favorites.includes(x.id)?'★':'☆',`class="ys-fav" aria-label="${x.name}のお気に入り" aria-pressed="${favorites.includes(x.id)}" ${owner?'':'disabled'}`)+'</div>').join(''):'<p class="ys-empty">該当する商品がありません。条件を変更してください。</p>'}</div>
       <div class="ys-nav">${btn('prev','‹','aria-label="前のページ" '+(page?'':'disabled'))}<span>${page+1} / ${pages}　·　${items.length}点</span>${btn('next','›','aria-label="次のページ" '+(page+1<pages?'':'disabled'))}</div></div>
       <aside><div class="ys-window">${landscape(wear.background||base.background,!!activated&&activated===wear.background)}${image}${replay}<div aria-live="polite">${title?label(title,find(ending)||title):''}${namePreview}
       ${namePreview||title?'':'<small>'+(preview&&chosen.length?'試着中':available?'現在の装備':'初期装備')+'</small>'}
       <strong>${preview&&chosen.length?!zoom&&chosen.length>1?(find(activated)||chosen[chosen.length-1]).name+' ほか'+(chosen.length-1)+'点':chosen.map(x=>x.name).join(' · '):'商品を選んで試着'}</strong>
       <span>${preview&&chosen.length?inventory?'無料装備':'合計 '+sum.toLocaleString('ja-JP')+' MC':inventory?'3種類を組み合わせ可能':'7種類を組み合わせ可能'}</span>${mix}</div></div>
-      <div class="ys-actions">${btn('compare',preview?'元と比較':'試着に戻る',chosen.length?'':'disabled')}${btn('reset','リセット',chosen.length?'':'disabled')}${!inventory?btn('zoom',zoom?'一覧へ':'拡大','aria-pressed="'+zoom+'"'):''}${inventory?btn('equip','装備を保存',available&&chosen.length&&chosen.every(x=>owned.includes(x.id))?'':'disabled'):''}</div></aside>
-      <footer role="status" class="${storageError||notice?'ys-message':''}">${storageError?'お気に入りを保存できませんでした。':notice|| (inventory?'無料装備を選び、装備を保存。':mix?'別の称号の後半を選ぶと、2点分を合計します。':correct?'✓ をタップで再生。音は鳴りません。':title?'「拡大」で称号の後半を変更できます。':namePreview?'名前をタップして試着用の文字を変更できます。保存されません。':'もう一度選ぶと外せます。試着は保存されず、MCも減りません。')}</footer>`;
+      <div class="ys-actions">${btn('compare',preview?'元と比較':'試着に戻る',chosen.length?'':'disabled')}${btn('reset','リセット',chosen.length?'':'disabled')}${!inventory?btn('zoom',zoom?'一覧へ':'拡大','aria-pressed="'+zoom+'"'):''}${!inventory?btn('refresh','残高確認',shopBusy?'disabled':'')+chosen.filter(x=>!owned.includes(x.id)).map(x=>btn('buy-'+x.id,'購入 '+x.name+' '+x.price+' MC',shopBusy||shopBalance===null||shopBalance<x.price*10?'disabled':'')).join(''):''}${inventory?btn('equip','装備を保存',available&&chosen.length&&chosen.every(x=>starters.some(y=>y.id===x.id))?'':'disabled'):''}</div></aside>
+      <footer role="status" class="${storageError||notice?'ys-message':''}">${storageError?'お気に入りを保存できませんでした。':notice|| (inventory?'購入品は所持品で確認・試着できます。正式装備は次版対応。無料装備は保存できます。':mix?'別の称号の後半を選ぶと、2点分を合計します。':correct?'✓ をタップで再生。音は鳴りません。':title?'「拡大」で称号の後半を変更できます。':namePreview?'名前をタップして試着用の文字を変更できます。保存されません。':'もう一度選ぶと外せます。試着は保存されず、MCも減りません。')}</footer>`;
     }
     host.onclick=e=>{
       const b=e.target.closest('[data-ys]');if(!b||b.disabled)return;
       if(owner!==root.ManakuruStars.owner()){load();return;}
       const a=b.dataset.ys;
+      if(a==='refresh'){shopRequest();return;}
+      if(a.startsWith('buy-')){const x=find(a.slice(4));if(!shopBusy&&shopBalance!==null&&x&&!owned.includes(x.id)&&shopBalance>=x.price*10&&root.confirm(x.name+' を '+x.price+' MC で購入しますか？'))shopRequest(x.id);return;}
       if(a==='replay'){draw(a);host.querySelector('.ys-replay')?.focus({preventScroll:true});return;}
       if(a==='reset'||a==='inventory'||find(a)?.type==='title')ending='';
       if(a==='zoom'){zoom=!zoom;}
@@ -332,7 +345,7 @@
     const sync=e=>{if(owner!==root.ManakuruStars.owner())load();else if(e.key===favKey()){favorites=readFav();draw();}else if(!e.key||e.key==='manakuru.game.profile.v1.'+root.ManakuruStars.owner())load();};
     root.addEventListener('manakuru-stars-changed',load);root.addEventListener('storage',sync);
     load();
-    return ()=>{root.removeEventListener('manakuru-stars-changed',load);root.removeEventListener('storage',sync);};
+    return ()=>{shopEpoch++;root.removeEventListener('manakuru-stars-changed',load);root.removeEventListener('storage',sync);};
   }
   root.ManakuruShop=Object.freeze({render});
 })(typeof window==='undefined'?null:window);

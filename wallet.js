@@ -103,7 +103,7 @@
       if(user===uid){message='正式残高に反映中…';draw();if(!backoff)schedule();}
     }).catch(()=>{if(token===epoch){lost=true;draw();}});
   }
-  window.ManakuruWallet=Object.freeze({record,draw,signed:()=>!!user});
+  window.ManakuruWallet=Object.freeze({record,draw,refresh:()=>schedule(0),signed:()=>!!user});
   el('mcRetry').onclick=()=>schedule(0);
   el('accountOpenBtn')?.addEventListener('click',()=>schedule(0));
   window.addEventListener('manakuru-auth-state-changed',e=>change(e.detail.userId));
