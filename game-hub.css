@@ -184,4 +184,310 @@
     max-height:calc(100dvh - 2 * max(env(safe-area-inset-top),env(safe-area-inset-bottom)) - 6px)
   }
 }
-.gs-panel{display:grid;justify-items:center;text-align:center;gap:4px;color:#fff;background:#0b1737d9;border:1px solid #b6a45d;border-radius:14px;padding:8px}.gs-panel h3,.gs-panel p{margin:0}.gs-panel svg{width:min(100%,320px);height:min(24dvh,180px)}.gs-panel p,.gs-panel small{font-size:12px}
+
+/* v170 – the atlas uses the observatory illustration already cached by v166. */
+#mkGameHub[data-page=stars]{background:linear-gradient(180deg,#030d22a8,transparent 55%,#020b21ac 85%,#050e21),url('./game-observatory.webp') 82% 55%/cover #08152e}
+[data-page=stars] .gh-hero,[data-page=stars] .gh-bottom span{display:none}
+[data-page=stars] .gh-main{display:flex;flex:1;padding:0;min-width:0}
+[data-page=stars] .gh-bottom{padding:8px 4% 12px;justify-content:center}
+[data-page=stars] .gh-top strong{font-size:0}
+[data-page=stars] .gh-top strong:after{content:"記憶の星図";font:700 16px var(--serif);color:white;letter-spacing:.1em}
+.gs-panel{display:flex;flex-direction:column;flex:auto;min-width:0;padding:0 4%;text-align:left;color:#f4f9ff;touch-action:pan-y pinch-zoom}
+.gs-defs{width:0;height:0;position:absolute}
+.gs-row,.gs-pager,.gs-filters{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gs-heading{padding:17px 0 0}
+.gs-heading>div{min-width:0}
+#mkGameHub .gs-panel h3{font:700 clamp(21px,3.5vw,32px)/1.45 var(--serif);letter-spacing:.035em;color:white;margin:3px 0;padding:0;border:0;text-shadow:0 3px 18px #03102f}
+.gs-heading small{color:#ffe9a4;letter-spacing:.16em;font:600 11px Georgia,serif}
+.gs-source{display:block;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#bfd6f2}
+#mkGameHub .gs-panel button{font-size:13px;color:#f8fbff;border:1px solid #badfff4d;background:#112344cb;padding:5px 14px;border-radius:22px;white-space:nowrap}
+#mkGameHub [data-gs=album]{display:flex;align-items:center;gap:7px;border-color:#ffe0958a;color:#ffe5a6}
+.gs-stage{flex:1;position:relative;min-height:170px;display:grid;place-items:center;container-type:size}
+.gs-map{width:82%;width:min(90%,150cqh);position:relative;aspect-ratio:3/2}
+.gs-map svg{display:block;overflow:visible;width:100%;height:100%}
+.gs-links{fill:none;stroke-width:1.75}
+.gs-faint{stroke:#c8dfff;opacity:.6;stroke-width:1.2;stroke-dasharray:.024 .04}
+.gs-lit{stroke:#fff2b4;filter:drop-shadow(0 0 2px orange) drop-shadow(0 0 4px #ffad3d)}
+.gs-s1{color:#e7f8ff}
+.gs-s2{color:#ffe296}
+.gs-ray{opacity:0}
+#mkGameHub .gs-map .gs-hit{position:absolute;transform:translate(-50%,-50%);width:13%;min-width:38px;max-width:64px;aspect-ratio:1;border-radius:50%;background:none;border:0;padding:0}
+#mkGameHub .gs-hit:hover{outline:1px solid #ffe6a2}
+#mkGameHub .gs-arrow{font:32px/1 Georgia;width:44px;height:44px;padding:0}
+.gs-stage .gs-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+.gs-stage [data-gs=prev]{left:0}
+.gs-stage [data-gs=next]{right:0}
+.gs-record{background:linear-gradient(115deg,#102849f7,#08152cef);border:1px solid #c7deff52;padding:8px 22px 16px;border-radius:17px;box-shadow:inset 0 0 0 4px #0a182ab0,0 6px 22px #04102680}
+.gs-record strong{color:var(--cream);font-size:16px}
+.gs-record p,.gs-explain p{margin:0;font-size:14px;line-height:1.65;color:#e1edff}
+#mkGameHub .gs-record button{color:#c8ddff;border:0;padding:0 4px;background:none}
+.gs-finish{border-color:#ffe091b0}
+.gs-finish strong{font:700 21px var(--serif);letter-spacing:.08em}
+.gs-book,.gs-explain{margin:auto 0;display:flex;flex-direction:column;gap:12px}
+.gs-book{flex:1;padding-top:14px}
+.gs-filters,.gs-pager{justify-content:center;font-size:13px}
+#mkGameHub .gs-filters [aria-pressed=true]{background:var(--gold);color:#362800}
+.gs-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.gs-grid p{grid-column:span 2;text-align:center}
+#mkGameHub .gs-tile{min-height:118px;background:radial-gradient(ellipse at 50% 0,#1e3c61db,#05132dee 82%);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;gap:2px;padding:5px}
+.gs-tile .gs-map{width:min(57%,16vh,150px)}
+.gs-tile span{position:absolute;top:9px;left:12px;font:11px Georgia;color:#bfcee9}
+.gs-tile small{color:var(--cream);font-size:12px}
+.gs-tile b{font:700 15px var(--serif)}
+.gs-tile:has(.gs-done){border-color:#ffdf8a!important}
+.gs-explain{background:#06162ef5;border:1px solid var(--line);border-radius:18px;padding:24px;align-self:center;max-width:540px;gap:16px}
+.gs-explain small{font-size:12px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){
+  .gs-enter .gs-lit{stroke-dasharray:1;animation:gsTrace .52s ease-out calc(.11s * var(--i)) both}
+  .gs-enter .gs-flicker{animation:gsOn .66s ease-out calc(.08s * var(--i)) both}
+  .gs-enter.gs-done .gs-ray{animation:gsRays .9s ease-out .62s both}
+  .gs-orbit{animation:gsTurn 75s linear infinite}
+  @keyframes gsTrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes gsOn{0%{transform:scale(.45)}55%{transform:scale(1.42);filter:brightness(1.4)}100%{transform:scale(1)}}
+  @keyframes gsRays{0%,100%{opacity:0;stroke-dashoffset:20}40%{opacity:.95;stroke-dashoffset:0;stroke-dasharray:14 14}}
+  @keyframes gsTurn{to{transform:rotate(360deg)}}
+}
+@media(max-width:680px){
+  .gs-heading{padding-top:12px}
+  .gs-record{padding:5px 12px 12px}
+  .gs-record strong{font-size:13px}
+  .gs-record p,.gs-explain p{font-size:12px}
+  #mkGameHub .gs-record button{font-size:11px}
+  #mkGameHub .gs-panel h3{font-size:clamp(17px,4.8vw,23px)}
+  #mkGameHub [data-gs=album]{padding:5px 9px;font-size:12px}
+  .gs-stage .gs-arrow{top:auto;bottom:5px;transform:none}
+  .gs-map{width:min(100%,140cqh)}
+  .gs-tile b{font-size:12px}
+  .gs-tile .gs-map{margin-top:13px;width:min(80%,16vh)}
+  .gs-tile span{font-size:10px;top:5px;left:8px}
+  .gs-explain{padding:13px;gap:10px}
+  .gs-book{padding-top:5px;gap:6px}
+  .gs-grid{gap:6px}
+  .gs-stage{min-height:210px}
+  .gs-heading small,.gs-source{font-size:10px}
+}
+@media(max-height:510px) and (min-width:510px){
+  [data-page=stars] .gh-top{justify-content:flex-end;padding:3px 10px}
+  [data-page=stars] .gh-bottom{position:absolute;top:3px;left:6px;padding:0}
+  #mkGameHub[data-page=stars] .gh-back{min-width:132px;padding:4px 7px}
+  .gs-panel{padding:0 2% 7px}
+  .gs-panel[data-mode=map]{display:grid;grid-template-columns:56% 44%;grid-template-rows:1fr auto}
+  .gs-stage{grid-column:1;grid-row:1/3;min-height:180px;margin-right:8px}
+  .gs-stage .gs-map{width:min(93%,127cqh)}
+  .gs-stage .gs-arrow{top:auto;bottom:0;transform:none}
+  .gs-heading{align-self:center;padding:0;flex-wrap:wrap;gap:4px}
+  .gs-heading>div{max-width:100%}
+  #mkGameHub .gs-panel h3{font-size:17px;margin:1px 0}
+  #mkGameHub .gs-panel button{font-size:11px;min-height:34px}
+  #mkGameHub .gs-arrow{font-size:23px;width:35px;height:35px}
+  .gs-record{padding:2px 9px 8px}
+  .gs-record strong,.gs-record p{font-size:11px}
+  .gs-record .gs-row{gap:2px}
+  .gs-book{gap:3px;padding-top:4px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto}
+  .gs-grid{grid-column:span 2;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}
+  .gs-pager{grid-column:span 2}
+  .gs-tile .gs-map{margin-top:12px;width:min(80%,24vh)}
+  .gs-tile b{font-size:12px}
+  .gs-explain{padding:7px 14px;gap:6px}
+  .gs-explain p{font-size:12px}
+}
+#mkGameHub .gs-panel .gs-arrow{font:30px/1 Georgia;padding:0}
+@media(max-height:510px) and (min-width:510px){
+  #mkGameHub[data-page=stars] .gh-top{padding-left:162px}
+  #mkGameHub[data-page=stars] .gh-close{margin-left:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .gs-stage:after{content:"";pointer-events:none;position:absolute;top:8%;right:18%;width:78px;height:1px;transform:rotate(-31deg);background:linear-gradient(90deg,#fff6c1,transparent);filter:drop-shadow(0 0 3px #a9cdff);animation:gsMeteor 12s linear infinite;opacity:0}
+  @keyframes gsMeteor{3%{opacity:0;translate:0 0}6%{opacity:1}10%,100%{opacity:0;translate:-195px 117px}}
+}
+.gp-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.gp-star-display{position:absolute;right:5%;top:8%;width:24%;text-align:center;color:#fff3b1;font-size:12px;pointer-events:none}.gp-star-emblem{display:block;width:100%;max-height:85px;filter:drop-shadow(0 0 5px #ffcf50)}.gp-star-nav{grid-column:1/-1;display:flex;justify-content:space-between}@media(max-width:680px){.gp-star-display{top:3%;width:22%}.gp-star-display .gp-star-emblem{max-height:48px}#mkGameHub [data-tab]{font-size:12px}}
+/* v175 | 実績カタログ */
+#mkGameHub[data-page=achievements] .gh-hero,[data-page=achievements] .gh-bottom span{display:none}
+[data-page=achievements] .gh-bottom{padding:5px 3% 10px;justify-content:center}
+[data-page=achievements] .gh-main{display:flex;flex:auto;padding:0;min-width:0}
+#mkGameHub .ga-panel{display:flex;flex-direction:column;width:100%;gap:9px;padding:10px 4% 0;background:linear-gradient(#04132a8c,#061633a8 32%,#06162f 66%);color:#f6f8ff}
+.ga-head,.ga-nav,.ga-filters,.ga-detail{display:flex;align-items:center;gap:8px}
+.ga-head{justify-content:space-between}
+.ga-head strong{font:700 24px/1.2 var(--serif);white-space:nowrap}
+.ga-head em{color:var(--gold);font:normal 30px/1 Georgia;margin-left:9px}
+.ga-head small{font:16px Georgia;color:#bed1ee}
+#mkGameHub .ga-filters select{margin:0;width:auto;min-width:0;min-height:38px;border:1px solid #aecfff60;border-radius:10px;color:white;background:#0c203f;padding:4px 10px;font-weight:600;line-height:1.3;cursor:pointer;font-family:inherit;font-size:14px}
+.ga-detail{position:relative;isolation:isolate;border:1px solid #efce805e;border-radius:16px;background:linear-gradient(95deg,#0a1d3cf5 10%,#10264ce0 50%,#0e24465e),url('./game-observatory.webp') 78% 61%/cover;padding:8px 3%;gap:4%;min-height:130px}
+.ga-detail:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 10% 48%,#ffedaf20,transparent 21%);z-index:-1}
+.ga-detail .ga-seal{width:104px;flex:none;filter:drop-shadow(0 4px 14px #ffdd8355)}
+.ga-detail strong{font:700 23px/1.5 var(--serif);color:#fff6d4}
+.ga-kind,.ga-reward{font-size:13px;color:#c0d9ff}
+.ga-kind span,.ga-reward{color:#ffe593}
+.ga-desc{font-size:15px;line-height:1.45;text-shadow:0 1px 4px #010514}
+.ga-reward{margin-top:5px}
+.ga-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;flex:1;gap:7px;align-content:start}
+#mkGameHub .ga-grid button{overflow:hidden;position:relative;display:flex;align-items:center;text-align:left;gap:6px;border-radius:12px;padding:5px 7px;min-height:53px;background:linear-gradient(120deg,#1b3455,#0c1d37);color:#d6e3f8;border:1px solid #96c2f538;font-size:13px;line-height:1.3}
+.ga-grid .ga-seal{width:clamp(38px,4.4vw,56px);flex:none;opacity:.72}
+.ga-grid .ga-won .ga-seal{opacity:1}
+#mkGameHub .ga-grid button.ga-won{color:#fff3c2;background:linear-gradient(118deg,#354866,#10254a);border-color:#ffda7755}
+#mkGameHub .ga-grid button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#314466;color:#fff}
+.ga-grid b{position:absolute;right:6px;top:1px;font-size:12px;color:var(--gold)}
+.ga-grid i{position:absolute;bottom:0;left:0;height:3px;background:#93dfff}
+.ga-grid .ga-won i{background:#ffdb78}
+.ga-nav{justify-content:center;font-size:13px;font-variant-numeric:tabular-nums;color:#e0eeff}
+.ga-page{min-width:130px;text-align:center}
+#mkGameHub .ga-nav button{min-width:60px;min-height:40px;font:26px/1 Georgia;border-radius:24px;border:1px solid var(--line);background:#142d50}
+.ga-note{text-align:center;font-size:12px;color:#bcd0ee}
+@media(max-width:680px){
+  #mkGameHub .ga-panel{padding:8px 3% 0;gap:7px}
+  .ga-detail{gap:3%;min-height:132px;background-position:65% 60%}
+  .ga-detail .ga-seal{width:23%;max-width:91px}
+  .ga-detail strong{font-size:18px}
+  .ga-desc{font-size:13px}
+  .ga-kind,.ga-reward{font-size:12px}
+  .ga-head,.ga-filters{gap:4px}
+  .ga-head strong,.ga-head em{font-size:18px;margin:0}
+  .ga-head small{font-size:13px}
+  #mkGameHub .ga-filters select{font-size:12px;padding:2px 4px;max-width:30vw}
+  .ga-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #mkGameHub .ga-grid button{flex-direction:column;justify-content:center;text-align:center;gap:2px;font-size:12px;padding:3px 2px 5px}
+  .ga-grid .ga-seal{width:clamp(35px,6.8dvh,61px)}
+  .ga-note{font-size:11px}
+}
+@media(max-height:730px),(max-width:360px){
+  #mkGameHub .ga-panel{gap:5px;padding-top:5px}
+  .ga-detail{padding:5px 2%;min-height:110px}
+  .ga-reward{margin-top:1px}
+  .ga-grid .ga-seal{width:36px}
+  .ga-detail .ga-seal{max-width:78px}
+  .ga-head strong,.ga-head em{font-size:16px}
+  .ga-head small{font-size:12px}
+  [data-page=achievements] .gh-bottom{padding-block:4px}
+}
+@media(max-width:365px){
+  #mkGameHub .ga-filters select{max-width:28vw;padding:0;font-size:11px}
+  .ga-kind,.ga-reward,.ga-note{font-size:10px}
+  .ga-detail strong{font-size:15px}
+  .ga-desc{font-size:12px}
+  #mkGameHub .ga-grid button{font-size:11px}
+}
+@media(max-height:500px) and (min-width:600px){
+  [data-page=achievements] .gh-bottom{position:absolute;left:7px;top:0}
+  #mkGameHub[data-page=achievements] .gh-top{justify-content:flex-end;padding-left:149px}
+  #mkGameHub[data-page=achievements] .gh-top strong{display:none}
+  .ga-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ga-detail{min-height:85px}
+  .ga-detail strong{font-size:17px}
+  .ga-kind,.ga-reward,.ga-desc{font-size:12px}
+  #mkGameHub .ga-grid button{flex-direction:row;font-size:12px}
+}
+
+/* v176　称号とバッジ */
+#mkGameHub[data-page=profile]{background:#08172e}
+.gp-panel{background:radial-gradient(ellipse at 50% 45%,#183454,transparent 65%)}
+#mkGameHub .gp-display{position:relative;display:flex;align-items:center;gap:16px;padding:7px 5%;min-height:76px;border-block:1px solid #ffde8245;background:linear-gradient(105deg,#263653,#101f39 55%,#172d49);text-align:left;border-radius:0}
+#mkGameHub .gp-display:disabled{opacity:1}
+.gp-nameplate{flex:1;min-width:0}
+.gp-nameplate small{display:block;color:#ffe1a1;font-size:11px;letter-spacing:.14em}
+.gp-nameplate strong{display:block;font:700 22px/1.42 var(--serif);color:#fff2ba;text-wrap:balance}
+.gp-slots{display:flex;align-items:center;gap:9px}
+.gp-slots>*{display:grid;place-items:center;width:58px;height:58px;filter:drop-shadow(0 3px 8px #0007)}
+.gp-slots span{border:1px dashed #829abb;border-radius:50%;background:#06142c80;color:#c3d5ef}
+.gp-edit{color:#ffe5a3;font-size:13px;padding:6px 12px;border-radius:20px;border:1px solid #f7d37355}
+.gp-editor{padding:13px 5% 1px;display:grid;gap:10px}
+.gp-parts,.gp-pins,.gp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gp-pins{grid-template-columns:repeat(3,minmax(0,1fr))}
+#mkGameHub .gp-editor label{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);font-size:12px;gap:3px;color:#bed5ed}
+#mkGameHub .gp-editor select{font:inherit;font-weight:700;font-size:14px;min-width:0;width:100%;padding:5px 8px;margin:0;background:#11294a;color:white;border:1px solid #6480a4;border-radius:10px;height:42px}
+#mkGameHub .gp-editor select:focus-visible,#mkGameHub .ga-filters select:focus-visible{outline:2px solid #ffe293;outline-offset:1px}
+#mkGameHub .gp-actions button,#mkGameHub .ga-try{font-size:14px;color:#fff;border-radius:11px;border:1px solid #7192ac}
+#mkGameHub button.gp-save,#mkGameHub .ga-try{color:#201900;background:#ffd83d;border-color:#ffd83d;font-weight:800}
+#mkGameHub .gp-card{flex-basis:170px}
+#mkGameHub .gp-star-nav button{padding:0 15px}
+#mkGameHub .gp-options .gp-star-emblem{max-height:84px;width:92%}
+#mkGameHub .gp-star-nav{max-height:40px}
+.gp-star-display{padding:4px 6px;background:linear-gradient(#07163036,#081635bd);border-radius:12px;text-shadow:0 2px 4px #000}
+.gp-star-display:empty{display:none}
+#mkGameHub .gp-editing .gp-display{border-color:#ffd83da8;background:radial-gradient(ellipse at 30% 50%,#56463270,transparent 65%),#172949}
+/* 実績の進捗と試着 */
+.ga-head strong:before{content:'';display:inline-block;vertical-align:-.09em;width:.88em;height:.88em;background:conic-gradient(#ffd83d var(--pct),#586984 var(--pct));border-radius:50%;margin-right:.35em;mask:radial-gradient(closest-side,transparent 65%,black 70%)}
+#mkGameHub .ga-try{margin-left:auto;flex:none;min-height:40px;padding:6px 16px;box-shadow:0 4px 15px #0004}
+.ga-detail>div{flex:1;min-width:0}
+#mkGameHub .ga-detail:has(.ga-try){background-image:linear-gradient(95deg,#0a1d3cf5 10%,#10264cdb 60%,#0e244630),url('./game-observatory.webp')}
+.ga-head+.ga-detail{overflow:hidden}
+.ga-grid[hidden]+.ga-nav{margin-top:auto}
+#mkGameHub .ga-grid button.ga-won{background:radial-gradient(circle at 23% 48%,#365074,#152b47 69%);border-color:#e4c07166}
+#mkGameHub .ga-grid button[aria-pressed=true]{border-color:#ffd83d;box-shadow:inset 0 0 0 1px #ffd83d,inset 0 0 32px #ffc83124}
+.ga-grid .ga-won i{height:1px}
+.ga-grid .ga-won b{right:7px;top:5px;background:#ffde7d;color:#14223d;border-radius:50%;width:15px;text-align:center;line-height:15px;font-weight:900;font-size:10px}
+.xp-finish button[data-ga-summary]{isolation:isolate;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;max-width:100%;margin:0;padding:2px 14px 2px 8px;border:1px solid #f8dd80;background:linear-gradient(115deg,#274166,#0c1b38);border-radius:22px;color:#ffedb2;line-height:1.35;font-size:13px;font-weight:bold;cursor:pointer;white-space:normal}
+[data-ga-summary] svg{width:34px;height:34px;flex:none}
+[data-ga-summary] b{font:22px Georgia}
+@media(prefers-reduced-motion:no-preference){
+  [data-ga-summary]:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,#fff7c158,transparent 65%);animation:ga-glint .84s ease-out both}
+  [data-ga-summary] svg,.ga-detail .ga-seal,.gp-editing .gp-slots svg{animation:ga-pop .35s ease-out}
+  @keyframes ga-glint{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  @keyframes ga-pop{from{opacity:.35;transform:scale(.84) rotate(-10deg)}75%{transform:scale(1.06)}to{opacity:1;transform:none}}
+}
+@media(max-width:680px),(max-height:650px){
+  #mkGameHub .gp-display{padding:6px 3%;min-height:64px;gap:7px}
+  .gp-slots{gap:3px}
+  .gp-slots>*{width:clamp(34px,10.8vw,46px);height:clamp(34px,10.8vw,46px)}
+  .gp-nameplate strong{font-size:clamp(14px,4vw,18px);line-height:1.2}
+  .gp-edit{padding:3px 6px;font-size:11px}
+  .gp-nameplate small{font-size:10px}
+  .gp-parts,.gp-pins,.gp-actions,.gp-editor{gap:6px}
+  .gp-editor{padding:8px 3% 1px}
+  #mkGameHub .gp-editor select{font-size:13px;height:40px;padding:2px}
+  #mkGameHub .gp-options .gp-star-emblem{max-height:52px}
+  #mkGameHub .gp-star-nav{max-height:32px}
+  #mkGameHub .gp-star-nav button{min-height:32px}
+  .gp-star-display{font-size:10px}
+  #mkGameHub[data-page=profile] .gh-bottom{padding-bottom:6px}
+}
+@media(max-width:680px){
+  #mkGameHub .ga-try{position:absolute;left:3%;bottom:6%;width:23%;padding:2px 0;font-size:12px;min-height:34px}
+  #mkGameHub .ga-detail:has(.ga-try) .ga-seal{width:23%;height:72px;align-self:flex-start;margin-bottom:37px}
+  #mkGameHub .ga-detail:has(.ga-try){min-height:126px}
+  .ga-detail:has(.ga-try) .ga-reward{font-size:11px}
+  #mkGameHub .gp-card{flex-basis:166px}
+  #mkGameHub .gp-star-display{right:3%;width:26%}
+  .gp-card:has(.gp-star-display:not(:empty)) .gp-identity{padding-right:28%}
+  .gp-card:has(.gp-star-display:not(:empty)) .gp-rank{font-size:19px}
+}
+@media(max-width:380px){
+  .ga-head strong:before{display:none}
+  .gp-edit{border:0;padding:0}
+  .gp-nameplate strong{font-size:13px}
+  #mkGameHub .gp-editor select{font-size:12px}
+}
+@media(max-height:655px){
+  #mkGameHub .gp-card{flex-basis:128px}
+  #mkGameHub[data-page=profile] .gh-hero{display:none}
+  #mkGameHub[data-page=profile] .gh-top{padding-left:12px;justify-content:flex-end}
+  #mkGameHub .gp-display{min-height:52px;padding-block:4px}
+  .gp-tabs{margin-bottom:5px}
+  #mkGameHub [data-tab]{min-height:39px}
+  #mkGameHub [data-item]{min-height:84px}
+  #mkGameHub [data-item] .gp-medal{width:56px}
+  .gp-note{min-height:26px;font-size:11px}
+  .gp-crest{max-width:95px}
+  .gp-info .gp-rank{font-size:18px}
+  .gp-identity{align-items:center}
+  .gp-card .gp-caption{font-size:10px;top:4px}
+  #mkGameHub .gp-editor select{height:36px}
+  .gp-editor{padding-top:5px}
+  .gp-card .gp-bar{margin:3px 0}
+}
+@media(max-height:500px) and (min-width:520px){
+  #mkGameHub[data-page=profile] .gh-top{padding-left:150px}
+  .gp-panel{grid-template-rows:auto auto 1fr auto}
+  #mkGameHub .gp-card{grid-row:1/5}
+  .gp-card:has(.gp-star-display:not(:empty)) .gp-identity{padding:0}
+  .gp-card .gp-star-display{right:2%;font-size:9px;width:26%}
+  .gp-card .gp-star-display svg{height:36px}
+  .gp-editor{grid-row:2/4;align-content:center}
+  #mkGameHub .gp-editor select{height:32px;font-size:12px}
+  #mkGameHub .ga-try{position:static;width:auto;padding-inline:10px}
+  #mkGameHub .ga-detail:has(.ga-try) .ga-seal{width:64px;height:64px;margin-bottom:0}
+  #mkGameHub .ga-detail:has(.ga-try){min-height:85px}
+}
+
+.gs-season{max-width:640px;margin:auto;padding:16px;border:1px solid #bda66b;border-radius:16px;background:#14243d;color:#fff4d0;line-height:1.6}.gs-season h3{font-size:clamp(18px,4vw,28px);margin:8px 0}.gs-season p{margin:8px 0}.gs-season small{color:#eac775}
+
+.gs-season progress{width:100%;accent-color:#ffd83d}.gs-pass-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gs-pass-grid>div{display:grid;gap:4px;padding:8px;border:1px solid #53617a;border-radius:10px;font-size:13px}.gs-pass-grid .gs-pass-done{border-color:#ffd83d;background:#374332}.gs-pass-nav{display:flex;justify-content:space-between;align-items:center;margin:10px 0}.gs-pass-nav button{padding:8px 14px}@media(max-width:400px){.gs-pass-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

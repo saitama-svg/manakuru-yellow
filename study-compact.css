@@ -1,0 +1,36 @@
+/* v171–172: scoped to the ordinary output study view. Never clip content. */
+#rouletteView.stage{min-height:0;margin-top:18px;padding:56px clamp(12px,2.4vw,28px) 18px;border-radius:24px;justify-content:flex-start}
+#rouletteView .output-writing-layout{min-width:0}
+#rouletteView .output-writing-layout > .display{min-height:0;padding:18px 12px 12px;border-radius:18px;gap:7px}
+#rouletteView #screen{max-width:100%;max-height:none;overflow:visible;line-height:1.55;letter-spacing:0;word-break:normal;line-break:strict;overflow-wrap:anywhere;white-space:pre-wrap;text-wrap:pretty;font-size:clamp(20px,4vw,40px)}
+#rouletteView .display .divider{height:4px;width:48px;margin:3px 0}
+#rouletteView .display .hint{font-size:12px;margin:0;padding:6px 10px;line-height:1.5}
+#rouletteView .round-progress{margin:0;padding:5px 9px}
+#rouletteView .study-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:3px 0 0}
+#rouletteView .study-stat{min-width:0;padding:5px 3px;border-radius:9px;box-shadow:none}
+#rouletteView .study-stat .stat-number{font-size:20px}
+#rouletteView .study-stat .stat-label,#rouletteView .study-stat .stat-sub{font-size:11px;letter-spacing:0;overflow-wrap:anywhere}
+#rouletteView .answer-controls{width:100%;margin-top:10px;gap:6px}
+#rouletteView .answer-controls.visible{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#rouletteView .answer-controls .check-btn{min-width:0;min-height:44px;padding:9px 5px;font-size:clamp(12px,1.6vw,16px);white-space:normal;line-height:1.35}
+#rouletteView .handwriting-card{margin:8px 0 0}
+#rouletteView .handwriting-details>summary{padding:8px 10px}
+#rouletteView .handwriting-content{padding:8px}
+#rouletteView .handwriting-toolbar{margin-bottom:6px}
+#rouletteView .output-writing-layout:has(> .handwriting-output-card .handwriting-details[open]) > .display{min-height:0;padding:14px 10px}
+#rouletteView .output-writing-layout:has(> .handwriting-output-card .handwriting-details[open]) .handwriting-canvas-frame{height:clamp(120px,25dvh,260px)}
+#rouletteView .round-answer-point{margin:8px auto 0;width:100%;padding:10px;font-size:14px}
+@media(max-width:620px){#rouletteView.stage{margin-top:10px;padding:65px 9px 12px;border-radius:18px}#rouletteView .roulette-context{left:10px;right:95px;gap:4px;flex-wrap:wrap}#rouletteView .reset-study-btn{right:9px;padding:6px 8px;font-size:12px}#rouletteView .roulette-context-deck{max-width:100%}#rouletteView .roulette-context-mode{font-size:10px;padding:4px 6px}#rouletteView .display .hint{font-size:11px}#rouletteView .study-stat .stat-sub{line-height:1.3}}
+
+/* v182: explicit reveal action, readable long text, compact responsive grading. */
+#rouletteView .display{overflow:visible}
+#rouletteView #screen.study-long-text{text-align:left;max-width:42em;margin-inline:auto;line-height:1.65;font-weight:650}
+#rouletteView .study-reveal-button{display:block;position:relative;z-index:2;width:min(100%,320px);min-height:44px;margin:4px auto;padding:9px 14px;border:1px solid #137e70;border-radius:12px;background:#137e70;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#rouletteView:has(.answer-controls.visible) .study-reveal-button,#rouletteView:has(.round-summary.visible) .study-reveal-button{display:none}
+#rouletteView .display .hint:empty{display:none}
+#rouletteView .answer-controls .check-btn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;min-height:48px}
+#rouletteView .study-reveal-button:focus-visible,#rouletteView .check-btn:focus-visible{outline:3px solid #c38b00;outline-offset:3px}
+#rouletteView .handwriting-details>summary{min-height:44px}
+#rouletteView .output-writing-layout:has(.handwriting-details[open]){align-items:start}
+@media(max-width:620px){#rouletteView .answer-controls .check-btn{font-size:13px;padding:8px 4px}#rouletteView .answer-controls .shortcut-key{min-width:20px;height:20px;padding:0 4px}#rouletteView .display .hint{padding:4px 7px}#rouletteView .study-stat .stat-number{font-size:19px}}
+@media(max-height:780px) and (min-width:800px){#rouletteView.stage{padding-bottom:12px}#rouletteView .output-writing-layout > .display{padding-top:12px;padding-bottom:9px}#rouletteView .output-writing-layout:has(.handwriting-details[open]) .handwriting-canvas-frame{height:clamp(120px,23dvh,220px)}}

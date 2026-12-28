@@ -1,0 +1,122 @@
+/* v177　星空切手 */
+#mkGameHub[data-page=missions]{background:#08172e}
+[data-page=missions] .gh-hero,[data-page=missions] .gh-bottom span{display:none}
+[data-page=missions] .gh-main{display:flex;flex:1;padding:0;min-width:0}
+[data-page=missions] .gh-bottom{padding:3px 3% 13px;justify-content:center}
+.gm-panel{flex:1;min-width:0;display:flex;flex-direction:column;padding:0 3.5%;gap:12px;background:radial-gradient(ellipse at top left,#1a3658,transparent 62%);text-align:left}
+.gm-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+#mkGameHub .gm-tabs button{min-height:52px;position:relative;font-size:15px;color:#bdcee6}
+#mkGameHub .gm-tabs button[aria-pressed=true]{color:#ffdf72}
+.gm-tabs button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;left:12%;right:12%;height:3px;background:var(--gold);box-shadow:0 -4px 20px #ffd83d75;border-radius:3px}
+.gm-body{flex:auto;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:18px}
+.gm-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;isolation:isolate;position:relative;color:white;background:linear-gradient(180deg,#0c183e33 10%,#091c3b44 35%,#07172df2 72%),url('./game-observatory.webp') 72% 50%/cover #183652;border:1px solid #eccd8b59;border-radius:19px;overflow:hidden;text-align:center}
+.gm-hero:before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 34%,#fff2b03b,transparent 48%)}
+.gm-stamp{display:block;aspect-ratio:8/9;filter:drop-shadow(0 5px 7px #0005)}
+.gm-hero>.gm-stamp,.gm-unknown{width:min(60%,23dvh,170px);transform:rotate(-7deg);flex:none}
+.gm-unknown{aspect-ratio:8/9;display:grid;place-items:center;border:3px dashed #f6d7948c;background:#0b2348b8;font-size:50px;color:#ffe5a1}
+.gm-hero>div:last-child{display:grid;justify-items:center;gap:5px;text-shadow:0 1px 6px #030c24}
+.gm-hero small{color:#ffdf91;font-size:14px;font-weight:700}
+.gm-hero strong{font:700 clamp(21px,3vw,28px)/1.4 var(--serif);color:#fff5cf}
+.gm-hero span{font-size:14px}
+.gm-hero p{font-size:12px;margin:4px 0 0;color:#c2d2ea}
+.gm-meter{display:flex;width:100%;gap:5px;margin-block:6px}
+.gm-meter i{height:6px;flex:1;background:#63809c69;border-radius:5px}
+.gm-meter i.on{background:#ffd83d;box-shadow:0 0 9px #ffda515e}
+.gm-meter i.goal{outline:1px solid #ffe2a0;outline-offset:2px}
+.gm-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+.gm-sub,.gm-label,.gm-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gm-sub{font-weight:700;font-size:17px;padding:2px 0 4px;color:#fff2cc}
+.gm-sub small,.gm-choices small{font-size:12px;color:#c3d5ee;font-weight:500}
+.gm-row,#mkGameHub .gm-choices button{flex:1;padding:9px 13px;border:1px solid var(--line);background:linear-gradient(115deg,#1b3658,#102442);border-radius:14px;gap:14px}
+.gm-row>div{flex:1;min-width:0}
+.gm-row svg,.gm-choices svg{width:26px;height:26px;fill:none;stroke:#b9ddff;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.gm-label{gap:4px;font-size:15px}
+.gm-label span{font-size:13px;color:#cfddf4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gm-track{height:5px;background:#071932;border-radius:4px;overflow:hidden;margin-top:7px}
+.gm-track i{display:block;height:100%;background:linear-gradient(90deg,#57a6ff,#99eeff);border-radius:4px}
+.gm-row.gm-ok{background:linear-gradient(105deg,#384057,#152a44);border-color:#efd58c60}
+.gm-ok svg{stroke:#ffda62}
+.gm-ok .gm-track i{background:linear-gradient(90deg,#eb9a42,#ffe576)}
+.gm-check,#mkGameHub .gm-row button{flex:none;text-align:center;width:59px;font-size:13px;border-radius:10px}
+.gm-check{color:#ffdf75;font-weight:bold}
+#mkGameHub .gm-row button{border:1px solid #aac7ed63;background:#122545}
+#mkGameHub .gm-choices button{display:flex;align-items:center;text-align:left}
+.gm-choices button span{margin-left:auto;color:var(--gold);font:25px Georgia}
+#mkGameHub .gm-choices [data-gm=cancel]{flex:0 0 42px;justify-content:center;padding:0;color:#ffebbf;background:none}
+.gm-info{text-align:center;font-size:13px;color:#c1d3ee;min-height:24px}
+.gm-collection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:7px}
+#mkGameHub .gm-collection button{border-radius:12px;border:1px solid var(--line);background:#132d4c;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#bbd1f1}
+.gm-collection .gm-stamp{width:min(86%,14dvh,100px)}
+#mkGameHub .gm-collection button[aria-pressed=true]{border-color:#ffde80;background:#233d61;box-shadow:inset 0 0 0 1px #ffdd75}
+.gm-collection button span{font-size:26px}
+.gm-collection button small{font-size:12px}
+.xp-finish button[data-mission-award]{display:inline-flex;align-items:center;padding:6px 14px;min-height:40px;border-radius:24px;font-size:13px;color:#fff0b7;border:1px solid #ffe397;background:linear-gradient(115deg,#214567,#101d39);cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+  .gm-won>.gm-stamp,.gm-album>.gm-stamp,[data-mission-award]{animation:gm-light .48s ease-out}
+  @keyframes gm-light{from{filter:brightness(1.7);scale:.93}to{scale:1}}
+}
+@media(max-width:680px) and (min-height:501px),(max-width:559px){
+  .gm-panel{gap:7px;padding-inline:3%}
+  .gm-body{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px}
+  #mkGameHub .gm-tabs button{font-size:13px;min-height:44px}
+  .gm-hero{flex-direction:row;justify-content:flex-start;gap:7%;padding:10px 6%;text-align:left;border-radius:14px;background:linear-gradient(90deg,#07172d55,#07172daa 45%,#07172d77),url('./game-observatory.webp') 77% 53%/cover}
+  .gm-hero>.gm-stamp,.gm-unknown{width:min(32%,14dvh,116px)}
+  .gm-hero>div:last-child{justify-items:start;gap:1px}
+  .gm-hero strong{font-size:clamp(17px,5.4vw,22px)}
+  .gm-hero small,.gm-hero span,.gm-info{font-size:12px}
+  .gm-hero p{font-size:11px;margin:0}
+  .gm-meter{margin-block:5px}
+  .gm-list{gap:6px}
+  .gm-sub{font-size:14px;padding:0}
+  .gm-row,#mkGameHub .gm-choices button{padding:6px 9px;gap:9px;border-radius:12px}
+  .gm-label{font-size:13px}
+  .gm-label span,.gm-sub small{font-size:11px}
+  .gm-row svg,.gm-choices svg{width:21px;height:21px}
+  .gm-check,#mkGameHub .gm-row button{width:46px;font-size:12px}
+  .gm-track{height:4px;margin-top:5px}
+  [data-page=missions] .gh-bottom{padding-block:0 6px}
+  .gm-collection .gm-stamp{width:min(88%,11dvh)}
+}
+@media(max-height:650px),(max-width:359px){
+  .gm-panel,.gm-body,.gm-list{gap:4px}
+  .gm-info,.gm-hero small,.gm-hero span,.gm-hero p,.gm-sub small{font-size:11px;min-height:0}
+  .gm-hero{padding:7px 4%;gap:5%}
+  .gm-hero strong{font-size:17px}
+  .gm-row,#mkGameHub .gm-choices button{gap:6px;padding:3px 6px}
+  .gm-row svg{width:18px;height:18px}
+  .gm-label{font-size:12px}
+  .gm-label span{font-size:10px}
+  #mkGameHub .gm-tabs button{min-height:38px;font-size:12px}
+  .gm-check,#mkGameHub .gm-row button{min-height:34px;width:43px;font-size:11px}
+  .gm-check{line-height:34px}
+  [data-page=missions] .gh-bottom{padding-block:0 4px}
+}
+@media(max-height:500px) and (min-width:560px){
+  #mkGameHub[data-page=missions] .gh-top{justify-content:flex-end;padding:2px 8px 2px 155px}
+  [data-page=missions] .gh-top strong{display:none}
+  [data-page=missions] .gh-bottom{position:absolute;left:6px;top:2px}
+  .gm-body{grid-template-columns:32fr 68fr;gap:8px}
+  .gm-hero>div:last-child{gap:1px}
+  .gm-hero p{margin:0}
+  .gm-hero strong{font-size:16px}
+  .gm-hero>.gm-stamp,.gm-unknown{width:min(50%,23dvh)}
+  .gm-sub{padding:0;font-size:12px}
+  .gm-collection .gm-stamp{width:min(78%,18dvh)}
+  .gm-row,#mkGameHub .gm-choices button{padding-block:1px}
+  .gm-check,#mkGameHub .gm-row button{min-height:30px;line-height:30px}
+  #mkGameHub .gm-tabs button{min-height:32px}
+}
+#mkGameHub .gm-choices button:not([data-gm=cancel]){max-height:92px;font-size:14px}
+.gm-choices button small{margin-left:auto;white-space:nowrap}
+.gm-choices button span{margin-left:0}
+@media(max-width:680px),(max-height:490px){
+  #mkGameHub .gm-choices button:not([data-gm=cancel]){font-size:12px;gap:5px}
+  .gm-choices button small{font-size:10px}
+}
+@media(max-height:345px) and (min-width:560px){
+  .gm-panel,.gm-list{gap:2px}
+  .gm-row,#mkGameHub .gm-choices button{padding-block:0}
+  .gm-collection{gap:3px}
+  .gm-collection button span{font-size:17px}
+  .gm-collection .gm-stamp{width:min(70%,15dvh)}
+}

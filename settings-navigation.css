@@ -1,0 +1,5 @@
+.settings-jump187{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:10px;border:1px solid var(--ui-border,#cbd5d1);border-radius:12px;}
+.settings-jump187 button{font:inherit;font-size:14px;min-height:44px;padding:7px 12px;border:1px solid var(--ui-accent,#126e61);border-radius:8px;background:transparent;color:inherit;cursor:pointer;}
+.settings-jump187 button:hover,.settings-jump187 button:focus-visible{outline:2px solid var(--ui-accent,#126e61);outline-offset:2px;}
+.settings-jump187 .settings-cross187{font-weight:700;}
+@media(max-width:480px){.settings-jump187 button{flex:1 1 42%;min-width:0;white-space:normal;}}

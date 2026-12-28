@@ -1,9 +1,22 @@
-const CACHE_NAME = 'manakuru-yellow-v169-stars';
+const CACHE_NAME = 'manakuru-yellow-v187-settings';
 const APP_SHELL = [
   './',
   './index.html',
+  './registration-tools.js',
+  './settings-navigation.js',
+  './settings-navigation.css',
+  './study-compact.css',
+  './nav-finder.css',
+  './nav-finder.js',
   './game-hub.js',
+  './game-seasons.js',
+  './game-shop.js',
+  './game-shop.css',
+  './game-missions.js',
+  './game-missions.css',
   './game-stars.js',
+  './game-catalog.js',
+  './game-achievements.js',
   './game-profile.js',
   './game-landscapes.webp',
   './game-hub.css',
