@@ -53,3 +53,5 @@
 #mkGameHub .social199 button:not([data-social-tab]){border:1px solid #7790b2;border-radius:8px;background:#203957;color:white;padding:4px 8px;font-size:12px;min-height:36px}
 
 .mf198[data-mf-active="social"] .mf-toolbar{display:none}
+
+.social199-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}

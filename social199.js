@@ -3,13 +3,13 @@ const names=['星の研究会','朝の図書室','知識の探検隊','月の観
 const short=id=>'観測者 '+String(id).slice(0,8),label=n=>names[n-1]||'学習グループ';
 function render(parent){
  const root=document.createElement('section');root.className='social199';parent.append(root);
- let epoch=0,dead=false,busy=false,owner=null,data=null,friends=[],tab='rivals',groupId=null,stampPage=0,stampTarget=null;
+ let epoch=0,dead=false,busy=false,owner=null,data=null,friends=[],tab='rivals',groupId=null,stampPage=0,stampTarget=null,coop=[];
  const el=(tag,value)=>{const x=document.createElement(tag);if(value!=null)x.textContent=value;return x;};
  const valid=()=>!dead&&root.isConnected;
- function clear(){data=null;friends=[];owner=null;groupId=null;stampPage=0;stampTarget=null;}
+ function clear(){coop=[];data=null;friends=[];owner=null;groupId=null;stampPage=0;stampTarget=null;}
  function actionButton(p,t,a,id=null,g=null,k=null,disabled=false){
   const b=el('button',t);b.type='button';b.disabled=busy||disabled;b.dataset.socialAction=a;
-  b.onclick=()=>{if(['delete','kick','transfer','leave','accept','stamp','invite'].includes(a)&&!confirm(t+'を実行しますか？'))return;run(a,id,g,k);};p.append(b);return b;
+  b.onclick=()=>{if(['delete','kick','transfer','leave','accept','stamp','invite','coop:cancel','coop:leave','coop:accept'].includes(a)&&!confirm(t+'を実行しますか？'))return;run(a,id,g,k);};p.append(b);return b;
  }
  function selector(p,caption,options,current,change){
   const wrap=el('label',caption),select=el('select');select.setAttribute('aria-label',caption);
@@ -23,7 +23,7 @@ function render(parent){
   const header=el('div');header.className='social199-toolbar';const status=el('p',message);status.setAttribute('role','status');header.append(status);actionButton(header,'更新','list');root.append(header);
   if(!data)return;
   const nav=el('div');nav.className='social199-tabs';
-  for(const [id,text] of [['rivals','ライバル '+data.rivals.length+'/3'],['groups','グループ '+data.groups.length+'/3'+(data.incoming.length?'・招待 '+data.incoming.length:'')],['stamps','応援スタンプ']]){
+  for(const [id,text] of [['rivals','ライバル '+data.rivals.length+'/3'],['groups','グループ '+data.groups.length+'/3'+(data.incoming.length?'・招待 '+data.incoming.length:'')],['stamps','応援スタンプ'],['coop','協力ミッション']]){
    const b=el('button',text);b.type='button';b.disabled=busy;b.dataset.socialTab=id;b.setAttribute('aria-pressed',String(tab===id));b.onclick=()=>{tab=id;draw();};nav.append(b);
   }root.append(nav);
   const card=t=>{const x=el('article');x.className='mf-card';x.append(el('h3',t));root.append(x);return x;};
@@ -50,6 +50,16 @@ function render(parent){
    }else c.append(el('p','参加中のグループはありません。'));
    if(data.groups.length<3){const sel=selector(c,'作成するグループ',names.map((n,i)=>[i+1,n]),null,()=>{});const b=el('button','作成');b.type='button';b.disabled=busy;b.onclick=()=>run('create',null,null,Number(sel.value));c.append(b);}
    const req=card('グループ招待');for(const i of data.incoming){const r=row(req,label(i.label)+' / '+short(i.relation));actionButton(r,'承認','accept',i.id,null,null,data.groups.length>=3);actionButton(r,'拒否','reject',i.id);}if(!data.incoming.length)req.append(el('p','招待はありません。'));
+  }else if(tab==='coop'){
+   const c=card('協力ミッション');c.append(el('p','任意参加・7日間。自信ありの正解または期限復習が対象です。未達成でもペナルティはありません。'));
+   const targets=[...friends.map(f=>['f:'+f.id,short(f.id)]),...data.groups.filter(g=>g.owner&&g.count>1).map(g=>['g:'+g.id,label(g.label)])];
+   if(targets.length){const target=selector(c,'協力する相手',targets,null,()=>{}),kind=selector(c,'目標',[[1,'問題演習'],[2,'期限復習']],1,()=>{});const b=el('button','ミッションを作成');b.type='button';b.onclick=()=>{const [t,id]=target.value.split(':');if(confirm('協力ミッションに招待しますか？'))run('coop:create',t==='f'?id:null,t==='g'?id:null,Number(kind.value));};c.append(b);}
+   for(const m of coop){const a=card((m.group?'グループ':'フレンド')+'・'+(m.kind===1?'問題演習':'期限復習'));a.append(el('p','終了：'+new Date(m.ends).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})));
+    if(!m.joined){a.append(el('p','参加するまで学習成果は共有されません。'));actionButton(a,'参加','coop:accept',m.id);actionButton(a,'辞退','coop:reject',m.id);continue;}
+    a.append(el('p',m.progress+' / '+m.goal+' 問・参加 '+m.count+' 人'));const bar=el('progress');bar.max=m.goal;bar.value=m.progress;bar.setAttribute('aria-label','協力進捗');bar.style.width='100%';a.append(bar);
+    a.append(el('p',m.progress>=m.goal?'達成！ 協力の記録':Date.parse(m.ends)<=Date.now()?'終了・おつかれさま':'自分のペースで参加できます。'));
+    if(Date.parse(m.ends)>Date.now())actionButton(a,m.owner?'ミッションを取り消す':'参加をやめる',m.owner?'coop:cancel':'coop:leave',m.id);
+   }if(!coop.length)c.append(el('p','ミッションはまだありません。'));
   }else{
    const c=card('応援スタンプ');c.append(el('p','フレンドに定型スタンプを送れます。返信は不要です。'));
    if(friends.length){if(!friends.some(f=>f.id===stampTarget))stampTarget=friends[0].id;selector(c,'送る相手',friends.map(f=>[f.id,short(f.id)]),stampTarget,v=>{stampTarget=v;draw();});const grid=el('div');grid.className='social199-stamps';for(let i=0;i<stamps.length;i++)actionButton(grid,stamps[i],'stamp',stampTarget,null,i+1);c.append(grid);}else c.append(el('p','承認済みフレンドがいません。'));
@@ -65,13 +75,16 @@ function render(parent){
    if(!valid()||token!==epoch)return;
    if(!uid){clear();throw Error('ログインしてください。');}
    if(owner!==uid){clear();owner=uid;if(action!=='list')throw Error('アカウントが変わりました。更新してください。');}
-   const client=bridge.getSupabaseClient();const r=await client.rpc('manakuru_social199',{p_action:action,p_id:id,p_group:g,p_kind:k});
+   const client=bridge.getSupabaseClient();const isCoop=action.startsWith('coop:');const r=await client.rpc('manakuru_social199',{p_action:isCoop?'list':action,p_id:isCoop?null:id,p_group:isCoop?null:g,p_kind:isCoop?null:k});
    if(!valid()||token!==epoch)return;
    if(r.error)throw Error('操作できません。人数制限・フレンド関係・SQL設定を確認してください。');
    const f=await client.rpc('manakuru_friend198',{p_action:'list'});if(f.error)throw Error('フレンド情報を取得できません。');
+   if(!valid()||token!==epoch||uid!==await bridge.getCurrentUserId())return;
+   if(!valid()||token!==epoch)return;
+   const cr=await client.rpc('manakuru_coop200',{p_action:isCoop?action.slice(5):'list',p_id:isCoop?id:null,p_group:isCoop?g:null,p_kind:isCoop?k:null});
    const current=await bridge.getCurrentUserId();if(!valid()||token!==epoch)return;
    if(uid!==current){clear();throw Error('アカウントが変わりました。更新してください。');}
-   data=r.data;friends=f.data.relations.filter(x=>x.state==='friend');busy=false;draw('最新の情報です。');
+   coop=cr.error?[]:cr.data;data=r.data;friends=f.data.relations.filter(x=>x.state==='friend');busy=false;draw(cr.error?'協力ミッションを取得・操作できません。SQL設定や参加条件を確認してください。':'最新の情報です。');
   }catch(e){if(valid()&&token===epoch){data=null;friends=[];busy=false;draw(e.message);}}
   finally{if(token===epoch)busy=false;}
  }
