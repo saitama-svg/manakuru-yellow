@@ -171,6 +171,14 @@
   const accents={"黄色":"#FFD83D","動物":"#FFCF8F","元素":"#FFB56A","宇宙":"#FFE294","王宮":"#FFD382","和風":"#FFE2AD","サイバー":"#6DF6E1","幻想":"#96F1BB","学問":"#FFD296","結晶":"#97F5FE"};
   const series=Object.keys(accents);
   const ranks=['N','R','SR','SSR','UR','LR','EX'];
+  // JST calendar recommendations, never a purchase restriction or price change.
+  function featured(now=Date.now()){
+    const date=new Date(now+9*3600000), day=Math.floor((now+9*3600000)/86400000), month=date.getUTCMonth();
+    const seasonalSeries=['和風','結晶','幻想','動物','学問','元素','和風','宇宙','学問','幻想','王宮','結晶'][month];
+    const seasonal=products.filter(x=>x.series===seasonalSeries);
+    const daily=Array.from({length:6},(_,i)=>products[((day*7+i*27)%products.length+products.length)%products.length]);
+    return {daily,seasonal,month:month+1};
+  }
   function catalog(list,filters={},favorites=[],owned=[]){
     const q=String(filters.q||'').normalize('NFKC').toLowerCase().trim();
     const result=list.filter(x=>(!filters.category||filters.category==='all'||x.type===filters.category)&&(!filters.rank||x.rank===filters.rank)&&(!filters.series||x.series===filters.series)&&(!q||[x.name,x.series,x.rank,types[x.type]||'',x.series==='幻想'?'ファンタジー':x.series==='黄色'?'YELLOW':''].some(v=>v.normalize('NFKC').toLowerCase().includes(q)))&&(!filters.favorite||favorites.includes(x.id))&&(!filters.ownership||(filters.ownership==='owned')===owned.includes(x.id)));
@@ -211,7 +219,7 @@
     if(next[item.type]===id)delete next[item.type];else next[item.type]=id;
     return next;
   }
-  if(typeof module!=='undefined')module.exports={products,toggle,catalog,starters,equipStarter,equipOwned};
+  if(typeof module!=='undefined')module.exports={products,toggle,catalog,starters,equipStarter,equipOwned,featured};
   if(!root)return;
   // Construct the artwork only when the shop opens.
   let artwork;
@@ -250,7 +258,7 @@
     artwork=artwork||root.ManakuruShopArt.create();
     let expanded=false,zoom=false,sample='マナクル';
     let ending='',draft={},base,preview=true,page=0,category='all',available,owner=null,favorites=[],filters={},storageError=false;
-    let owned=starters.map(x=>x.id), shopBalance=null, shopBusy=false, shopEpoch=0; let inventory=false, notice="";
+    let owned=starters.map(x=>x.id), shopBalance=null, shopBusy=false, shopEpoch=0; let inventory=false, notice="", shelf="all";
     async function shopRequest(item=null){
       const current=owner, token=++shopEpoch; if(!current?.startsWith("user:")||shopBusy)return;
       const uid=current.slice(5); shopBusy=true; draw();
@@ -267,7 +275,7 @@
     function load(){
       sample='マナクル';zoom=false;
       const nextOwner=root.ManakuruStars.owner();
-      if(owner!==nextOwner){verified.clear();shopEpoch++;shopBusy=false;shopBalance=null;owned=starters.map(x=>x.id);expanded=false;owner=nextOwner;filters={};category='all';page=0;inventory=false;notice='';}
+      if(owner!==nextOwner){verified.clear();shopEpoch++;shopBusy=false;shopBalance=null;owned=starters.map(x=>x.id);expanded=false;owner=nextOwner;filters={};category='all';page=0;inventory=false;shelf='all';notice='';}
       favorites=owner?readFav():[];storageError=false;notice='';
       ending='';draft={};preview=true;
       readBase();
@@ -280,7 +288,8 @@
     const btn=(act,html,props='')=>`<button type="button" data-ys="${act}" ${props}>${html}</button>`;
     function draw(activated){
       host.className='ys-panel'+(zoom?' ys-large':'');
-      const items=catalog(inventory?all.filter(x=>owned.includes(x.id)):products,{...filters,category},favorites,owned),pages=Math.max(1,Math.ceil(items.length/6));page=Math.max(0,Math.min(page,pages-1));
+      const picks=featured(); const shown=inventory?all.filter(x=>owned.includes(x.id)):shelf==='daily'?picks.daily:shelf==='seasonal'?picks.seasonal:products;
+      const items=catalog(shown,{...filters,category},favorites,owned),pages=Math.max(1,Math.ceil(items.length/6));page=Math.max(0,Math.min(page,pages-1));
       const opts=(values,current)=>values.map(([v,l])=>`<option value="${v}" ${v===current?'selected':''}>${l}</option>`).join('');
       const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
       const chosen=Object.values(draft).map(find),wear=preview?{...base,...draft}:base;
@@ -295,12 +304,12 @@
       const fx=light?'<g class="ys-flash ys-'+find(activated).rank+'">'+light+'</g>':'';
       const image=svg(border(wear.frame||base.frame)+(artwork.icons[wear.icon]||gp.icons[wear.icon]||artwork.icons[base.icon]||gp.icons[base.icon])+fx);
       const detailsActive=!!(filters.rank||filters.ownership||filters.sort);
-      const shown=inventory?all.filter(x=>owned.includes(x.id)):products;
-      const tally=filters.series?filters.series+' '+shown.filter(x=>x.series===filters.series).length+'点':inventory?'所持品 '+owned.length+'点':'全'+products.length+'点';
+      const tally=filters.series?filters.series+' '+shown.filter(x=>x.series===filters.series).length+'点':inventory?'所持品 '+owned.length+'点':'全'+shown.length+'点';
       const namePreview=wear.nameDecor?nameplate(wear.nameDecor,`<input aria-label="試着用の名前（保存されません）" maxlength="24" value="${esc(sample)}" placeholder="名前を入力" data-sample="true" autocomplete="off" spellcheck="false">`):'';
       const sum=chosen.reduce((n,x)=>n+x.price,0);
       host.innerHTML=gp.defs+artwork.defs+`<header><div><small>YELLOW　✦　BOUTIQUE</small><h3>星空の商店街</h3></div><span>${shopBalance!==null?'正式 '+(shopBalance/10).toLocaleString('ja-JP')+' MC':inventory?'所持品':'試着・ログインで購入'}</span></header>
       <div class="ys-shop"><div class="ys-tabs">${btn('inventory',inventory?'ショップへ':'所持品 '+owned.length+'点')}${inventory?Object.keys(types).filter(k=>k==='all'||all.some(x=>x.type===k&&owned.includes(x.id))).map(k=>btn(k,types[k],'aria-pressed="'+(k===category)+'"')).join(''):`<select aria-label="商品カテゴリ" data-filter="category">${opts(Object.entries(types),category)}</select>${['title','correctFx','theme'].map(k=>btn(k,types[k],'aria-pressed="'+(k===category)+'"')).join('')}`}</div>
+      ${inventory?'':`<div class="ys-tabs" aria-label="特集">${[['all','全商品'],['daily','今日のおすすめ'],['seasonal',picks.month+'月の特集']].map(([k,l])=>btn('shelf-'+k,l,'aria-pressed="'+(shelf===k)+'"')).join('')}</div><small class="ys-feature-note">特集の商品は全商品からいつでも購入できます。価格は共通です。</small>`}
       <div class="ys-filter">
         <input aria-label="商品検索" type="search" data-filter="q" placeholder="商品を検索" value="${esc(filters.q)}">
         <select aria-label="シリーズ" data-filter="series">${opts([['','全シリーズ'],...[...new Set(inventory?['初期装備',...series]:series)].map(r=>[r,r])],filters.series||'')}</select>
@@ -333,9 +342,10 @@
       if(a.startsWith('buy-')){const x=find(a.slice(4));if(!shopBusy&&shopBalance!==null&&x&&!owned.includes(x.id)&&shopBalance>=x.price*10&&root.confirm(x.name+' を '+x.price+' MC で購入しますか？'))shopRequest(x.id);return;}
       if(a==='replay'){draw(a);host.querySelector('.ys-replay')?.focus({preventScroll:true});return;}
       if(a==='reset'||a==='inventory'||find(a)?.type==='title')ending='';
-      if(a==='zoom'){zoom=!zoom;}
+      if(a.startsWith('shelf-')&&!inventory){shelf=a.slice(6);filters={};category='all';page=0;}
+      else if(a==='zoom'){zoom=!zoom;}
       else if(a==='options'){expanded=!expanded;}
-      else if(a==='inventory'){sample='マナクル';zoom=false;expanded=false;inventory=!inventory;storageError=false;filters={};category='all';page=0;draft={};notice='';preview=true;}
+      else if(a==='inventory'){sample='マナクル';zoom=false;expanded=false;inventory=!inventory;shelf='all';storageError=false;filters={};category='all';page=0;draft={};notice='';preview=true;}
       else if(a==='equip'){try{if(!available||!owner||owner!==root.ManakuruStars.owner())throw Error();const key='manakuru.game.profile.v1.'+owner;const raw=JSON.parse(localStorage.getItem(key));const next=equipOwned(raw===null?{}:raw,draft,owned,ending);localStorage.setItem(key,JSON.stringify(next));readBase();draft={};ending='';notice='装備を保存しました。';}catch{notice='保存できませんでした。元の装備を保持しています。';}}
       else if(a.startsWith('fav-')){const id=a.slice(4);if(owner&&owner===root.ManakuruStars.owner()&&find(id)){const next=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];try{localStorage.setItem(favKey(),JSON.stringify(next));favorites=next;storageError=false;}catch{storageError=true;}}}
       else if(a==='favorites'){filters.favorite=!filters.favorite;page=0;}

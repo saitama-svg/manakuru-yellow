@@ -335,3 +335,4 @@
 @keyframes ys-trace{from{stroke-dasharray:0 100}to{stroke-dasharray:100 100}}
 @keyframes ys-light{0%,28%{opacity:0}45%,100%{opacity:1}}
 @keyframes ys-last{0%,60%{opacity:0}85%,100%{opacity:1}}
+#mkGameHub .ys-feature-note{display:block;font-size:11px;line-height:1.35;color:inherit;opacity:.9;margin:2px 0 4px}
