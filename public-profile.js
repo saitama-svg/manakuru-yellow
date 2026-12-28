@@ -17,7 +17,7 @@ function text(tag,value){const e=document.createElement(tag);e.textContent=value
 function render(parent,opts={}){
  const section=document.createElement('section');section.className='mf198';
  section.innerHTML=`<div class="mf-tabs" role="group" aria-label="フレンド機能">
- <button type="button" data-mf-tab="invite">招待</button><button type="button" data-mf-tab="friend">フレンド</button><button type="button" data-mf-tab="requests">申請</button><button type="button" data-mf-tab="profile">公開設定</button><button type="button" data-mf-tab="blocks">ブロック</button></div>
+ <button type="button" data-mf-tab="invite">招待</button><button type="button" data-mf-tab="friend">フレンド</button><button type="button" data-mf-tab="requests">申請</button><button type="button" data-mf-tab="profile">公開設定</button><button type="button" data-mf-tab="social">仲間</button><button type="button" data-mf-tab="blocks">ブロック</button></div>
  <div class="mf-toolbar"><div class="mf-status" role="status" aria-live="polite">確認中…</div><div class="mf-footer"><button type="button" data-act="refresh">更新</button></div></div>
  <div class="mf-body"></div>`;
  parent.append(section);const q=s=>section.querySelector(s),body=q('.mf-body'),status=q('.mf-status');
@@ -30,9 +30,10 @@ function render(parent,opts={}){
  function input(label,value,cls,readonly=false){const l=text('label',label),i=document.createElement('input');i.className=cls;i.value=value;i.readOnly=readonly;i.autocomplete='off';i.spellcheck=false;i.maxLength=512;l.append(i);return l;}
  function draw(){
   if(!valid())return;
-  for(const b of section.querySelectorAll('[data-mf-tab]')){b.setAttribute('aria-pressed',String(tab===b.dataset.mfTab));const count=b.dataset.mfTab==='requests'?(state?.relations||[]).filter(x=>x.state==='incoming').length:0;b.textContent=({invite:'招待',friend:'一覧',requests:'申請',profile:'公開設定',blocks:'ブロック'})[b.dataset.mfTab]+(count?' '+count:'');}
+  for(const b of section.querySelectorAll('[data-mf-tab]')){b.setAttribute('aria-pressed',String(tab===b.dataset.mfTab));const count=b.dataset.mfTab==='requests'?(state?.relations||[]).filter(x=>x.state==='incoming').length:0;b.textContent=({invite:'招待',friend:'一覧',requests:'申請',profile:'公開設定',blocks:'ブロック',social:'仲間'})[b.dataset.mfTab]+(count?' '+count:'');}
   body.replaceChildren();
   if(!state||!uid){body.append(text('p',uid?'最新の情報を読み込んでください。':'ログイン後に利用できます。ログイン後、再読み込みしてください。'));controls();return;}
+  if(tab==='social'){window.ManakuruSocial199.render(body);return;}
   if(tab==='invite'){
    const mode=document.createElement('div');mode.className='mf-actions mf-mode';
    for(const [label,act] of [['自分の招待','modeIssue'],['申請する','modeJoin']]){const b=button(label,act);b.setAttribute('aria-pressed',String(inviteMode===(act==='modeJoin'?'join':'issue')));mode.append(b);}body.append(mode);
@@ -108,7 +109,8 @@ function render(parent,opts={}){
  section.addEventListener('input',e=>{if(e.target.matches('.mf-draft'))draft=e.target.value;if(e.target.matches('.mf-lookup'))lookupDraft=e.target.value;});
  section.onclick=e=>{
   const b=e.target.closest('button');if(!b||busy)return;
-  if(b.dataset.mfTab){tab=b.dataset.mfTab;page=0;expanded=null;draw();run();return;}
+  if(b.dataset.mfTab){tab=b.dataset.mfTab;page=0;expanded=null;draw();if(tab!=='social')run();return;}
+  if(b.closest('.social199'))return;
   const a=b.dataset.act,id=b.dataset.rel;if(!a)return;
   if(a==='modeIssue'||a==='modeJoin'){inviteMode=a==='modeJoin'?'join':'issue';draw();return;}
   if(a==='prev'||a==='next'){page=Math.max(0,page+(a==='next'?1:-1));draw();return;}
@@ -118,7 +120,7 @@ function render(parent,opts={}){
   if(prompts[a]&&!confirm(prompts[a]))return;run(a,id);
  };
  function auth(){epoch++;busy=false;clear();run();}
- function focus(){if(!busy&&valid())run();}
+ function focus(){if(tab!=='social'&&!busy&&valid())run();}
  window.addEventListener('manakuru-auth-state-changed',auth);window.addEventListener('focus',focus);
  draw();run();return ()=>{dead=true;epoch++;window.removeEventListener('manakuru-auth-state-changed',auth);window.removeEventListener('focus',focus);};
 }

@@ -38,3 +38,7 @@
 .mf-toolbar .mf-status{flex:1;min-width:0}
 #mkGameHub .mf-toolbar button{min-height:34px;padding:3px 10px}
 @media(max-width:350px){.mf198{gap:5px}#mkGameHub[data-page="friends"] .gh-hero h2{font-size:21px}.mf-card{padding:7px}.mf-qr .mf-actions{margin-bottom:0}}
+
+.social199 .mf-card{margin:8px 0;overflow-wrap:anywhere}.social199 button{margin:3px;white-space:normal;max-width:100%}.social199{min-width:0;max-width:100%;overflow-wrap:anywhere}
+
+.mf-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:520px){.mf-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
