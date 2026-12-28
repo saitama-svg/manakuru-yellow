@@ -79,7 +79,7 @@
     if(slot>=0&&!current.badges.includes(d.id))current.badges[slot]=d.id;
     return current;
   }
-  function render(root,selection=null) {
+  function render(root,selection=null,openFriends=null) {
     let draft=null,original=null;
     const rewards=()=>window.ManakuruAchievements.earned(owner.slice(prefix.length));
     const version=s=>JSON.stringify([s.title,s.badges]);
@@ -120,7 +120,7 @@
       <div class="gp-options" role="group" aria-label="無料の初期装備"></div>
       <div class="gp-note"><span class="gp-status" role="status"></span><button type="button" class="gp-retry" hidden>再試行</button></div>`;
     root.append(panel);
-    const disposePublic=window.ManakuruPublicProfile?.mount(panel);
+    if(openFriends){const button=document.createElement('button');button.type='button';button.className='mf-profile-link';button.textContent='フレンド・公開設定';button.onclick=openFriends;panel.append(button);}
     const $ = selector => panel.querySelector(selector);
     const status = $('.gp-status'), retry = $('.gp-retry');
     const get = id => document.getElementById(id);
@@ -330,7 +330,6 @@
     resolve();
     return () => {
       generation++;
-      disposePublic?.();
       xp.disconnect();
       window.removeEventListener('manakuru-auth-state-changed',onAuth);
       window.removeEventListener('storage',sync);window.removeEventListener('manakuru-stars-changed',refreshStars);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v197-profile';
+const CACHE_NAME = 'manakuru-yellow-v198-friends';
 const APP_SHELL = [
   './',
   './index.html',
@@ -23,6 +23,8 @@ const APP_SHELL = [
   './game-achievements.js',
   './game-profile.js',
   './public-profile.js',
+  './qrcode-generator.js',
+  './friends198.css',
   './game-landscapes.webp',
   './game-hub.css',
   './game-observatory.webp',

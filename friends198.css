@@ -1,0 +1,40 @@
+#mkGameHub[data-page="friends"]{background:radial-gradient(ellipse at top left,#263e60,#081429 75%)}
+[data-page="friends"] .gh-hero{flex:0;min-height:0;padding:8px 4%}
+#mkGameHub[data-page="friends"] .gh-hero h2{font-size:25px}
+[data-page="friends"] .gh-hero p,[data-page="friends"] .gh-bottom span{display:none}
+[data-page="friends"] .gh-main{flex:1;min-width:0}
+[data-page="friends"] .gh-bottom{justify-content:center;padding:8px}
+.mf198{min-width:0;color:#f5f7ff;display:grid;gap:8px;align-content:start}
+.mf-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border-bottom:1px solid #b6d9ff38}
+#mkGameHub .mf-tabs button{font-size:13px;border-bottom:3px solid transparent;line-height:1.2;padding:4px;white-space:normal}
+#mkGameHub .mf-tabs button[aria-pressed=true]{border-color:#ffd83d;color:#ffe69e;background:#ffd83d12}
+.mf-status{color:#ffe69e;font-size:12px;min-height:18px;overflow-wrap:anywhere}
+.mf-body{display:grid;gap:7px;min-width:0}
+.mf-body h3{font-size:16px;margin:0 0 4px;color:#ffe69e}
+.mf-body p{font-size:13px;margin:4px 0;color:#dbe6f7;overflow-wrap:anywhere}
+.mf-body small{font-size:11px;color:#b7c8e2;display:block}
+.mf-card{background:#0c1c35e8;border:1px solid #b6d9ff38;border-radius:12px;padding:10px;min-width:0}
+.mf-actions{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+#mkGameHub .mf-actions button,#mkGameHub .mf-footer button,#mkGameHub .mf-pager button{border:1px solid #7790b2;border-radius:8px;background:#203957;color:white;min-height:36px;padding:4px 10px;font-size:12px;white-space:normal}
+#mkGameHub .mf-actions button[data-act=accept],#mkGameHub .mf-actions button[data-act=request],#mkGameHub .mf-actions button[data-act=invite]{background:#ffd83d;color:#14213b;border-color:#ffd83d}
+#mkGameHub .mf-actions button[data-act=block]{border-color:#c59494;color:#ffd8d8}
+.mf-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px}
+.mf-row p{grid-column:1/-1}
+.mf-row .mf-actions{justify-content:flex-end}
+.mf198 label{display:block;color:#dbe6f7;font-size:12px}
+#mkGameHub .mf198 input{display:block;width:100%;min-width:0;max-width:100%;background:#08182d;color:#fff;border:1px solid #8095b6;border-radius:7px;padding:7px;font-size:16px;margin:3px 0;box-sizing:border-box}
+.mf-qr{display:grid;grid-template-columns:126px minmax(0,1fr);align-items:center;gap:10px}
+.mf-qr canvas{width:126px;height:126px;image-rendering:pixelated;background:white}
+.mf-pager,.mf-footer{display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px}
+#mkGameHub .mf-profile-link{margin:1px auto 8px;background:#263959;color:#ffe69e;border:1px solid #9d8d57;border-radius:8px;padding:4px 12px;font-size:13px}
+@media(max-width:520px){[data-page="friends"] .gh-top{gap:6px;padding:6px 10px}[data-page="friends"] .gh-top strong{display:none}[data-page="friends"] .gh-hero{padding:5px 3%}[data-page="friends"] .gh-main{padding:0 3%}.mf-row{grid-template-columns:1fr}.mf-row .mf-actions{justify-content:flex-start}.mf-card{padding:8px}.mf-qr{grid-template-columns:110px minmax(0,1fr);gap:7px}.mf-qr canvas{width:110px;height:110px}.mf-tabs button{min-height:44px!important}.mf-body{gap:5px}}
+@media(max-width:350px){.mf-qr{grid-template-columns:1fr}.mf-qr canvas{margin:auto}}
+[data-page="friends"] .gh-top,[data-page="friends"] .gh-hero,[data-page="friends"] .gh-bottom{flex-shrink:0}
+[data-page="friends"] .gh-hero{flex:none}
+#mkGameHub .mf-mode button[aria-pressed=true]{background:#ffd83d;color:#102039;border-color:#ffd83d}
+.mf-mode{margin:0}
+@media(max-width:350px){.mf-qr{grid-template-columns:104px minmax(0,1fr)}.mf-qr canvas{width:104px;height:104px;margin:0}.mf-qr .mf-actions{gap:3px}#mkGameHub .mf-tabs button{font-size:11px;padding:2px}.mf-qr p{font-size:12px}.mf-qr .mf-actions button{padding:4px 6px}}
+.mf-toolbar{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.mf-toolbar .mf-status{flex:1;min-width:0}
+#mkGameHub .mf-toolbar button{min-height:34px;padding:3px 10px}
+@media(max-width:350px){.mf198{gap:5px}#mkGameHub[data-page="friends"] .gh-hero h2{font-size:21px}.mf-card{padding:7px}.mf-qr .mf-actions{margin-bottom:0}}

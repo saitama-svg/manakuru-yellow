@@ -28,3 +28,6 @@ account-auth.js には profiles, manakuru_user_cloud_data へのアクセス、m
 導入用の manakuru-v164.sql はGitHub Pages用ZIPと別配布。非公開スキーマ manakuru_mc164 に manakuru_wallets、manakuru_coin_events、manakuru_coin_migrations を作成。RLS有効、クライアントにテーブル権限なし。公開RPC manakuru_wallet_v164(p_owner uuid,p_events jsonb) の実行は authenticated に付与。auth.uid() 一致必須。行ロック、ユーザー別イベントUUID主キー、講座と移行の部分一意索引で再送を処理。初回移行・付与・履歴・残高を同一トランザクションで更新する。1回40件まで。履歴は直近5件の増減を返す。
 wallet.js は account-auth.js の既存クライアントと問題ダイジェストを利用。progression.js の保存成功後、ログイン中のみUUIDと問題ダイジェスト・判定・期限フラグまたは講座IDを保存。送信待ちは mc164:端末領域ID:ユーザーID:UUID。既存の学習データ同期・完全バックアップには含めない。サーバー確認分だけ除去し、通信失敗時に同じIDを再送。正式残高はメモリ表示のみ。端末側の仮MCとXPは従来の同期対象。
 制約は V164.md を参照。将来の購入は別のサーバー検証を設計する。
+
+## v198
+public-profile.js は観測所の friends ページに移動。friends198.css、同梱QRライブラリを使用。manakuru_friend198 RPC は認証UIDから本人の関係を取得し、テーブル直アクセスを拒否。旧プロフィールRPCを更新。
