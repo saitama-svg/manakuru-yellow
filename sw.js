@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v190-boutique';
+const CACHE_NAME = 'manakuru-yellow-v191-observatory';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,6 +11,9 @@ const APP_SHELL = [
   './game-hub.js',
   './game-seasons.js',
   './game-shop-art.js',
+  './game-shop-scenes.js',
+  './shop-scenes-0.webp',
+  './shop-scenes-1.webp',
   './game-shop.js',
   './game-shop.css',
   './game-missions.js',

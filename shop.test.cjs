@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {products,toggle}=require('../game-shop.js');
-test('83 distinct preview items and positive sample prices',()=>{
-  assert.equal(new Set(products.map(p=>p.id)).size,83);
+test('115 distinct preview items and positive sample prices',()=>{
+  assert.equal(new Set(products.map(p=>p.id)).size,115);
   assert.ok(products.every(p=>Number.isInteger(p.price)&&p.price>0));
 });
 test('replace and remove only the chosen type without mutating saved gear',()=>{
@@ -17,7 +17,7 @@ const {catalog}=require('../game-shop.js');
 test('catalog combines filters and favorites',()=>{assert.deepEqual(catalog(products,{category:'icon',rank:'SSR',favorite:true},['fox']).map(x=>x.id),['fox']);assert.equal(catalog(products,{q:'白狐'}).length,1);assert.equal(catalog(products,{ownership:'owned'}).length,0);});
 test('catalog sorting preserves original order and supports larger catalogs',()=>{const ids=products.map(x=>x.id);const sorted=catalog(products,{sort:'price'});assert.ok(sorted.every((x,i)=>!i||x.price>=sorted[i-1].price));assert.deepEqual(products.map(x=>x.id),ids);assert.equal(catalog(Array.from({length:165},(_,i)=>({...products[i%products.length],id:String(i)}))).length,165);});
 const {starters,equipStarter}=require('../game-shop.js');
-test('starter inventory is distinct and free',()=>{assert.equal(starters.length,9);assert.equal(new Set([...starters,...products].map(x=>x.id)).size,92);assert.ok(starters.every(x=>x.price===0));});
+test('starter inventory is distinct and free',()=>{assert.equal(starters.length,9);assert.equal(new Set([...starters,...products].map(x=>x.id)).size,124);assert.ok(starters.every(x=>x.price===0));});
 test('equip preserves existing profile fields',()=>{const raw={icon:'star',badges:['a'],stars:'b'};assert.deepEqual(equipStarter(raw,{icon:'moon',frame:'silver'}),{...raw,icon:'moon',frame:'silver'});assert.equal(raw.icon,'star');});
 test('reject unowned and wrong slot and malformed profile',()=>{for(const draft of [{icon:'fox'},{frame:'moon'},{unknown:'star'}])assert.throws(()=>equipStarter({},draft));assert.throws(()=>equipStarter([],{}));});
 const {create}=require('../game-shop-art.js');
@@ -26,23 +26,23 @@ const source=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
 test('all v190 drawings map to one product, all 10 series complete, only UR/LR have lights',()=>{
   const {icons,frames,lights,defs}=create();
   const ids=Object.keys({...icons,...frames});
-  assert.equal(new Set(products.map(x=>x.name)).size,83);
-  assert.deepEqual(ids.sort(),products.filter(x=>x.type!=='background').map(x=>x.id).sort());
+  assert.equal(new Set(products.map(x=>x.name)).size,115);
+  assert.deepEqual(ids.sort(),products.filter(x=>['icon','frame'].includes(x.type)).map(x=>x.id).sort());
   assert.equal(new Set(Object.values(icons)).size,50);
   assert.equal(new Set(Object.values(frames)).size,30);
-  assert.equal(products.filter(x=>x.type==='background').length,3);
+  assert.equal(products.filter(x=>x.type==='background').length,20);
   assert.equal(new Set(products.map(x=>x.series)).size,10);
   for(const series of new Set(products.map(x=>x.series))){
-    for(const [category,n] of [['icon',5],['frame',3]])assert.equal(catalog(products,{series,category}).length,n);
+    for(const [category,n] of [['icon',5],['frame',3],['background',2]])assert.equal(catalog(products,{series,category}).length,n);
   }
-  for(const x of products.filter(x=>x.type!=='background')){
+  for(const x of products.filter(x=>['icon','frame'].includes(x.type))){
     const svg=(x.type==='frame'?frames:icons)[x.id];
     assert.ok(svg&&!/undefined|NaN|<script|href=|<image/.test(svg));
     for(const [,k] of svg.matchAll(/url\(#([^)]+)\)/g))assert.ok(defs.includes('id="'+k+'"'));
     assert.equal(!!lights[x.id],['UR','LR'].includes(x.rank));
   }
   assert.equal(catalog(products,{q:'ファンタジー'}).length,catalog(products,{series:'幻想'}).length);
-  assert.equal(catalog(products,{q:'yellow'}).length,8);
+  assert.equal(catalog(products,{q:'yellow'}).length,12);
 });
 test('1,500 icon + frame pairs keep the background, cannot be saved as free',()=>{
  for(const icon of catalog(products,{category:'icon'}))for(const frame of catalog(products,{category:'frame'})){
@@ -56,7 +56,7 @@ function fixture(){
   let owner='guest',fail=false;
   const window={ManakuruStars:{owner:()=>owner},addEventListener:(k,fn)=>events[k]=fn,removeEventListener:k=>delete events[k]};
   const context=vm.createContext({window,document:{createElement:()=>host},localStorage:{getItem:k=>db.get(k)??null,setItem(k,v){if(fail)throw Error('synthetic write failure');db.set(k,v)}}});
-  for(const file of ['game-profile.js','game-shop-art.js','game-shop.js'])vm.runInContext(source(file),context);
+  for(const file of ['game-profile.js','game-shop-art.js','game-shop-scenes.js','game-shop.js'])vm.runInContext(source(file),context);
   const cleanup=window.ManakuruShop.render({append(){}});
   return {db,events,host,cleanup,owner:o=>owner=o,fail:f=>fail=f,
     click:ys=>host.onclick({target:{closest:()=>({dataset:{ys}})},detail:1}),
@@ -66,10 +66,10 @@ function fixture(){
 test('shop render path, every product, all pages, highlights, compare, resets and empty states',()=>{
  const {db,click,filter,html,preview}=fixture();
  const ids=[];
- for(let i=1;i<=14;i++){
-  assert.ok(html().includes(i+' / 14　·　83点'));
+ for(let i=1;i<=20;i++){
+  assert.ok(html().includes(i+' / 20　·　115点'));
   ids.push(...Array.from(html().matchAll(/data-ys="([^"]+)" style="--ink:/g),m=>m[1]));
-  if(i<14)click('next');
+  if(i<20)click('next');
  }
  assert.deepEqual(ids,products.map(x=>x.id));
  for(const x of products){
@@ -77,7 +77,7 @@ test('shop render path, every product, all pages, highlights, compare, resets an
   assert.ok(html().includes('data-ys="'+x.id+'"'));
   click(x.id);
   assert.ok(preview().includes(x.name));
-  assert.equal(preview().includes('ys-flash'),x.type!=='background'&&['UR','LR'].includes(x.rank));
+  assert.equal(preview().includes('ys-flash'),['icon','frame'].includes(x.type)&&['UR','LR'].includes(x.rank));
   click('compare');assert.ok(preview().includes('現在の装備'));
   click('compare');assert.ok(!preview().includes('ys-flash'));
   click(x.id);assert.ok(!preview().includes('試着中'));
@@ -105,6 +105,66 @@ test('guide, announcement and offline shell are present',()=>{
  const index=source('index.html'),sw=source('sw.js'),ann=JSON.parse(source('announcements.json'));
  assert.ok(index.includes('アイコン50点・枠30点')&&!index.includes('見本12点'));
  assert.ok(index.indexOf('./game-shop-art.js')>=0&&index.indexOf('./game-shop-art.js')<index.indexOf('./game-shop.js'));
- assert.ok(sw.includes('v190-boutique')&&sw.includes('./game-shop-art.js'));
- assert.ok(ann.announcements.some(x=>x.id==='2026-12-28-v190-boutique'));
+ assert.ok(sw.includes('v191-observatory')&&sw.includes('./game-shop-art.js'));
+ assert.ok(ann.announcements.some(x=>x.id==='2026-12-28-v191-observatory'));
+});
+test('v191 sheets have 20 distinct bounded crops, name ornaments have 15 different SVGs',()=>{
+ const {scenes,scenery,trim,decorIds}=require('../game-shop-scenes.js');
+ assert.deepEqual([...scenes].sort(),catalog(products,{category:'background'}).map(x=>x.id).sort());
+ assert.equal(new Set(scenes.map(x=>scenery(x))).size,20);
+ assert.deepEqual([...decorIds].sort(),catalog(products,{category:'nameDecor'}).map(x=>x.id).sort());
+ assert.equal(new Set(decorIds.map(trim)).size,15);
+ assert.equal(trim('missing'),'');assert.equal(scenery('unknown'),'');
+ for(let id of scenes){
+  const tag=scenery(id),sheet=tag.match(/href="\.\/([^"]+)"/)[1];
+  assert.ok(fs.existsSync(path.join(__dirname,'..',sheet)));
+  const [x,y,w,h]=tag.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+  assert.ok(x>=0&&y>=0&&x+w<1024&&y+h<1536&&w>500&&h>290);
+  assert.ok(source('sw.js').includes(sheet));
+  assert.equal(scenery(id,true).includes('ys-shimmer'),['grove','shop-study-library'].includes(id));
+  assert.ok(!tag.includes('ys-shimmer'));
+ }
+});
+test('four-way try-on, sample is escaped, discarded on changing owner and never saved',()=>{
+ const {click,preview,db,html,host,owner,events}=fixture();
+ for(let id of ['fox','ice','violet','shop-space-track'])click(id);
+ assert.ok(preview().includes('1,630 MC')&&preview().includes('ys-trim')&&preview().includes('ys-scene'));
+ host.oninput({target:{dataset:{sample:'true'},value:'"><b>test</b>'}});
+ click('zoom');assert.ok(host.className.includes('ys-large'));
+ assert.ok(preview().includes('&quot;&gt;&lt;b&gt;test')&&!preview().includes('<b>test'));
+ click('compare');assert.ok(!preview().includes('data-sample'));
+ click('compare');click('zoom');assert.equal(db.size,0);
+ owner('user:demo');events['manakuru-stars-changed']();click('shop-space-track');
+ assert.ok(!preview().includes('test')&&preview().includes('マナクル'));
+ click('inventory');assert.ok(!html().includes('data-ys="nameDecor"'));
+ assert.throws(()=>equipStarter({},{nameDecor:'shop-space-track'}));assert.equal(db.size,0);
+});
+test('all 300 combinations of new background and decoration allow one item per slot',()=>{
+ for(const a of catalog(products,{category:'background'}))for(const b of catalog(products,{category:'nameDecor'})){
+  const trial=toggle(toggle({icon:'fox',frame:'ice'},a.id),b.id);
+  assert.deepEqual(trial,{icon:'fox',frame:'ice',background:a.id,nameDecor:b.id});
+  assert.equal(toggle(trial,b.id).background,a.id);
+ }
+});
+test('mobile and desktop triggers open the same dialog and return focus after closing',()=>{
+ for(const mobile of [false,true]){
+  let opened=0,focused='';
+  function el(id){
+   const handlers={};
+   return {handlers,children:[],getClientRects:()=>id===(mobile?'mkGameMobile':'mkGameOpen')?[{}]:[],
+    addEventListener:(event,fn)=>handlers[event]=fn,focus:()=>focused=id,append(){},replaceChildren(){},
+    setAttribute(){},classList:{},dataset:{}};
+  }
+  const main=el('main'),hub=el('hub'),controls={mkGameHub:hub,mkGameOpen:el('mkGameOpen'),mkGameMobile:el('mkGameMobile')};
+  const others={};hub.querySelector=s=>s==='.gh-main'?main:others[s]??=el(s);
+  hub.showModal=()=>{hub.open=true;opened++};hub.close=()=>{hub.open=false;hub.handlers.close()};
+  const document={getElementById:id=>controls[id],addEventListener(){},createElement:()=>el('')};
+  vm.runInNewContext(source('game-hub.js'),{document,window:{addEventListener(){}},MutationObserver:class{observe(){}}});
+  const target=mobile?'mkGameMobile':'mkGameOpen';
+  controls[target].handlers.click();controls[target].handlers.click();assert.equal(opened,1);
+  assert.equal(hub.dataset.page,'home');hub.close();assert.equal(focused,target);
+ }
+ assert.ok(source('nav-finder.js').includes("mkGameOpen:'ゲーム 観測所"));
+ assert.ok(source('mobile-ui.js').includes('id="mkGameMobile"'));
+ assert.ok(source('index.html').includes('画面上部 → 観測所'));
 });

@@ -64,12 +64,15 @@
     const signed = window.ManakuruWallet?.signed();
     d.querySelector('.gh-coins').textContent = get(signed ? 'mcAmount' : 'mcProfile')?.textContent || 'MC 確認中';
   }
-  launch.addEventListener('click', () => {
+  const quick = get('mkGameMobile');
+  function openObservatory() {
     if (d.open) return;
     render('home');
     update();
     d.showModal();
-  });
+  }
+  launch.addEventListener('click',openObservatory);
+  quick?.addEventListener('click',openObservatory);
   document.addEventListener('click', e=>{
     const trigger=e.target.closest?.('[data-ga-summary],[data-mission-award]');
     if(!trigger||d.open)return;
@@ -89,7 +92,7 @@
     dispose?.();
     dispose = null;
     main.replaceChildren();
-    (launch.getClientRects().length ? launch : get('mobileMenuToggle'))?.focus({preventScroll:true});
+    (launch.getClientRects().length ? launch : quick?.getClientRects().length ? quick : get('mobileMenuToggle'))?.focus({preventScroll:true});
   });
   d.addEventListener('keydown', e => e.stopPropagation());
   const observer = new MutationObserver(() => { if (d.open) update(); });

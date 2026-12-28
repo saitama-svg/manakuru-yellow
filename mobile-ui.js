@@ -22,8 +22,9 @@
         <strong>マナクル YELLOW</strong>
         <span>STUDY SPACE</span>
       </div>
-      <span id="mcMobile" class="mc-balance"></span>
+      
       <span class="mobile-save-state" id="mobileSaveState" role="img" aria-label="自動保存状態"></span>
+      <button type="button" id="mkGameMobile" class="gh-launch" aria-label="知識の観測所を開く" aria-describedby="mcMobile" aria-haspopup="dialog" aria-controls="mkGameHub" title="知識の観測所（星図・実績・ショップ）"><svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 28l6-12 6 12m-6-12v10M3 15l6-3 2 4-6 3zm5-5 14-7 5 10-14 7z" fill="#273750"/><path d="m10 11 4 7m6-13 4 8" stroke="#ffd83d"/><path d="M25 19v6m-3-3h6M5 3v5M2.5 5.5h5" stroke-width="1.8"/></svg><span class="gh-launch-text"><b>観測所</b><span id="mcMobile" class="mc-balance"></span></span></button>
     </div>
     <div class="mobile-mode-switcher" role="group" aria-label="学習モードの切り替え">
       <button class="mobile-mode-option" type="button" data-mode="input" aria-pressed="false">📘 インプット</button>
@@ -84,7 +85,7 @@
     if (!source) return null;
     // Account is an action button (not a data-view navigation button),
     // so include it explicitly in the smartphone drawer as well.
-    const buttons = [...source.querySelectorAll(':scope > button[data-view], :scope > #accountOpenBtn')]
+    const buttons = [...source.querySelectorAll(':scope > button[data-view], :scope > #accountOpenBtn, :scope > #mkGameOpen')]
       .filter(button => !button.hidden && button.dataset.view !== 'whiteRecall');
     if (!buttons.length) return null;
 
@@ -101,7 +102,7 @@
       button.type = 'button';
       button.className = 'mobile-drawer-link';
       button.dataset.targetId = originalButton.id;
-      button.textContent = (originalButton.textContent || '').replace(/\s+/g, ' ').trim();
+      button.textContent = originalButton.id==='mkGameOpen' ? '知識の観測所' : (originalButton.textContent || '').replace(/\s+/g, ' ').trim();
       button.title = originalButton.title || button.textContent;
       button.setAttribute('aria-label', button.textContent);
       if (originalButton.classList.contains('active') || originalButton.getAttribute('aria-current') === 'page') {
@@ -124,6 +125,7 @@
     drawerContent.replaceChildren();
 
     const groups = [
+      ['星図・実績・着せ替え', document.getElementById('mkGameOpen')?.parentElement],
       ['インプット', document.getElementById('inputNavGroup')],
       ['アウトプット', document.getElementById('outputNavGroup')],
       ['よく使う機能', originalNav.querySelector('.nav-common-group')],
@@ -173,7 +175,7 @@
     closeTimer = window.setTimeout(() => {
       drawer.hidden = true;
       closeTimer = null;
-      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      if (!document.getElementById('mkGameHub')?.open && lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
         lastFocusedElement.focus({ preventScroll: true });
       }
     }, 240);
