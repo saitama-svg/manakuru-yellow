@@ -76,5 +76,5 @@ test('cancelled replacement keeps pending live or saved round intact',()=>{
 test('review page, announcement and offline shell ship together',()=>{
  const sw=read('sw.js');
  for(const file of ['review209.js','review209.css'])assert.ok(html.includes('./'+file)&&sw.includes('./'+file)&&read(file).length);
- assert.ok(html.includes('GUIDE / v209'));assert.match(JSON.parse(read('announcements.json')).announcements[0].id,/v209-review/);
+ assert.ok(html.includes('GUIDE / v209'));assert.ok(JSON.parse(read('announcements.json')).announcements.some(a=>/v209-review/.test(a.id)), 'v209 notice remains in history');
 });
