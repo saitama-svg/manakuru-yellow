@@ -3971,6 +3971,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
 
 <link rel="stylesheet" href="./mobile-ui.css">
 <link rel="stylesheet" href="./study-trends.css">
+<style>.library-group-cards[hidden]{display:none!important}.library-fold211{margin-inline-start:auto;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;padding:7px 10px;font:inherit;cursor:pointer}.library-folder-heading{flex-wrap:wrap}#libraryReset211{margin-block:8px}.library-card-title{overflow-wrap:anywhere}</style>
 <link rel="stylesheet" href="./progression.css">
 <link rel="stylesheet" href="./game-hub.css">
 <link rel="stylesheet" href="./game-shop.css">
@@ -5032,6 +5033,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
             <option value="active">通常の問題集</option>
             <option value="review-on">反復学習中</option>
             <option value="paused">反復学習停止中</option>
+            <option value="due">復習待ちあり</option>
             <option value="archived">保管中（アーカイブ）</option>
             <option value="all">すべて表示</option>
           </select>
@@ -5050,6 +5052,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         </label>
         <button class="action sub" id="addLibraryFolderBtn" type="button">＋ フォルダ作成</button>
       </div>
+      <button type="button" class="action sub" id="libraryReset211">検索・表示条件をリセット</button>
       <div id="libraryResultsCount" class="library-results-count" role="status" aria-live="polite">問題集を読み込んでいます。</div>
       <details class="library-folder-manager" id="libraryFolderManager">
         <summary>フォルダ管理（名前変更・削除）</summary>
@@ -7677,10 +7680,10 @@ function compareLibraryDecks(a,b,mode){
 }
 
 function libraryDeckMatchesQuery(deck,rawQuery){
-  const query=String(rawQuery||"").trim().toLocaleLowerCase();
-  if(!query) return true;
-  const searchable=`${deck.title} ${deck.folder||""} ${deck.words||""}`.toLocaleLowerCase();
-  return searchable.includes(query);
+  const normalize=value=>String(value||"").normalize("NFKC").toLocaleLowerCase();
+  const terms=normalize(rawQuery).trim().split(/\s+/).filter(Boolean);
+  const searchable=normalize(`${deck.title} ${deck.folder||""} ${deck.words||""}`);
+  return terms.every(term=>searchable.includes(term));
 }
 
 function renderLibraryFolderControls(){
@@ -7769,6 +7772,7 @@ function renderLibrary(){
     if(status==="review-on" && (archived||deck.spacedReviewEnabled===false)) return false;
     if(status==="paused" && (archived||deck.spacedReviewEnabled!==false)) return false;
     if(status==="archived" && !archived) return false;
+    if(status==="due" && (archived||deck.spacedReviewEnabled===false||getDeckSpacedCounts(deck).due<=0)) return false;
     if(folderValue==="__none" && deck.folder) return false;
     if(folderValue.startsWith("folder:") && deck.folder!==folderValue.slice(7)) return false;
     if(query && !libraryDeckMatchesQuery(deck,query)) return false;
@@ -7800,12 +7804,14 @@ function renderLibrary(){
     const icon=document.createElement("span");icon.textContent=folderName?"📁":"🗂";
     const name=document.createElement("span");name.textContent=folderName||"未分類";
     const count=document.createElement("span");count.className="count";count.textContent=`${items.length}件`;
-    heading.append(icon,name,count);group.appendChild(heading);
+    const toggle=document.createElement("button");toggle.type="button";toggle.className="library-fold211";toggle.textContent="折りたたむ";toggle.setAttribute("aria-expanded","true");
+    heading.append(icon,name,count,toggle);group.appendChild(heading);
     const cards=document.createElement("div");cards.className="library-group-cards";
     items.forEach(deck=>{
       const allSiblings=deckLibrary.filter(d=>d.folder===deck.folder&&(d.archived===true)===(deck.archived===true)).sort(libraryDeckSort);
       cards.appendChild(createLibraryDeckCard(deck,allSiblings.findIndex(d=>d.id===deck.id),allSiblings.length));
     });
+    toggle.addEventListener("click",()=>{cards.hidden=!cards.hidden;toggle.textContent=cards.hidden?"展開":"折りたたむ";toggle.setAttribute("aria-expanded",String(!cards.hidden));});
     group.appendChild(cards);libraryList.appendChild(group);
   }
 }
@@ -12621,6 +12627,7 @@ window.addEventListener("resize",()=>{if(whiteRecallHandwritingDetails?.open)res
 newDeckBtn.addEventListener("click",createNewDeck);
 saveCurrentAsNewBtn.addEventListener("click",saveCurrentAsNewDeck);
 addLibraryFolderBtn?.addEventListener("click",createLibraryFolder);
+document.getElementById("libraryReset211")?.addEventListener("click",()=>{librarySearch.value="";libraryStatusFilter.value="active";libraryFolderFilter.value="all";librarySortFilter.value="manual";renderLibrary();});
 librarySearch?.addEventListener("input",renderLibrary);
 libraryStatusFilter?.addEventListener("change",renderLibrary);
 libraryFolderFilter?.addEventListener("change",renderLibrary);
