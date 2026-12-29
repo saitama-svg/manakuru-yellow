@@ -155,7 +155,7 @@
     add(help,'summary','','出題方法と習熟度の見方');
     add(help,'p','','単元は全問、章末は各単元から最大2問、総合は各単元から1問。問題と選択肢の順番は毎回変わります。');
     add(help,'p','','合格は自力正解80％以上。一度ヒントを開くと、戻っても自力正解にはなりません。誤答とヒント正解は「自力でもう一度」で復習できます。復習で元の得点は変わりません。合格後も、直近の自力正答率で今の状態を表示します。別の日に続けて合格すると「別日にも合格」、受験から7日たつと「再確認の時期」と表示します。');
-    add(p,'p','ex-note',s.notice||(s.courses===bank?'この端末に保存。公式単元の初回合格・別日定着確認で各15育成XP（相棒がいる場合）。通常XP・MC・修了記録は変わりません。':'分岐先を含む選択問題が対象。結果はこのブラウザに講座の版ごとに保存します。'));
+    add(p,'p','ex-note',s.notice||(bank.includes(s.c)?'この端末に保存。公式単元の初回合格・別日定着確認で各15育成XP（相棒がいる場合）。通常XP・MC・修了記録は変わりません。':'分岐先を含む選択問題が対象。結果はこのブラウザに講座の版ごとに保存します。'));
     button(foot,'','閉じる',closeNow);
     button(foot,'ex-primary',modes[s.mode]+'テストを始める',()=>begin(items,false));
   }
@@ -207,7 +207,7 @@
       }
     }else {
       const saved=persist(M.update(s.row,score,Date.now()));
-      if(saved&&s.courses===bank&&s.mode==='unit'&&score.pass){
+      if(saved&&bank.includes(s.c)&&s.mode==='unit'&&score.pass){
         try{s.reward=parent.ManakuruCompanion?.courseReward(s.owner,s.c.id,s.unit,s.row)||0;}catch{s.reward=-1;}
       }
     }
@@ -274,6 +274,7 @@
   }
   window.ManakuruTests226=Object.freeze({
     official(){show(bank)},
+    unit(course,unit){const c=bank.find(x=>x.id===course);if(!c?.units.some(u=>u.id===unit))throw Error("単元が見つかりません");show([c,...bank.filter(x=>x!==c)],true,unit);},
     draft(c,saved){
       const model=window.ManakuruCourse225;
       if(model.validate(c).length)throw Error('講座と選択問題の入力を確認してください。');

@@ -388,8 +388,18 @@
         }
       });
     }
-    node(box,'p','lp-muted','体験用のため、成績・修了記録・報酬には反映されません。');
-    btn(foot,'lp-prev','もう一度',()=>start(s.course,s.demo));
+    const answered=total>0 && initial.length===total && initial.every(({b})=>s.replies.has(b.id));
+    const link=s.onFinish&&window.ManakuruRenewal22804?.resolve(s.course.id,s.pages[0].unit.id,window.ManakuruBank226||[]);
+    if(s.onFinish && s.owner===currentOwner() && answered){
+      try{s.onFinish(s.owner);node(box,'p','lp-muted','新形式の受講記録を保存しました。合格・報酬は単元テストで確認してください。');}catch{node(box,'p','lp-muted','受講記録を保存できませんでした。');}
+    }else node(box,'p','lp-muted',s.onFinish?'受講記録を保存していません。すべての問題に答え、同じ利用者で完了してください。':'成績・修了記録・報酬には反映されません。');
+    if(link&&answered&&s.owner===currentOwner()){
+      btn(box,'rn-test','単元テストへ　→',()=>{
+        if(s.owner!==currentOwner()){dlg.close();return}
+        dlg.close();window.ManakuruTests226.unit(link.course,link.unit);
+      });
+    }
+    btn(foot,'lp-prev','もう一度',()=>start(s.course,s.demo,s.onFinish));
     action('授業を閉じる',()=>dlg.close(),'check');
     enter(title);
   }
@@ -399,6 +409,7 @@
     if(i===s.pages.length){finish(p);return;}
     const {ch,unit,b}=s.pages[i], sl=s.demo?slides[i]:null;
     if(s.demo)p.classList.add('lp-demo');
+    if(s.onFinish)p.classList.add('rn-lesson');
     const count=(i+1)+' / '+(s.waiting?'…':s.pages.length);
     if(s.replies.has(b.id))p.classList.add('lp-graded');
     if(s.demo&&i===2)p.classList.add('lp-four');
@@ -406,12 +417,20 @@
     node(label,'b','',pad(i+1)+' / '+(s.waiting?'…':pad(s.pages.length)));
     node(label,'span','',s.demo?sl.label+'　·　'+sl.title:ch.title+'　／　'+unit.title+'　·　'+types[b.type]);
     const split=node(p,'div','lp-layout');
-    if(s.demo)figure(split,i,s,s.replies.has(b.id));
+    const intro=s.onFinish&&b.type==='dialogue'&&b.id.endsWith('-intro')&&b.data.text.includes('\n');
+    if(intro){
+      const board=node(split,'div','rn-board');
+      node(board,'strong','','考え方のメモ');
+      window.ManakuruVisual2282?.(board,s.course.id,unit.id);
+      for(const line of b.data.text.split('\n').slice(1))node(board,'p','',line);
+      split.classList.add('rn-intro');
+    }else if(s.demo)figure(split,i,s,s.replies.has(b.id));
     else split.classList.add('lp-simple');
     const body=node(split,'div','lp-content');
     const h=node(body,'h2','',b.type==='choice'?b.data.prompt:sl?.caption|| (b.type==='heading'?b.data.text:unit.title));
     if(s.demo&&!s.replies.has(b.id))talk(body,sl.guide,i===1);
-    else if(b.type==='dialogue')talk(body,b.data.text,true);
+    else if(b.type==='dialogue')talk(body,intro?b.data.text.split('\n')[0]:b.data.text,true);
+    if(s.onFinish&&b.type==='point'){h.textContent='もう一度、ここに注目';body.classList.add('rn-review')}
     previous();
     node(foot,'span','lp-count',count);
     let feedback;
@@ -423,7 +442,7 @@
       }else if(!media.render(body,b))node(body,'p',b.type==='point'?'lp-rule':'lp-text',b.data.text);
       if(sl?.note)node(body,'p','lp-text',sl.note);
     }
-    if(b.type!=='choice'||feedback)action(i===s.pages.length-1?'振り返る':'次へ',()=>to(i+1));
+    if(b.type!=='choice'||feedback)action(i===s.pages.length-1?'振り返る':intro?'解いてみる':s.onFinish&&s.pages[i+1]?.b.type==='point'?'考え方を確認':'次へ',()=>to(i+1));
     enter(h);
     if(justGraded && feedback){
       feedback.tabIndex=-1;
@@ -435,7 +454,7 @@
       }
     }
   }
-  function start(course,demo=false){
+  function start(course,demo=false,onFinish=null){
     if(!model||!media)throw Error('授業用のファイルを読み込めません。ページを更新してください。');
     const errors=model.validate(course);
     if(errors.length)throw Error('講座名・章・単元・教材の内容と、選択問題の正解を確認してください。');
@@ -452,7 +471,7 @@
 
     }
     if(!model.route)throw Error('講座用ファイルを更新してから、もう一度開いてください。');
-    session={course,demo,...model.route(course,new Map()),pos:0,replies:new Map(),pending:new Map(),first:new Map(),practice:new Map(),scale:2};
+    session={course,demo,onFinish,owner:currentOwner(),...model.route(course,new Map()),pos:0,replies:new Map(),pending:new Map(),first:new Map(),practice:new Map(),scale:2};
     if(!dlg.open)dlg.showModal();
     paint();
   }
@@ -472,7 +491,7 @@
   });
   dlg.addEventListener('keydown',e=>{e.stopPropagation()});
   function currentOwner(){
-    try{return parent.ManakuruStars?.owner()||'guest'}catch{return 'guest'}
+    try{return parent.ManakuruStars?parent.ManakuruStars.owner():parent===window?'guest':null}catch{return null}
   }
   let lastOwner=currentOwner();
   function onAuth(e){
@@ -505,7 +524,7 @@
       parent.removeEventListener('manakuru-stars-changed',syncGuide);
     }catch{}
   });
-  window.ManakuruLesson2253=Object.freeze({tryCourse:course=>start(copy(course))});
+  window.ManakuruLesson2253=Object.freeze({tryCourse:course=>start(copy(course)),official:(course,onFinish)=>start(copy(course),false,onFinish)});
   const portal=document.querySelector('#coursePortal .portal-hero');
   if(portal && model && media){
     const banner=document.createElement('div');banner.className='lp-banner';
