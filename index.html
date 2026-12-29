@@ -3982,6 +3982,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
 <link rel="stylesheet" href="./battle.css">
 <link rel="stylesheet" href="./settings-navigation.css">
 <link rel="stylesheet" href="./layout-v200.1.css">
+<style>.handwriting-tool-button:disabled{opacity:.45;cursor:default}.handwriting-toolbar{flex-wrap:wrap}.handwriting-canvas{touch-action:none}</style>
 <link id="focusStyle206" rel="stylesheet" href="./focus206.css">
 </head>
 
@@ -13721,7 +13722,7 @@ function initHandwritingPad(kind, canvasId, detailsId){
   if(!canvas || !details) return null;
   const ctx=canvas.getContext("2d");
   if(!ctx) return null;
-  const state={canvas,details,ctx,strokes:[],current:null,pointerId:null,eraser:false,resizeObserver:null};
+  const state={canvas,details,ctx,strokes:[],redo:[],current:null,pointerId:null,eraser:false,resizeObserver:null};
   handwritingPads[kind]=state;
   const getRect=()=>canvas.getBoundingClientRect();
   function drawStroke(stroke){
@@ -13747,10 +13748,10 @@ function initHandwritingPad(kind, canvasId, detailsId){
     if(state.current) drawStroke(state.current);
   }
   function clear(){
-    state.strokes.length=0;state.current=null;state.pointerId=null;state.eraser=false;
+    state.strokes.length=0;state.redo.length=0;state.current=null;state.pointerId=null;state.eraser=false;
     const eraseButton=canvas.closest(".handwriting-card")?.querySelector('[data-writing-action="eraser"]');
     if(eraseButton){eraseButton.setAttribute("aria-pressed","false");eraseButton.textContent="消しゴム";}
-    canvas.style.cursor="crosshair";redraw();
+    canvas.style.cursor="crosshair";redraw();updateTools();
   }
   function getPoint(event){const rect=getRect();return {x:Math.max(0,Math.min(1,(event.clientX-rect.left)/Math.max(1,rect.width))),y:Math.max(0,Math.min(1,(event.clientY-rect.top)/Math.max(1,rect.height)))};}
   function appendSegment(stroke,a,b){
@@ -13762,7 +13763,7 @@ function initHandwritingPad(kind, canvasId, detailsId){
   }
   canvas.addEventListener("pointerdown",event=>{
     if(event.button!==undefined&&event.button!==0&&event.pointerType!="pen")return;
-    if(!details.open)return;
+    if(!details.open||state.current)return;
     event.preventDefault();const point=getPoint(event);
     const color=canvas.closest(".handwriting-card")?.querySelector(".handwriting-color")?.value||"#243746";
     const width=Number(canvas.closest(".handwriting-card")?.querySelector(".handwriting-width")?.value)||4;
@@ -13774,21 +13775,36 @@ function initHandwritingPad(kind, canvasId, detailsId){
   canvas.addEventListener("pointermove",event=>{
     if(!state.current||event.pointerId!==state.pointerId)return;
     event.preventDefault();
-    const point=getPoint(event);const points=state.current.points;const prev=points[points.length-1];
-    points.push(point);appendSegment(state.current,prev,point);
+    const samples=event.getCoalescedEvents?.()||[];
+    for(const sample of samples.length?samples:[event]){
+      const point=getPoint(sample),points=state.current.points,prev=points[points.length-1];
+      if(point.x===prev.x&&point.y===prev.y)continue;
+      points.push(point);appendSegment(state.current,prev,point);
+    }
   });
-  const finish=event=>{if(!state.current||(event&&event.pointerId!==state.pointerId))return;state.strokes.push(state.current);state.current=null;state.pointerId=null;};
+  const finish=event=>{if(!state.current||(event&&event.pointerId!==state.pointerId))return;state.strokes.push(state.current);state.redo.length=0;state.current=null;state.pointerId=null;updateTools();};
   canvas.addEventListener("pointerup",finish);canvas.addEventListener("pointercancel",finish);canvas.addEventListener("lostpointercapture",finish);
   const card=canvas.closest(".handwriting-card");
+  const toolbar=card?.querySelector(".handwriting-toolbar");
+  const redoButton=document.createElement("button");redoButton.type="button";redoButton.className="handwriting-tool-button";redoButton.dataset.writingAction="redo";redoButton.textContent="↷ やり直す";
+  toolbar?.querySelector('[data-writing-action="undo"]')?.after(redoButton);
+  function updateTools(){
+    const undo=toolbar?.querySelector('[data-writing-action="undo"]');
+    if(undo)undo.disabled=!state.strokes.length;
+    redoButton.disabled=!state.redo.length;
+  }
   card?.querySelectorAll("[data-writing-action]").forEach(button=>button.addEventListener("click",()=>{
     const action=button.dataset.writingAction;
-    if(action==="undo"){state.current=null;state.strokes.pop();redraw();}
+    if(state.current)return;
+    if(action==="undo"){if(state.strokes.length)state.redo.push(state.strokes.pop());redraw();}
+    else if(action==="redo"){if(state.redo.length)state.strokes.push(state.redo.pop());redraw();}
     else if(action==="clear"){clear();}
     else if(action==="eraser"){state.eraser=!state.eraser;button.setAttribute("aria-pressed",String(state.eraser));button.textContent=state.eraser?"ペンに戻す":"消しゴム";canvas.style.cursor=state.eraser?"cell":"crosshair";}
   }));
   details.addEventListener("toggle",()=>{if(details.open){requestAnimationFrame(redraw);}});
   if(typeof ResizeObserver!=="undefined"){state.resizeObserver=new ResizeObserver(()=>redraw());state.resizeObserver.observe(canvas);}
   window.addEventListener("resize",redraw,{passive:true});
+  updateTools();
   state.clear=clear;
   state.redraw=redraw;
   return state;
