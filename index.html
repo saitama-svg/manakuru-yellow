@@ -7664,8 +7664,29 @@ function libraryDeckSort(a,b){
   return (Number(b.updatedAt)||0)-(Number(a.updatedAt)||0) || a.title.localeCompare(b.title,"ja");
 }
 
+const libraryWordCountCache2133=new WeakMap();
 function libraryDeckWordCount(deck){
-  return String(deck?.words||"").split(/\r?\n/).filter(line=>line.trim()).length;
+  const words=String(deck?.words||"");
+  if(!deck || typeof deck!=="object") return words.split(/\r?\n/).filter(line=>line.trim()).length;
+  const cached=libraryWordCountCache2133.get(deck);
+  if(cached && cached.words===words) return cached.count;
+  const count=words.split(/\r?\n/).filter(line=>line.trim()).length;
+  libraryWordCountCache2133.set(deck,{words,count});
+  return count;
+}
+function libraryGroupIndex2133(decks){
+  const groups=new Map();
+  for(const deck of decks){
+    const key=JSON.stringify([deck.folder,deck.archived===true]);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(deck);
+  }
+  const positions=new Map();
+  for(const group of groups.values()){
+    group.sort(libraryDeckSort);
+    group.forEach((deck,index)=>positions.set(deck,{index,total:group.length}));
+  }
+  return positions;
 }
 
 function compareLibraryDecks(a,b,mode){
@@ -7713,7 +7734,7 @@ function renderLibraryFolderControls(){
   }
 }
 
-function createLibraryDeckCard(deck,position,totalInGroup){
+function createLibraryDeckCard(deck,position,totalInGroup,reviewCounts=getDeckSpacedCounts(deck)){
   const card=document.createElement("div");
   card.className="library-card"+(deck.id===currentDeckId?" active":"")+(deck.archived?" archived":"");
   const head=document.createElement("div");head.className="library-card-head";
@@ -7730,7 +7751,6 @@ function createLibraryDeckCard(deck,position,totalInGroup){
   if(deck.testDate){const testMeta=document.createElement("div");testMeta.className="library-meta";testMeta.textContent=`📅 テスト ${formatTestDateLabel(deck.testDate)}`;card.appendChild(testMeta);}
   const reviewState=document.createElement("div");reviewState.className="library-card-state"+(deck.spacedReviewEnabled===false?" paused":"");
   reviewState.textContent=deck.archived?"📦 保管中（学習一覧には表示されません）":(deck.spacedReviewEnabled===false?"⏸ 反復学習 停止中":"● 反復学習 ON");card.appendChild(reviewState);
-  const reviewCounts=getDeckSpacedCounts(deck);
   if(deck.spacedReviewEnabled!==false && reviewCounts.due>0){
     const reviewMeta=document.createElement("div");reviewMeta.className="library-meta";
     const dueBadge=document.createElement("span");dueBadge.className="library-review-badge"+(reviewCounts.overdue>0?" overdue":"");
@@ -7768,13 +7788,18 @@ function renderLibrary(){
   const status=libraryStatusFilter?.value||"active";
   const folderValue=libraryFolderFilter?.value||"all";
   const sortMode=librarySortFilter?.value||"manual";
+  const reviewNow=Date.now(), reviewCache=new Map();
+  const countsFor=deck=>{
+    if(!reviewCache.has(deck))reviewCache.set(deck,getDeckSpacedCounts(deck,reviewNow));
+    return reviewCache.get(deck);
+  };
   let filtered=deckLibrary.filter(deck=>{
     const archived=deck.archived===true;
     if(status==="active" && archived) return false;
     if(status==="review-on" && (archived||deck.spacedReviewEnabled===false)) return false;
     if(status==="paused" && (archived||deck.spacedReviewEnabled!==false)) return false;
     if(status==="archived" && !archived) return false;
-    if(status==="due" && (archived||deck.spacedReviewEnabled===false||getDeckSpacedCounts(deck).due<=0)) return false;
+    if(status==="due" && (archived||deck.spacedReviewEnabled===false||countsFor(deck).due<=0)) return false;
     if(folderValue==="__none" && deck.folder) return false;
     if(folderValue.startsWith("folder:") && deck.folder!==folderValue.slice(7)) return false;
     if(query && !libraryDeckMatchesQuery(deck,query)) return false;
@@ -7798,8 +7823,15 @@ function renderLibrary(){
   }else{
     for(const deck of filtered){const folder=deck.folder||"";if(!groupNames.includes(folder))groupNames.push(folder);}
   }
+  const positions=libraryGroupIndex2133(deckLibrary);
+  const grouped=new Map();
+  for(const deck of filtered){
+    if(!grouped.has(deck.folder))grouped.set(deck.folder,[]);
+    grouped.get(deck.folder).push(deck);
+  }
+  const fragment=document.createDocumentFragment();
   for(const folderName of groupNames){
-    const items=filtered.filter(d=>d.folder===folderName).sort((a,b)=>compareLibraryDecks(a,b,sortMode));
+    const items=grouped.get(folderName)||[];
     if(!items.length)continue;
     const group=document.createElement("section");group.className="library-folder-group";
     const heading=document.createElement("div");heading.className="library-folder-heading";
@@ -7810,12 +7842,13 @@ function renderLibrary(){
     heading.append(icon,name,count,toggle);group.appendChild(heading);
     const cards=document.createElement("div");cards.className="library-group-cards";
     items.forEach(deck=>{
-      const allSiblings=deckLibrary.filter(d=>d.folder===deck.folder&&(d.archived===true)===(deck.archived===true)).sort(libraryDeckSort);
-      cards.appendChild(createLibraryDeckCard(deck,allSiblings.findIndex(d=>d.id===deck.id),allSiblings.length));
+      const position=positions.get(deck);
+      cards.appendChild(createLibraryDeckCard(deck,position.index,position.total,countsFor(deck)));
     });
     toggle.addEventListener("click",()=>{cards.hidden=!cards.hidden;toggle.textContent=cards.hidden?"展開":"折りたたむ";toggle.setAttribute("aria-expanded",String(!cards.hidden));});
-    group.appendChild(cards);libraryList.appendChild(group);
+    group.appendChild(cards);fragment.appendChild(group);
   }
+  libraryList.appendChild(fragment);
 }
 
 function createLibraryFolder(){

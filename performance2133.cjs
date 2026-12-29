@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const s=fs.readFileSync(require('path').join(__dirname,'../index.html'),'utf8');
+const ctx=vm.createContext({});vm.runInContext(s.slice(s.indexOf('function libraryDeckSort('),s.indexOf('function libraryDeckMatchesQuery(')),ctx);
+vm.runInContext(`const decks=Array.from({length:300},(_,i)=>({id:String(i),folder:String(i%7),archived:i%3===0,sortOrder:i%13,updatedAt:i,title:'Deck '+i,words:'a\\tb\\n c\\td'}));`,ctx);
+assert.equal(vm.runInContext('libraryDeckWordCount(decks[0])',ctx),2);
+assert.equal(vm.runInContext('decks[0].words="x";libraryDeckWordCount(decks[0])',ctx),1);
+assert.equal(vm.runInContext(`(()=>{const p=libraryGroupIndex2133(decks);return decks.every(d=>{const old=decks.filter(x=>x.folder===d.folder&&(x.archived===true)===(d.archived===true)).sort(libraryDeckSort);return p.get(d).index===old.indexOf(d)&&p.get(d).total===old.length})})()`,ctx),true);
+assert.equal(vm.runInContext('libraryDeckWordCount(null)',ctx),0);
+assert.ok(s.includes('reviewCache.set(deck,getDeckSpacedCounts(deck,reviewNow))'));
+console.log('5 performance checks passed');
