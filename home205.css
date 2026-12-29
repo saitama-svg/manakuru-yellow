@@ -156,3 +156,10 @@ dialog .btn{margin-top:12px}
  .study .material .info b{font-size:13px}
  .study .heading{margin-bottom:2px}
 }
+
+/* v213: shadow-root visual polish, including the existing night palette. */
+:host{--accent:#FFD83D}
+:host(.night){--shadow:0 2px 8px #0002}
+:host(.night) :is(.box,.quick,.outline){border-color:var(--rule)}
+:host(.night) :is(button,input,select,textarea,summary):focus-visible{outline:3px solid #a6c8ff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){button,.quick,.tileRow{transition:none!important;animation:none!important}button:active:enabled{transform:none}}

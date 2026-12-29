@@ -1,0 +1,23 @@
+/* v213: scoped visual refinement. Preserve custom themes and grading colors. */
+:root{--mk213-yellow:#FFD83D;--mk213-focus:#3269a9;--mk213-radius:14px;--mk213-gap:12px;--mk213-shadow:0 3px 12px rgba(24,39,63,.06)}
+@media screen{
+ :is(#libraryView,#statsView,#spacedView,#inputView,#rouletteView) :is(button,select,input,textarea,summary,a[href]):focus-visible{outline:3px solid var(--mk213-focus);outline-offset:3px}
+ :is(#libraryView,#statsView,#spacedView) :is(.library-card,.study-stat,.spaced-primary-review-card){border-radius:var(--mk213-radius);box-shadow:var(--mk213-shadow)}
+ :is(.input-list-toolbar,.input208-tools,.library-folder-heading){gap:var(--mk213-gap)}
+ #rouletteView #focus206{--yellow6:var(--mk213-yellow)}
+ #spacedView.ready209 #review209{--sun:var(--mk213-yellow)}
+ #enableFocus206{background:var(--mk213-yellow);color:#18273f}
+ #review209 :is(.r-item,.r-hero){border-radius:var(--mk213-radius)}
+ #focus206 .q6-task{border-radius:var(--mk213-radius)}
+ :is(#libraryView,#statsView,#spacedView) :is(h2,h3){overflow-wrap:anywhere}
+}
+@media screen and (hover:hover) and (prefers-reduced-motion:no-preference){
+ :is(#libraryView,#statsView,#spacedView) button:not(:disabled){transition:background-color .15s,border-color .15s,box-shadow .15s}
+ :is(#libraryView,#statsView,#spacedView) button:not(:disabled):hover{box-shadow:0 2px 6px rgba(24,39,63,.10)}
+}
+@media screen and (prefers-reduced-motion:reduce){
+ :is(#libraryView,#statsView,#spacedView,#focus206) :is(button,input,select,summary){transition:none!important;animation:none!important}
+}
+@media screen and (max-width:600px){
+ :is(.input-list-toolbar,.input208-tools,.library-folder-heading){gap:8px}
+}
