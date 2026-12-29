@@ -1,0 +1,32 @@
+/* v213.15: portrait-first study layout; no changes to study state or canvas size. */
+@media (max-width: 620px) and (orientation: portrait) {
+  #rouletteView.stage {padding-inline:8px!important;}
+  #rouletteView .study-header2001 {gap:5px;margin-bottom:8px;}
+  #rouletteView .study-header2001 .roulette-context {flex:1 1 145px;gap:4px;}
+  #rouletteView .study-header2001 .reset-study-btn {min-height:44px;max-width:100%;white-space:normal;}
+  #rouletteView .output-writing-layout > .display,
+  #multiStudySession .multi-study-display {padding:12px 8px;min-width:0;max-width:100%;}
+  #rouletteView #screen,#multiStudyQuestion,#inputCardQuestion,#inputCardAnswer {overflow-wrap:anywhere;word-break:normal;max-width:100%;}
+  #rouletteView .study-stats,#multiStudyStats {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
+  #rouletteView .study-stat,#multiStudyStats .study-stat {min-width:0;padding:5px 3px;}
+  #rouletteView .stat-sub,#multiStudyStats .stat-sub {white-space:normal;overflow-wrap:anywhere;line-height:1.4;}
+  #rouletteView .answer-controls.visible,#multiStudyAnswerControls.visible {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+  #rouletteView .answer-controls .check-btn,#multiStudyAnswerControls .check-btn {min-width:0;min-height:52px;padding:7px 3px;white-space:normal;overflow-wrap:anywhere;line-height:1.4;}
+  #rouletteView .study-reveal-button {width:100%;min-height:48px;}
+  #inputCardView,#inputListView,#multiStudyView {padding-inline:10px;}
+  #inputCardView .input-card-stage {padding:10px;min-width:0;}
+  #inputCardView .input-card-face {padding:14px 9px;min-width:0;}
+  #inputCardView .input-card-controls {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:5px;}
+  #inputCardView .input-card-controls button,#inputCardView .input-status-actions button,#inputListView .input-list-actions button {min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere;padding-inline:6px;}
+  #inputCardView .input-card-marking {gap:8px;margin-top:10px;padding-top:10px;}
+  #inputCardView .input-status-actions {display:flex;flex-wrap:wrap;width:100%;gap:6px;}
+  #inputCardView .input-status-actions button {flex:1 1 100px;}
+  #inputListView .input-list-actions {padding-inline:10px;}
+  #inputListView .input-list-row-head {min-width:0;overflow-wrap:anywhere;}
+  #inputCardView select,#inputListView select,#inputListView input[type=search] {font-size:16px;max-width:100%;min-width:0;}
+  #rouletteView #focus206 {padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));}
+  #focus206 .q6-top {gap:4px;flex-wrap:wrap;}
+  #focus206 .q6-top button {min-height:44px;}
+  #focus206 .q6-caption {gap:5px;}
+  body.quiz206 #rouletteView #focus206 #controls206 .check-btn {min-height:48px!important;}
+}

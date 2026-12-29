@@ -1,8 +1,12 @@
-const CACHE_NAME = 'manakuru-yellow-v229';
+const CACHE_NAME = 'manakuru-yellow-v229-mobile213.18';
 const APP_SHELL = [
   './',
   './index.html',
   './device212.css',
+  './mobile21315.css',
+  './landscape21316.css',
+  './writing21317.css',
+  './writing21317.js',
   './polish213.css',
   './accessibility2135.css',
   './library2139.css',

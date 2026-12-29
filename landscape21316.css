@@ -1,0 +1,42 @@
+/* v213.16: touch landscape only; same DOM and handwriting canvas. */
+@media (orientation:landscape) and (min-width:550px) and (max-width:1366px) and (max-height:850px) and (pointer:coarse) {
+  #rouletteView.stage, #inputCardView.input-learning-panel, #multiStudyView.panel {
+    box-sizing:border-box; width:100%; max-width:100%; min-width:0;
+    padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right));
+  }
+  #rouletteView .output-writing-layout:has(> .handwriting-output-card .handwriting-details[open]),
+  #multiStudySession .multi-study-output-writing-layout:has(> .handwriting-output-card .handwriting-details[open]),
+  #inputCardView .input-card-stage:has(> .handwriting-input-card .handwriting-details[open]) {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:start; gap:10px;
+  }
+  #rouletteView .output-writing-layout:has(> .handwriting-output-card .handwriting-details[open]) > .display,
+  #multiStudySession .multi-study-output-writing-layout:has(> .handwriting-output-card .handwriting-details[open]) > .display,
+  #inputCardView .input-card-stage:has(> .handwriting-input-card .handwriting-details[open]) > .input-card-face {
+    grid-column:1; grid-row:1; width:100%; min-width:0; max-width:100%; min-height:150px; margin:0; padding:12px 8px; overflow-wrap:anywhere;
+  }
+  #rouletteView .output-writing-layout:has(> .handwriting-output-card .handwriting-details[open]) > .handwriting-output-card,
+  #multiStudySession .multi-study-output-writing-layout:has(> .handwriting-output-card .handwriting-details[open]) > .handwriting-output-card,
+  #inputCardView .input-card-stage:has(> .handwriting-input-card .handwriting-details[open]) > .handwriting-input-card {
+    grid-column:2; grid-row:1; width:100%; min-width:0; max-width:100%; margin:0; align-self:start;
+  }
+  #inputCardView .input-card-stage:has(> .handwriting-input-card .handwriting-details[open]) > .input-card-meta {grid-column:1/-1;grid-row:1;}
+  #inputCardView .input-card-stage:has(> .handwriting-input-card .handwriting-details[open]) > .input-card-face {grid-row:2;}
+  #inputCardView .input-card-stage:has(> .handwriting-input-card .handwriting-details[open]) > .handwriting-input-card {grid-row:2/span 2;}
+  #inputCardView .input-card-stage:has(> .handwriting-input-card .handwriting-details[open]) > .input-card-controls {grid-column:1;grid-row:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;}
+  #inputCardView .input-card-stage:has(> .handwriting-input-card .handwriting-details[open]) > .input-card-marking {grid-column:1/-1;grid-row:4; margin-top:0;}
+  :is(#rouletteView,#multiStudySession,#inputCardView) .handwriting-content {padding:8px;}
+  :is(#rouletteView,#multiStudySession,#inputCardView) .handwriting-toolbar {gap:4px;flex-wrap:wrap;}
+  :is(#rouletteView,#multiStudySession,#inputCardView) .handwriting-tool-button {min-height:44px;white-space:normal;}
+  :is(#rouletteView,#multiStudySession,#inputCardView) .handwriting-details>summary {min-height:44px;padding:6px 8px;}
+  :is(#rouletteView,#multiStudySession,#inputCardView) .handwriting-details>summary small {font-size:11px;}
+  :is(#rouletteView,#multiStudySession) .study-stats {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
+  :is(#rouletteView,#multiStudySession) .study-stat {min-width:0;padding:4px;overflow-wrap:anywhere;}
+  :is(#rouletteView,#multiStudySession) .stat-sub {white-space:normal;overflow-wrap:anywhere;}
+  :is(#rouletteView,#multiStudySession) .answer-controls.visible {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  :is(#rouletteView,#multiStudySession) .check-btn,#inputCardView .input-card-controls button {min-width:0;min-height:44px;white-space:normal;padding-inline:4px;}
+  #focus206.with-pen .q6-space {grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;}
+  #focus206 .q6-top button {min-height:44px;}
+  body[data-user-handwriting="off"] #rouletteView .output-writing-layout,
+  body[data-user-handwriting="off"] #multiStudySession .multi-study-output-writing-layout,
+  body[data-user-handwriting="off"] #inputCardView .input-card-stage {display:block;}
+}
