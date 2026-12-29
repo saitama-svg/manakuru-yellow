@@ -343,3 +343,20 @@ dialog.lp {padding:0;position:fixed;inset:0;margin:auto;border:0;width:min(1060p
  .lp-result:has(.rn-test) .lp-seal{display:none}
  .lp-result:has(.rn-test) button{margin:3px 0}
 }
+
+/* v229 — examples and optional practice in the official lessons only */
+.lp .rn-note229{background:#f1f6ff;color:#203d6a;border:1px solid #ccdcf4;border-radius:13px;overflow-wrap:anywhere}
+.lp .rn-note229 summary{font-size:14px;font-weight:750;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:space-between;padding:6px 13px;list-style:none}
+.lp .rn-note229 summary::-webkit-details-marker{display:none}
+.lp .rn-note229 summary:after{content:'＋';font-size:18px}
+.lp .rn-note229[open] summary:after{content:'−'}
+.lp .rn-note229 p{padding:0 13px 11px;margin:0;white-space:pre-line;line-height:1.65;text-align:left;font-size:15px}
+.lp .rn-extra .lp-practice-body{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere;text-align:left}
+.lp .rn-extra .lp-practice-body>:not(.lp-practiceOption){grid-column:1/-1}
+.lp .rn-extra .lp-practiceOption{font-size:16px;padding:8px;overflow-wrap:anywhere;min-width:0}
+.lp .rn-extra .lp-practice-body p:first-child{font-size:13px}
+.lp .rn-extra .lp-practice-body p[role=status]{font-weight:650;line-height:1.6}
+.lp .rn-extra summary,.lp .rn-note229 summary{touch-action:manipulation}
+.lp .rn-lesson .lp-content{gap:12px}
+@media(max-height:680px){.lp .rn-lesson .lp-content{gap:7px}.lp .rn-note229 summary{min-height:38px;padding:4px 10px}.lp .rn-lesson .rn-board p{margin:3px 0}}
+@media(max-height:480px) and (orientation:landscape){.lp .rn-lesson .lp-simple .lp-content{padding:8px 15px}.lp .rn-lesson .lp-simple .lp-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.lp .rn-lesson .lp-option{overflow-wrap:anywhere;min-width:0}}

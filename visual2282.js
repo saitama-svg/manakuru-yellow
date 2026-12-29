@@ -16,14 +16,39 @@ window.ManakuruVisual2282=function(host,course,unit){
   path('M42 119H218V17Z',ink,'#e4edff');path('M205 119V106H218');path('M83 119Q83 108 77 99',teal);
   label(101,111,a?'30°':'θ',teal);label(127,55,a?'2':'斜辺');label(130,139,a?'√3':'隣辺',blue);label(242,76,a?'1':'対辺',teal);
   path('M42 119H218',blue,'none',4);path('M218 119V17',teal,'none',4);
- }else if(k==='tri'&&n>=9&&n<=12){
+ }else if(k==='tri'&&n===10){
+  desc='外接円と三角形。辺aの向かいは角A、Oから頂点までが半径R。';
+  circle(150,76,60,'#f5faff',blue);
+  path('M98.04 106L150 16L201.96 106Z',ink,'#dce9ff');
+  path('M98.04 106H201.96',blue,'none',4);
+  path('M150 76L150 16',teal);circle(150,76,3);
+  label(151,93,'O');label(165,52,'R',teal);label(132,14,'A');label(78,111,'C');label(222,111,'B');label(150,123,'a',blue);
+ }else if(k==='tri'&&n===12){
+  desc='例題の図。Aが30°、ACが8、BCが5。Cを中心とする円と半直線の交点が2つあり、Bを置ける位置は2通り。';
+  circle(147,65,62.5,'#e3efff',blue);
+  path('M60.4 115H277 M60.4 115L147 65');
+  path('M109.5 115L147 65L184.5 115',teal,'none',3);
+  path('M147 65V115h8v-8h-8',ink,'none',1.4);
+  for(const x of [109.5,184.5])circle(x,115,4);
+  label(43,120,'A');label(147,52,'C');label(110,136,'B₁');label(185,136,'B₂');
+  label(100,82,'8');label(155,94,'4',ink,11);label(177,82,'5',teal);label(251,32,'例題の図',blue,13);
+ }else if(k==='tri'&&(n===9||n===11)){
   desc='三角形ABCの辺と角の対応';path('M40 122L117 25L260 122Z',ink,'#e8edff');
   if(n===9)path('M117 25V122H130V109H117',teal);
-  if(n===10){circle(150,130.26,110.31,'none','#7894d2').setAttribute('stroke-dasharray','4 5');path('M150 130.26L117 25',teal);label(148,75,'R',teal)}
   label(29,131,'C');label(117,18,'A');label(272,130,'B');label(62,65,'b');label(200,63,'c');label(150,141,'a',blue);path('M40 122H260',blue,'none',4);
  }else if(k==='tri'&&[13,14,15,23,24].includes(n)){
   desc='周期的な波の概形';axes(28,75);
-  if(n===14){
+  if(n===13){
+   desc='青はsin、緑はcos。cosはsinより4分の1周期早く山に達する。';
+   curve(28,272,x=>75-42*Math.sin((x-28)*Math.PI/122));
+   curve(28,272,x=>75-42*Math.cos((x-28)*Math.PI/122),teal);
+   label(50,24,'cos',teal);label(93,24,'sin',blue);label(144,66,'π');label(277,96,'2π');
+  }else if(n===15){
+   desc='y＝3 sin(4x)＋2の波。0から2πの間で4回繰り返し、中心線は2。';
+   path('M28 75H272',teal,'none',1.5).setAttribute('stroke-dasharray','3 4');
+   curve(28,272,x=>75-40*Math.sin((x-28)*Math.PI/30.5));label(15,65,'2',teal);label(28,136,'0');label(150,136,'π');label(271,136,'2π');
+   label(150,23,'3 sin(4x) ＋ 2');
+  }else if(n===14){
    for(const x of [89,211])path('M'+x+' 9v132',teal,'none',1.5).setAttribute('stroke-dasharray','4 4');
    for(const [a,b] of [[28,76],[102,198],[224,272]])curve(a,b,x=>75-22*Math.tan((x-28)*Math.PI/122));
    label(89,145,'π/2');label(211,145,'3π/2');
@@ -64,10 +89,18 @@ window.ManakuruVisual2282=function(host,course,unit){
    for(let j=1;j<=6;j++)shape('rect',{x:24+18*i,y:6+18*j,width:16,height:16,rx:3,fill:(n===3?i+j===5:i*j%2===1)?gold:'#dbe6fa'});
   }
   label(220,66,n===3?'和が5':'積が奇数');label(220,92,'全36通り',blue);
- }else if(k==='prob'&&[7,13,14,15].includes(n)){
+ }else if(k==='prob'&&(n===13||n===14)){
+  desc=n===13?'物語だけ8人、両方4人、図鑑だけ5人、どちらも借りず3人':'眼鏡かつ読書好き8人、眼鏡だけ4人、読書好きだけ8人、どちらにも当てはまらない人10人';
+  const rows=n===13?[['','図鑑あり','なし','計'],['物語あり',4,8,12],['なし',5,3,8],['計',9,11,20]]:[['','読書好き','それ以外','計'],['眼鏡あり',8,4,12],['なし',8,10,18],['計',16,14,30]];
+  rows.forEach((row,i)=>row.forEach((v,j)=>{
+   const x=6+j*72,y=9+i*33;
+   shape('rect',{x,y,width:70,height:31,rx:4,fill:i===1&&j===1?gold:(!i||!j?'#dbe6fa':i===3||j===3?'#d7f4ec':'white')});
+   label(x+35,y+20,v,ink,13)
+  }));
+ }else if(k==='prob'&&(n===7||n===15)){
   desc='2つの事象と重なり';circle(110,73,56,'#ccdcff',blue);circle(190,73,56,'#b8efdf99',teal);
   path('M150 33.81A56 56 0 0 1 150 112.19A56 56 0 0 1 150 33.81',ink,gold,1);
-  label(97,78,'A',blue,19);label(203,78,'B',teal,19);label(150,78,n===13?'4':n===14?'8':'∩');
+  label(97,78,'A',blue,19);label(203,78,'B',teal,19);label(150,78,'6');label(96,101,'2, 4',blue);label(204,101,'3',teal);
  }else if(k==='prob'&&n===20){
   desc='正規分布の平均から右に1.5標準偏差までの面積';const f=x=>126-105*Math.exp(-0.5*((x-150)/38)**2);
   for(let x=150;x<207;x++)path('M'+x+' 126V'+f(x),gold,'none',1.4);
@@ -95,10 +128,14 @@ window.ManakuruVisual2282=function(host,course,unit){
   desc='同じ半径の2円と垂直二等分線';circle(110,75,60,'none',blue);circle(190,75,60,'none',teal);
   path('M110 75H190M150 10V140');circle(150,30.28,4);circle(150,119.72,4);
   label(98,80,'A');label(202,80,'B');label(136,31,'P');label(136,125,'Q');
- }else if(k==='mid'&&[9,11,13].includes(n)){
-  desc='三角形の高さと底辺';const x=n===9?56:150;
+ }else if(k==='mid'&&n===9){
+  desc='直角三角形の底辺2t、高さ3t。縦と横の両方が時間に比例する。';
+  path('M110 120V12L182 120Z',ink,'#dce9ff');path('M110 109h11v11',teal);
+  label(146,140,'2t',blue);label(88,70,'3t',teal);
+ }else if(k==='mid'&&(n===11||n===13)){
+  desc='三角形の高さと底辺';const x=150;
   path('M56 124L'+x+' 24L244 124Z',ink,'#dae5ff');path('M'+x+' 24V124h12v-12h-12',teal);
-  if(n===13)path('M103 74H197',blue,'none',3);
+  if(n===13){path('M112.4 64H187.6',blue,'none',3);label(207,63,'2',blue);label(261,127,'5',ink)}
   if(n===11){label(150,17,'A');label(44,134,'B');label(256,134,'C');label(150,142,'M')}
  }else if(k==='mid'&&n===12){
   desc='平行四辺形の対角線';path('M90 25H263L210 125H37Z',ink,'#e0ebff');path('M90 25L210 125',blue);path('M263 25L37 125',teal);circle(150,75,4);label(150,67,'O');

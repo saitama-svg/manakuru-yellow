@@ -271,31 +271,41 @@
     reverse:{hint:'高さ÷斜辺＝sin θ。両辺に斜辺を掛けます。',q:'sin θ＝0.8、斜辺15のとき、高さは？',options:['9','18.75','12'],correct:2,why:'15×0.8＝12 です。'}
   };
   function practicePanel(parent,b){
-    const s=session, q=practice2255[b.id];
-    if(!s.demo||!q||s.first.get(b.id)?.ok!==false)return;
+    const s=session, official=!!s.onFinish;
+    const q=official?b.data.practice:practice2255[b.id];
+    if(!q||(!official&&(!s.demo||s.first.get(b.id)?.ok!==false)))return;
+    const label=official?'もう1問　ヒント付き練習':'補習・別の問題で確認';
     const state=s.practice.get(b.id)||{hint:false,attempts:0,answer:null};
     s.practice.set(b.id,state);
     const panel=node(parent,'details','lp-practice');
+    if(official)panel.classList.add('rn-extra');
     panel.open=state.open===true;
-    panel.ontoggle=()=>{state.open=panel.open};
-    const summary=node(panel,'summary','','補習・別の問題で確認'+(state.answer===q.correct?'（確認済み）':''));
+    panel.ontoggle=()=>{
+      state.open=panel.open;
+      if(official&&panel.open&&panel.isConnected)panel.scrollIntoView({block:'nearest'});
+    };
+    const summary=node(panel,'summary','',label+(state.answer===q.correct?'（確認済み）':''));
     const area=node(panel,'div','lp-practice-body');
     function render(){
       area.replaceChildren();
-      node(area,'p','','元の問題とは別の問題です。まず自力で考えてみよう。');
+      node(area,'p','',official?'自由参加です。受講記録・得点・育成XPには影響しません。':'元の問題とは別の問題です。まず自力で考えてみよう。');
       node(area,'strong','',q.q);
       const done=state.answer===q.correct;
-      summary.textContent='補習・別の問題で確認'+(done?'（確認済み）':'');
+      summary.textContent=label+(done?'（確認済み）':'');
       if(state.hint)node(area,'p','lp-proof',q.hint);
-      else if(!done)btn(area,'lp-practiceHint','ヒントを見る',()=>{state.hint=true;render()});
+      else if(!done)btn(area,'lp-practiceHint','ヒントを見る',()=>{state.hint=true;render();if(official)area.querySelector('.lp-practiceOption')?.focus()});
       q.options.forEach((text,i)=>{
-        const button=btn(area,'lp-practiceOption',text,()=>{state.answer=i;state.attempts++;render()});
+        const button=btn(area,'lp-practiceOption',text,()=>{state.answer=i;state.attempts++;render();
+          if(official){
+            const result=area.querySelector('[role=status]');
+            result.tabIndex=-1;result.focus({preventScroll:true});result.scrollIntoView({block:'nearest'});
+          }});
         button.disabled=state.answer===q.correct;
         button.setAttribute('aria-pressed',String(state.answer===i));
       });
       const result=node(area,'p','');result.setAttribute('role','status');
       if(state.answer===q.correct)result.textContent=(state.hint?'ヒントを使って正解！ ':state.attempts>1?'解き直して正解！ ':'初回・ヒントなしで正解！ ')+q.why;
-      else if(state.answer!==null)result.textContent='もう一度考えてみよう。必要ならヒントを使えます。';
+      else if(state.answer!==null)result.textContent=official&&state.hint?'ヒントをもとに、もう一度考えてみよう。':'もう一度考えてみよう。必要ならヒントを使えます。';
     }
     render();
   }
@@ -373,7 +383,7 @@
         const r=btn(box,'lp-row','',()=>to(i));
         const first=s.first.get(b.id), last=s.replies.get(b.id);
         const practice=s.practice.get(b.id);
-        if(practice)node(box,'p','lp-muted','類題　'+(practice.answer===practice2255[b.id]?.correct?(practice.hint?'ヒントを使って正解':practice.attempts>1?'解き直して正解':'初回・ヒントなし正解'):'未確認'));
+        if(practice&&(s.demo||practice.attempts))node(box,'p','lp-muted','類題　'+(practice.answer===(s.demo?practice2255[b.id]:b.data.practice)?.correct?(practice.hint?'ヒントを使って正解':practice.attempts>1?'解き直して正解':'初回・ヒントなし正解'):'未確認'));
         const tag=!first?'未回答':first.ok?'正解':last?.ok?'解き直し○':'見直す';
         node(r,'small','',tag);
         node(r,'span','',b.data.prompt);icon(r,'right');
@@ -403,6 +413,12 @@
     action('授業を閉じる',()=>dlg.close(),'check');
     enter(title);
   }
+  function foldNote(host,title,text){
+    const item=node(host,'details','rn-note229');
+    node(item,'summary','',title);
+    node(item,'p','',text);
+    item.ontoggle=()=>{if(item.open&&item.isConnected)item.scrollIntoView({block:'nearest'})};
+  }
   function paint(justGraded=false){
     const s=session,p=resetScreen(),i=s.pos;
     lessonTitle.textContent=s.course.title;
@@ -431,6 +447,16 @@
     if(s.demo&&!s.replies.has(b.id))talk(body,sl.guide,i===1);
     else if(b.type==='dialogue')talk(body,intro?b.data.text.split('\n')[0]:b.data.text,true);
     if(s.onFinish&&b.type==='point'){h.textContent='もう一度、ここに注目';body.classList.add('rn-review')}
+    if(intro && b.data.example)foldNote(body,'例題を見る',b.data.example);
+    if(s.onFinish && b.type==='choice' && !s.replies.has(b.id)){
+      const first=unit.blocks[0];
+      if(first?.data.example){
+        const prior=unit.blocks.find(x=>x.type==='choice');
+        const lines=first.data.text.split('\n');
+        if(prior&&prior.id!==b.id)lines.push('前の問題　'+prior.data.prompt);
+        foldNote(body,'条件を確認',lines.join('\n'));
+      }
+    }
     previous();
     node(foot,'span','lp-count',count);
     let feedback;
