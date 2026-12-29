@@ -1,4 +1,4 @@
-/* マナクル YELLOW v225.3 — course player. No draft, grade, or reward writes. */
+/* マナクル YELLOW v225.4 — course player. No draft, grade, or reward writes. */
 (() => {
   'use strict';
   const media = window.ManakuruCourseMedia2252;
@@ -47,7 +47,7 @@
     chapters:[{id:'chapter',title:'三角比',units:[{id:'first',title:'三角比のひみつ',blocks:[
       choice('predict','各辺を2倍にすると、\n高さ ÷ 斜辺はどうなる？',['半分になる','変わらない','2倍になる'],1),
       {id:'discover',type:'math',data:{text:'\\sin\\theta=\\frac{3}{5}=\\frac{6}{10}=0.6'}},
-      choice('apply','角 θ の sin はいくつ？',['5 / 12','12 / 13','5 / 13'],2),
+      choice('apply','角 θ の sin はいくつ？',['5 / 12','12 / 13','5 / 13','13 / 5'],2),
       choice('reverse','sin θ ＝ 0.6、斜辺が20。\n高さは？',['12','15','16'],0)
     ]}]}]};
   const slides = [
@@ -60,7 +60,36 @@
     {label:'応用',title:'長さを逆算しよう', guide:'最初の三角形と角 θ が同じだよ。斜辺の長さと比から、高さを求めてみよう。',
      reason:'高さ ÷ 20 ＝ 0.6 なので、高さは 20 × 0.6 ＝ 12 です。'}
   ];
-  function draw(parent, pos, scale, revealed) {
+  // Authored responses, keyed by question ID and option ID. Never infer a
+  // learner's thought process from the option's position or from free text.
+  const explanations = new Map([
+    ['predict', new Map([
+      ['0',{focus:'高さも2倍',edge:'height',title:'高さの変化も見てみよう',line:'3 ÷ 5 ＝ 6 ÷ 10',
+        text:'斜辺だけが2倍なら、比は半分。でも高さも3から6になるので、比は変わらないよ。'}],
+      ['2',{focus:'斜辺も2倍',edge:'hyp',title:'割る数も2倍になるよ',line:'3 ÷ 5 ＝ 6 ÷ 10',
+        text:'高さだけが2倍なら、比は2倍。斜辺も5から10になるので、比は変わらないよ。'}]
+    ])],
+    ['apply',new Map([
+      ['0',{focus:'斜辺は13',edge:'hyp',title:'分母に入る辺を確認しよう',line:'sin θ ＝ 5 / 13',
+        text:'高さの5は合っているよ。12は底辺。直角の向かいにある斜辺の13で割ろう。'}],
+      ['1',{focus:'対辺は5',edge:'height',title:'角 θ の向かいはどこ？',line:'sin θ ＝ 5 / 13',
+        text:'斜辺の13は合っているよ。12は角 θ に接する底辺。向かいにある高さの5を分子にしよう。'}],
+      ['3',{focus:'対辺 ÷ 斜辺',edge:'ratio',title:'分子と分母の順を確認しよう',line:'13 ÷ 5 ＝ 2.6 ＞ 1',
+        text:'斜辺は一番長い辺。対辺の5を斜辺の13で割ると、答えは1より小さくなるよ。'}]
+    ])],
+    ['reverse',new Map([
+      ['1',{focus:'斜辺20が基準',edge:'hyp',title:'15を代入して確かめよう',line:'15 ÷ 20 ＝ 0.75 ≠ 0.6',
+        text:'求める高さは斜辺の60％。20を10等分したうちの6つ分だから、2 × 6 ＝ 12 だよ。'}],
+      ['2',{focus:'16は底辺',edge:'base',title:'底辺と高さを見分けよう',line:'20 × 0.6 ＝ 12',
+        text:'16は角 θ に接する底辺の長さ。sin θ で求められるのは、角 θ の向かいにある高さだよ。'}]
+    ])]
+  ]);
+  function hintFor(b,reply){
+    if(!session.demo||!reply||reply.ok)return null;
+    return explanations.get(b.id)?.get(reply.id);
+  }
+
+  function draw(parent, pos, scale, revealed, hint) {
     const [w,h,l] = pos===2 ? [12,5,13] : pos===3 ? [16,12,20] : [4*scale,3*scale,5*scale];
     const width=pos===2?260:pos===3?228:76*scale, x=pos===2?46:66, y=207;
     const a=x+width, height=width*h/w, top=y-height;
@@ -82,6 +111,12 @@
     }
     shape(svg,'path',{d:'M'+x+' '+y+'H'+a+'V'+top+'Z',fill:'#c7e3ff','fill-opacity':.63,stroke:'#386ce0','stroke-width':3.5,'stroke-linejoin':'round'});
     shape(svg,'path',{d:'M'+a+' '+top+'V'+y,stroke:'#d75439','stroke-width':4,'stroke-linecap':'round'});
+    if(hint){
+      const start=hint.edge==='height'?a:x, end=hint.edge==='base'?y:top;
+      const path='M'+start+' '+y+'L'+a+' '+end+(hint.edge==='ratio'?'V'+y:'');
+      shape(svg,'path',{d:path,fill:'none','stroke-linejoin':'round',stroke:'#ffce24','stroke-width':15,opacity:.63,'stroke-linecap':'round'});
+      shape(svg,'path',{d:path,fill:'none','stroke-linejoin':'round',stroke:'#172f54','stroke-width':4,'stroke-linecap':'round'});
+    }
     shape(svg,'path',{d:'M'+(a-13)+' '+y+'v-13h13',fill:'none',stroke:'#4673a3','stroke-width':1.7});
     shape(svg,'path',{d:'M'+x+' '+y+'h'+r+'A32 32 0 0 0 '+(x+r*Math.cos(angle))+' '+(y-r*Math.sin(angle))+'Z',fill:'#ffda43',stroke:'#ac7800','stroke-width':1.3});
     const radius=pos===2?78:scale===1&&pos<2?48:62;
@@ -89,23 +124,25 @@
     const mx=x+width/2, my=y-height/2;
     label(mx-25,my-16,'斜辺 '+l,'#2654bb',20);
     label(a+45,my+6,'高さ '+opposite,'#b84227',20);
-    if(pos!==3)label(mx,y+26,String(w),'#476387',19);
+    if(pos!==3||revealed)label(mx,y+26,String(w),'#476387',19);
     for(const [cx,cy] of [[x,y],[a,y],[a,top]])shape(svg,'circle',{cx,cy,r:4.3,fill:'#183f7e'});
   }
   function figure(p,pos,s,answered){
     const left=node(p,'div','lp-board');
     node(left,'span','lp-board-tag',pos<2?'相似な直角三角形':pos===2?'直角三角形':'sin θ ＝ 0.6');
+    const hint=hintFor(s.pages[pos].b,s.replies.get(s.pages[pos].b.id));
     const picture=node(left,'div','lp-figure');
     const controls=node(left,'div','lp-controls');
     const scaleBtns=[];
     const redraw=()=>{
-      draw(picture,pos,s.scale,answered);
+      draw(picture,pos,hint&&pos===0?2:s.scale,answered,hint);
+      if(hint)picture.firstChild.setAttribute('aria-label',picture.firstChild.getAttribute('aria-label')+'。'+hint.focus);
       scaleBtns.forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===s.scale)));
     };
-    if(pos<2){
+    if(pos<2&&!hint){
       controls.setAttribute('role','group');controls.setAttribute('aria-label','三角形の倍率');
       for(let k=1;k<=3;k++)scaleBtns.push(btn(controls,'',k+'倍',()=>{s.scale=k;redraw();if(pos===1)updateRatio(p,k);}));
-    }else node(controls,'span','lp-legend',pos===2?'左下の角 θ に注目':'角 θ は最初と同じ');
+    }else node(controls,'span','lp-legend',hint?hint.focus:pos===2?'左下の角 θ に注目':'角 θ は最初と同じ');
     redraw();
   }
   function updateRatio(layout,k){
@@ -165,11 +202,18 @@
     node(text,'p','',t);
   }
   function progress(){
-    const {pages,pos}=session;
+    const {pages,pos,waiting}=session;
     meter.replaceChildren();
     meter.setAttribute('role','progressbar');
     meter.setAttribute('aria-label','授業の進み具合');
     meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax',pages.length);
+    if(waiting){
+      meter.removeAttribute('aria-valuenow');
+      meter.setAttribute('aria-valuetext','ステップ '+(pos+1)+'。回答によって続きが変わります');
+      node(meter,'div','lp-undecided');
+      return;
+    }
+    meter.removeAttribute('aria-valuetext');
     meter.setAttribute('aria-valuenow',Math.min(pos+1,pages.length));
     node(meter,'div').style.width=(100*Math.min(1,(pos+1)/pages.length))+'%';
   }
@@ -213,73 +257,94 @@
       node(r,'span','lp-num',pad(i+1));
       const label=session.demo?slides[i].title:b.data.prompt||b.data.text||b.data.alt||b.data.caption||types[b.type];
       node(r,'span','',String(label).slice(0,60));
-      if(replies.has(i))node(r,'small','','回答済み');
+      if(replies.has(b.id))node(r,'small','','回答済み');
       icon(r,'right');
     }
-    action('授業に戻る',paint);
+    if(session.waiting)node(p,'p','lp-muted','この先は回答に合わせて表示します。');
+    action('授業に戻る',()=>paint());
     enter(h);
   }
-  function choices(p,data){
-    const s=session, i=s.pos, reply=s.replies.get(i);
+  function choices(p,b){
+    const s=session, data=b.data, id=b.id, reply=s.replies.get(id);
+    if(reply){
+      const selected=data.options.find(o=>o.id===reply.id);
+      const correct=data.options.find(o=>o.id===data.correctId);
+      const hint=hintFor(b,reply);
+      const box=node(p,'div','lp-feedback'+(reply.ok?'':' lp-miss'));
+      box.setAttribute('role','status');
+      const message=node(box,'strong','lp-verdict',reply.ok?'正解！':'もう一歩');
+      const answers=node(box,'div','lp-answers');
+      if(!reply.ok)node(answers,'span','is-wrong','選択　'+selected.text);
+      node(answers,'span','is-right','正解　'+correct.text);
+      if(hint){
+        node(box,'h3','lp-insight',hint.title);
+        node(box,'div','lp-proof',hint.line);
+        talk(box,hint.text,true);
+      }else{
+        const why=s.demo?slides[s.pos].reason:selected.feedback?.trim();
+        if(why)node(box,'p','lp-explain',why);
+      }
+      if(!reply.ok)btn(foot,'lp-retry','解き直す',()=>{
+        s.replies.delete(id);
+        s.pending.delete(id);
+        Object.assign(s,model.route(s.course,s.replies));
+        paint();
+      });
+      return message;
+    }
     const row=node(p,'div','lp-choices');
     row.setAttribute('role','group');row.setAttribute('aria-label','答えを選択');
     const buttons=data.options.map((o,k)=>{
       const n=btn(row,'lp-option','',()=>{
-        if(s.replies.has(i))return;
-        s.pending.set(i,o.id);
-        buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(k===j)));
+        if(s.replies.has(id))return;
+        s.pending.set(id,o.id);
+        buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(k===j)));
         submit.disabled=false;
       });
       node(n,'span','lp-letter',String.fromCharCode(65+k));node(n,'span','',o.text);
-      n.setAttribute('aria-pressed',String((reply?.id??s.pending.get(i))===o.id));
-      if(reply){
-        n.disabled=true;
-        if(o.id===data.correctId || reply.id===o.id){
-          const right=o.id===data.correctId;
-          n.classList.add(right?'is-right':'is-wrong');
-          node(n,'small','',right?'正解':'選択');
-        }
-      }
+      n.setAttribute('aria-pressed',String(s.pending.get(id)===o.id));
       return n;
     });
-    if(reply){
-      const box=node(p,'div','lp-feedback'+(reply.ok?'':' lp-miss'));
-      const good=data.options.find(o=>o.id===data.correctId);
-      const message=node(box,'strong','',reply.ok?'正解！':'正解は「'+good.text+'」');
-      box.setAttribute('role','status');
-      if(s.demo)node(box,'p','',slides[i].reason);
-      if(!reply.ok)btn(box,'lp-retry','解き直す',()=>{
-        s.replies.delete(i);s.pending.delete(i);paint();
-      });
-      return message;
-    }
     const submit=action('答え合わせ',()=>{
-      const id=s.pending.get(i);
-      if(id==null||s.replies.has(i))return;
-      const ok=id===data.correctId;
-      s.replies.set(i,{id,ok});
-      if(!s.first.has(i))s.first.set(i,ok);
+      const value=s.pending.get(id);
+      if(value==null||s.replies.has(id))return;
+      const result={id:value,ok:value===data.correctId};
+      s.replies.set(id,result);
+      if(!s.first.has(id))s.first.set(id,result);
+      if(b.branches)Object.assign(s,model.route(s.course,s.replies));
       paint(true);
     },'check');
-    submit.disabled=!s.pending.has(i);
+    submit.disabled=!s.pending.has(id);
     return null;
   }
   function finish(p){
     const s=session, total=s.pages.filter(x=>x.b.type==='choice').length;
+    const initial=s.pages.filter(({b})=>s.first.has(b.id));
     const box=node(p,'div','lp-result');
     const seal=node(box,'div','lp-seal');icon(seal,'star');
-    const title=node(box,'h2','',s.first.size<total?'授業の振り返り':'おつかれさま！');
+    const title=node(box,'h2','',initial.length<total?'授業の振り返り':'おつかれさま！');
     if(s.demo){
       node(box,'p','lp-rule','sin θ ＝ 対辺 ÷ 斜辺');
       node(box,'p','','角 θ が同じなら、三角形の大きさを変えても比は変わりません。');
     }
     if(total){
-      node(box,'h3','','初回正解 '+[...s.first.values()].filter(Boolean).length+' / '+total+' 問');
+      node(box,'h3','','初回正解 '+initial.filter(({b})=>s.first.get(b.id).ok).length+' / '+total+' 問');
       s.pages.forEach(({b},i)=>{
         if(b.type!=='choice')return;
         const r=btn(box,'lp-row','',()=>to(i));
-        node(r,'small','',!s.first.has(i)?'未回答':s.first.get(i)?'正解':'見直す');
+        const first=s.first.get(b.id), last=s.replies.get(b.id);
+        const tag=!first?'未回答':first.ok?'正解':last?.ok?'解き直し○':'見直す';
+        node(r,'small','',tag);
         node(r,'span','',b.data.prompt);icon(r,'right');
+        if(first&&!first.ok&&first.id!==last?.id){
+          const option=b.data.options.find(o=>o.id===first.id);
+          const hint=hintFor(b,first);
+          const why=hint?.text||option.feedback?.trim();
+          const details=node(box,'details','lp-original');
+          node(details,'summary','','初回の回答　'+option.text);
+          if(why)node(details,'p','',why);
+          node(details,'p','','正解　'+b.data.options.find(o=>o.id===b.data.correctId).text);
+        }
       });
     }
     node(box,'p','lp-muted','体験用のため、成績・修了記録・報酬には反映されません。');
@@ -293,20 +358,23 @@
     if(i===s.pages.length){finish(p);return;}
     const {ch,unit,b}=s.pages[i], sl=s.demo?slides[i]:null;
     if(s.demo)p.classList.add('lp-demo');
+    const count=(i+1)+' / '+(s.waiting?'…':s.pages.length);
+    if(s.replies.has(b.id))p.classList.add('lp-graded');
+    if(s.demo&&i===2)p.classList.add('lp-four');
     const label=node(p,'div','lp-label');
-    node(label,'b','',pad(i+1)+' / '+pad(s.pages.length));
+    node(label,'b','',pad(i+1)+' / '+(s.waiting?'…':pad(s.pages.length)));
     node(label,'span','',s.demo?sl.label+'　·　'+sl.title:ch.title+'　／　'+unit.title+'　·　'+types[b.type]);
     const split=node(p,'div','lp-layout');
-    if(s.demo)figure(split,i,s,s.replies.has(i));
+    if(s.demo)figure(split,i,s,s.replies.has(b.id));
     else split.classList.add('lp-simple');
     const body=node(split,'div','lp-content');
     const h=node(body,'h2','',b.type==='choice'?b.data.prompt:sl?.caption|| (b.type==='heading'?b.data.text:unit.title));
-    if(s.demo)talk(body,sl.guide,i===1);
+    if(s.demo&&!s.replies.has(b.id))talk(body,sl.guide,i===1);
     else if(b.type==='dialogue')talk(body,b.data.text,true);
     previous();
-    node(foot,'span','lp-count',(i+1)+' / '+s.pages.length);
+    node(foot,'span','lp-count',count);
     let feedback;
-    if(b.type==='choice')feedback=choices(body,b.data);
+    if(b.type==='choice')feedback=choices(body,b);
     else if(b.type!=='heading' && b.type!=='dialogue'){
       if(s.demo && i===1){
         node(body,'div','lp-ratio').setAttribute('aria-live','polite');
@@ -319,16 +387,19 @@
     if(justGraded && feedback){
       feedback.tabIndex=-1;
       feedback.focus({preventScroll:true});
-      feedback.parentElement.scrollIntoView({block:'nearest'});
+      const box=feedback.closest('.lp-feedback');
+      if(box.getBoundingClientRect().bottom>scroll.getBoundingClientRect().bottom){
+        const offset=box.getBoundingClientRect().top-scroll.getBoundingClientRect().top;
+        scroll.scrollTop=Math.max(0,Math.min(offset-8,scroll.scrollHeight-scroll.clientHeight));
+      }
     }
   }
   function start(course,demo=false){
     if(!model||!media)throw Error('授業用のファイルを読み込めません。ページを更新してください。');
     const errors=model.validate(course);
     if(errors.length)throw Error('講座名・章・単元・教材の内容と、選択問題の正解を確認してください。');
-    const pages=[];
     for(const ch of course.chapters)for(const unit of ch.units)for(const b of unit.blocks){
-      if(!Object.hasOwn(types,b.type)||b.branches||b.next)throw Error('この形式や分岐を含む教材は、まだ授業表示に対応していません。');
+      if(!Object.hasOwn(types,b.type))throw Error('この教材形式は、まだ授業表示に対応していません。');
       if(b.type==='math')media.math(b.data.text,document);
       if(b.type==='choice'&&!b.data.prompt?.trim())throw Error('選択問題の問題文を入力してください。');
       if(b.type==='image'&&(!b.data.alt?.trim()||!media.url(b.data.url)))throw Error('画像のURLと説明を確認してください。');
@@ -337,9 +408,10 @@
         const count=b.data.text?.split('\n').filter(x=>x.trim()).length;
         if(!count||count>12)throw Error('図解は1〜12行で入力してください。');
       }
-      pages.push({ch,unit,b});
+
     }
-    session={course,demo,pages,pos:0,replies:new Map(),pending:new Map(),first:new Map(),scale:2};
+    if(!model.route)throw Error('講座用ファイルを更新してから、もう一度開いてください。');
+    session={course,demo,...model.route(course,new Map()),pos:0,replies:new Map(),pending:new Map(),first:new Map(),scale:2};
     if(!dlg.open)dlg.showModal();
     paint();
   }

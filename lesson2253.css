@@ -186,3 +186,80 @@ dialog.lp {padding:0;position:fixed;inset:0;margin:auto;border:0;width:min(1060p
  .lp-demo .lp-text{font-size:15px;line-height:1.5}
  .lp-ratio math{font-size:21px;padding:4px 0}
 }
+
+/* v225.4 — response and review */
+.lp-undecided{width:100%;height:100%;background:repeating-linear-gradient(120deg,#ffdb46 0 10px,#ffed9c 10px 18px)!important}
+.lp .lp-feedback{padding:14px 16px;border-radius:14px;overflow-wrap:anywhere}
+.lp .lp-miss{background:#fff9eb;border:1px solid #efd49b;color:#744813}
+.lp .lp-verdict{display:block;font-size:15px}
+.lp .lp-answers{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lp-answers span{font-weight:700;padding:4px 9px;font-size:14px;border-radius:8px;white-space:pre-wrap}
+.lp-answers .is-right{background:#daf5e7;color:#105d41}
+.lp-answers .is-wrong{background:#ffebde;color:#913821}
+.lp .lp-insight{font-size:18px;color:#233958;margin:12px 0 3px}
+.lp .lp-proof{font-variant-numeric:tabular-nums;font-size:19px;font-weight:750;color:#254c95;margin-bottom:9px}
+.lp .lp-explain,.lp-original p{margin-top:10px;white-space:pre-wrap}
+.lp .lp-retry{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #d8c48e;margin-top:12px;min-height:44px}
+.lp .lp-retry:before{content:'↻';font-size:18px}
+.lp .lp-original{text-align:left;padding:0 12px;background:#f2f6fc;color:#294672;border-radius:10px;margin-bottom:10px;font-size:14px}
+.lp .lp-original summary{padding:9px 0;cursor:pointer;font-weight:650;min-height:42px}
+.lp .lp-original p{margin:0;padding-bottom:10px}
+.lp .lp-graded .lp-buddy{width:64px;height:74px}
+.lp .lp-graded .lp-talk{gap:6px}
+.lp .lp-graded .lp-bubble{padding:6px 10px}
+@media(max-width:680px),(max-height:610px){
+ .lp .lp-feedback{padding:10px 12px}
+ .lp .lp-graded .lp-buddy{width:46px;height:54px}
+ .lp .lp-graded .lp-bubble{padding:5px 8px;font-size:14px;line-height:1.5}
+ .lp .lp-insight{font-size:16px;margin:8px 0 0}
+ .lp .lp-proof{font-size:17px;margin:1px 0 6px}
+ .lp .lp-retry{margin-top:8px}
+ .lp .lp-answers{margin:0;gap:4px}
+ .lp-answers span{padding:4px 7px;font-size:13px}
+ .lp .lp-graded .lp-verdict{font-size:14px;margin-bottom:5px}
+ .lp-graded.lp-demo .lp-miss .lp-verdict{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:555px){
+ .lp-graded.lp-demo .lp-figure svg{height:clamp(108px,21vh,192px)}
+ .lp .lp-graded.lp-demo h2{white-space:normal;font-size:17px}
+}
+@media(max-width:555px) and (max-height:650px){
+ .lp .lp-graded.lp-demo .lp-label{display:none}
+ .lp .lp-graded.lp-demo .lp-retry{padding:4px 12px;min-height:40px}
+ .lp .lp-graded.lp-demo .lp-content{gap:5px}
+}
+@media(min-width:556px) and (max-height:480px){
+ .lp .lp-graded.lp-demo .lp-miss{padding:7px 10px}
+ .lp .lp-graded.lp-demo .lp-label{display:none}
+ .lp .lp-graded.lp-demo .lp-insight,.lp .lp-graded.lp-demo .lp-proof{display:inline-block;margin:4px 10px 4px 0;font-size:15px}
+}
+.lp .lp-foot .lp-retry{margin:0 0 0 auto;min-height:44px;color:#264775;border-color:#a5b7d1}
+.lp .lp-retry+.lp-main{margin-left:0}
+.lp-foot:has(.lp-retry) .lp-count{margin:0 0 0 12px}
+@media(max-width:555px){
+ .lp-foot:has(.lp-retry) .lp-count{display:none}
+ .lp .lp-foot .lp-retry{margin:0;padding:6px 9px}
+ .lp .lp-retry+.lp-main{min-width:96px;padding:6px 8px}
+}
+@media(max-width:350px){
+ .lp .lp-foot .lp-retry:before{display:none}
+ .lp .lp-foot:has(.lp-retry){gap:4px;padding-inline:7px}
+ .lp .lp-foot:has(.lp-retry) button{font-size:14px}
+}
+@media(max-height:525px) and (max-width:555px){
+ .lp .lp-graded.lp-demo .lp-insight,.lp .lp-graded.lp-demo .lp-proof{font-size:14px;display:inline-block;margin:4px 6px 4px 0}
+ .lp .lp-graded.lp-demo .lp-feedback{padding:6px 8px}
+ .lp .lp-graded.lp-demo h2{font-size:16px}
+ .lp .lp-graded.lp-demo .lp-figure svg{height:100px}
+}
+@media(min-width:556px) and (max-height:480px){
+ .lp .lp-foot .lp-retry{min-height:36px;padding:4px 12px}
+}
+.lp-four .lp-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lp-four .lp-option{flex-direction:row;justify-content:flex-start;gap:10px;padding:7px 10px}
+.lp-four .lp-letter{display:grid}
+@media(max-height:620px),(max-width:360px){
+ .lp-four .lp-choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .lp-four .lp-letter{display:none}
+ .lp-four .lp-option{padding:4px 1px;font-size:14px;justify-content:center}
+}
