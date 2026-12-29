@@ -264,6 +264,39 @@
     action('授業に戻る',()=>paint());
     enter(h);
   }
+  // Separate practice evidence: never changes original answers or rewards.
+  const practice2255={
+    predict:{hint:'対応する辺を同じ倍率で伸ばすと、分子と分母の倍率は約分できます。',q:'高さ8、斜辺10の三角形を3倍にすると、高さ÷斜辺は？',options:['24/30','8/30','24/10'],correct:0,why:'高さ24、斜辺30。24/30 = 8/10 です。'},
+    apply:{hint:'角の向かいが対辺、直角の向かいが斜辺です。sinは対辺÷斜辺。',q:'対辺7、底辺24、斜辺25の直角三角形。sin θ は？',options:['24/25','7/25','25/7'],correct:1,why:'対辺7を斜辺25で割ります。'},
+    reverse:{hint:'高さ÷斜辺＝sin θ。両辺に斜辺を掛けます。',q:'sin θ＝0.8、斜辺15のとき、高さは？',options:['9','18.75','12'],correct:2,why:'15×0.8＝12 です。'}
+  };
+  function practicePanel(parent,b){
+    const s=session, q=practice2255[b.id];
+    if(!s.demo||!q||s.first.get(b.id)?.ok!==false)return;
+    const state=s.practice.get(b.id)||{hint:false,attempts:0,answer:null};
+    s.practice.set(b.id,state);
+    const panel=node(parent,'details','lp-practice');
+    panel.open=state.open===true;
+    panel.ontoggle=()=>{state.open=panel.open};
+    node(panel,'summary','','補習・別の問題で確認'+(state.answer===q.correct?'（確認済み）':''));
+    const area=node(panel,'div','lp-practice-body');
+    function render(){
+      area.replaceChildren();
+      node(area,'p','','元の問題とは別の問題です。まず自力で考えてみよう。');
+      node(area,'strong','',q.q);
+      if(state.hint)node(area,'p','lp-proof',q.hint);
+      else btn(area,'lp-retry','ヒントを見る',()=>{state.hint=true;render()});
+      q.options.forEach((text,i)=>{
+        const button=btn(area,'lp-option',text,()=>{state.answer=i;state.attempts++;render()});
+        button.disabled=state.answer===q.correct;
+        button.setAttribute('aria-pressed',String(state.answer===i));
+      });
+      const result=node(area,'p','');result.setAttribute('role','status');
+      if(state.answer===q.correct)result.textContent=(state.hint||state.attempts>1?'補習後に正解！ ':'初回・ヒントなしで正解！ ')+q.why;
+      else if(state.answer!==null)result.textContent='もう一度考えてみよう。必要ならヒントを使えます。';
+    }
+    render();
+  }
   function choices(p,b){
     const s=session, data=b.data, id=b.id, reply=s.replies.get(id);
     if(reply){
@@ -290,6 +323,7 @@
         Object.assign(s,model.route(s.course,s.replies));
         paint();
       });
+      practicePanel(p,b);
       return message;
     }
     const row=node(p,'div','lp-choices');
@@ -333,6 +367,8 @@
         if(b.type!=='choice')return;
         const r=btn(box,'lp-row','',()=>to(i));
         const first=s.first.get(b.id), last=s.replies.get(b.id);
+        const practice=s.practice.get(b.id);
+        if(practice)node(box,'p','lp-muted','類題：'+(practice.answer===practice2255[b.id]?.correct?(practice.hint||practice.attempts>1?'補習後に正解':'初回・ヒントなし正解'):'未確認'));
         const tag=!first?'未回答':first.ok?'正解':last?.ok?'解き直し○':'見直す';
         node(r,'small','',tag);
         node(r,'span','',b.data.prompt);icon(r,'right');
@@ -411,7 +447,7 @@
 
     }
     if(!model.route)throw Error('講座用ファイルを更新してから、もう一度開いてください。');
-    session={course,demo,...model.route(course,new Map()),pos:0,replies:new Map(),pending:new Map(),first:new Map(),scale:2};
+    session={course,demo,...model.route(course,new Map()),pos:0,replies:new Map(),pending:new Map(),first:new Map(),practice:new Map(),scale:2};
     if(!dlg.open)dlg.showModal();
     paint();
   }
