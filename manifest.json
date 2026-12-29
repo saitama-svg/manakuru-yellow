@@ -1,0 +1,185 @@
+{
+  "version": "216.4",
+  "companions": [
+    {
+      "id": "lumidra",
+      "name": "ルミドラ",
+      "stage": 1,
+      "form": "星のしっぽ",
+      "src": "01/lumidra.webp",
+      "thumbnail": "01/lumidra-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "lumidra",
+      "name": "ルミドラ",
+      "stage": 2,
+      "form": "暁の翼",
+      "src": "02/lumidra.webp",
+      "thumbnail": "02/lumidra-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "lumidra",
+      "name": "ルミドラ",
+      "stage": 3,
+      "form": "天を照らす竜",
+      "src": "03/lumidra.webp",
+      "thumbnail": "03/lumidra-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "lunaris",
+      "name": "ルナリス",
+      "stage": 1,
+      "form": "三日月の耳",
+      "src": "01/lunaris.webp",
+      "thumbnail": "01/lunaris-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "lunaris",
+      "name": "ルナリス",
+      "stage": 2,
+      "form": "月影の双尾",
+      "src": "02/lunaris.webp",
+      "thumbnail": "02/lunaris-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "lunaris",
+      "name": "ルナリス",
+      "stage": 3,
+      "form": "満月の守り手",
+      "src": "03/lunaris.webp",
+      "thumbnail": "03/lunaris-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "fleio",
+      "name": "フレイオ",
+      "stage": 1,
+      "form": "朝日のひな",
+      "src": "01/fleio.webp",
+      "thumbnail": "01/fleio-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "fleio",
+      "name": "フレイオ",
+      "stage": 2,
+      "form": "日輪の翼",
+      "src": "02/fleio.webp",
+      "thumbnail": "02/fleio-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "fleio",
+      "name": "フレイオ",
+      "stage": 3,
+      "form": "紅蓮の太陽鳥",
+      "src": "03/fleio.webp",
+      "thumbnail": "03/fleio-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "nebula",
+      "name": "ネビュラ",
+      "stage": 1,
+      "form": "雲のゆりかご",
+      "src": "01/nebula.webp",
+      "thumbnail": "01/nebula-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "nebula",
+      "name": "ネビュラ",
+      "stage": 2,
+      "form": "星渡りのひれ",
+      "src": "02/nebula.webp",
+      "thumbnail": "02/nebula-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "nebula",
+      "name": "ネビュラ",
+      "stage": 3,
+      "form": "銀河を泳ぐ鯨",
+      "src": "03/nebula.webp",
+      "thumbnail": "03/nebula-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "steral",
+      "name": "ステラル",
+      "stage": 1,
+      "form": "双葉の角",
+      "src": "01/steral.webp",
+      "thumbnail": "01/steral-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "steral",
+      "name": "ステラル",
+      "stage": 2,
+      "form": "金枝の若鹿",
+      "src": "02/steral.webp",
+      "thumbnail": "02/steral-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "steral",
+      "name": "ステラル",
+      "stage": 3,
+      "form": "星樹の守護鹿",
+      "src": "03/steral.webp",
+      "thumbnail": "03/steral-sm.webp",
+      "status": "provisional",
+      "hidden": false
+    },
+    {
+      "id": "noc",
+      "name": "ノク",
+      "stage": 1,
+      "form": "夜のひな",
+      "src": "01/noc.webp",
+      "thumbnail": "01/noc-sm.webp",
+      "status": "review",
+      "hidden": true
+    },
+    {
+      "id": "noc",
+      "name": "ノク",
+      "stage": 2,
+      "form": "観測の翼",
+      "src": "02/noc.webp",
+      "thumbnail": "02/noc-sm.webp",
+      "status": "review",
+      "hidden": true
+    },
+    {
+      "id": "noc",
+      "name": "ノク",
+      "stage": 3,
+      "form": "星夜の記録者",
+      "src": "03/noc.webp",
+      "thumbnail": "03/noc-sm.webp",
+      "status": "review",
+      "hidden": true
+    }
+  ]
+}

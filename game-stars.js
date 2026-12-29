@@ -152,6 +152,7 @@
       try{root.ManakuruMissions?.record(owner,grades);}catch{}
       try{root.ManakuruSeasons?.record(owner,grades);}catch{}
       root.ManakuruAchievements?.record(owner,grades);
+      try{root.ManakuruCompanion?.record(owner,grades);}catch{}
     }catch{}
     if(!batch.some(b=>b.events.some(e=>e.result===true)))return true;
     try{

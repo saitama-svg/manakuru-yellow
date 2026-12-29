@@ -1,0 +1,68 @@
+{
+  "version": "216.4",
+  "stage": 1,
+  "size": 640,
+  "thumbnailSize": 160,
+  "companions": [
+    {
+      "id": "lumidra",
+      "name": "ルミドラ",
+      "stage": 1,
+      "form": "星のしっぽ",
+      "src": "lumidra.webp",
+      "thumbnail": "lumidra-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "lunaris",
+      "name": "ルナリス",
+      "stage": 1,
+      "form": "三日月の耳",
+      "src": "lunaris.webp",
+      "thumbnail": "lunaris-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "fleio",
+      "name": "フレイオ",
+      "stage": 1,
+      "form": "朝日のひな",
+      "src": "fleio.webp",
+      "thumbnail": "fleio-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "nebula",
+      "name": "ネビュラ",
+      "stage": 1,
+      "form": "雲のゆりかご",
+      "src": "nebula.webp",
+      "thumbnail": "nebula-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "steral",
+      "name": "ステラル",
+      "stage": 1,
+      "form": "双葉の角",
+      "src": "steral.webp",
+      "thumbnail": "steral-sm.webp",
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "noc",
+      "name": "ノク",
+      "stage": 1,
+      "form": "夜のひな",
+      "src": "noc.webp",
+      "thumbnail": "noc-sm.webp",
+      "status": "review",
+      "hidden": true
+    }
+  ]
+}
