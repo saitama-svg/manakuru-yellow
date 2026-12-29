@@ -3990,6 +3990,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
 <link rel="stylesheet" href="./device212.css">
 <link rel="stylesheet" href="./polish213.css">
 <link rel="stylesheet" href="./accessibility2135.css">
+<link rel="stylesheet" href="library2139.css">
 </head>
 
 <body>
@@ -5010,27 +5011,17 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
     </nav>
 
     <section id="libraryView" class="panel">
-      <h2>📚 問題集</h2>
-      <p class="library-panel-intro">問題集をフォルダで分類し、検索・反復学習の停止／再開・並べ替えができます。<strong>「保管（アーカイブ）」は、今は使わない問題集を削除せずに通常一覧から隠す機能</strong>です。問題・成績はそのまま残り、「保管中」からいつでも元に戻せます。</p>
-      <div class="library-current" id="libraryCurrent">
-        <div class="library-current-main">
-          <div class="library-current-label">現在の問題集</div>
-          <div class="library-current-title" id="libraryCurrentTitle">未選択</div>
-        </div>
-        <button class="action sub" id="saveCurrentAsNewBtn" type="button">現在の内容を新しい問題集として保存</button>
+      <div class="lib39-header"><h2>📚 問題集</h2>      <div class="library-actions">
+        <button class="action main" id="newDeckBtn" type="button">＋ 新しい問題集</button>
       </div>
-
-      <div class="library-submission-callout" aria-label="みんなの問題集への登録申請">
-        <div class="library-submission-callout-copy">
-          <strong>この問題集を「みんなの問題集」に掲載してもらいませんか？</strong>
-          <p>自分で作成した問題集を共有したい場合はこちらから投稿申請できます。申請しただけでは公開されず、内容・公開許可・個人情報などを管理者が確認し、承認された問題集だけが掲載されます。申請フォームでは「現在の問題集だけ」を書き出したJSONを使ってください。「全データを保存」で作る成績・学習履歴入りのバックアップは送らないでください。</p>
-        </div>
-        <a class="action sub manakuru-submission-form-link" data-manakuru-submission-form href="#manakuru-submission-form-unconfigured" data-form-unconfigured="true" aria-label="みんなの問題集への登録申請フォーム。接続設定が必要です">📨 みんなの問題集への登録を申請する</a>
-      </div>
-      <div class="library-tools">
-        <label class="library-search-wrap">検索
+</div>
+      <div class="lib39-search">        <label class="library-search-wrap">検索
           <input id="librarySearch" type="search" placeholder="問題集名・フォルダ名・問題・答え" autocomplete="off">
         </label>
+<button type="button" id="lib39Layout" aria-pressed="false">リスト表示</button></div>
+      <div class="lib39-tabs" aria-label="表示条件"><button type="button" data-lib39-status="active">通常</button><button type="button" data-lib39-status="due">復習待ち</button><button type="button" data-lib39-status="archived">保管中</button></div>
+      <details class="lib39-options"><summary>絞り込み・並び順・フォルダ管理</summary>
+      <div class="library-tools">
         <label>表示
           <select id="libraryStatusFilter">
             <option value="active">通常の問題集</option>
@@ -5056,17 +5047,32 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <button class="action sub" id="addLibraryFolderBtn" type="button">＋ フォルダ作成</button>
       </div>
       <button type="button" class="action sub" id="libraryReset211">検索・表示条件をリセット</button>
-      <div id="libraryResultsCount" class="library-results-count" role="status" aria-live="polite">問題集を読み込んでいます。</div>
       <details class="library-folder-manager" id="libraryFolderManager">
         <summary>フォルダ管理（名前変更・削除）</summary>
         <div class="library-folder-manager-list" id="libraryFolderManagerList"></div>
       </details>
-      <div class="library-actions">
-        <button class="action main" id="newDeckBtn" type="button">＋ 新しい問題集</button>
-      </div>
+      </details>
+      <div id="libraryResultsCount" class="library-results-count" role="status" aria-live="polite">問題集を読み込んでいます。</div>
       <div class="library-list" id="libraryList"></div>
+      <details class="lib39-options"><summary>その他の操作・使い方</summary>      <div class="library-current" id="libraryCurrent">
+        <div class="library-current-main">
+          <div class="library-current-label">現在の問題集</div>
+          <div class="library-current-title" id="libraryCurrentTitle">未選択</div>
+        </div>
+        <button class="action sub" id="saveCurrentAsNewBtn" type="button">現在の内容を新しい問題集として保存</button>
+      </div>
+
+      <div class="library-submission-callout" aria-label="みんなの問題集への登録申請">
+        <div class="library-submission-callout-copy">
+          <strong>この問題集を「みんなの問題集」に掲載してもらいませんか？</strong>
+          <p>自分で作成した問題集を共有したい場合はこちらから投稿申請できます。申請しただけでは公開されず、内容・公開許可・個人情報などを管理者が確認し、承認された問題集だけが掲載されます。申請フォームでは「現在の問題集だけ」を書き出したJSONを使ってください。「全データを保存」で作る成績・学習履歴入りのバックアップは送らないでください。</p>
+        </div>
+        <a class="action sub manakuru-submission-form-link" data-manakuru-submission-form href="#manakuru-submission-form-unconfigured" data-form-unconfigured="true" aria-label="みんなの問題集への登録申請フォーム。接続設定が必要です">📨 みんなの問題集への登録を申請する</a>
+      </div>
+      <p class="library-panel-intro">問題集をフォルダで分類し、検索・反復学習の停止／再開・並べ替えができます。<strong>「保管（アーカイブ）」は、今は使わない問題集を削除せずに通常一覧から隠す機能</strong>です。問題・成績はそのまま残り、「保管中」からいつでも元に戻せます。</p>
       <div class="library-note">問題集を開くと、その問題集の成績・弱点・学習履歴も一緒に切り替わります。複製すると問題内容だけを引き継ぎ、成績は新しく始められます。</div>
       <div class="library-archive-help"><strong>📦 保管（アーカイブ）とは？</strong> 問題集を削除せず、通常の一覧から一時的に隠して整理する機能です。問題の内容・成績・学習履歴は残ります。「表示」を<strong>保管中（アーカイブ）</strong>にすると確認でき、カードの<strong>保管を解除</strong>を押すと通常の一覧に戻せます。</div>
+</details>
     </section>
 
     <section id="officialMaterialsView" class="panel" aria-label="公式問題集">
@@ -7748,10 +7754,10 @@ function createLibraryDeckCard(deck,position,totalInGroup,reviewCounts=getDeckSp
 
   const meta=document.createElement("div");meta.className="library-meta";
   const countVal=libraryDeckWordCount(deck);
-  meta.textContent=`${countVal}問　｜　更新 ${formatLibraryDate(deck.updatedAt)}`;card.appendChild(meta);
+  meta.textContent=`${countVal}問`;card.appendChild(meta);
   if(deck.testDate){const testMeta=document.createElement("div");testMeta.className="library-meta";testMeta.textContent=`📅 テスト ${formatTestDateLabel(deck.testDate)}`;card.appendChild(testMeta);}
   const reviewState=document.createElement("div");reviewState.className="library-card-state"+(deck.spacedReviewEnabled===false?" paused":"");
-  reviewState.textContent=deck.archived?"📦 保管中（学習一覧には表示されません）":(deck.spacedReviewEnabled===false?"⏸ 反復学習 停止中":"● 反復学習 ON");card.appendChild(reviewState);
+  reviewState.textContent=deck.archived?"📦 保管中（学習一覧には表示されません）":(deck.spacedReviewEnabled===false?"⏸ 反復学習 停止中":"● 反復学習 ON");if(deck.archived||deck.spacedReviewEnabled===false)card.appendChild(reviewState);
   if(deck.spacedReviewEnabled!==false && reviewCounts.due>0){
     const reviewMeta=document.createElement("div");reviewMeta.className="library-meta";
     const dueBadge=document.createElement("span");dueBadge.className="library-review-badge"+(reviewCounts.overdue>0?" overdue":"");
@@ -7764,11 +7770,11 @@ function createLibraryDeckCard(deck,position,totalInGroup,reviewCounts=getDeckSp
   const folderSelect=document.createElement("select");folderSelect.id=`deckFolder-${deck.id}`;folderSelect.className="library-card-folder-select";folderSelect.dataset.deckFolder=deck.id;
   const none=document.createElement("option");none.value="";none.textContent="未分類";folderSelect.appendChild(none);
   for(const name of libraryFolders){const o=document.createElement("option");o.value=name;o.textContent=name;folderSelect.appendChild(o);}
-  folderSelect.value=deck.folder||"";folderRow.append(folderLabel,folderSelect);card.appendChild(folderRow);
+  folderSelect.value=deck.folder||"";folderRow.append(folderLabel,folderSelect);
 
   const actions=document.createElement("div");actions.className="library-card-actions";
   const addAction=(action,label,cls="",titleText="")=>{const b=document.createElement("button");b.type="button";b.dataset.deckAction=action;b.dataset.deckId=deck.id;b.textContent=label;if(cls)b.className=cls;if(titleText)b.title=titleText;actions.appendChild(b);return b;};
-  addAction("open",deck.id===currentDeckId?"この問題集を表示":"開く","primary");
+
   addAction("toggle-spaced",deck.spacedReviewEnabled===false?"▶ 反復を再開":"⏸ 反復を停止",deck.spacedReviewEnabled===false?"review-toggle paused":"review-toggle",deck.spacedReviewEnabled===false?"反復学習を再開":"反復学習を停止");
   const moveUp=addAction("move-up","↑","move","このグループ内で上へ移動");moveUp.disabled=position===0;
   const moveDown=addAction("move-down","↓","move","このグループ内で下へ移動");moveDown.disabled=position===totalInGroup-1;
@@ -7776,7 +7782,11 @@ function createLibraryDeckCard(deck,position,totalInGroup,reviewCounts=getDeckSp
   addAction("duplicate","複製");
   addAction("archive",deck.archived?"保管を解除":"📦 保管する", "archive-toggle",deck.archived?"通常の問題集一覧に戻します。":"削除せずに保管し、通常一覧から隠します。成績や内容は残ります。");
   addAction("delete","削除","danger");
-  card.appendChild(actions);
+  const open=document.createElement("button");open.type="button";open.className="lib39-open";open.dataset.deckAction="open";open.dataset.deckId=deck.id;open.setAttribute("aria-label",deck.title+"を開く");
+  while(card.firstChild)open.appendChild(card.firstChild);
+  card.appendChild(open);
+  const menu=document.createElement("details");menu.className="lib39-menu";
+  const summary=document.createElement("summary");summary.textContent="…";summary.setAttribute("aria-label",deck.title+"の管理操作");menu.append(summary,folderRow,actions);card.appendChild(menu);
   return card;
 }
 
@@ -7787,6 +7797,7 @@ function renderLibrary(){
   renderLibraryFolderControls();
   const query=(librarySearch?.value||"").trim().toLocaleLowerCase();
   const status=libraryStatusFilter?.value||"active";
+  document.querySelectorAll("[data-lib39-status]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lib39Status===status)));
   const folderValue=libraryFolderFilter?.value||"all";
   const sortMode=librarySortFilter?.value||"manual";
   const reviewNow=Date.now(), reviewCache=new Map();
@@ -12664,6 +12675,11 @@ newDeckBtn.addEventListener("click",createNewDeck);
 saveCurrentAsNewBtn.addEventListener("click",saveCurrentAsNewDeck);
 addLibraryFolderBtn?.addEventListener("click",createLibraryFolder);
 document.getElementById("libraryReset211")?.addEventListener("click",()=>{librarySearch.value="";libraryStatusFilter.value="active";libraryFolderFilter.value="all";librarySortFilter.value="manual";renderLibrary();});
+const lib39Layout=document.getElementById("lib39Layout");
+function setLib39Layout(list){document.getElementById("libraryView").classList.toggle("lib39-list",list);lib39Layout.setAttribute("aria-pressed",String(list));lib39Layout.textContent=list?"グリッド表示":"リスト表示";}
+try{setLib39Layout(localStorage.getItem("manakuru-library-layout-2139")==="list");}catch{setLib39Layout(false);}
+lib39Layout.addEventListener("click",()=>{const list=lib39Layout.getAttribute("aria-pressed")!=="true";setLib39Layout(list);try{localStorage.setItem("manakuru-library-layout-2139",list?"list":"grid");}catch{}});
+document.querySelectorAll("[data-lib39-status]").forEach(b=>b.addEventListener("click",()=>{libraryStatusFilter.value=b.dataset.lib39Status;renderLibrary();}));
 librarySearch?.addEventListener("input",renderLibrary);
 libraryStatusFilter?.addEventListener("change",renderLibrary);
 libraryFolderFilter?.addEventListener("change",renderLibrary);

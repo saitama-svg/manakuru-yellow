@@ -1,10 +1,11 @@
-const CACHE_NAME = 'manakuru-yellow-v213.8-notices';
+const CACHE_NAME = 'manakuru-yellow-v213.9-library';
 const APP_SHELL = [
   './',
   './index.html',
   './device212.css',
   './polish213.css',
   './accessibility2135.css',
+  './library2139.css',
   './home205.js',
   './focus206.js',
   './focus206.css',
