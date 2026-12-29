@@ -49,7 +49,7 @@
       } else if (id === 'seasons' && window.ManakuruSeasons) {
         dispose = window.ManakuruSeasons.render(main);
       } else if (id === 'companion' && window.ManakuruCompanion) {
-        dispose = window.ManakuruCompanion.render(main);
+        dispose = window.ManakuruCompanion.render(main,render);
       } else if (id === 'profile' && window.ManakuruGameProfile) {
         dispose = window.ManakuruGameProfile.render(main,options);
       } else {
