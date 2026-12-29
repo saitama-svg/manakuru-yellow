@@ -962,7 +962,7 @@
     cloudSyncStatus(`通信が不安定です。約${Math.max(1, Math.round(delay / 1000))}秒後に自動で再試行します（${cloudSyncRetryCount}/${CLOUD_SYNC_RETRY_LIMIT}）。`, "warning");
     cloudSyncRetryTimer = setTimeout(() => {
       cloudSyncRetryTimer = null;
-      if (!cloudSyncUserId || pendingCloudConflict || pendingCloudAccountSwitch) return;
+      if (!cloudSyncUserId || pendingCloudConflict || pendingCloudAccountSwitch || navigator.onLine === false) return;
       runCloudSync("auto");
     }, delay);
   }
@@ -1005,11 +1005,37 @@
     return cloudSyncPromise;
   }
 
+  // Realtime is optional; polling remains available if the publication is disabled.
+  function stopCloudRealtimeSubscription() {
+    const channel = cloudRealtimeChannel;
+    cloudRealtimeChannel = null;
+    cloudRealtimeUserId = "";
+    if (channel) {
+      try { Promise.resolve(supabaseClient.removeChannel(channel)).catch(() => {}); }
+      catch (_) {}
+    }
+  }
+
+  function startCloudRealtimeSubscription(userId) {
+    stopCloudRealtimeSubscription();
+    if (!userId || typeof supabaseClient?.channel !== "function") return;
+    try {
+      const channel = supabaseClient.channel("mk-cloud-" + userId);
+      cloudRealtimeChannel = channel;
+      cloudRealtimeUserId = userId;
+      channel.on("postgres_changes", { event: "*", schema: "public", table: "manakuru_user_cloud_data", filter: "user_id=eq." + userId }, () => {
+        if (cloudRealtimeChannel === channel && cloudSyncUserId === userId) queueCloudSync(300, "realtime");
+      }).subscribe(status => {
+        if (cloudRealtimeChannel === channel && cloudSyncUserId === userId && status === "SUBSCRIBED") queueCloudSync(300, "realtime-ready");
+      });
+    } catch (_) { stopCloudRealtimeSubscription(); }
+  }
+
   function queueCloudSync(delay = 800, reason = "change") {
-    if (!cloudSyncUserId || cloudSyncSuppressed || pendingCloudConflict || pendingCloudAccountSwitch) return;
+    if (!cloudSyncUserId || cloudSyncSuppressed || pendingCloudConflict || pendingCloudAccountSwitch || navigator.onLine === false) return;
     // A fresh local change or a newly available connection should trigger a fresh attempt,
     // rather than waiting for an older backoff timer.
-    if (reason !== "retry" && cloudSyncRetryTimer) clearCloudSyncRetry(false);
+    if (cloudSyncRetryTimer && reason !== "network-online" && reason !== "login") return;
     if (!cloudDirtySince) cloudDirtySince = Date.now();
     if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
     cloudSyncTimer = setTimeout(() => {
@@ -1066,7 +1092,7 @@
     // notifications, sleeping phones, suspended tabs, and temporary channel disconnects.
     if (!cloudSyncPeriodicTimer) {
       cloudSyncPeriodicTimer = setInterval(() => {
-        if (!cloudSyncUserId || document.visibilityState !== "visible" || pendingCloudConflict || pendingCloudAccountSwitch || cloudSyncPromise) return;
+        if (!cloudSyncUserId || navigator.onLine === false || document.visibilityState !== "visible" || pendingCloudConflict || pendingCloudAccountSwitch || cloudSyncPromise) return;
         if (Date.now() - cloudSyncLastSuccessAt >= CLOUD_SYNC_RECONCILE_INTERVAL_MS) {
           queueCloudSync(0, "periodic-reconcile");
         }

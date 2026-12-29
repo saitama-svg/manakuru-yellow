@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync(require('node:path').join(__dirname,'../account-auth.js'),'utf8');
+let events=[],removed=[],channels=[];
+const client={channel(name){const c={name,on(type,filter,cb){this.filter=filter;this.cb=cb;return this},subscribe(cb){this.status=cb;return this}};channels.push(c);return c},removeChannel(c){removed.push(c)}};
+const ctx=vm.createContext({supabaseClient:client,cloudRealtimeChannel:null,cloudRealtimeUserId:'',cloudSyncUserId:'a',queueCloudSync:(...args)=>events.push(args)});
+vm.runInContext(src.slice(src.indexOf('  function stopCloudRealtimeSubscription'),src.indexOf('  function queueCloudSync')),ctx);
+const run=s=>vm.runInContext(s,ctx);
+run('startCloudRealtimeSubscription("a")');assert.equal(channels[0].filter.filter,'user_id=eq.a');
+channels[0].status('SUBSCRIBED');channels[0].cb();assert.equal(events.length,2);
+run('cloudSyncUserId="b"; startCloudRealtimeSubscription("b")');assert.equal(removed[0],channels[0]);channels[0].cb();assert.equal(events.length,2);channels[1].cb();assert.equal(events.length,3);
+run('stopCloudRealtimeSubscription()');channels[1].cb();assert.equal(events.length,3);assert.equal(run('cloudRealtimeUserId'),'');
+run('supabaseClient.channel=undefined; startCloudRealtimeSubscription("b")');assert.equal(run('cloudRealtimeChannel'),null);
+console.log('5 realtime test groups passed');
