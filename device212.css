@@ -1,0 +1,26 @@
+/* v212: device-specific layout; no changes to learning or storage logic. */
+@media screen {
+  .app main, .panel, .stage { min-inline-size: 0; }
+  :is(.manage-table-wrap,.tag-table-wrap,.stats-table-wrap,.history-table-wrap,.spaced-table-wrap,.import-table-wrap,.registration-audit-table-wrap,.multi-study-results-table-wrap) { max-inline-size:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+  :is(.library-card-title,.shared-library-card-title,.input-list-question,.input-list-answer) { overflow-wrap:anywhere; }
+  :is(.mk-account-dialog,.mk-community-dialog,.shared-set-report-dialog,.interactive-preview-dialog) { max-inline-size:calc(100% - 16px); max-block-size:calc(100vh - 16px); max-block-size:calc(100dvh - 16px); box-sizing:border-box; overflow-y:auto; overscroll-behavior:contain; }
+}
+@media screen and (pointer:coarse) {
+  :is(.panel,.stage,.mk-account-dialog,.mk-community-dialog,.shared-set-report-dialog) :is(input:not([type]),input[type=text],input[type=search],input[type=email],input[type=password],input[type=number],textarea,select) { font-size:max(16px,1em); max-inline-size:100%; box-sizing:border-box; }
+  :is(.manage-toolbar,.tag-toolbar,.input-list-toolbar,.input208-tools,.multi-study-toolbar-actions,.library-folder-heading) { flex-wrap:wrap; min-inline-size:0; }
+  :is(.manage-toolbar,.tag-toolbar,.input-list-toolbar,.input208-tools,.multi-study-toolbar-actions) > * { min-inline-size:0; max-inline-size:100%; }
+  :is(.manage-toolbar,.tag-toolbar,.input-list-toolbar,.input208-tools,.multi-study-toolbar-actions) button,.library-fold211 { min-block-size:44px; white-space:normal; }
+  :is(.handwriting-toolbar,.blank-study-drawing-toolbar) { flex-wrap:wrap; max-inline-size:100%; }
+  .handwriting-canvas,.blank-study-canvas,.white-recall-canvas,.mock-test-canvas:not(.readonly) { touch-action:none; }
+}
+@media screen and (max-width:600px) {
+  :is(.mk-account-dialog,.mk-community-dialog,.shared-set-report-dialog,.interactive-preview-dialog) { max-block-size:calc(100dvh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)); }
+  .library-folder-heading { gap:8px; }
+}
+@media screen and (orientation:landscape) and (max-height:500px) {
+  .blank-study-workspace.is-expanded { padding-top:max(8px,env(safe-area-inset-top)); padding-bottom:max(8px,env(safe-area-inset-bottom)); }
+  .blank-study-workspace.is-expanded :is(.blank-study-reference-panel,.blank-study-drawing-panel) { min-height:0; }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  :is(.library-fold211,.input208-tools button,.handwriting-tool-button) { transition:none!important; }
+}
