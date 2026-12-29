@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'); const vm=require('node:vm'); const fs=require('node:fs');
 const handlers={}; let mode='ok', stored=new Map(), failWrite=false, requests=[];
 const scope='https://example.test/app/';
-const cache={match:async k=>stored.get(k),put:async(k,v)=>{if(failWrite)throw Error();stored.set(k,v)},addAll:async r=>{requests=r}};
+const cache={match:async k=>stored.get(k)?.clone(),put:async(k,v)=>{if(failWrite)throw Error();stored.set(k,v.clone())},addAll:async r=>{requests=r}};
 const ctx={URL,Request,Response,AbortController,setTimeout,clearTimeout,caches:{open:async()=>cache,keys:async()=>[],delete:async()=>true},self:{registration:{scope},location:{origin:'https://example.test'},addEventListener:(n,f)=>handlers[n]=f,skipWaiting:async()=>{},clients:{claim:async()=>{}}},fetch:async()=>{if(mode==='offline')throw Error();return new Response('network',{status:mode==='500'?500:mode==='404'?404:200})}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../sw.js'),'utf8'),ctx);
 function run(path,mode='navigate',method='GET'){let p;handlers.fetch({request:{url:new URL(path,scope).href,mode,method},respondWith:x=>p=x});return p;}

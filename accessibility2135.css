@@ -1,0 +1,25 @@
+/* v213.5: scoped keyboard, touch and forced-colors support. */
+@media screen {
+  :is(button,a[href],input,select,textarea,summary,[tabindex]):focus-visible {
+    outline: 3px solid #3269a9; outline-offset: 3px;
+    scroll-margin-block: 16px;
+  }
+  :is(.library-tools,.manage-toolbar,.input-list-toolbar,.stats-difficulty-controls) > * {min-inline-size:0;max-inline-size:100%;}
+  :is(.library-tools,.manage-toolbar,.input-list-toolbar) :is(input,select) {max-inline-size:100%;box-sizing:border-box;}
+}
+@media screen and (any-pointer:coarse) {
+  :is(.library-tools,.manage-toolbar,.input-list-toolbar,.answer-controls,.input208-tools) button:not(.handwriting-tool-button) {min-block-size:44px;white-space:normal;}
+  :is(.library-tools,.manage-toolbar,.input-list-toolbar) :is(input,select) {min-block-size:44px;font-size:max(16px,1em);}
+}
+@media screen and (max-width:480px) {
+  .library-tools {flex-wrap:wrap;}
+  .library-tools > label {max-inline-size:100%;}
+}
+@media (forced-colors:active) {
+  :is(button,a[href],input,select,textarea,summary,[tabindex]):focus-visible {outline-color:Highlight;}
+  :is(button,input,select,textarea):disabled {color:GrayText;}
+  :is(.check-btn,.library-fold211) {border:1px solid ButtonText;}
+}
+@media (prefers-reduced-motion:reduce) {
+  html,body {scroll-behavior:auto!important;}
+}
