@@ -3984,6 +3984,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
 <link rel="stylesheet" href="./layout-v200.1.css">
 <style>.handwriting-tool-button:disabled{opacity:.45;cursor:default}.handwriting-toolbar{flex-wrap:wrap}.handwriting-canvas{touch-action:none}</style>
 <link id="focusStyle206" rel="stylesheet" href="./focus206.css">
+<style> .input208-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block:8px}.input208-tools label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.input208-tools button{min-height:40px;white-space:normal}.input-list-actions{flex-wrap:wrap} </style>
 </head>
 
 <body>
@@ -4191,6 +4192,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
           </div>
         </div>
         <div class="input-learning-summary" id="inputCardSummary"></div>
+        <div class="input208-tools"><button type="button" class="input-secondary-button" id="input208OpenList">一覧で確認する</button><button type="button" class="input-secondary-button" id="input208NextUnsure">次の不安な問題へ</button></div>
         <div class="input-quick-test-row">
           <p>「まだ不安」とした問題だけを、アウトプットでまとめてテストできます。</p>
           <button type="button" class="input-primary-button" id="inputCardUnsureTestBtn" disabled>まだ不安な問題をテスト（0問）</button>
@@ -4222,6 +4224,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
             </select>
           </label>
           <button type="button" id="inputListToggleAll" class="input-primary-button">すべての答えを表示</button>
+          <div class="input208-tools"><label for="input208ListDirection">出題方向<select id="input208ListDirection"><option value="forward">問題 → 答え</option><option value="reverse">答え → 問題</option></select></label><button type="button" id="input208HideAll" class="input-secondary-button">すべて隠す</button><button type="button" id="input208ReturnCard" class="input-secondary-button">カードに戻る</button></div>
         </div>
         <div class="input-list-summary" id="inputListSummary" aria-live="polite"></div>
         <div class="input-list-flow-tools"><button type="button" class="input-primary-button" id="inputListUnsureTestBtn" disabled>まだ不安な問題をテスト（0問）</button></div>
@@ -11768,6 +11771,17 @@ function updateInputSummaryText(targetId){
   const c=countInputStatuses();
   el.textContent=`自己判定 ${c.marked} / ${c.total}　・　覚えた ${c.learned}　・　まだ不安 ${c.unsure}`;
 }
+function input208Direction(){return document.getElementById("inputCardDirection")?.value==="reverse"?"reverse":"forward";}
+function input208NextIndex(indices,current){return indices.find(i=>i>current)??indices.find(i=>i<current)??-1;}
+function input208OpenCard(index){
+  if(!Number.isInteger(index)||index<0||index>=pairs.length)return;
+  if(index!==inputCardIndex){inputCardIndex=index;inputCardRevealed=false;inputCardHintRevealed=false;saveInputCardPosition();}
+  switchView("inputCard");renderInputCard();
+}
+function input208ChangeDirection(value){
+  document.getElementById("inputCardDirection").value=value==="reverse"?"reverse":"forward";
+  inputCardRevealed=false;inputCardHintRevealed=false;inputListShowAll=false;inputListRevealed.clear();renderInputCard();renderInputList();
+}
 function renderInputCard(){
   const empty=document.getElementById("inputCardEmpty");
   const content=document.getElementById("inputCardContent");
@@ -11783,6 +11797,8 @@ function renderInputCard(){
   }
   if(inputCardIndex<0) inputCardIndex=0;
   if(inputCardIndex>=pairs.length) inputCardIndex=Math.max(0,pairs.length-1);
+  const nextUnsure=document.getElementById("input208NextUnsure");
+  if(nextUnsure)nextUnsure.disabled=input208NextIndex(getInputIndicesByStatus("unsure"),inputCardIndex)<0;
   const pair=pairs[inputCardIndex];
   const direction=document.getElementById("inputCardDirection")?.value||"forward";
   const writingKey=`${currentDeckId}|${JSON.stringify(pair)}|${direction}`;
@@ -11802,6 +11818,7 @@ function renderInputCard(){
   const answerEl=document.getElementById("inputCardAnswer");
   answerEl.textContent=answer;
   answerEl.classList.toggle("is-hidden",!revealed);
+  document.getElementById("inputCardReveal").setAttribute("aria-expanded",String(revealed));
   const pointEl=document.getElementById("inputCardPoint");
   const pointText=getProblemAnswerPoint(pair);
   if(pointEl){
@@ -11875,6 +11892,9 @@ function renderInputList(){
     const matchesStatus=statusFilter==="all" || status===statusFilter || (statusFilter==="unmarked" && !status);
     return matchesQuery && matchesStatus;
   });
+  const direction=input208Direction();
+  document.getElementById("input208ListDirection").value=direction;
+  document.getElementById("input208HideAll").disabled=!inputListShowAll&&!inputListRevealed.size;
   const toggleAll=document.getElementById("inputListToggleAll");
   toggleAll.textContent=inputListShowAll?"すべての答えを隠す":"すべての答えを表示";
   const c=countInputStatuses();
@@ -11892,10 +11912,10 @@ function renderInputList(){
     const row=document.createElement("article");row.className="input-list-row";
     const head=document.createElement("div");head.className="input-list-row-head";
     const number=document.createElement("span");number.className="input-list-number";number.textContent=String(index+1);head.appendChild(number);
-    const question=document.createElement("div");question.className="input-list-question";question.textContent=pair[0];head.appendChild(question);
+    const question=document.createElement("div");question.className="input-list-question";question.textContent=pair[direction==="reverse"?1:0];head.appendChild(question);
     const badge=document.createElement("span");badge.className="input-status-badge";badge.hidden=!status;badge.dataset.status=status;badge.textContent=getInputStatusLabel(status);head.appendChild(badge);
     row.appendChild(head);
-    const answer=document.createElement("div");answer.className="input-list-answer"+(revealed?"":" is-hidden");answer.textContent=pair[1];answer.setAttribute("aria-label","答え");row.appendChild(answer);
+    const answer=document.createElement("div");answer.className="input-list-answer"+(revealed?"":" is-hidden");answer.textContent=pair[direction==="reverse"?0:1];answer.setAttribute("aria-label","答え");row.appendChild(answer);
     const hintText=getProblemHint(pair);
     let hintBox=null;
     if(hintText){
@@ -11908,6 +11928,7 @@ function renderInputList(){
     const revealBtn=document.createElement("button");revealBtn.type="button";revealBtn.className="list-answer-toggle";revealBtn.textContent=revealed?"答えを隠す":"答えを見る";revealBtn.setAttribute("aria-expanded",String(revealed));
     revealBtn.addEventListener("click",()=>{if(!inputListShowAll&&!inputListRevealed.has(key))playSoundEffect("reveal");if(inputListShowAll){inputListShowAll=false;inputListRevealed=new Set(pairs.map(p=>getPairKey(p)));inputListRevealed.delete(key);}else if(inputListRevealed.has(key)){inputListRevealed.delete(key);}else{inputListRevealed.add(key);}renderInputList();});
     actions.appendChild(revealBtn);
+    const cardBtn=document.createElement("button");cardBtn.type="button";cardBtn.className="list-answer-toggle";cardBtn.textContent="カードで開く";cardBtn.addEventListener("click",()=>input208OpenCard(index));actions.appendChild(cardBtn);
     const learnedBtn=document.createElement("button");learnedBtn.type="button";learnedBtn.className="list-mark-learned"+(status==="learned"?" active":"");learnedBtn.textContent="✓ 覚えた";learnedBtn.addEventListener("click",()=>{playSoundEffect("correct");setInputStatus(pair,"learned");});actions.appendChild(learnedBtn);
     const unsureBtn=document.createElement("button");unsureBtn.type="button";unsureBtn.className="list-mark-unsure"+(status==="unsure"?" active":"");unsureBtn.textContent="↻ まだ不安";unsureBtn.addEventListener("click",()=>{playSoundEffect("unsure");setInputStatus(pair,"unsure");});actions.appendChild(unsureBtn);
     if(status){const clearBtn=document.createElement("button");clearBtn.type="button";clearBtn.className="list-mark-clear";clearBtn.textContent="判定解除";clearBtn.addEventListener("click",()=>setInputStatus(pair,""));actions.appendChild(clearBtn);}
@@ -12209,7 +12230,12 @@ function initializeInputLearningUI(){
   document.getElementById("inputCardReveal")?.addEventListener("click",toggleInputCardAnswer);
   document.getElementById("inputCardPrev")?.addEventListener("click",()=>moveInputCard(-1));
   document.getElementById("inputCardNext")?.addEventListener("click",()=>moveInputCard(1));
-  document.getElementById("inputCardDirection")?.addEventListener("change",()=>{inputCardRevealed=false;inputCardHintRevealed=false;renderInputCard();});
+  document.getElementById("inputCardDirection")?.addEventListener("change",event=>input208ChangeDirection(event.target.value));
+  document.getElementById("input208ListDirection")?.addEventListener("change",event=>input208ChangeDirection(event.target.value));
+  document.getElementById("input208OpenList")?.addEventListener("click",()=>switchView("inputList"));
+  document.getElementById("input208ReturnCard")?.addEventListener("click",()=>input208OpenCard(inputCardIndex));
+  document.getElementById("input208NextUnsure")?.addEventListener("click",()=>input208OpenCard(input208NextIndex(getInputIndicesByStatus("unsure"),inputCardIndex)));
+  document.getElementById("input208HideAll")?.addEventListener("click",()=>{inputListShowAll=false;inputListRevealed.clear();renderInputList();});
   document.getElementById("inputCardHintToggle")?.addEventListener("click",event=>{event.stopPropagation();inputCardHintRevealed=!inputCardHintRevealed;renderInputCard();});
   document.getElementById("inputMarkLearned")?.addEventListener("click",()=>{if(inputCardRevealed){playSoundEffect("correct");setInputStatus(pairs[inputCardIndex],"learned");}});
   document.getElementById("inputMarkUnsure")?.addEventListener("click",()=>{if(inputCardRevealed){playSoundEffect("unsure");setInputStatus(pairs[inputCardIndex],"unsure");}});
@@ -12257,7 +12283,7 @@ function updatePageGuide(view){
   if(!groupEl||!titleEl||!hintEl||!actionEl) return;
   const routes={
     inputCard:{group:"インプット",title:"カード学習",hint:"カードをめくって答えを確認し、覚えたかを自分で判定します。",needsPairs:true},
-    inputList:{group:"インプット",title:"一覧学習",hint:"一覧で答えを確認し、必要なら分からない項目だけ練習します。",needsPairs:true},
+    inputList:{group:"インプット",title:"一覧学習",hint:"カードと同じ出題方向で確認し、各問題からカード学習に移動できます。",needsPairs:true},
     roulette:{group:"アウトプット",title:"一問一答",hint:"問題を1問ずつ解き、答えを思い出して自分で判定します。",needsPairs:true},
     spaced:{group:"アウトプット",title:"復習",hint:"今日や期限を過ぎた問題を優先して復習します。",needsPairs:true},
     stats:{group:"共通機能",title:"成績・弱点",hint:"正誤の記録から苦手な問題を見つけ、復習につなげます。",needsPairs:true},
