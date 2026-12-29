@@ -85,7 +85,7 @@
       if(JSON.stringify(prior)!==JSON.stringify(s.row)){
         s.notice='別の画面で記録が変わったため、この結果は保存していません。';return;
       }
-      localStorage.setItem(k,JSON.stringify(row));s.row=row;
+      localStorage.setItem(k,JSON.stringify(row));s.row=row;return true;
     }catch{s.notice='保存できませんでした。空き容量やブラウザの設定を確認してください。'}
   }
   function select(p,label,pairs,current,onchange){
@@ -106,7 +106,7 @@
   function setup(){
     if(!guard())return;
     const s=state,c=s.c;
-    s.attempt=null;s.result=null;
+    s.attempt=null;s.result=null;s.reward=0;
     restore();
     const p=reset('講座テスト'), panel=add(p,'div','ex-config');
     const u=c.units.find(x=>x.id===s.unit);
@@ -155,13 +155,13 @@
     add(help,'summary','','出題方法と習熟度の見方');
     add(help,'p','','単元は全問、章末は各単元から最大2問、総合は各単元から1問。問題と選択肢の順番は毎回変わります。');
     add(help,'p','','合格は自力正解80％以上。一度ヒントを開くと、戻っても自力正解にはなりません。誤答とヒント正解は「自力でもう一度」で復習できます。復習で元の得点は変わりません。合格後も、直近の自力正答率で今の状態を表示します。別の日に続けて合格すると「別日にも合格」、受験から7日たつと「再確認の時期」と表示します。');
-    add(p,'p','ex-note',s.notice||(s.courses===bank?'この端末に保存。修了記録・報酬は変わりません。':'分岐先を含む選択問題が対象。結果はこのブラウザに講座の版ごとに保存します。'));
+    add(p,'p','ex-note',s.notice||(s.courses===bank?'この端末に保存。公式単元の初回合格・別日定着確認で各15育成XP（相棒がいる場合）。通常XP・MC・修了記録は変わりません。':'分岐先を含む選択問題が対象。結果はこのブラウザに講座の版ごとに保存します。'));
     button(foot,'','閉じる',closeNow);
     button(foot,'ex-primary',modes[s.mode]+'テストを始める',()=>begin(items,false));
   }
   function begin(items,review){
     if(!guard()||state.attempt||!items.length)return;
-    state.attempt={items,review,i:0,answers:items.map(()=>({hint:false,pick:null}))};
+    state.reward=0;state.attempt={items,review,i:0,answers:items.map(()=>({hint:false,pick:null}))};
     question();
   }
   function question(){
@@ -205,7 +205,12 @@
         const row=s.row;
         persist({...row,last:{...row.last,recovered:[...new Set([...row.last.recovered,...solved])]}});
       }
-    }else persist(M.update(s.row,score,Date.now()));
+    }else {
+      const saved=persist(M.update(s.row,score,Date.now()));
+      if(saved&&s.courses===bank&&s.mode==='unit'&&score.pass){
+        try{s.reward=parent.ManakuruCompanion?.courseReward(s.owner,s.c.id,s.unit,s.row)||0;}catch{s.reward=-1;}
+      }
+    }
     s.result={a,score};result();
   }
   function result(){
@@ -222,6 +227,7 @@
     const grid=add(p,'div','ex-stats');
     metric(grid,'自力で正解',solo+'問');metric(grid,'ヒントで正解',help+'問');metric(grid,'誤答',missed.length+'問');
     add(p,'p','ex-note',s.notice||('端末に保存済み　'+M.retention(s.row)+(s.row.passedAt?' ・ 合格記録あり':'')));
+    if(s.reward>0)add(p,'p','ex-note','✦ 相棒の育成XP +'+s.reward);else if(s.reward===-1)add(p,'p','ex-note','育成報酬を確認できませんでした。テスト記録は保存済みです。');
     const list=add(p,'div','ex-list');
     const focus=[];
     for(const [i,q] of a.items.entries()){
