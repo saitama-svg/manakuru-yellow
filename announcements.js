@@ -297,6 +297,12 @@
   function latestNotices() {
     return allNotices.filter(n => !n.historyOnly && (n.id === SUMMARY_ID || n.date >= MIGRATION_DATE || n.type === 'important' && n.date === MIGRATION_DATE || n.source === 'automatic' && !state.dismissedIds.includes(n.id)));
   }
+  function noticePage() {
+    const latest = latestNotices();
+    const unread = unreadNotices();
+    const shown = [...unread.sort((a,b) => Number(b.type === 'important')-Number(a.type === 'important')), ...latest.filter(n => !unread.includes(n))].slice(0,3);
+    return {shown, remaining: unread.filter(n => !shown.includes(n)), unread};
+  }
   function showMode(mode) {
     activeMode = mode;
     const el = overlay;
@@ -316,16 +322,13 @@
       }
       return;
     }
-    const latest = latestNotices();
-    const unread = unreadNotices();
-    const shown = [...unread.sort((a,b) => Number(b.type === 'important')-Number(a.type === 'important')), ...latest.filter(n => !unread.includes(n))].slice(0,3);
+    const {shown, remaining, unread} = noticePage();
     renderNotices(target, shown, true);
     if (!unread.length) target.prepend(makeElement('p','mky-notice-empty', '新着のお知らせはありません。'));
-    const remaining = unread.filter(n => !shown.includes(n));
     if (remaining.length) {
       const more = makeElement('button','mky-notice-more',`残りの新着 ${remaining.length}件を表示`);
       more.type = 'button';
-      more.addEventListener('click', () => { markRead(shown); showMode('latest'); });
+      more.addEventListener('click', () => showMode('latest')); 
       target.appendChild(more);
     }
     markRead(shown);
