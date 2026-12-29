@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v213.3-performance';
+const CACHE_NAME = 'manakuru-yellow-v213.4-offline';
 const APP_SHELL = [
   './',
   './index.html',
@@ -88,7 +88,7 @@ const APP_SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
+    await cache.addAll(APP_SHELL.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })));
     await self.skipWaiting();
   })());
 });
@@ -101,39 +101,35 @@ self.addEventListener('activate', event => {
   })());
 });
 
+// Only cache known public app-shell files, never API or account requests.
+const SHELL_URLS = new Set(APP_SHELL.map(path => new URL(path, self.registration.scope).href));
+async function shellResponse(request, key, navigation) {
+  const cache = await caches.open(CACHE_NAME);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3500);
+  try {
+    const response = await fetch(request, { signal: controller.signal, cache: 'no-cache' });
+    if (response.ok) {
+      // A cache write failure must not hide a valid network response.
+      try { await cache.put(key, response.clone()); } catch (_) {}
+      return response;
+    }
+    if (response.status < 500 && response.status !== 408 && response.status !== 429) return response;
+    return (await cache.match(key)) || response;
+  } catch (_) {
+    return (await cache.match(key)) || new Response(navigation ? 'オフラインです。接続後にもう一度開いてください。' : '', {
+      status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+    });
+  } finally { clearTimeout(timer); }
+}
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
-
-  if (request.mode === 'navigate') {
-    event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
-        if (response && response.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          cache.put(request, response.clone());
-        }
-        return response;
-      } catch (_error) {
-        return (await caches.match(request)) || (await caches.match('./')) || (await caches.match('./index.html')) || new Response('オフラインです。インターネット接続後にもう一度開いてください。', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-      }
-    })());
-    return;
-  }
-
-  if (APP_SHELL.some(path => new URL(path, self.registration.scope).href === url.href)) {
-    event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
-        if (response && response.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          cache.put(request, response.clone());
-        }
-        return response;
-      } catch (_error) {
-        return (await caches.match(request)) || new Response('', { status: 504 });
-      }
-    })());
-  }
+  const navigation = request.mode === 'navigate';
+  // Ignore query strings only for known navigation pages, not assets or APIs.
+  if (navigation) { url.search = ''; url.hash = ''; }
+  const key = url.href;
+  if (!SHELL_URLS.has(key)) return;
+  event.respondWith(shellResponse(request, key, navigation));
 });
