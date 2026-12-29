@@ -48,6 +48,7 @@
   .app .slide-footer .btn { min-height:27px; padding:4px 7px; font-size:9px; }
 }
 </style>
+<link rel="stylesheet" href="./roadmap224.css">
 </head><body>
 <header class="shell-header"><div class="brand"><div class="brand-mark">学</div><div><div class="brand-name">マナクル YELLOW</div><div class="brand-sub">公式講座｜確率 中学・高校編</div></div></div><div class="header-actions"><button class="btn small" id="backHome" hidden>講座一覧へ戻る</button></div></header>
 <div class="app"><section id="home"><section class="hero"><div class="eyebrow">MANAKURU YELLOW · MATHEMATICS</div><h1>確率講座｜中学から高校へ</h1><p>確率を公式の暗記から始めず、「何を一つの結果と数えるか」「すべての基本結果は同じ起こりやすさか」を最初に確かめます。中学編では入試実践問題まで、高校編では順列・組合せ・二項定理から条件付き確率・期待値・確率分布・正規分布まで、公式の意味と導き方を段階的に学びます。</p><div class="meta"><span class="pill">中学編 全8講座</span><span class="pill">高校編 全12講座</span><span class="pill">入試・発展問題 合計多数</span><span class="pill">オフライン対応</span><span class="pill" id="completionSummary">修了 0 / 20講座</span></div><div class="core-rule"><div><b>① まず確認</b><small>基本結果はすべて同じ起こりやすさか？</small></div><div class="center">条件を満たすときだけ</div><div class="formula">確率 ＝ <span style="display:inline-grid;vertical-align:middle;text-align:center;line-height:1.25"><span style="border-bottom:1.5px solid;padding:0 7px">該当する場合の数</span><span>すべての場合の数</span></span></div></div></section>
@@ -108,4 +109,5 @@ homePanel.addEventListener('click',e=>{const level=e.target.closest('[data-level
 homePanel.addEventListener('change',e=>{if(e.target.id==='importData'&&e.target.files?.[0])importBackup(e.target.files[0])});
 document.getElementById('continueBtn').addEventListener('click',()=>{const id=selectedLesson;closeChoice();if(id)startLesson(id,false)});document.getElementById('restartBtn').addEventListener('click',()=>{const id=selectedLesson;closeChoice();if(id)startLesson(id,true)});document.getElementById('cancelChoice').addEventListener('click',closeChoice);choiceOverlay.addEventListener('click',e=>{if(e.target===choiceOverlay)closeChoice()});
 document.getElementById('lessonBack').addEventListener('click',()=>backToHome('courses'));document.getElementById('backHome').addEventListener('click',()=>backToHome(reviewMode?'review':'courses'));document.getElementById('restartCurrent').addEventListener('click',restartActive);document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>setLessonSection(b.dataset.section)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!choiceOverlay.hidden)closeChoice()});renderInitial();
-</script></body></html>
+</script><script src="./roadmap224.js"></script>
+</body></html>
