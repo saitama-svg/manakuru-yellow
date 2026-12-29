@@ -5,3 +5,6 @@
 
 /* v219 */
 .c219-memory{border:1px solid #b9a45a88;border-radius:16px;padding:12px;display:grid;gap:10px}.c219-memory h4,.c219-memory p{margin:0}.c219-memory .c218-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.c219-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}.c219-grid article{border:1px solid #b9a45a66;border-radius:10px;padding:10px;display:grid;gap:5px}.c219-grid article.c219-unlocked{border-color:#d5ad24;background:#d5ad2415}.c219-links{display:flex;flex-wrap:wrap;gap:8px}.c219-links button{flex:1 1 130px}
+
+/* v220 */
+.c220-growth{border:1px solid #b9a45a88;border-radius:16px;padding:12px;display:grid;gap:8px}.c220-growth h4,.c220-growth p{margin:0}.c220-track{display:flex;flex-wrap:wrap;gap:6px}.c220-track span{border:1px solid #b9a45a66;border-radius:8px;padding:6px 8px;font-size:.85rem}.c220-track .c220-reached{background:#ffd83d;color:#29210b;font-weight:700}
