@@ -105,7 +105,7 @@ test('guide, announcement and offline shell are present',()=>{
  const index=source('index.html'),sw=source('sw.js'),ann=JSON.parse(source('announcements.json'));
  assert.ok(index.includes('アイコン50点・枠30点')&&!index.includes('見本12点'));
  assert.ok(index.indexOf('./game-shop-art.js')>=0&&index.indexOf('./game-shop-art.js')<index.indexOf('./game-shop.js'));
- assert.ok(sw.includes('v205-home')&&sw.includes('./home205.js')&&sw.includes('./game-shop-art.js'));
+ assert.ok(/manakuru-yellow-v\d+/.test(sw)&&sw.includes('./home205.js')&&sw.includes('./game-shop-art.js'));
  assert.ok(ann.announcements.some(x=>x.id==='2026-12-28-v191-observatory'));
 });
 test('v191 sheets have 20 distinct bounded crops, name ornaments have 15 different SVGs',()=>{

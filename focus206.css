@@ -1,0 +1,202 @@
+/* v206 – only the live single-question view occupies the viewport. */
+#focus206[hidden],#enableFocus206[hidden],#focus206 [hidden]{display:none!important}
+#enableFocus206{margin-left:auto;border-radius:12px;min-height:40px;padding:6px 13px;border:1px solid #e9bc14;background:#ffdc54;color:#18273f;font-weight:750;cursor:pointer}
+body.quiz206,html:has(body.quiz206){overflow:hidden!important;overscroll-behavior:none}
+body.quiz206 .app>#mky205,body.quiz206 .app>.mascot,body.quiz206 .app>.wave,
+body.quiz206 #rouletteView>:not(#focus206){display:none!important}
+body.quiz206 .app{animation:none!important;transform:none!important;padding:0!important;background:#f6f8fb!important}
+body.quiz206 #rouletteView.stage{animation:none!important;transform:none!important;overflow:visible!important;contain:none!important}
+#rouletteView #focus206{
+ --ink6:#18273f;--sub6:#57677e;--rule6:#dfe6f0;--yellow6:#ffd83d;--green6:#087768;--size6:1;
+ position:fixed;inset:0;z-index:1800;width:100%;height:100vh;height:100dvh;display:block;isolation:isolate;
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:#f6f8fb;color:var(--ink6);text-align:left;
+ padding:env(safe-area-inset-top,0px) max(18px,env(safe-area-inset-right)) env(safe-area-inset-bottom,0px) max(18px,env(safe-area-inset-left));
+ font:15px/1.55 "Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",Meiryo,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em;
+}
+body[data-user-font-size="large"] #rouletteView #focus206{--size6:1.18}
+body[data-user-font-size="small"] #rouletteView #focus206{--size6:.9}
+#focus206 *{box-sizing:border-box;min-width:0}
+#focus206 button{cursor:pointer;touch-action:manipulation}
+#focus206 .q6-shell{max-width:1056px;height:100%;max-height:940px;margin:auto;display:flex;flex-direction:column}
+#focus206 .q6-top,#focus206 .q6-caption,#focus206 .q6-line,#focus206 .q6-footer{display:flex;align-items:center;gap:10px;flex:none;justify-content:space-between}
+#focus206 .q6-top{padding:12px 0;border-bottom:1px solid var(--rule6)}
+#focus206 .q6-top h1{font-size:18px;font-weight:760;line-height:1.5;margin:0;white-space:nowrap}
+#focus206 #level206{margin-right:auto;display:flex;align-items:center}
+#focus206 .q6-top button,#focus206 #stats206,#info206 button{height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:none;color:var(--ink6);padding:0 13px;border-radius:13px;font:inherit;font-weight:700;white-space:nowrap;flex:none}
+#focus206 #back206{width:44px;padding:0}
+#focus206 #normal206,#focus206 #write206{font-size:14px;background:white;border:1px solid var(--rule6)}
+#focus206 #write206[aria-expanded=true],#info206 button{background:var(--yellow6);border-color:transparent}
+#focus206 .q6-caption{color:var(--sub6);font-size:14px;margin:20px 0 9px}
+#focus206 #deck206,#focus206 #mode206{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#focus206 #step206{color:var(--ink6);flex:none}
+#focus206 .q6-meter{height:8px;background:#e4eaf2;border-radius:9px;flex:none;overflow:hidden}
+#focus206 .q6-meter i{display:block;height:100%;border-radius:inherit;background:var(--yellow6)}
+#focus206 .q6-space{margin-top:18px;display:grid;gap:18px;flex:1;min-height:290px;grid-template-columns:minmax(0,1fr);grid-template-rows:100%}
+#focus206.with-pen .q6-space{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr)}
+#focus206 .q6-task,#focus206 #notes206{position:relative;min-height:0;display:flex;flex-direction:column;padding:20px 26px 26px;background:white;border-radius:21px;border:1px solid var(--rule6);box-shadow:0 4px 14px #18386904}
+#rouletteView #focus206 #notes206 #outputHandwritingDetails{position:relative!important}
+#rouletteView #focus206 #notes206 #outputHandwritingDetails[open]>.handwriting-content{position:absolute!important;inset:0!important}
+#focus206 #mode206{background:#fff4c4;padding:5px 11px;font-size:13px;font-weight:bold;border-radius:9px}
+#focus206 #stats206{font-size:13px;color:var(--sub6);padding:0 6px;font-weight:600;gap:5px}
+#focus206 #stats206 svg{height:17px;width:17px}
+#focus206 #stats206 svg:first-child{color:#d76928}
+#focus206 #stats206 svg:last-child{margin-left:4px}
+#focus206 #prompt206{flex:1;min-height:0;display:flex;align-items:stretch;margin-block:6px 18px}
+body.quiz206 #rouletteView #focus206 #prompt206 #display{
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;
+ position:relative!important;flex:1!important;width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;max-width:none!important;
+ overflow:auto!important;overscroll-behavior:contain;margin:0!important;padding:6px 8px!important;gap:0!important;
+ background:var(--shop-study-paper,transparent)!important;border-radius:12px!important;border:none!important;box-shadow:none!important;
+ transform:none!important;animation:none!important;touch-action:pan-y;scrollbar-width:thin;outline-offset:2px;cursor:pointer;
+}
+body.quiz206 #rouletteView #focus206.answering #prompt206 #display{cursor:auto!important}
+#focus206 #prompt206 #display::after,#focus206 #prompt206 #display::before,#focus206 #prompt206 #display>:is(.divider,.hint,#roundProgress,.review-badge,.study-stats){display:none!important}
+body.quiz206 #rouletteView #focus206 #prompt206 #display :is(#screen,#question206){
+ position:static!important;display:block!important;flex:none!important;transform:none!important;max-width:100%!important;width:100%!important;
+ height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;white-space:pre-wrap!important;
+ text-overflow:clip!important;text-align:center!important;line-height:1.57!important;letter-spacing:.005em!important;
+ font-weight:750!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;
+ color:var(--shop-study-ink,var(--ink6))!important;font-size:calc(var(--size6)*var(--prompt6,32px))!important;
+ text-wrap:pretty;overflow-wrap:anywhere!important;word-break:normal!important;line-break:strict;
+}
+#focus206[data-length=short]{--prompt6:36px}
+#focus206[data-length=medium]{--prompt6:27px}
+#focus206[data-length=long]{--prompt6:21px}
+body.quiz206 #rouletteView #focus206 #prompt206 #display #question206[hidden]{display:none!important}
+body.quiz206 #rouletteView #focus206 #prompt206 #display #question206,
+body.quiz206 #rouletteView #focus206:not(.answering) #prompt206 #display #screen{margin-top:auto!important}
+body.quiz206 #rouletteView #focus206 #prompt206 #display #screen{margin-bottom:auto!important}
+body.quiz206 #rouletteView #focus206.answering #prompt206 #display #screen{
+ margin-top:21px!important;padding-top:18px!important;border-top:1px solid var(--rule6)!important;
+ color:var(--shop-study-ink,var(--green6))!important;font-size:calc(var(--size6)*var(--answer6,27px))!important;
+}
+body.quiz206 #rouletteView #focus206 #screen .round-answer-main{display:block!important;font:inherit!important;color:inherit!important;white-space:pre-wrap;overflow-wrap:anywhere;margin:0!important}
+body.quiz206 #rouletteView #focus206 #screen .round-answer-point{
+ display:block!important;font-size:max(14px,calc(15px * var(--size6)))!important;line-height:1.65!important;font-weight:500!important;
+ margin:12px auto 0!important;padding:12px 15px!important;max-width:690px!important;width:100%!important;max-height:none!important;height:auto!important;
+ background:#f4f7fb!important;color:#415673!important;overflow:visible!important;text-align:left!important;border:0!important;border-radius:12px;white-space:normal!important
+}
+#focus206 #screen .round-answer-point strong{display:block;font-size:12px;color:#50657d;margin-bottom:4px}
+#focus206 #screen .round-answer-point-body{white-space:pre-wrap;overflow-wrap:anywhere}
+#focus206 #screen .round-answer-point-line{display:flex;align-items:flex-start;gap:8px;overflow-wrap:anywhere}
+#focus206 #screen .round-answer-point-line-label{flex:none}
+#focus206 #controls206{flex:none}
+body.quiz206 #rouletteView #focus206 #controls206 :is(#studyRevealButton,#answerControls){
+ display:none!important;position:static!important;margin:0!important;width:100%!important;max-width:none!important;min-height:0!important;transform:none!important;
+ height:56px!important;box-shadow:none!important;padding:0!important;border:none!important;border-radius:14px!important
+}
+body.quiz206 #rouletteView #focus206:not(.answering) #controls206 #studyRevealButton{
+ display:flex!important;align-items:center;justify-content:center;gap:12px;color:#19283e!important;background:var(--yellow6)!important;font-size:17px!important;font-weight:760!important
+}
+body.quiz206 #rouletteView #focus206.answering #controls206 #answerControls.visible{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;background:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important
+}
+body.quiz206 #rouletteView #focus206 #answerControls .check-btn{
+ display:flex!important;align-items:center!important;justify-content:center!important;position:static!important;
+ min-height:0!important;height:100%!important;width:100%!important;min-width:0!important;padding:0 4px!important;gap:7px!important;
+ border-radius:12px!important;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap!important;box-shadow:none!important;transform:none!important;margin:0!important
+}
+body.quiz206 #rouletteView #focus206 #answerControls .check-btn>span:first-child{font-size:14px!important;white-space:nowrap!important;line-height:1.35!important}
+#rouletteView #focus206 #answerControls #unsureCorrectBtn{background:#ffefba!important;color:#795000!important;border:1px solid #fae4a1!important}
+#rouletteView #focus206 #controls206 :is(kbd,.shortcut-key){display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;background:#ffffff94!important;color:#34445a!important;border:1px solid #13274920!important;padding:4px 6px!important;border-radius:6px!important;min-width:22px!important;font:bold 12px/1.1 Arial!important}
+#focus206 .q6-footer{padding:15px 4px 21px;color:var(--sub6);font-size:13px}
+#focus206 #tally206{font-weight:650;white-space:nowrap}
+#focus206 #notes206{padding:14px;min-height:0}
+body.quiz206 #rouletteView #focus206 #notes206 :is(.handwriting-card,#outputHandwritingDetails),body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-content{
+ display:flex!important;flex-direction:column!important;flex:1!important;width:100%!important;min-height:0!important;max-height:none!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;overflow:visible!important
+}
+#rouletteView #focus206 #notes206 #outputHandwritingDetails summary,#focus206 #notes206 #outputHandwritingDetails .handwriting-note{display:none!important}
+body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-toolbar{
+ display:flex!important;gap:6px!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;
+ margin:0 0 10px!important;padding:0!important;flex:none!important;border:0!important;background:none!important;width:100%!important;overflow:visible!important
+}
+body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails :is(.handwriting-control,.handwriting-tool-button){
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;margin:0!important;min-width:0!important;min-height:36px!important;height:auto!important;padding:4px 8px!important;
+ font-size:12px!important;font-weight:650!important;white-space:nowrap!important;border:1px solid var(--rule6)!important;border-radius:10px!important;background:white!important;color:var(--ink6)!important
+}
+#rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-control :is(input,select){width:auto!important;height:24px!important;min-height:0!important;font-size:13px!important;padding:0 2px!important}
+#rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-control input{width:30px!important}
+body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-tool-button[aria-pressed=true]{background:#fff1bc!important}
+body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-canvas-frame{display:block!important;position:relative!important;width:100%!important;flex:1!important;min-height:76px!important;height:auto!important;max-height:none!important;border-radius:14px!important;border:1px solid var(--rule6)!important;overflow:hidden!important;margin:0!important;background:white!important}
+body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails #outputHandwritingCanvas{display:block!important;position:absolute!important;inset:0;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;touch-action:none!important}
+#focus206 button:focus-visible,#focus206 #prompt206 #display:focus-visible{outline:3px solid #3977c6!important;outline-offset:2px}
+#focus206 #info206{color:var(--ink6);background:white;width:min(430px,92vw);border:none;text-align:left;padding:24px;border-radius:20px}
+#focus206 #info206::backdrop{background:#14243866}
+#focus206 #info206 h2{font-size:20px;margin:0}
+#focus206 #info206 p{font-size:14px;line-height:1.65;color:var(--sub6);overflow-wrap:anywhere}
+#focus206 #info206 button{width:100%}
+#focus206 #warning206{padding:4px 8px;background:#fff0bb;margin:0;color:#762900;font-size:13px}
+@media(hover:hover){#focus206 button:hover{filter:brightness(.96)}}
+@media(min-width:761px) and (max-width:980px){
+ #focus206.with-pen{--prompt6:22px}
+ #focus206.with-pen .q6-task{padding:13px}
+ #rouletteView #focus206.with-pen #controls206 .shortcut-key{display:none!important}
+}
+@media(max-width:760px){
+ #rouletteView #focus206{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));--answer6:21px}
+ #focus206 .q6-top{gap:6px;padding:8px 0}
+ #focus206 #back206{width:34px;padding:0}
+ #focus206 .q6-top h1{font-size:16px}
+ #focus206 #normal206,#focus206 #write206{font-size:13px;gap:5px;padding:0 10px;height:42px}
+ #focus206 .q6-top svg{width:17px}
+ #focus206 #level206{visibility:hidden;overflow:hidden}
+ #focus206 .q6-caption{font-size:13px;margin:13px 0 8px}
+ #focus206 .q6-meter{height:7px}
+ #focus206 .q6-space{margin-top:12px;gap:10px;min-height:225px}
+ #focus206.with-pen .q6-space{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(210px,1.32fr) minmax(177px,1fr);min-height:397px}
+ #focus206 .q6-task{padding:10px 15px 15px;border-radius:17px}
+ #focus206 #prompt206{margin-block:3px 12px}
+ #focus206[data-length=short]{--prompt6:26px}
+ #focus206[data-length=medium]{--prompt6:20px}
+ #focus206[data-length=long]{--prompt6:18px}
+ #focus206 #mode206{font-size:12px;padding:5px 9px}
+ #focus206 #stats206{height:36px;font-size:12px}
+ body.quiz206 #rouletteView #focus206 #prompt206 #display{padding:3px!important}
+ body.quiz206 #rouletteView #focus206.answering #prompt206 #display #screen{margin-top:11px!important;padding-top:10px!important}
+ body.quiz206 #rouletteView #focus206 #screen .round-answer-point{font-size:14px!important;padding:8px 10px!important;margin-top:8px!important}
+ body.quiz206 #rouletteView #focus206 #controls206 :is(#studyRevealButton,#answerControls){height:49px!important}
+ body.quiz206 #rouletteView #focus206.answering #controls206 #answerControls.visible{gap:6px!important}
+ body.quiz206 #rouletteView #focus206 #answerControls .check-btn>span:first-child{font-size:13px!important}
+ #rouletteView #focus206 #controls206 :is(kbd,.shortcut-key){display:none!important}
+ #focus206 .q6-footer{padding:10px 0 15px;justify-content:center;font-size:12px}
+ #focus206 #tip206{display:none}
+ #focus206 #notes206{padding:10px;border-radius:17px}
+ body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-toolbar{gap:4px!important;margin-bottom:7px!important}
+ body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails :is(.handwriting-control,.handwriting-tool-button){padding:3px 6px!important;flex:0 0 auto!important;min-height:34px!important}
+ body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-control{font-size:0!important;gap:0!important}
+}
+@media(max-width:374px){
+ #focus206 #normal206 svg{display:none}
+ #focus206 #notes206{padding:6px}
+ #focus206 .q6-task{padding:7px 10px 11px}
+ body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails :is(.handwriting-control,.handwriting-tool-button){padding:3px!important;font-size:11px!important}
+ body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-control{font-size:0!important}
+}
+@media(max-height:630px){
+ #focus206 .q6-top{padding-block:4px}
+ #focus206 .q6-caption{margin:7px 0 5px}
+ #focus206 .q6-space{margin-top:7px}
+ #focus206 .q6-footer{padding:6px 0}
+}
+@media(max-height:500px) and (min-width:550px){
+ #focus206.with-pen .q6-space{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(235px,1fr);min-height:245px}
+ #focus206 .q6-footer{display:none}
+}
+
+@media(max-width:980px){
+ body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-control{font-size:0!important;gap:0!important}
+ body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-toolbar{justify-content:space-between!important}
+}
+@media(max-height:500px) and (min-width:550px){
+ #focus206 .q6-task,#focus206 #notes206{padding:8px 10px}
+ #focus206 #stats206{height:32px}
+ #focus206 #prompt206{margin-block:2px 8px}
+ #focus206.with-pen[data-length]{--prompt6:18px;--answer6:19px}
+ body.quiz206 #rouletteView #focus206 #controls206 :is(#studyRevealButton,#answerControls){height:44px!important}
+ body.quiz206 #rouletteView #focus206.answering #prompt206 #display #screen{margin-top:7px!important;padding-top:7px!important}
+}
+@media(max-height:360px) and (min-width:550px){
+ #focus206 .q6-caption{margin:3px 0}
+ #focus206 .q6-space,#focus206.with-pen .q6-space{min-height:205px;grid-template-rows:minmax(205px,1fr);margin-top:5px}
+ #focus206 .q6-top{padding-block:1px}
+}
