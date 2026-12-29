@@ -61,9 +61,9 @@ window.ManakuruVisual2282=function(host,course,unit){
  }else if(k==='prob'&&[3,8].includes(n)){
   desc='さいころの出目を区別した36マスの表';for(let i=1;i<=6;i++){
    label(32+18*i,17,i,blue,12);label(30,18*i+18,i,'#bf3b4e',12);
-   for(let j=1;j<=6;j++)shape('rect',{x:24+18*i,y:6+18*j,width:16,height:16,rx:3,fill:(n===3?i+j===7:i*j%2===1)?gold:'#dbe6fa'});
+   for(let j=1;j<=6;j++)shape('rect',{x:24+18*i,y:6+18*j,width:16,height:16,rx:3,fill:(n===3?i+j===5:i*j%2===1)?gold:'#dbe6fa'});
   }
-  label(220,66,n===3?'例　和が7':'積が奇数');label(220,92,'全36通り',blue);
+  label(220,66,n===3?'和が5':'積が奇数');label(220,92,'全36通り',blue);
  }else if(k==='prob'&&[7,13,14,15].includes(n)){
   desc='2つの事象と重なり';circle(110,73,56,'#ccdcff',blue);circle(190,73,56,'#b8efdf99',teal);
   path('M150 33.81A56 56 0 0 1 150 112.19A56 56 0 0 1 150 33.81',ink,gold,1);
@@ -87,9 +87,10 @@ window.ManakuruVisual2282=function(host,course,unit){
   label(150,62,lines[0],blue,17);label(150,100,lines[1],teal,17);
  }else if(k==='mid'&&[6,7,8,19,20].includes(n)){
   desc='座標平面上のグラフの概形';
-  if(n===8||n===19){const d=n===8?1:-1,h=n===8?22:126;axes(150,h);curve(49,251,x=>h+d*(x-150)**2/100);circle(150,h,4);if(n===19)path('M150 126H230V62',teal)}
+  if(n===8||n===19){const d=n===8?1:-1,h=n===8?22:126;axes(150,h);curve(49,251,x=>h+d*(x-150)**2/100);circle(150,h,4);if(n===19){path('M150 126H230V62',teal);circle(230,62,4);label(242,58,'P');label(230,143,'H');label(139,143,'O')}}
   else if(n===7){axes(35,132);path('M35 132L259 20',teal);path('M35 96L259 28.8',blue);circle(215,42,5);label(198,24,'追いつく')}
-  else {axes(89,121);path('M35 121L251 13',blue);circle(89,94,4);label(67,87,'切片')}
+  else if(n===6){axes(89,121);path('M71 121L125 13',blue);circle(89,85,4);circle(77,109,4);circle(125,13,4);label(66,80,'(0,3)');label(49,106,'A');label(143,19,'B')}
+  else {axes(35,132);path('M35 112L235 12',blue);circle(35,112,4);circle(235,12,4);label(21,110,'2');label(251,17,'12');label(235,147,'20秒')}
  }else if(k==='mid'&&n===10){
   desc='同じ半径の2円と垂直二等分線';circle(110,75,60,'none',blue);circle(190,75,60,'none',teal);
   path('M110 75H190M150 10V140');circle(150,30.28,4);circle(150,119.72,4);
@@ -100,17 +101,17 @@ window.ManakuruVisual2282=function(host,course,unit){
   if(n===13)path('M103 74H197',blue,'none',3);
   if(n===11){label(150,17,'A');label(44,134,'B');label(256,134,'C');label(150,142,'M')}
  }else if(k==='mid'&&n===12){
-  desc='平行四辺形の対角線';path('M90 25H263L210 125H37Z',ink,'#e0ebff');path('M90 25L210 125',blue);
+  desc='平行四辺形の対角線';path('M90 25H263L210 125H37Z',ink,'#e0ebff');path('M90 25L210 125',blue);path('M263 25L37 125',teal);circle(150,75,4);label(150,67,'O');
   label(80,20,'A');label(275,25,'B');label(220,138,'C');label(26,130,'D');
  }else if(k==='mid'&&n===14){
   desc='同じ弧を見る中心角と円周角';circle(150,75,60,'#f1f6ff');
-  path('M97 103L150 15L203 103',blue);path('M97 103L150 75L203 103',teal);label(150,68,'O');label(132,18,'P');label(84,108,'A');label(216,108,'B');
+  path('M97.02 103.17L150 15L202.98 103.17',blue);path('M97.02 103.17L150 75L202.98 103.17',teal);label(150,68,'O');label(132,18,'P');label(84,108,'A');label(216,108,'B');
  }else if(k==='mid'&&n===15){
   desc='直方体の底面と空間の対角線';path('M54 51H193V132H54ZM54 51L109 16H248L193 51M248 16V97L193 132M54 132L109 97H248M109 97V16');
   path('M54 132L248 97V16',teal,'none',3);path('M54 132L248 16',blue,'none',3);
  }else if(k==='mid'&&n===16){
   desc='最小値2、第1四分位数5、中央値9、第3四分位数13、最大値20の箱ひげ図';path('M24 77H276M24 62V92M276 62V92');
-  path('M66 48H178V106H66Z',blue,'#dce9ff');path('M122 48V106',teal,'none',4);label(24,117,'2');label(122,34,'9');label(276,117,'20');
+  path('M66 48H178V106H66Z',blue,'#dce9ff');path('M122 48V106',teal,'none',4);label(24,117,'2');label(66,117,'5');label(122,34,'9');label(178,117,'13');label(276,117,'20');
  }else if(k==='mid'&&n===18){
   desc='1辺を共有する正方形3個';for(let i=0;i<3;i++)path('M'+(51+66*i)+' 110v-66h66v66h-66',i===1?teal:blue,'none',5);
   for(let x=51;x<=249;x+=66)for(const y of [44,110])circle(x,y,5);
