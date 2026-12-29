@@ -78,6 +78,44 @@
   let cloudSyncRetryCount = 0;
   let cloudSyncLastSuccessAt = 0;
   let cloudSyncPeriodicTimer = null;
+  let cloudDirtySince = 0;
+  let cloudNoticeTimer = null;
+  let cloudNoticeKind = "";
+  let cloudNoticeMessage = "";
+  function renderCloudNotice() {
+    const node = $("mkCloudQuietNotice");
+    if (!node) return;
+    const attention = pendingCloudConflict || pendingCloudAccountSwitch || cloudNoticeKind === "error" || cloudNoticeKind === "warning";
+    const offline = navigator.onLine === false && !!cloudSyncUserId;
+    const message = pendingCloudConflict || pendingCloudAccountSwitch ? "同期の確認が必要です" : offline ? "オフライン：同期は接続回復後" : attention ? "同期状況を確認してください" : "";
+    node.hidden = !message;
+    node.textContent = message;
+    node.title = cloudNoticeMessage;
+  }
+  function updateCloudNotice(message, kind) {
+    cloudNoticeMessage = message || "";
+    if (cloudNoticeTimer) clearTimeout(cloudNoticeTimer);
+    cloudNoticeTimer = null;
+    if (kind === "success" || !cloudSyncUserId) {
+      cloudNoticeKind = "";
+      renderCloudNotice();
+    } else if (pendingCloudConflict || pendingCloudAccountSwitch) {
+      cloudNoticeKind = "warning";
+      renderCloudNotice();
+    } else if (kind === "error" || kind === "warning") {
+      // Do not flash a warning for brief network interruptions.
+      cloudNoticeTimer = setTimeout(() => { cloudNoticeKind = kind; renderCloudNotice(); }, 5000);
+    }
+  }
+  function flushPendingCloudSync() {
+    if (!cloudSyncUserId || cloudSyncSuppressed || pendingCloudConflict || pendingCloudAccountSwitch || navigator.onLine === false) return;
+    if (!cloudSyncTimer && !cloudDirtySince) return;
+    if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = null;
+    cloudDirtySince = 0;
+    // Best effort only: browsers can terminate an in-flight request on close.
+    runCloudSync("auto");
+  }
 
   function showStatus(message, kind = "") {
     if (!status) return;
@@ -483,6 +521,7 @@
         if (leaderboardPanel) leaderboardPanel.hidden = true;
         stopCloudRealtimeSubscription();
         cloudSyncUserId = "";
+        cloudDirtySince = 0;
         if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
         cloudSyncTimer = null;
         clearCloudSyncRetry(true);
@@ -491,6 +530,20 @@
         clearCloudAccountSwitch();
         cloudSyncStatus("ログインすると学習データを同期します。");
         return;
+      }
+
+      if (cloudSyncUserId !== session.user.id) {
+        if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = null;
+        clearCloudSyncRetry(true);
+        cloudSyncAgain = false;
+        stopCloudRealtimeSubscription();
+        cloudDirtySince = 0;
+        cloudSyncUserId = session.user.id;
+        startCloudRealtimeSubscription(session.user.id);
+        queueCloudSync(250, "login");
+      } else if (!cloudRealtimeChannel || cloudRealtimeUserId !== session.user.id) {
+        startCloudRealtimeSubscription(session.user.id);
       }
 
       const { data: profile, error: profileError } = await supabaseClient
@@ -509,18 +562,7 @@
         const rankingStatus = $("mkRankingParticipationStatus");
         if (rankingStatus) rankingStatus.textContent = "ポイント情報を読み込めませんでした。通信状態を確認してください。";
       }
-      if (cloudSyncUserId !== session.user.id) {
-        if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
-        cloudSyncTimer = null;
-        clearCloudSyncRetry(true);
-        cloudSyncAgain = false;
-        stopCloudRealtimeSubscription();
-        cloudSyncUserId = session.user.id;
-        startCloudRealtimeSubscription(session.user.id);
-        queueCloudSync(250, "login");
-      } else if (!cloudRealtimeChannel || cloudRealtimeUserId !== session.user.id) {
-        startCloudRealtimeSubscription(session.user.id);
-      }
+
     } catch (error) {
       console.error("Manakuru account status error:", error);
       showStatus("アカウント情報を取得できませんでした。通信状態とデータベース設定を確認してください。", "error");
@@ -609,6 +651,7 @@
   }
 
   function cloudSyncStatus(message, kind = "") {
+    updateCloudNotice(message, kind);
     const node = $("mkCloudSyncStatus");
     if (!node) return;
     node.textContent = message || "";
@@ -962,16 +1005,18 @@
     return cloudSyncPromise;
   }
 
-  function queueCloudSync(delay = 1800, reason = "change") {
+  function queueCloudSync(delay = 800, reason = "change") {
     if (!cloudSyncUserId || cloudSyncSuppressed || pendingCloudConflict || pendingCloudAccountSwitch) return;
     // A fresh local change or a newly available connection should trigger a fresh attempt,
     // rather than waiting for an older backoff timer.
     if (reason !== "retry" && cloudSyncRetryTimer) clearCloudSyncRetry(false);
+    if (!cloudDirtySince) cloudDirtySince = Date.now();
     if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
     cloudSyncTimer = setTimeout(() => {
       cloudSyncTimer = null;
+      cloudDirtySince = 0;
       runCloudSync("auto");
-    }, Math.max(0, Number(delay) || 0));
+    }, Math.min(Math.max(0, Number(delay) || 0), Math.max(0, 3000 - (Date.now() - cloudDirtySince))));
   }
 
   function installCloudSyncWatchers() {
@@ -998,7 +1043,11 @@
       if (!isLocalStorage) return;
       if (event.key === null || isCloudStorageKey(event.key)) queueCloudSync(700, "other-tab");
     });
+    $("mkCloudQuietNotice")?.addEventListener("click", openModal);
+    window.addEventListener("offline", renderCloudNotice);
+    window.addEventListener("pagehide", flushPendingCloudSync);
     window.addEventListener("online", () => {
+      renderCloudNotice();
       clearCloudSyncRetry(true);
       queueCloudSync(300, "network-online");
     });
@@ -1007,6 +1056,7 @@
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") queueCloudSync(300, "app-visible");
+      else flushPendingCloudSync();
     });
     window.addEventListener("pageshow", () => {
       if (document.visibilityState === "visible") queueCloudSync(300, "page-show");

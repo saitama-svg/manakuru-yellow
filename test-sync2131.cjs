@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync(require('node:path').join(__dirname,'../account-auth.js'),'utf8');
+const node={hidden:true};let calls=0,clock=10000,id=0;const timers=new Map();
+const ctx=vm.createContext({$:()=>node,navigator:{onLine:true},Date:{now:()=>clock},setTimeout:(fn,ms)=>{timers.set(++id,{fn,ms});return id},clearTimeout:i=>timers.delete(i),runCloudSync:()=>calls++,clearCloudSyncRetry:()=>{},cloudSyncUserId:'u',cloudSyncSuppressed:false,pendingCloudConflict:null,pendingCloudAccountSwitch:null,cloudSyncTimer:null,cloudSyncRetryTimer:null});
+vm.runInContext(src.slice(src.indexOf('  let cloudDirtySince'),src.indexOf('  function showStatus'))+src.slice(src.indexOf('  function queueCloudSync'),src.indexOf('  function installCloudSyncWatchers')),ctx);
+const run=s=>vm.runInContext(s,ctx);
+run('queueCloudSync()');assert.equal([...timers.values()][0].ms,800);
+clock+=2800;run('queueCloudSync()');assert.equal([...timers.values()][0].ms,200);
+run('flushPendingCloudSync()');assert.equal(calls,1);assert.equal(timers.size,0);
+run('flushPendingCloudSync()');assert.equal(calls,1);
+run('queueCloudSync(); pendingCloudConflict={}; flushPendingCloudSync()');assert.equal(calls,1);
+run('updateCloudNotice("conflict","warning")');assert.equal(node.hidden,false);
+run('pendingCloudConflict=null; updateCloudNotice("ok","success")');assert.equal(node.hidden,true);
+run('updateCloudNotice("error","error")');assert.equal(node.hidden,true);[...timers.values()].find(t=>t.ms===5000).fn();assert.equal(node.hidden,false);
+run('updateCloudNotice("ok","success"); navigator.onLine=false; renderCloudNotice()');assert.match(node.textContent,/オフライン/);
+console.log('9 assertions groups passed');

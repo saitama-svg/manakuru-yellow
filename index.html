@@ -16979,6 +16979,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
+<style>
+#mkCloudQuietNotice[hidden]{display:none!important}
+#mkCloudQuietNotice{position:fixed;top: max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:1000;max-width:calc(100vw - 24px);padding:7px 12px;border:1px solid #d99b24;border-radius:10px;background:#fff5d6;color:#694800;font-size:13px;line-height:1.4;box-shadow:0 2px 8px #0002;cursor:pointer}
+</style>
+<button type="button" id="mkCloudQuietNotice" hidden aria-label="同期状況を確認する"></button>
 <script src="./account-auth.js"></script>
 <script src="./progression.js"></script>
 <script src="./wallet.js"></script>
