@@ -278,21 +278,23 @@
     const panel=node(parent,'details','lp-practice');
     panel.open=state.open===true;
     panel.ontoggle=()=>{state.open=panel.open};
-    node(panel,'summary','','補習・別の問題で確認'+(state.answer===q.correct?'（確認済み）':''));
+    const summary=node(panel,'summary','','補習・別の問題で確認'+(state.answer===q.correct?'（確認済み）':''));
     const area=node(panel,'div','lp-practice-body');
     function render(){
       area.replaceChildren();
       node(area,'p','','元の問題とは別の問題です。まず自力で考えてみよう。');
       node(area,'strong','',q.q);
+      const done=state.answer===q.correct;
+      summary.textContent='補習・別の問題で確認'+(done?'（確認済み）':'');
       if(state.hint)node(area,'p','lp-proof',q.hint);
-      else btn(area,'lp-retry','ヒントを見る',()=>{state.hint=true;render()});
+      else if(!done)btn(area,'lp-practiceHint','ヒントを見る',()=>{state.hint=true;render()});
       q.options.forEach((text,i)=>{
-        const button=btn(area,'lp-option',text,()=>{state.answer=i;state.attempts++;render()});
+        const button=btn(area,'lp-practiceOption',text,()=>{state.answer=i;state.attempts++;render()});
         button.disabled=state.answer===q.correct;
         button.setAttribute('aria-pressed',String(state.answer===i));
       });
       const result=node(area,'p','');result.setAttribute('role','status');
-      if(state.answer===q.correct)result.textContent=(state.hint||state.attempts>1?'補習後に正解！ ':'初回・ヒントなしで正解！ ')+q.why;
+      if(state.answer===q.correct)result.textContent=(state.hint?'ヒントを使って正解！ ':state.attempts>1?'解き直して正解！ ':'初回・ヒントなしで正解！ ')+q.why;
       else if(state.answer!==null)result.textContent='もう一度考えてみよう。必要ならヒントを使えます。';
     }
     render();
@@ -362,13 +364,16 @@
       node(box,'p','','角 θ が同じなら、三角形の大きさを変えても比は変わりません。');
     }
     if(total){
+      const independent=initial.filter(({b})=>s.first.get(b.id).ok).length;
+      const fixed=initial.filter(({b})=>!s.first.get(b.id).ok&&s.replies.get(b.id)?.ok).length;
+      node(box,'p','lp-muted','初回正解率 '+Math.floor(independent*100/total)+'%　解き直し正解 '+fixed+'問');
       node(box,'h3','','初回正解 '+initial.filter(({b})=>s.first.get(b.id).ok).length+' / '+total+' 問');
       s.pages.forEach(({b},i)=>{
         if(b.type!=='choice')return;
         const r=btn(box,'lp-row','',()=>to(i));
         const first=s.first.get(b.id), last=s.replies.get(b.id);
         const practice=s.practice.get(b.id);
-        if(practice)node(box,'p','lp-muted','類題：'+(practice.answer===practice2255[b.id]?.correct?(practice.hint||practice.attempts>1?'補習後に正解':'初回・ヒントなし正解'):'未確認'));
+        if(practice)node(box,'p','lp-muted','類題　'+(practice.answer===practice2255[b.id]?.correct?(practice.hint?'ヒントを使って正解':practice.attempts>1?'解き直して正解':'初回・ヒントなし正解'):'未確認'));
         const tag=!first?'未回答':first.ok?'正解':last?.ok?'解き直し○':'見直す';
         node(r,'small','',tag);
         node(r,'span','',b.data.prompt);icon(r,'right');

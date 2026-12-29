@@ -265,3 +265,10 @@ dialog.lp {padding:0;position:fixed;inset:0;margin:auto;border:0;width:min(1060p
 }
 
 .lp-practice{margin-top:12px;border:1px solid #d7bd61;border-radius:12px;padding:12px;background:#fff9df;color:#19243b}.lp-practice summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.lp-practice-body{display:grid;gap:8px}.lp-practice-body button{min-height:44px;white-space:normal}.lp-practice-body p{margin:0;line-height:1.5}
+.lp .lp-practiceOption[aria-pressed=true]{background:#fff0e8;border-color:#af5121}
+.lp .lp-practiceOption[aria-pressed=true]:disabled{background:#daf5e7;border-color:#267758;color:#105d41}
+.lp .lp-practiceHint{background:#ffda49}
+.lp .lp-practice{padding:4px 12px;margin:0}
+.lp .lp-practice summary:after{content:'＋';margin-left:auto}
+.lp .lp-practice[open] summary:after{content:'−'}
+.lp .lp-practice[open]{padding-bottom:10px}
