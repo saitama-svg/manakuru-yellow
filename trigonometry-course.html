@@ -135,45 +135,44 @@ button{font:inherit;cursor:pointer}.shell-header{position:sticky;top:0;z-index:1
   .shell-header .header-actions .btn { padding-left:5px; padding-right:5px; font-size:8px; }
 }
 </style>
+<link rel="stylesheet" href="./courses223.css">
 </head>
 <body><header class="shell-header"><div class="brand"><div class="brand-mark">学</div><div><div class="brand-name">マナクル YELLOW</div><div class="brand-sub" id="brandSub">講座ライブラリ｜公開講座を選択</div></div></div><div class="header-actions"><button class="btn primary" id="reviewOpen" hidden>復習センター</button><button class="btn" id="headerBack" hidden>コース一覧へ戻る</button><button class="btn" id="coursePortalBack" hidden>講座選択へ戻る</button></div></header>
 <main id="coursePortal" aria-labelledby="portalTitle">
-  <section class="portal-hero">
-    <div class="portal-kicker">MANAKURU YELLOW · COURSE LIBRARY</div>
-    <h1 id="portalTitle">学びたい講座を選ぼう。</h1>
-    <p>マナクル YELLOWの公開講座から、学習したいコースを選択してください。授業・練習問題・復習機能は講座ごとに利用できます。ここに表示される講座は、制作者が確認・公開したものです。</p>
-    <div class="portal-meta"><span class="portal-pill">公開講座を選択</span><span class="portal-pill">学習記録は個人別に保存</span><span class="portal-pill">講座は順次追加</span></div>
-  </section>
-  <div class="portal-section-head"><h2>公開中の講座</h2><p>現在、この統合版に収録されている講座</p></div>
+  <section class="portal-hero"><div class="portal-kicker">MANAKURU YELLOW / LEARN</div><h1 id="portalTitle">知識を、ひとつずつ。</h1><p>基礎から応用まで、自分のペースで学ぼう。</p></section>
+  <section id="resume223" hidden class="resume223"><div><small>最後に開いた講座</small><h2 id="resumeTitle223"></h2><p id="resumeProgress223"></p></div><button type="button" id="resumeButton223">講座を再開</button></section>
+  <div class="portal-section-head"><h2>講座を探す</h2><p>公式講座 3コース・全64回（準備講座を除く）</p></div>
+  <div class="filters223"><label>講座名・内容<input id="search223" type="search" placeholder="例：三角関数、確率"></label><label>対象学年<select id="level223"><option value="all">すべて</option><option value="middle">中学</option><option value="high">高校</option></select></label><label>受講状況<select id="status223"><option value="all">すべて</option><option value="active">受講中</option><option value="done">修了済み</option><option value="new">未受講</option></select></label></div>
+  <p id="count223" role="status"></p>
   <section class="portal-course-grid" aria-label="公開中の講座一覧">
-    <article class="portal-course-card primary-course" data-course-id="trigonometry">
+    <article class="portal-course-card primary-course" data-course-id="trigonometry"><div class="art223" aria-hidden="true"><svg viewBox="0 0 180 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 85 L24 20 L145 85 Z"/><path d="M24 65 H44 V85 M115 85 A30 30 0 0 0 119 70"/></svg></div>
       <div class="portal-course-top"><div class="portal-course-icon" aria-hidden="true">∠</div><span class="portal-course-tag">MATHEMATICS · I / II</span></div>
       <h3>三角比・三角関数</h3>
       <p class="portal-course-sub">図形から関数へ。基礎から応用まで。</p>
-      <p class="portal-course-desc">直角三角形から三角比を発見し、一般角・単位円・三角形の計量・関数グラフ・加法定理・方程式・最大最小へと学びを広げます。</p>
+      <details class="detail223"><summary>講座の詳細</summary><p class="portal-course-desc">直角三角形から三角比を発見し、一般角・単位円・三角形の計量・関数グラフ・加法定理・方程式・最大最小へと学びを広げます。</p></details><div class="progress223" aria-live="polite"></div>
       <div class="portal-course-facts"><span class="portal-course-fact">第1回〜第24回</span><span class="portal-course-fact">特別準備講座</span><span class="portal-course-fact">復習センター対応</span></div>
       <button class="portal-open-course" type="button" id="enterTrigonometryCourse">この講座を開く →</button>
     </article>
-    <article class="portal-course-card" data-course-id="probability">
+    <article class="portal-course-card" data-course-id="probability"><div class="art223" aria-hidden="true"><svg viewBox="0 0 180 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="35" y="18" width="62" height="62" rx="12"/><circle cx="52" cy="35" r="4"/><circle cx="80" cy="63" r="4"/><circle cx="66" cy="49" r="4"/><path d="M112 80 V55 H127 V80 M133 80 V30 H148 V80"/></svg></div>
       <div class="portal-course-top"><div class="portal-course-icon" aria-hidden="true">🎲</div><span class="portal-course-tag">MATHEMATICS · JUNIOR / HIGH SCHOOL</span></div>
       <h3>確率｜中学・高校編</h3>
       <p class="portal-course-sub">場合の数から確率分布まで。公式の意味を理解して使いこなす。</p>
-      <p class="portal-course-desc">中学編では、同様に確からしいことの意味から入試実践までを学びます。高校編では、順列・組合せ・二項定理・条件付き確率・確率分布・二項分布・正規分布まで、考え方や公式の導出を丁寧に学びます。</p>
+      <details class="detail223"><summary>講座の詳細</summary><p class="portal-course-desc">中学編では、同様に確からしいことの意味から入試実践までを学びます。高校編では、順列・組合せ・二項定理・条件付き確率・確率分布・二項分布・正規分布まで、考え方や公式の導出を丁寧に学びます。</p></details><div class="progress223" aria-live="polite"></div>
       <div class="portal-course-facts"><span class="portal-course-fact">中学8講座</span><span class="portal-course-fact">高校12講座</span><span class="portal-course-fact">練習・実践問題</span></div>
       <button class="portal-open-course" type="button" id="enterProbabilityCourse">この講座を開く →</button>
     </article>
-    <article class="portal-course-card" data-course-id="middle-math-advanced">
+    <article class="portal-course-card" data-course-id="middle-math-advanced"><div class="art223" aria-hidden="true"><svg viewBox="0 0 180 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M25 80 H155 M45 95 V12 M45 78 Q95 -25 145 78 M62 70 L78 42 L94 70 Z"/></svg></div>
       <div class="portal-course-top"><div class="portal-course-icon" aria-hidden="true">√</div><span class="portal-course-tag">MATHEMATICS · JUNIOR HIGH SCHOOL</span></div>
       <h3>中学数学復習・応用編</h3>
       <p class="portal-course-sub">基礎をつなぎ直し、難度の高い融合問題・学校選択問題へ。</p>
-      <p class="portal-course-desc">数と式・関数・図形・データ・確率を全20回で学び直します。丁寧な図解と解説を通して、条件整理・証明・記述・分野融合の力を身につけます。</p>
+      <details class="detail223"><summary>講座の詳細</summary><p class="portal-course-desc">数と式・関数・図形・データ・確率を全20回で学び直します。丁寧な図解と解説を通して、条件整理・証明・記述・分野融合の力を身につけます。</p></details><div class="progress223" aria-live="polite"></div>
       <div class="portal-course-facts"><span class="portal-course-fact">全20回</span><span class="portal-course-fact">学校選択問題を目標</span><span class="portal-course-fact">図解・演習付き</span></div>
       <button class="portal-open-course" type="button" id="enterMiddleMathCourse">この講座を開く →</button>
     </article>
   </section>
   <div class="portal-note">新しい講座は、制作者が教材を作成・確認して公開した後、この一覧に追加されます。利用者が講座を直接作成・編集する機能はありません。</div>
   <div class="portal-foot">MANAKURU YELLOW · 学びをつなぐ講座ライブラリ</div>
-</main>
+<p id="empty223" hidden>条件に一致する講座はありません。</p></main>
 
 <section id="probabilityCoursePanel" hidden aria-label="確率講座">
   <iframe id="probabilityCourseFrame" title="確率講座 中学・高校編" data-src="./probability-course.html" loading="lazy" allow="fullscreen"></iframe>
@@ -640,4 +639,5 @@ reviewOpen.addEventListener('click',openReview);reviewBack.addEventListener('cli
 })();
 </script>
 
+<script src="./courses223.js"></script>
 </body></html>
