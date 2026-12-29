@@ -1,0 +1,110 @@
+#review209,#rBack209[hidden],#review209 [hidden],#spacedView.ready209>:is(h2,.spaced-panel-intro,#spacedPrimaryReviewCard){display:none!important}
+#spacedView.ready209 #review209{
+ --ink:#1a2c49;--sub:#556984;--line:#dee5ef;--sun:#ffd83d;
+ display:block!important;color:var(--ink);font:15px/1.55 "Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",Meiryo,sans-serif;text-align:left;
+ max-width:1020px;margin:0 auto 12px;font-variant-numeric:tabular-nums
+}
+#spacedView.ready209{padding:16px clamp(12px,3vw,40px) 26px!important;background:#f6f8fb!important;border:none!important;box-shadow:none!important;max-width:none!important;width:100%!important}
+#spacedView.ready209 #spacedAdvancedDetails{max-width:1020px;margin:0 auto 10px!important;background:#fff;border:1px solid #dee5ef;border-radius:15px}
+#spacedView.ready209 #spacedAdvancedDetails>summary{color:#485e7b;font-size:14px;padding:13px 15px}
+#review209 *{box-sizing:border-box;min-width:0}
+#review209 :is(button,select){color:inherit;font:inherit;box-shadow:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:12px;min-height:42px;padding:7px 12px;margin:0;line-height:1.4;touch-action:manipulation}
+#review209 select{appearance:auto;max-width:100%;text-overflow:ellipsis;white-space:nowrap}
+#review209 button{font-weight:700;transition:background-color .12s}
+#review209 :is(button,select,summary):focus-visible{outline:3px solid #3a7dcb;outline-offset:2px}
+#review209 :is(h2,h3,p){margin:0;padding:0;border:0;line-height:1.45;text-align:left;color:inherit;letter-spacing:.01em}
+#review209 .r-head,#review209 .r-deck,#review209 .r-bar,#review209 #rContinue209,#review209 .r-flex{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#review209 .r-head h2{font-size:23px;font-weight:800}
+#review209 #rStats209{background:none;border:none;color:var(--sub);font-size:14px;padding:4px}
+#review209 .r-deck{margin:9px 0 16px}
+#review209 #rDeck209{width:auto;max-width:min(60%,560px);font-size:15px;font-weight:700}
+#review209 #rTotal209{font-size:13px;color:var(--sub);white-space:nowrap}
+#review209 #rContinue209{margin:0 0 12px;background:#e3efff;color:#214875;border-radius:12px;padding:7px 12px;font-size:14px}
+#review209 #rContinue209 button{font-size:13px;flex:none}
+#review209 .r-tabs,#review209 #rSize209{display:flex;gap:4px;background:#e8edf4;padding:4px;border-radius:15px}
+#review209 .r-tabs button,#review209 #rSize209 button{flex:1;background:none;border:none;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--sub)}
+#review209 .r-tabs button[aria-pressed=true],#review209 #rSize209 button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #1e345116;color:var(--ink)}
+#review209 .r-tabs b{font-size:13px;line-height:1.4;padding:3px 8px;border-radius:8px;background:#dce3ed}
+#review209 .r-tabs [aria-pressed=true] b{background:var(--sun)}
+#review209 .r-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:16px;margin-top:14px}
+#review209 .r-hero,#review209 .r-list{border-radius:20px;padding:20px 22px;border:1px solid var(--line);background:white}
+#review209 .r-hero{background:linear-gradient(130deg,#fff4bf,#fff9e3 76%);border-color:#efdf9c}
+#review209 .r-flex{min-height:112px;position:relative}
+#review209 .r-art{width:35%;max-width:150px;flex:none}
+#review209 #rKicker209{font-size:14px;font-weight:700;color:#785c19}
+#review209 #rTitle209{font-size:clamp(22px,2.1vw,30px);line-height:1.35;font-weight:800;margin-top:5px;overflow-wrap:anywhere}
+#review209 #rNote209{font-size:14px;line-height:1.65;color:#5e522f;margin:12px 0 19px}
+#review209 #rGo209{width:100%;font-size:17px;min-height:51px;background:var(--sun);border:1px solid #f4cd2e;border-radius:13px}
+#review209 #rSize209{background:#f6eab4;margin-bottom:11px}
+#review209 #rSize209 button{font-size:14px;min-height:37px;color:#68501b;padding:5px}
+#review209 #rOther209{width:100%;margin-top:11px;font-size:14px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:#384d6c}
+#review209 .r-list{padding:12px 18px;align-self:start}
+#review209 .r-bar{padding-bottom:9px;border-bottom:1px solid var(--line);min-height:45px}
+#review209 .r-bar h3{font-weight:750;font-size:16px;white-space:nowrap}
+#review209 #rFilter209{width:auto;max-width:68%;font-size:13px;min-height:38px;padding:5px 8px;color:#364d6c}
+#review209 .r-item{border:none;margin:0;padding:0;background:none;border-radius:0}
+#review209 .r-item+.r-item{border-top:1px solid #e9edf3}
+#review209 .r-item summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none;padding:11px 4px;line-height:1.4;background:none;color:var(--ink)}
+#review209 summary::-webkit-details-marker{display:none}
+#review209 summary::after{content:'';width:7px;height:7px;border:solid #70819b;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);margin:0 4px 4px auto;flex:none}
+#review209 [open] summary::after{transform:rotate(225deg);margin-top:8px}
+#review209 .r-number{font-size:13px;font-weight:700;min-width:29px;line-height:29px;text-align:center;background:#edf2f8;color:#425877;border-radius:9px}
+#review209 .r-copy>*{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#review209 .r-copy small{color:var(--sub);font-size:12px;margin-top:3px}
+#review209 .r-detail{padding:12px;background:#f4f7fb;border-radius:12px;overflow-wrap:anywhere;margin-bottom:10px;white-space:pre-wrap}
+#review209 .r-detail p,#review209 .r-empty{margin:8px 0 10px;color:var(--sub);font-size:13px}
+#review209 .r-empty{padding:18px 0;text-align:center}
+#review209 #rMore209,#review209 .r-detail button{width:100%;font-size:13px;min-height:40px;color:#334c70}
+#review209 #rMore209{border:0;background:#f4f7fb}
+@media(hover:hover){#review209 :is(summary,button):hover{filter:brightness(.96)}}
+@media(max-width:760px){
+ #spacedView.ready209{padding:8px 12px 16px!important}
+ #spacedView.ready209 #review209{font-size:14px;margin-bottom:9px}
+ #review209 .r-head h2{font-size:19px}
+ #review209 #rStats209{font-size:12px;min-height:36px}
+ #review209 .r-deck{margin:4px 0 10px;gap:6px}
+ #review209 #rDeck209{flex:1;max-width:100%;font-size:13px;padding:6px;min-height:39px}
+ #review209 #rTotal209{font-size:11px;flex:none}
+ #review209 .r-tabs button{padding:4px 1px;font-size:13px;gap:4px;min-height:37px}
+ #review209 .r-tabs b{font-size:12px;padding:2px 5px}
+ #review209 .r-grid{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+ #review209 .r-hero,#review209 .r-list{border-radius:16px;width:100%;padding:11px 14px}
+ #review209 .r-list{padding:8px 12px}
+ #review209 .r-flex{min-height:60px}
+ #review209 .r-art{width:88px;height:66px}
+ #review209 #rTitle209{margin-top:2px;font-size:22px}
+ #review209 #rKicker209{font-size:12px}
+ #review209 #rNote209{font-size:13px;line-height:1.5;margin:4px 0 10px}
+ #review209 #rSize209{padding:3px;margin-bottom:8px}
+ #review209 #rSize209 button{font-size:13px;min-height:34px}
+ #review209 #rGo209{font-size:16px;min-height:45px}
+ #review209 #rOther209{margin-top:8px;font-size:13px}
+ #review209 .r-item summary{gap:9px;padding:8px 1px}
+ #review209 .r-bar h3{font-size:14px}
+ #review209 .r-bar{padding-bottom:6px}
+ #review209 #rContinue209{font-size:12px;padding:5px 8px;margin-bottom:8px}
+ #review209 #rContinue209 button{padding:5px 8px}
+}
+#review209 .r-head h2::before{display:none}
+#spacedView.ready209{margin:0 auto!important;border-radius:0!important}
+body.mk205:has(#spacedView.ready209:not([style*="display: none"])) .app{background:#f6f8fb!important}
+body:has(#spacedView.ready209:not([style*="display: none"])) .app>:is(.wave,.mascot){display:none!important}
+
+@media(min-width:761px) and (max-height:740px){
+ #spacedView.ready209{padding-block:7px!important}
+ #review209 .r-flex{min-height:82px}
+ #review209 .r-art{height:85px}
+ #review209 .r-item summary{padding-block:7px}
+ #review209 .r-deck{margin:5px 0 10px}
+ #review209 .r-hero{padding-block:15px}
+ #review209 #rNote209{margin:6px 0 12px}
+}
+body:has(#spacedView.ready209:not([style*="display: none"])) .app::before{display:none!important}
+#review209 .r-copy{flex:1}
+#review209 #rDeck209{overflow:hidden}
+#review209 .r-bar select{flex-shrink:1}
+@media(max-width:760px){
+ #review209 #rContinue209 button{max-width:50%}
+ #spacedView.ready209 #spacedAdvancedDetails>summary{padding:10px 12px;font-size:13px}
+}
+#review209 #rNote209{overflow-wrap:anywhere}

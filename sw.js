@@ -1,10 +1,12 @@
-const CACHE_NAME = 'manakuru-yellow-v208-input';
+const CACHE_NAME = 'manakuru-yellow-v209-review';
 const APP_SHELL = [
   './',
   './index.html',
   './home205.js',
   './focus206.js',
   './focus206.css',
+  './review209.css',
+  './review209.js',
   './home205.css',
   './home-study205.webp',
   './star-link.html',
