@@ -5,7 +5,9 @@
   if (!panel) return;
   const select = panel.querySelector("select");
   const output = panel.querySelector(".tr-result");
-  let days = 7;
+  let days = 7, metricMode = "total";
+  const metricValue = (s, mode) => mode === "accuracy" ? (s.total ? 100*s.correct/s.total : null) : mode === "confidence" ? (s.total ? 100*(s.correct-s.unsure)/s.total : null) : s.total;
+  const metricLabel = (s, mode) => { const v=metricValue(s,mode); return v===null?"—":mode==="total"?fmt(v):Math.round(v*10)/10+"%"; };
   const fmt = n => n.toLocaleString("ja-JP");
   const dateLabel = d => (d.getMonth()+1)+"/"+d.getDate();
   const empty = () => ({total:0, correct:0, unsure:0, ms:0});
@@ -50,9 +52,9 @@
       if(select.value==="current" ? deck.id!==currentDeckId :
         select.value!=="all" && select.value!=="folder:"+(deck.folder||"")) continue;
       try {
-        const raw=localStorage.getItem(getDeckHistoryStorageKey(deck.id));
-        if(raw===null)continue;
-        const items=JSON.parse(raw)?.items;
+        const raw=deck.id===currentDeckId?null:localStorage.getItem(getDeckHistoryStorageKey(deck.id));
+        if(deck.id!==currentDeckId&&raw===null)continue;
+        const items=deck.id===currentDeckId?studyHistory:JSON.parse(raw)?.items;
         if(!Array.isArray(items)){skipped=true;continue;}
         for(const item of items.slice(-100)) {
           const timestamp=Number(item?.timestamp);
@@ -83,13 +85,19 @@
     const duration=s=>!s.ms?"—":s.ms<60000?"1分未満":fmt(Math.floor(s.ms/60000))+"分";
     metric("回答数",fmt(a.total)+"回",fmt(b.total)+"回");
     metric("正答率",rate(a),rate(b));
+    metric("自信あり率",metricLabel(a,"confidence"),metricLabel(b,"confidence"));
     metric("学習日数",active(recent),active(previous));
     metric("記録時間",duration(a),duration(b));
     if(!a.total) el(output,"p","この期間に完了した履歴はありません。期間や範囲を変えてみましょう。");
     else {
-      el(output,"p","日別の回答数　日付を選んで内訳を確認","tr-caption");
+      const controls=el(output,"div",null,"tr-mode");
+      controls.setAttribute("role","group");controls.setAttribute("aria-label","グラフの指標");
+      for(const [key,label] of [["total","回答数"],["accuracy","正答率"],["confidence","自信あり率"]]){
+        const button=el(controls,"button",label);button.type="button";button.setAttribute("aria-pressed",String(metricMode===key));button.onclick=()=>{metricMode=key;draw();output.querySelector(".tr-mode button[aria-pressed=true]")?.focus();};
+      }
+      el(output,"p","日別の推移　日付を選んで内訳を確認（—は記録なし）","tr-caption");
       const chart=el(output,"div",null,"tr-chart");
-      const peak=Math.max(...recent.map(d=>d.total));
+      const peak=metricMode==="total"?Math.max(1,...recent.map(d=>d.total)):100;
       const info=el(output,"div",null,"tr-info");
       info.setAttribute("aria-live","polite");
       function detail(day) {
@@ -122,9 +130,9 @@
         const btn=d.btn=el(chart,"button");
         btn.type="button";
         btn.setAttribute("aria-label",dateLabel(d.date)+" 回答"+d.total+"回 正答率"+rate(d));
-        el(btn,"small",d.total?fmt(d.total):"");
+        el(btn,"small",metricLabel(d,metricMode));
         const bar=el(btn,"span");
-        el(bar,"i").style.height=d.total?Math.max(4,d.total/peak*100)+"%":"0";
+        el(bar,"i").style.height=(metricValue(d,metricMode)||0)/peak*100+"%";
         el(btn,"small",dateLabel(d.date));
         btn.onclick=()=>detail(d);
       }
@@ -133,9 +141,10 @@
       detail(null);
     }
     if(skipped)el(output,"p","一部の履歴を読み取れなかったため集計から除外しました。");
-    el(output,"p","各問題集の直近100件までの完了履歴を集計。正答率には△も含みます。記録時間は終了までの経過時間の合計です。","tr-caption");
+    el(output,"p","各問題集の直近100件までの完了履歴を集計（途中の学習は対象外）。正答率には△も含み、自信あり率は○のみです。記録時間は終了までの経過時間の合計です。","tr-caption");
   }
   panel.hidden=false;
+  panel.open=true;
   panel.ontoggle=refresh;
   select.onchange=refresh;
   for(const btn of panel.querySelectorAll("[data-days]"))btn.onclick=()=>{

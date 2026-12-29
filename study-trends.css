@@ -47,3 +47,18 @@
  #studyTrends .tr-list>div{grid-template-columns:1fr}
  #studyTrends summary span{display:block;margin-left:18px}
 }
+#studyTrends .tr-mode{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#studyTrends .tr-controls>div{flex-wrap:wrap}
+#studyTrends .tr-chart button{flex-basis:54px}
+#mastery210{padding:14px;margin:12px 0;border:1px solid #b7b7b780;border-radius:14px;text-align:left}
+#mastery210 h3{margin:0 0 12px;font-size:1.05rem}
+#mastery210 .mastery-bar{display:flex;height:14px;border-radius:8px;overflow:hidden;background:#ddd}
+#mastery210 .mastery-bar span{flex-basis:0;min-width:0}
+#mastery210 .mastery-bar .steady{background:#238575}
+#mastery210 .mastery-bar .weak{background:#e7ad22}
+#mastery210 .mastery-bar .new{background:#9ca3af}
+#mastery210 .mastery-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:.9rem}
+#mastery210 .mastery-legend span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;background:#9ca3af}
+#mastery210 .mastery-legend .steady:before{background:#238575}
+#mastery210 .mastery-legend .weak:before{background:#e7ad22}
+#mastery210 p{font-size:.8rem;margin:8px 0}
