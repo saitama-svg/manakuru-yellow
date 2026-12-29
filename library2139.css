@@ -10,3 +10,21 @@
 #libraryView .library-folder-group{margin:0 0 8px}#libraryView .library-folder-heading{margin:0 0 5px}#libraryView .library-list{display:block}#libraryView.lib39-list .library-group-cards{grid-template-columns:1fr}#libraryView.lib39-list .lib39-open{min-height:64px}#libraryView .library-group-cards[hidden]{display:none!important}
 @media(max-width:700px){#libraryView .library-group-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#libraryView.lib39-list .library-group-cards{grid-template-columns:1fr}#libraryView .lib39-open{padding-right:35px}#libraryView .lib39-menu>summary{min-width:36px}#libraryView .library-card-title{font-size:13px}}
 @media(forced-colors:active){#libraryView .library-card.active,#libraryView .lib39-tabs button[aria-pressed=true]{border:2px solid Highlight}}
+/* v213.10: stable columns, readable compact cards and accessible controls */
+#libraryView .library-group-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));align-items:stretch}
+#libraryView .library-card{display:flex;flex-direction:column;border-width:2px;border-color:transparent;outline:1px solid #dce3df;outline-offset:-1px}
+#libraryView .library-card.active{border-color:#d4ad13}
+#libraryView .lib39-open{flex:1;min-height:96px;padding:10px 44px 10px 10px;margin:0;box-shadow:none}
+#libraryView .lib39-menu>summary{width:44px;min-width:44px;height:44px;min-height:44px;box-sizing:border-box;border-radius:9px}
+#libraryView .lib39-menu>summary:focus-visible,#libraryView .lib39-open:focus-visible{outline:2px solid #8a6900;outline-offset:-3px}
+#libraryView .library-card-title{line-height:1.4;overflow-wrap:anywhere;word-break:normal}
+#libraryView .library-meta{gap:3px;line-height:1.4;margin:3px 0}
+#libraryView .library-folder-heading>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+#libraryView .library-folder-heading .count,#libraryView .library-fold211{flex-shrink:0}
+#libraryView .library-fold211{min-height:44px}
+#libraryView .lib39-header h2{min-width:0;overflow-wrap:anywhere}
+#libraryView .lib39-tabs{flex-wrap:wrap}
+#libraryView.lib39-list .library-group-cards{grid-template-columns:1fr}
+#libraryView.lib39-list .lib39-open{min-height:64px}
+@media(max-width:700px){#libraryView .library-group-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#libraryView.lib39-list .library-group-cards{grid-template-columns:1fr}#libraryView .lib39-open{padding:9px 44px 9px 8px}#libraryView .lib39-header{flex-wrap:wrap}#libraryView .library-card-actions button{flex-basis:100%}}
+@media(forced-colors:active){#libraryView .library-card{outline:1px solid CanvasText}#libraryView .library-card.active{border-color:Highlight}}

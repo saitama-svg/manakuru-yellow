@@ -4134,6 +4134,10 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
     <span class="autosave-dot" aria-hidden="true"></span><span id="autosaveStatusText">自動保存 有効</span><span id="autosaveStatusTime">変更時に自動保存</span>
   </div>
 
+  <aside id="recovery21313" hidden style="margin:8px 0;padding:12px;border:1px solid #e3b96b;border-radius:12px;background:#fff7df;color:#573b12">
+    <p role="status" id="recovery21313Message" style="margin:0 0 8px;overflow-wrap:anywhere"></p>
+    <button type="button" class="action sub" id="recovery21313Open">保存状態・バックアップを確認</button>
+  </aside>
   <main>
     <section id="inputCardView" class="panel input-learning-panel" aria-labelledby="inputCardHeading">
       <div class="input-page-heading">
@@ -5766,6 +5770,8 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <div class="data-actions">
           <button class="action main" id="exportAllDataBtn" type="button">📥 全データを保存</button>
           <button class="action sub" id="importAllDataBtn" type="button">📤 全データを復元</button>
+          <button class="action sub" id="inspectBackup21312Btn" type="button">🔍 バックアップを確認（復元しない）</button>
+          <p id="backupInspection21312" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere" hidden></p>
           <input id="allDataFileInput" type="file" accept="application/json,.json" style="display:none">
         </div>
         <div class="data-warning">⚠ 全データの復元を行うと、このブラウザに保存されている現在の問題集・成績・履歴がバックアップ内容で置き換わります。復元前に現在のデータをバックアップしておくことをおすすめします。</div>
@@ -5792,7 +5798,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       <div class="data-note">バックアップはJSONファイルとして保存できます。ゲスト利用時は端末内保存のみですが、ログイン中はアカウントのクラウドにも同期されます。通信状況によって同期が遅れる場合があるため、重要なデータは外部バックアップも保管してください。</div>
     </section>
 
-<section id="usageView" class="panel usage-panel"><style>#usageView .ug{color:#20364a;line-height:1.55}#usageView .ug *{box-sizing:border-box} .ug-head{background:#fff4c2;border:1px solid #eed77c;border-radius:18px;padding:18px;margin-bottom:12px}.ug-head h2{margin:3px 0;font-size:26px}.ug-head p{margin:4px 0}.ug-flow,.ug-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ug-flow>div,.ug-card{background:#fff;border:1px solid #dce5e6;border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}.ug-flow b,.ug-card strong{display:block;font-size:15px}.ug-flow span,.ug-card p{font-size:13px;margin:4px 0}.ug-num{display:inline-block;background:#ffd83d;color:#24364a;border-radius:8px;padding:2px 8px;font-weight:800}.ug-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.ug-nav button{border:1px solid #d5dfe1;background:white;color:#20364a;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer}.ug-nav button[aria-pressed=true]{background:#ffd83d;border-color:#d5ac19}.ug-card small{display:block;color:#526675;font-size:12px}.ug-card i{font-style:normal;font-size:23px}.ug-demo{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ug-demo span{border:1px solid #dce5e6;background:white;border-radius:9px;padding:8px;font-size:13px}.ug h3{font-size:18px;margin:14px 0 8px}.ug-ref{margin-top:12px}.ug-ref>summary{cursor:pointer;padding:12px;background:#f3f6f7;border-radius:10px;font-weight:700}.ug [hidden]{display:none!important}@media(max-width:700px){.ug-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ug-head{padding:12px}.ug-flow>div,.ug-card{padding:9px}}@media(max-width:360px){.ug-flow{grid-template-columns:1fr}.ug-grid{grid-template-columns:1fr}}</style><div class="ug"><div class="ug-head"><b>今日の復習</b><p>「学習」→「今日の復習」で問題集を選びます。復習は予定時刻を迎えた問題、苦手は直近の×・△など、未回答は成績がない問題です。復習と苦手は重なることがあります。</p><p>上位5問・10問・全問から選んで開始。問題を押すと選ばれた理由を確認できます。別の問題集は選び直してから始めます。自動復習を休止しても、苦手・未回答の練習はできます。</p></div><div class="ug-head"><b>一問一答の集中モード</b><p>答えを思い出してから「答えを見る」。○は自信あり、△は正解だけど自信なし、×は不正解。△は正答率に含まれ、連続正解はここで区切ります。</p><p>「手書き」でメモを開閉。1画戻し、やり直しができます。「通常表示」でメニューを表示し、「集中モード」で戻ります。左上の矢印でホームへ。途中の問題から再開できますが、一時メモは採点や画面移動で消えます。</p><p>標準キーは Enter で答え、A で○、D で△、S で×。「学習」→「学習設定」で変更できます。</p></div><div class="ug-head"><b>カードと一覧</b><p>一覧の「カードで開く」で同じ出題方向のまま練習。方向を変えると答えが隠れます。</p></div><div class="ug-head"><b>ホームの使い方</b><p>初めてなら「お試し学習へ」で1問。教材は「問題集」から選びます。途中の学習は「続きから再開」で戻れます。</p><p>今日の目標と復習件数は選択中の問題集のものです。目標は学習を一周終えると更新されます。成績は「記録」、機能検索は虫眼鏡、お知らせはベルから。</p><p>以前の配置は「その他」→「従来のメニュー」で使えます。「新ホーム」で戻れます。</p></div></div><details class="ug"><summary>協力ミッション（観測所）</summary><p>仲間画面の協力ミッションからフレンドまたは管理中のグループを選び、問題演習・期限復習を開始できます。招待された人は任意で参加します。参加後の正式な学習イベントが対象で、更新ボタンで進捗を確認できます。未達成でもペナルティはありません。</p></details><div class="ug"><div class="ug-head"><span class="ug-num">GUIDE / v209</span><h2>マナクルの使い方</h2><p>ホームから前回の続きへ。スマホは下のメニュー、PCは上のメニューで移動します。</p><div class="ug-flow"><div><span class="ug-num">1</span><b>教材を用意</b><span>問題集・講座・問題登録</span></div><div><span class="ug-num">2</span><b>思い出す</b><span>カード学習 → 一問一答</span></div><div><span class="ug-num">3</span><b>復習する</b><span>今日の復習・成績と弱点</span></div></div></div><div class="ug-demo" aria-label="自己採点のキー"><span><b data-shortcut-action="reveal">Enter</b> 答えを見る</span><span>○ <b data-shortcut-action="correct">A</b> 自信あり</span><span>△ <b data-shortcut-action="unsure">D</b> 自信なし</span><span>× <b data-shortcut-action="wrong">S</b> 不正解</span></div><h3>目的から探す</h3><div class="ug-nav" aria-label="ガイド分類"><button type="button" aria-pressed="true" data-ug="0">学習する</button><button type="button" aria-pressed="false" data-ug="1">教材を探す・作る</button><button type="button" aria-pressed="false" data-ug="2">観測所を使う</button><button type="button" aria-pressed="false" data-ug="3">設定・交流・保存</button></div><div data-ug-panel="0"><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">🃏</i><strong>カード・一覧学習</strong><p>答えを見て覚える。まだ不安な問題を記録。</p><small>学習 → カード学習 / 一覧学習</small></article><article class="ug-card"><i aria-hidden="true">🧠</i><strong>一問一答</strong><p>思い出す → 答えを見るボタン（またはカード） → ○△×で採点。</p><small>学習 → 一問一答</small></article><article class="ug-card"><i aria-hidden="true">🔁</i><strong>今日の復習</strong><p>期限が来た問題を優先。</p><small>学習 → 今日の復習</small></article><article class="ug-card"><i aria-hidden="true">📚</i><strong>まとめて勉強</strong><p>複数の問題集を続けて学習。</p><small>その他 → まとめて勉強</small></article><article class="ug-card"><i aria-hidden="true">📝</i><strong>模擬テスト</strong><p>まとめて解いて最後に自己採点。</p><small>その他 → 模擬テスト</small></article><article class="ug-card"><i aria-hidden="true">📓</i><strong>白紙勉強法</strong><p>手掛かりから覚えた内容を書き出す。</p><small>その他 → 白紙勉強法</small></article><article class="ug-card"><i aria-hidden="true">⏱</i><strong>タイムアタック</strong><p>時間や問題数を決めて挑戦。</p><small>その他 → タイムアタック</small></article><article class="ug-card"><i aria-hidden="true">📊</i><strong>成績・弱点</strong><p>苦手や学習履歴を確認し、おまかせ学習へ。</p><small>記録 → 成績・弱点</small></article></div></div><div data-ug-panel="1" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">📚</i><strong>問題集</strong><p>公式・共有教材を自分用に追加。</p><small>問題集</small></article><article class="ug-card"><i aria-hidden="true">🎓</i><strong>講座</strong><p>公開講座を選んで受講。</p><small>講座</small></article><article class="ug-card"><i aria-hidden="true">✍</i><strong>問題登録</strong><p>問題と答えを貼り付け、確認して適用。</p><small>問題登録</small></article><article class="ug-card"><i aria-hidden="true">🏷</i><strong>問題管理・タグ</strong><p>編集・検索・分野別の整理。</p><small>その他 → 問題管理 / 分野・タグ</small></article><article class="ug-card"><i aria-hidden="true">🔗</i><strong>共有・追加</strong><p>問題集のURLを作成・読み込み。</p><small>その他 → 共有・追加</small></article><article class="ug-card"><i aria-hidden="true">🖨</i><strong>印刷</strong><p>プリントや赤シート用の教材を作る。</p><small>その他 → 印刷</small></article></div></div><div data-ug-panel="2" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">✦</i><strong>XP・レベル・MC</strong><p>学習で成長。XPとマナコインは別の記録。</p><small>ホーム → 知識の観測所</small></article><article class="ug-card"><i aria-hidden="true">🌌</i><strong>記憶の星図</strong><p>初めての○で白い星、期限後の別日の○で金色に。</p><small>観測所 → 記憶の星図</small></article><article class="ug-card"><i aria-hidden="true">🏅</i><strong>実績</strong><p>150種類の実績。条件や進捗を確認。</p><small>観測所 → 実績</small></article><article class="ug-card"><i aria-hidden="true">👤</i><strong>プロフィール</strong><p>称号を組み替え、バッジを最大3個装備。</p><small>観測所 → プロフィール</small></article><article class="ug-card"><i aria-hidden="true">📮</i><strong>ミッション</strong><p>教材数・復習予定に合わせた目標。毎日5件から3件、週5件で星空切手。</p><small>観測所 → ミッション</small></article><article class="ug-card"><i aria-hidden="true">📅</i><h4>シーズン</h4><p>毎月のマナパス全30段階。基本XP相当とデイリー達成で進む。正式報酬は準備中。</p><small>観測所 → シーズン</small></article><article class="ug-card"><i aria-hidden="true">🛍</i><strong>ショップ・図鑑</strong><p>アイコン50点・枠30点・背景20点・名前装飾15点に、称号30点・正解演出10点・テーマ10点を加えた全165点。称号は「拡大」で組み替え、演出は✓で再生。ログインすると正式MCで購入でき、所持品から装備を端末に保存できます。今日のおすすめは日本時間で日替わり、月の特集は毎月更新。特集終了後も全商品から購入できます。試着から目標を設定し、収集ノートで不足MCやシリーズ完成記念章を確認できます。所持品で保存したテーマ・正解演出は、商店街で所持品を確認した後、一問一答にも反映されます。端末の視覚効果軽減設定では演出を省略します。</p><small>観測所 → ショップ・図鑑</small></article></div></div><div data-ug-panel="3" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">✦</i><strong>仲間・グループ</strong><p>観測所のフレンド→仲間から、ライバル・グループ・スタンプを切り替えます。グループは全員が承認済みフレンド。コード限定の装備は共有コードでのみ閲覧できます。管理者は権限移譲または解散ができます。</p></article><article class="ug-card"><i aria-hidden="true">🤝</i><strong>フレンド・招待</strong><p>観測所のフレンドから招待を発行。QRをカメラで読み取るかリンクを入力し、申請→相手が承認。公開設定とブロックもここから。知っている相手にだけ共有してください。</p><small>観測所 → フレンド</small></article><article class="ug-card"><i aria-hidden="true">🏆</i><strong>オンライン対戦</strong><p>公式問題で友達と対戦。</p><small>その他 → オンライン対戦</small></article><article class="ug-card"><i aria-hidden="true">⚙</i><strong>学習・デザイン設定</strong><p>出題方向、キー操作、表示などを調整。</p><small>学習設定 / デザイン設定</small></article><article class="ug-card"><i aria-hidden="true">☁</i><strong>アカウント</strong><p>ログインで対応データを同期。観測所の装備などは端末内保存。</p><small>アカウント</small></article><article class="ug-card"><i aria-hidden="true">💾</i><strong>データ管理</strong><p>JSONバックアップを保存。復元前にも保存を。</p><small>その他 → データ管理</small></article></div></div><details class="ug-ref"><summary>詳しい操作・困ったとき（従来の詳細ガイド）</summary><details class="usage-details">
+<section id="usageView" class="panel usage-panel"><style>#usageView .ug{color:#20364a;line-height:1.55}#usageView .ug *{box-sizing:border-box} .ug-head{background:#fff4c2;border:1px solid #eed77c;border-radius:18px;padding:18px;margin-bottom:12px}.ug-head h2{margin:3px 0;font-size:26px}.ug-head p{margin:4px 0}.ug-flow,.ug-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ug-flow>div,.ug-card{background:#fff;border:1px solid #dce5e6;border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}.ug-flow b,.ug-card strong{display:block;font-size:15px}.ug-flow span,.ug-card p{font-size:13px;margin:4px 0}.ug-num{display:inline-block;background:#ffd83d;color:#24364a;border-radius:8px;padding:2px 8px;font-weight:800}.ug-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.ug-nav button{border:1px solid #d5dfe1;background:white;color:#20364a;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer}.ug-nav button[aria-pressed=true]{background:#ffd83d;border-color:#d5ac19}.ug-card small{display:block;color:#526675;font-size:12px}.ug-card i{font-style:normal;font-size:23px}.ug-demo{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ug-demo span{border:1px solid #dce5e6;background:white;border-radius:9px;padding:8px;font-size:13px}.ug h3{font-size:18px;margin:14px 0 8px}.ug-ref{margin-top:12px}.ug-ref>summary{cursor:pointer;padding:12px;background:#f3f6f7;border-radius:10px;font-weight:700}.ug [hidden]{display:none!important}@media(max-width:700px){.ug-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ug-head{padding:12px}.ug-flow>div,.ug-card{padding:9px}}@media(max-width:360px){.ug-flow{grid-template-columns:1fr}.ug-grid{grid-template-columns:1fr}}</style><div class="ug"><div class="ug-head"><h2>まずはここから</h2><p>問題集を選ぶ → カード学習で覚える → 一問一答で確認 → 今日の復習。</p></div><details class="usage-details"><summary>問題集を選ぶ・整理する</summary><div class="usage-details-body"><p>カードを押して問題集を開きます。スマホではグリッドが2列。リスト表示にも切り替えられます。名前変更・移動・複製などはカードの「…」から。検索や復習待ち、保管中の絞り込みも使えます。</p></div></details><details class="usage-details"><summary>データが見つからない・同期できないとき</summary><div class="usage-details-body"><p>まず問題集の選択、保管中の一覧、ログイン中のアカウント、通信状態を確認してください。同期エラーが続く場合は、現在の端末で「データ管理」から全データを保存してください。</p><p>「バックアップを確認（復元しない）」で作成日時と内容を確認できます。復元は現在のデータを置き換え、他端末にも同期される可能性があります。原因が分からない間はログアウト・ブラウザのデータ削除・復元を急がないでください。</p><p>オフラインでは保存済みの画面を利用できる場合があります。初回起動やオンライン機能には通信が必要です。</p></div></details></div><div class="ug"><div class="ug-head"><span class="ug-num">GUIDE / v213.14</span><h2>マナクルの使い方</h2><p>ホームから前回の続きへ。スマホは下のメニュー、PCは上のメニューで移動します。</p><div class="ug-flow"><div><span class="ug-num">1</span><b>教材を用意</b><span>問題集・講座・問題登録</span></div><div><span class="ug-num">2</span><b>思い出す</b><span>カード学習 → 一問一答</span></div><div><span class="ug-num">3</span><b>復習する</b><span>今日の復習・成績と弱点</span></div></div></div><div class="ug-demo" aria-label="自己採点のキー"><span><b data-shortcut-action="reveal">Enter</b> 答えを見る</span><span>○ <b data-shortcut-action="correct">A</b> 自信あり</span><span>△ <b data-shortcut-action="unsure">D</b> 自信なし</span><span>× <b data-shortcut-action="wrong">S</b> 不正解</span></div><h3>目的から探す</h3><div class="ug-nav" aria-label="ガイド分類"><button type="button" aria-pressed="true" data-ug="0">学習する</button><button type="button" aria-pressed="false" data-ug="1">教材を探す・作る</button><button type="button" aria-pressed="false" data-ug="2">観測所を使う</button><button type="button" aria-pressed="false" data-ug="3">設定・交流・保存</button></div><div data-ug-panel="0"><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">🃏</i><strong>カード・一覧学習</strong><p>答えを見て覚える。まだ不安な問題を記録。</p><small>学習 → カード学習 / 一覧学習</small></article><article class="ug-card"><i aria-hidden="true">🧠</i><strong>一問一答</strong><p>思い出す → 答えを見るボタン（またはカード） → ○△×で採点。</p><small>学習 → 一問一答</small></article><article class="ug-card"><i aria-hidden="true">🔁</i><strong>今日の復習</strong><p>期限が来た問題を優先。</p><small>学習 → 今日の復習</small></article><article class="ug-card"><i aria-hidden="true">📚</i><strong>まとめて勉強</strong><p>複数の問題集を続けて学習。</p><small>その他 → まとめて勉強</small></article><article class="ug-card"><i aria-hidden="true">📝</i><strong>模擬テスト</strong><p>まとめて解いて最後に自己採点。</p><small>その他 → 模擬テスト</small></article><article class="ug-card"><i aria-hidden="true">📓</i><strong>白紙勉強法</strong><p>手掛かりから覚えた内容を書き出す。</p><small>その他 → 白紙勉強法</small></article><article class="ug-card"><i aria-hidden="true">⏱</i><strong>タイムアタック</strong><p>時間や問題数を決めて挑戦。</p><small>その他 → タイムアタック</small></article><article class="ug-card"><i aria-hidden="true">📊</i><strong>成績・弱点</strong><p>苦手や学習履歴を確認し、おまかせ学習へ。</p><small>記録 → 成績・弱点</small></article></div></div><div data-ug-panel="1" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">📚</i><strong>問題集</strong><p>公式・共有教材を自分用に追加。</p><small>問題集</small></article><article class="ug-card"><i aria-hidden="true">🎓</i><strong>講座</strong><p>公開講座を選んで受講。</p><small>講座</small></article><article class="ug-card"><i aria-hidden="true">✍</i><strong>問題登録</strong><p>問題と答えを貼り付け、確認して適用。</p><small>問題登録</small></article><article class="ug-card"><i aria-hidden="true">🏷</i><strong>問題管理・タグ</strong><p>編集・検索・分野別の整理。</p><small>その他 → 問題管理 / 分野・タグ</small></article><article class="ug-card"><i aria-hidden="true">🔗</i><strong>共有・追加</strong><p>問題集のURLを作成・読み込み。</p><small>その他 → 共有・追加</small></article><article class="ug-card"><i aria-hidden="true">🖨</i><strong>印刷</strong><p>プリントや赤シート用の教材を作る。</p><small>その他 → 印刷</small></article></div></div><div data-ug-panel="2" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">✦</i><strong>XP・レベル・MC</strong><p>学習で成長。XPとマナコインは別の記録。</p><small>ホーム → 知識の観測所</small></article><article class="ug-card"><i aria-hidden="true">🌌</i><strong>記憶の星図</strong><p>初めての○で白い星、期限後の別日の○で金色に。</p><small>観測所 → 記憶の星図</small></article><article class="ug-card"><i aria-hidden="true">🏅</i><strong>実績</strong><p>150種類の実績。条件や進捗を確認。</p><small>観測所 → 実績</small></article><article class="ug-card"><i aria-hidden="true">👤</i><strong>プロフィール</strong><p>称号を組み替え、バッジを最大3個装備。</p><small>観測所 → プロフィール</small></article><article class="ug-card"><i aria-hidden="true">📮</i><strong>ミッション</strong><p>教材数・復習予定に合わせた目標。毎日5件から3件、週5件で星空切手。</p><small>観測所 → ミッション</small></article><article class="ug-card"><i aria-hidden="true">📅</i><h4>シーズン</h4><p>毎月のマナパス全30段階。基本XP相当とデイリー達成で進む。正式報酬は準備中。</p><small>観測所 → シーズン</small></article><article class="ug-card"><i aria-hidden="true">🛍</i><strong>ショップ・図鑑</strong><p>アイコン50点・枠30点・背景20点・名前装飾15点に、称号30点・正解演出10点・テーマ10点を加えた全165点。称号は「拡大」で組み替え、演出は✓で再生。ログインすると正式MCで購入でき、所持品から装備を端末に保存できます。今日のおすすめは日本時間で日替わり、月の特集は毎月更新。特集終了後も全商品から購入できます。試着から目標を設定し、収集ノートで不足MCやシリーズ完成記念章を確認できます。所持品で保存したテーマ・正解演出は、商店街で所持品を確認した後、一問一答にも反映されます。端末の視覚効果軽減設定では演出を省略します。</p><small>観測所 → ショップ・図鑑</small></article></div></div><div data-ug-panel="3" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">✦</i><strong>仲間・グループ</strong><p>観測所のフレンド→仲間から、ライバル・グループ・スタンプを切り替えます。グループは全員が承認済みフレンド。コード限定の装備は共有コードでのみ閲覧できます。管理者は権限移譲または解散ができます。</p></article><article class="ug-card"><i aria-hidden="true">🤝</i><strong>フレンド・招待</strong><p>観測所のフレンドから招待を発行。QRをカメラで読み取るかリンクを入力し、申請→相手が承認。公開設定とブロックもここから。知っている相手にだけ共有してください。</p><small>観測所 → フレンド</small></article><article class="ug-card"><i aria-hidden="true">🏆</i><strong>オンライン対戦</strong><p>公式問題で友達と対戦。</p><small>その他 → オンライン対戦</small></article><article class="ug-card"><i aria-hidden="true">⚙</i><strong>学習・デザイン設定</strong><p>出題方向、キー操作、表示などを調整。</p><small>学習設定 / デザイン設定</small></article><article class="ug-card"><i aria-hidden="true">☁</i><strong>アカウント</strong><p>ログインで対応データを同期。観測所の装備などは端末内保存。</p><small>アカウント</small></article><article class="ug-card"><i aria-hidden="true">💾</i><strong>データ管理</strong><p>JSONバックアップを保存。復元前にも保存を。</p><small>その他 → データ管理</small></article></div></div><details class="ug-ref"><summary>詳しい操作・困ったとき（従来の詳細ガイド）</summary><details class="usage-details">
           <summary><span class="usage-details-number">01</span><span class="usage-details-label"><strong>問題を登録する</strong><small>ChatGPTの文章や表を取り込み、問題集にする</small></span></summary>
           <div class="usage-details-body">
             <ol>
@@ -5895,7 +5901,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
             <p><strong>共有用HTMLを保存：</strong>問題セットをHTMLファイルに埋め込みます。ファイルを相手のPCで開いて使えるので、URLを共有しづらい場合やオフラインで使いたい場合に便利です。共有用HTMLを開いた側では、問題は引き継がれますが、成績は新しく始まります。</p>
             <div class="usage-callout warning"><strong>注意：</strong>大切な学習記録は、定期的に「全データを保存」でバックアップしてください。「全データを復元」は、現在の保存データを置き換える操作です。</div>
           </div>
-        </details><p>問題が出ないときは問題集の選択と登録内容を確認してください。別端末ではログイン状態と同期状況を確認し、必要に応じてバックアップを利用してください。</p></details></div></section><script>(()=>{const root=document.getElementById('usageView');root.querySelectorAll('[data-ug]').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('[data-ug]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));root.querySelectorAll('[data-ug-panel]').forEach(x=>x.hidden=x.dataset.ugPanel!==b.dataset.ug);}));})();</script>
+        </details><p>問題が出ないときは問題集の選択と登録内容を確認してください。別端末ではログイン状態と同期状況を確認し、必要に応じてバックアップを利用してください。</p></details></div><details class="ug usage-details"><summary>学習・ホーム・協力ミッションの補足</summary><div class="ug"><div class="ug-head"><b>今日の復習</b><p>「学習」→「今日の復習」で問題集を選びます。復習は予定時刻を迎えた問題、苦手は直近の×・△など、未回答は成績がない問題です。復習と苦手は重なることがあります。</p><p>上位5問・10問・全問から選んで開始。問題を押すと選ばれた理由を確認できます。別の問題集は選び直してから始めます。自動復習を休止しても、苦手・未回答の練習はできます。</p></div><div class="ug-head"><b>一問一答の集中モード</b><p>答えを思い出してから「答えを見る」。○は自信あり、△は正解だけど自信なし、×は不正解。△は正答率に含まれ、連続正解はここで区切ります。</p><p>「手書き」でメモを開閉。1画戻し、やり直しができます。「通常表示」でメニューを表示し、「集中モード」で戻ります。左上の矢印でホームへ。途中の問題から再開できますが、一時メモは採点や画面移動で消えます。</p><p>標準キーは Enter で答え、A で○、D で△、S で×。「学習」→「学習設定」で変更できます。</p></div><div class="ug-head"><b>カードと一覧</b><p>一覧の「カードで開く」で同じ出題方向のまま練習。方向を変えると答えが隠れます。</p></div><div class="ug-head"><b>ホームの使い方</b><p>初めてなら「お試し学習へ」で1問。教材は「問題集」から選びます。途中の学習は「続きから再開」で戻れます。</p><p>今日の目標と復習件数は選択中の問題集のものです。目標は学習を一周終えると更新されます。成績は「記録」、機能検索は虫眼鏡、お知らせはベルから。</p><p>以前の配置は「その他」→「従来のメニュー」で使えます。「新ホーム」で戻れます。</p></div></div><details class="ug"><summary>協力ミッション（観測所）</summary><p>仲間画面の協力ミッションからフレンドまたは管理中のグループを選び、問題演習・期限復習を開始できます。招待された人は任意で参加します。参加後の正式な学習イベントが対象で、更新ボタンで進捗を確認できます。未達成でもペナルティはありません。</p></details></details></section><script>(()=>{const root=document.getElementById('usageView');root.querySelectorAll('[data-ug]').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('[data-ug]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));root.querySelectorAll('[data-ug-panel]').forEach(x=>x.hidden=x.dataset.ugPanel!==b.dataset.ug);}));})();</script>
     <section id="urlPanel" class="panel">
       <h2>問題集の共有</h2>
       <div class="info">友達に渡すときは共有URLを作成します。受け取った人はURLを開くだけで読み込めます。今の画面を開いたまま追加したい場合は、下の欄にURLを貼り付けてください。</div>
@@ -6306,7 +6312,16 @@ function writeAutosaveMeta(patch){
     return true;
   }catch(e){return false;}
 }
+function recovery21313Message(state,blocked,failed){
+  if(blocked) return "保存データの読み込み・復旧に問題があります。上書きや再読み込みの前にバックアップを確認してください。";
+  if(failed || state==="error") return "保存に問題があります。画面を閉じる前に保存状態を確認し、可能なら外部バックアップを作成してください。";
+  if(state==="warning") return "保存状態に注意が必要です。復元ポイントと外部バックアップを確認してください。";
+  return "";
+}
 function setAutosaveStatus(state,detail=""){
+  const recovery=document.getElementById("recovery21313");
+  const message=recovery21313Message(state,storageRecoveryRequired,autosaveDataSaveFailed);
+  if(recovery){recovery.hidden=!message;document.getElementById("recovery21313Message").textContent=message;}
   const indicator=document.getElementById("autosaveIndicator");
   const text=document.getElementById("autosaveStatusText");
   const time=document.getElementById("autosaveStatusTime");
@@ -6482,7 +6497,9 @@ function restoreAutosaveSnapshot(){
   const rollbackSnapshot=makeAutosaveSnapshot(rollbackEntries,Date.now());
   try{
     // 先に現在の状態を復元ポイントとして確保できた場合だけ、置き換えを開始する。
-    nativeStorageSetItem.call(localStorage,AUTOSAVE_BACKUP_KEY,JSON.stringify(rollbackSnapshot));
+    const rollbackSerialized=JSON.stringify(rollbackSnapshot);
+    nativeStorageSetItem.call(localStorage,AUTOSAVE_BACKUP_KEY,rollbackSerialized);
+    if(nativeStorageGetItem.call(localStorage,AUTOSAVE_BACKUP_KEY)!==rollbackSerialized) throw new Error("復元前の保護データを読み戻せませんでした。");
   }catch(e){
     setAutosaveStatus("error",`復元前の保護に失敗しました：${String(e?.message||e)}`);
     alert("現在のデータを復元前に保護できなかったため、復元を中止しました。外部バックアップを保存してから再試行してください。");
@@ -6521,18 +6538,23 @@ function restoreAutosaveSnapshot(){
     alert("直前の状態を復元しました。復元前の内容も、次の復元ポイントとして保存されています。");
   }catch(e){
     // 復元処理で問題が起きた場合は、復元前に確保した状態へ戻す。
+    let rollbackOk=false;
     try{
       const keys=[];
       for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(isAutosaveSnapshotKey(key))keys.push(key);}
       keys.forEach(key=>nativeStorageRemoveItem.call(localStorage,key));
       for(const [key,value] of Object.entries(rollbackEntries)) nativeStorageSetItem.call(localStorage,key,value);
+      const actual=collectAutosaveStorageEntries();
+      if(Object.keys(actual).length!==Object.keys(rollbackEntries).length || Object.entries(rollbackEntries).some(([key,value])=>actual[key]!==value)) throw new Error("巻き戻しの照合に失敗しました。");
       loadDeckLibrary();
+      if(storageRecoveryRequired) throw new Error("巻き戻したデータを読み込めません。");
       const activeId=nativeStorageGetItem.call(localStorage,ACTIVE_DECK_KEY)||"";
       const active=deckLibrary.find(deck=>deck.id===activeId)||deckLibrary[0]||null;
       if(active) openDeck(active,false);
-    }catch(_rollbackError){}
+      rollbackOk=true;
+    }catch(_rollbackError){storageRecoveryRequired=true;storageLoadWarning="自動巻き戻しを確認できません。外部バックアップを確認してください。";}
     setAutosaveStatus("error",`復元中にエラー：${String(e?.message||e)}`);
-    alert("復元中にエラーが発生しました。復元前のデータへ戻す処理を行いました。必要に応じて、データ管理から外部バックアップも確認してください。");
+    alert(rollbackOk?"復元に失敗しました。復元前の保存データへの巻き戻しを照合しました。":"復元に失敗し、自動巻き戻しも確認できませんでした。再読み込みや上書きの前に外部バックアップを確認してください。");
   }finally{
     autosaveCaptureSuspended=false;
     autosaveSnapshotCapturedInTask=false;
@@ -6611,6 +6633,7 @@ function initializeAutosaveFeatures(){
   renderAutosaveBackupInfo();
   const restoreButton=document.getElementById("restoreAutosaveBtn");
   if(restoreButton) restoreButton.addEventListener("click",restoreAutosaveSnapshot);
+  document.getElementById("recovery21313Open")?.addEventListener("click",()=>{switchView("dataManagement");verifyCurrentStorageState(false);});
   const verifyButton=document.getElementById("verifyStorageBtn");
   if(verifyButton) verifyButton.addEventListener("click",()=>verifyCurrentStorageState(true));
   window.addEventListener("pagehide",flushAutoDraftSave);
@@ -7757,7 +7780,7 @@ function createLibraryDeckCard(deck,position,totalInGroup,reviewCounts=getDeckSp
   meta.textContent=`${countVal}問`;card.appendChild(meta);
   if(deck.testDate){const testMeta=document.createElement("div");testMeta.className="library-meta";testMeta.textContent=`📅 テスト ${formatTestDateLabel(deck.testDate)}`;card.appendChild(testMeta);}
   const reviewState=document.createElement("div");reviewState.className="library-card-state"+(deck.spacedReviewEnabled===false?" paused":"");
-  reviewState.textContent=deck.archived?"📦 保管中（学習一覧には表示されません）":(deck.spacedReviewEnabled===false?"⏸ 反復学習 停止中":"● 反復学習 ON");if(deck.archived||deck.spacedReviewEnabled===false)card.appendChild(reviewState);
+  reviewState.textContent=deck.archived?"📦 保管中":(deck.spacedReviewEnabled===false?"⏸ 反復停止中":"● 反復学習 ON");if(deck.archived||deck.spacedReviewEnabled===false)card.appendChild(reviewState);
   if(deck.spacedReviewEnabled!==false && reviewCounts.due>0){
     const reviewMeta=document.createElement("div");reviewMeta.className="library-meta";
     const dueBadge=document.createElement("span");dueBadge.className="library-review-badge"+(reviewCounts.overdue>0?" overdue":"");
@@ -7787,6 +7810,8 @@ function createLibraryDeckCard(deck,position,totalInGroup,reviewCounts=getDeckSp
   card.appendChild(open);
   const menu=document.createElement("details");menu.className="lib39-menu";
   const summary=document.createElement("summary");summary.textContent="…";summary.setAttribute("aria-label",deck.title+"の管理操作");menu.append(summary,folderRow,actions);card.appendChild(menu);
+  menu.addEventListener("toggle",()=>{if(menu.open)libraryList.querySelectorAll(".lib39-menu[open]").forEach(other=>{if(other!==menu)other.open=false;});});
+  menu.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){e.preventDefault();menu.open=false;summary.focus();}});
   return card;
 }
 
@@ -11303,7 +11328,7 @@ ${String(e?.message||e)}`);
 function formatBackupFilename(prefix){
   const d=new Date();
   const pad=n=>String(n).padStart(2,"0");
-  return `${prefix}-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+  return `${prefix}-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.json`;
 }
 
 function renderDataManagement(){
@@ -11498,7 +11523,7 @@ function restoreFullBackup(payload){
     alert("このブラウザの保存領域を利用できないため、復元を開始できませんでした。別のブラウザで開くか、保存領域が使用可能な環境で再試行してください。");
     return false;
   }
-  const ok=confirm(`このHTMLファイルに保存されている現在のデータを、バックアップの内容で置き換えます。\n\n問題集：${normalizedDecks.length}個\nバックアップ形式：v${Number(payload.version)}\n\n復元前に現在のデータを保護します。続行しますか？`);
+  const ok=confirm(`このHTMLファイルに保存されている現在のデータを、バックアップの内容で置き換えます。\n\n${summarizeBackup21312(payload)}\n\n現在の問題集：${deckLibrary.length}個\nログイン中は復元後の変更が同期される場合があります。\n復元前に現在のデータを保護します。続行しますか？`);
   if(!ok) return false;
 
   if(autosaveDraftSaveTimer) flushAutoDraftSave();
@@ -11587,16 +11612,30 @@ function restoreFullBackup(payload){
     if(restoreCompleted) restoreAutoDraftForDeck(currentDeckId);
   }
 }
-function importFullBackupFile(file){
+function summarizeBackup21312(payload){
+  if(!validateFullBackup(payload)) throw new Error("完全バックアップの形式が正しくありません。");
+  const questions=payload.decks.reduce((n,d)=>n+(typeof d.words==="string"?d.words.split(/\r?\n/).filter(line=>line.trim()).length:0),0);
+  const date=new Date(Number(payload.exportedAt));
+  const stamp=Number(payload.exportedAt)>0 && Number.isFinite(date.getTime())?date.toLocaleString("ja-JP"):"不明";
+  return `作成日時：${stamp}\n問題集：${payload.decks.length}個（${questions}問）\n白紙勉強ノート：${blankStudyBackupCount(payload)}件\n入力下書き：${Object.keys(payload.pendingDrafts||{}).length}件\n形式：v${Number(payload.version)}`;
+}
+let backupInspectOnly21312=false;
+function importFullBackupFile(file,inspectOnly=false){
   if(!file) return;
   if(file.size>50*1024*1024){alert("バックアップファイルが大きすぎます。50MB以下のJSONファイルを選択してください。");allDataFileInput.value="";return;}
   const reader=new FileReader();
   reader.onload=()=>{
     try{
       const payload=JSON.parse(String(reader.result||""));
-      restoreFullBackup(payload);
+      const summary=summarizeBackup21312(payload);
+      if(inspectOnly){
+        const panel=document.getElementById("backupInspection21312");
+        panel.hidden=false;panel.textContent="形式確認済み（データは変更していません）\n"+summary;
+      }else{
+        restoreFullBackup(payload);
+      }
     }catch(e){
-      alert("バックアップファイルを読み込めませんでした。JSONファイルか確認してください。");
+      alert("バックアップファイルを確認できませんでした。\n"+String(e?.message||e));
     }finally{
       allDataFileInput.value="";
     }
@@ -12806,10 +12845,16 @@ statsFileInput.addEventListener("change",()=>{
 });
 
 exportAllDataBtn.addEventListener("click",exportAllData);
-importAllDataBtn.addEventListener("click",()=>allDataFileInput.click());
+importAllDataBtn.addEventListener("click",()=>{backupInspectOnly21312=false;allDataFileInput.click();});
+document.getElementById("inspectBackup21312Btn").addEventListener("click",()=>{
+  backupInspectOnly21312=true;
+  const panel=document.getElementById("backupInspection21312");panel.hidden=true;panel.textContent="";
+  allDataFileInput.click();
+});
 allDataFileInput.addEventListener("change",()=>{
   const file=allDataFileInput.files?.[0];
-  if(file) importFullBackupFile(file);
+  const inspectOnly=backupInspectOnly21312;backupInspectOnly21312=false;
+  if(file) importFullBackupFile(file,inspectOnly);
 });
 exportDeckBtn.addEventListener("click",exportCurrentDeck);
 importDeckBtn.addEventListener("click",()=>deckFileInput.click());

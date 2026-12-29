@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'), fs=require('node:fs'),vm=require('node:vm');
+const s=fs.readFileSync('index.html','utf8');
+const fn=s.slice(s.indexOf('function recovery21313Message('),s.indexOf('function setAutosaveStatus('));
+const f=vm.runInNewContext(fn+';recovery21313Message');
+assert.equal(f('saved',false,false),'');
+assert.match(f('error',false,false),/保存に問題/);
+assert.match(f('saved',true,false),/上書き/);
+assert.match(f('saved',false,true),/保存に問題/);
+assert.match(f('warning',false,false),/注意/);
+assert.ok(s.includes('if(nativeStorageGetItem.call(localStorage,AUTOSAVE_BACKUP_KEY)!==rollbackSerialized)'));
+assert.ok(s.includes('Object.entries(rollbackEntries).some(([key,value])=>actual[key]!==value)'));
+console.log('7 assertions passed: 5 message cases, 2 source checks');

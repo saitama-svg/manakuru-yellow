@@ -53,8 +53,9 @@
    if(faults.has(owner))add('p','一部の進捗を保存できませんでした。');
    host.replaceChildren(panel);
   }
-  show();const timer=setInterval(show,30000);root.addEventListener('focus',show);root.addEventListener('manakuru-stars-changed',show);root.addEventListener('storage',show);
-  return ()=>{clearInterval(timer);root.removeEventListener('focus',show);root.removeEventListener('manakuru-stars-changed',show);root.removeEventListener('storage',show);};
+  const refresh=()=>{if(!document.hidden && host.isConnected)show();};
+  show();const timer=setInterval(refresh,30000);root.addEventListener('focus',refresh);root.addEventListener('manakuru-stars-changed',refresh);root.addEventListener('storage',refresh);document.addEventListener('visibilitychange',refresh);
+  return ()=>{clearInterval(timer);root.removeEventListener('focus',refresh);root.removeEventListener('manakuru-stars-changed',refresh);root.removeEventListener('storage',refresh);document.removeEventListener('visibilitychange',refresh);};
  }
  const api=Object.freeze({seasonAt,render,record,decode,apply,progress});if(typeof module==='object'&&module.exports)module.exports=api;else root.ManakuruSeasons=api;
 })(typeof window==='undefined'?globalThis:window);

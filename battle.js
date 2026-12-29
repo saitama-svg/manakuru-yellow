@@ -440,14 +440,16 @@
         .subscribe((s)=>{if(s==="SUBSCRIBED")refreshState();});
     }catch(e){console.warn("Battle realtime subscription:",e);}
     await refreshState(true);
-    state.pollTimer=window.setInterval(()=>refreshState(),2000);
+    if(state.roomId && !["finished","cancelled","expired"].includes(state.snapshot?.room?.status)) {
+      state.pollTimer=window.setInterval(()=>{if(!document.hidden && navigator.onLine!==false)refreshState();},2000);
+    }
   }
   function clearTimers(){
     if(state.pollTimer)clearInterval(state.pollTimer);state.pollTimer=null;
     if(state.tickTimer)clearInterval(state.tickTimer);state.tickTimer=null;
   }
   async function refreshState(force=false){
-    if(!state.roomId || (state.busy && state.snapshot && !force) || state.refreshing)return;
+    if((!force && (document.hidden || navigator.onLine===false)) || !state.roomId || (state.busy && state.snapshot && !force) || state.refreshing)return;
     state.refreshing=true;
     try{
       const data=await invoke("state",{roomId:state.roomId});
@@ -641,6 +643,8 @@
       status("前回の対戦ルームを再開できませんでした。"+e.message,"error");
     }
   }
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden && state.pollTimer)refreshState();});
+  window.addEventListener("online",()=>{if(!document.hidden && state.pollTimer)refreshState();});
   window.MANAKURU_BATTLE={
     open:()=>{renderHome();if(state.roomId)refreshState(true);else restoreRoomIfPossible();},
     cleanup:cleanupRoom,
