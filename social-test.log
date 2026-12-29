@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: all 192 scoring combinations
+ok 1 - all 192 scoring combinations
+  ---
+  duration_ms: 2.440137
+  type: 'test'
+  ...
+# Subtest: 3000 draws: distinct, no consecutive repeats, correct course
+ok 2 - 3000 draws: distinct, no consecutive repeats, correct course
+  ---
+  duration_ms: 34.73739
+  type: 'test'
+  ...
+# Subtest: local QR matrix and invite payload; no remote image service
+ok 3 - local QR matrix and invite payload; no remote image service
+  ---
+  duration_ms: 50.323317
+  type: 'test'
+  ...
+# Subtest: friends navigation, usage, notification and cache are consistent
+ok 4 - friends navigation, usage, notification and cache are consistent
+  ---
+  duration_ms: 6.292967
+  type: 'test'
+  ...
+# Subtest: social entry, offline assets and guide are wired
+ok 5 - social entry, offline assets and guide are wired
+  ---
+  duration_ms: 29.773211
+  type: 'test'
+  ...
+# Subtest: social UI uses textContent, account epoch and existing friend API
+ok 6 - social UI uses textContent, account epoch and existing friend API
+  ---
+  duration_ms: 0.294034
+  type: 'test'
+  ...
+# Subtest: v199.2 compact tabs and bounded stamp history
+ok 7 - v199.2 compact tabs and bounded stamp history
+  ---
+  duration_ms: 1.282267
+  type: 'test'
+  ...
+# Subtest: v199.2 does not create unread patch notification or replace previous summary
+ok 8 - v199.2 does not create unread patch notification or replace previous summary
+  ---
+  duration_ms: 0.583031
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 169.640482
