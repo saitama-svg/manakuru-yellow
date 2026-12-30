@@ -1,0 +1,11 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),s=require('./game-seasons.js');
+const at=x=>s.seasonAt(Date.parse(x));
+test('old monthly',()=>a.equal(at('2026-12-31T23:59:59+09:00').id,'2026-12'));
+test('JST new year',()=>a.equal(at('2027-01-01T00:00:00+09:00').id,'season-2027-01-bimonthly'));
+test('February same season',()=>a.equal(at('2027-02-28T23:59:59+09:00').month,1));
+test('March boundary',()=>a.equal(at('2027-03-01T00:00:00+09:00').month,3));
+test('leap year',()=>a.equal(at('2028-02-29T12:00:00+09:00').end,Date.parse('2028-03-01T00:00:00+09:00')));
+test('December end',()=>a.equal(at('2027-12-31T12:00:00+09:00').end,Date.parse('2028-01-01T00:00:00+09:00')));
+test('catalog',()=>{let r=Array.from({length:30},(_,i)=>s.reward(i+1));a.equal(r.filter(x=>x.kind==='item').length,6);a.equal(r.reduce((n,x)=>n+(x.amount||0),0),480);a.throws(()=>s.reward(31));});
+test('old days retained and excluded',()=>{let st=s.decode(null);let ev={id:'a-b-c',result:true,mode:'single'};s.apply(st,[{events:[ev],now:Date.parse('2026-12-31T12:00:00+09:00')},{events:[ev],now:Date.parse('2027-01-01T12:00:00+09:00')}]);a.equal(Object.keys(st.days).length,2);a.equal(s.progress(st,at('2027-02-01T00:00:00+09:00')).points,5);});
+test('cap',()=>{let st=s.decode(null),season=at('2027-01-01T00:00:00+09:00');for(let d=0;d<30;d++)st.days[Math.floor((season.start+9*3600000)/86400000)+d]={xp:800,mission:true,counts:{}};a.deepEqual(s.progress(st,season),{points:1200,tier:30,next:0});});

@@ -42,7 +42,7 @@
     const list=el('mcHistory');list.replaceChildren();
     for(const row of view?.history||[]){
       const li=document.createElement('li');
-      li.textContent=row.day_jst+' '+({answer:'学習',course:'講座',migration:'移行',spend:'利用'}[row.kind]||'記録')+' '+(row.amount>0?'+':'')+money(row.amount);
+      li.textContent=row.day_jst+' '+({answer:'学習',course:'講座',migration:'移行',spend:'利用',season:'マナパス'}[row.kind]||'記録')+' '+(row.amount>0?'+':'')+money(row.amount);
       list.append(li);
     }
   }
@@ -74,6 +74,7 @@
       if(data.receipts.length>batch.length||data.receipts.some((r,i)=>r.id!==batch[i].id||!['ok','duplicate','claimed','limit'].includes(r.status)))throw Error('receipt');
       for(const r of data.receipts)localStorage.removeItem(prefix(uid)+r.id);
       view=data;backoff=0;
+      if(data.receipts.length)window.dispatchEvent?.(new Event('manakuru-wallet-recorded'));
       const left=pending(uid).length;
       message=left?'送信待ち '+left+'件。自動で再送します。':'確認済み';
       if(data.receipts.length<batch.length)throttleUntil=Date.now()+61000;
