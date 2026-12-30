@@ -163,3 +163,19 @@ dialog .btn{margin-top:12px}
 :host(.night) :is(.box,.quick,.outline){border-color:var(--rule)}
 :host(.night) :is(button,input,select,textarea,summary):focus-visible{outline:3px solid #a6c8ff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){button,.quick,.tileRow{transition:none!important;animation:none!important}button:active:enabled{transform:none}}
+
+/* v236.2: preserve the home layout; the host inherits the saved palette. */
+:host,:host(.night){
+ --paper:var(--m236-paper,#f6f8fb);--white:var(--m236-card,white);--ink:var(--m236-ink,#18273f);
+ --sub:var(--m236-sub,#57677e);--rule:var(--m236-line,#e3e8ef);--soft:var(--m236-soft,#fff5c9);
+ --accent:var(--m236-accent,#ffd83d);--alt:var(--m236-wash,#f2f5f9);--teal:var(--m236-link,#087768)
+}
+.logo .word236{display:block;width:184px;height:auto}
+.logo .dim236,:host(.night) .logo .word236:not(.dim236){display:none}
+:host(.night) .logo .dim236{display:block}
+.btn:not(.outline):not(.dark),#dock .tab[aria-current] svg{color:var(--m236-on,#18273f)}
+@media(max-width:1060px){.logo .word236{width:152px}}
+@media(max-width:890px){.logo .word236{width:135px}}
+@media(max-width:760px){.logo .word236{width:min(44vw,164px)}}
+@media(prefers-reduced-motion:no-preference){#app:not([hidden]){animation:appear236 .15s ease-out}}
+@keyframes appear236{from{opacity:.45}to{opacity:1}}

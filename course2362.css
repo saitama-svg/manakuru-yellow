@@ -1,0 +1,43 @@
+/* Applied only when the portal is a child of the shared header. Lesson embeds remain independent. */
+@media screen{
+ .embedded236 body{background:var(--coursePaper236,#f6f8fb)!important}
+ .embedded236.night236 body:has(#coursePortal[hidden]){background:#e0e7f2!important}
+ body:has(#coursePortal:not([hidden])) .shell-header:not(:has(.header-actions button:not([hidden]))){display:none}
+ .shell-header .brand-mark{display:none}
+ .shell-header .brand-name{font-size:0!important}
+ .shell-header .brand-name:after{content:'講座';font-size:16px;color:#18273f}
+ body #coursePortal{padding:14px 18px 48px;color:var(--courseInk236)}
+ #coursePortal>p:first-child{margin:0 0 8px;text-align:right;font-size:13px}
+ #coursePortal .portal-hero{color:#18273f;background:linear-gradient(105deg,#fff,var(--courseTint236));border:1px solid var(--courseLine236);padding:20px 23px;box-shadow:none;border-radius:18px}
+ #coursePortal .portal-hero h1{font-size:24px;margin:5px 0}
+ #coursePortal .portal-section-head{margin:17px 0 10px;gap:5px}
+ #coursePortal .portal-section-head h2,#coursePortal .filters223 label{color:var(--courseInk236)}
+ #coursePortal .portal-section-head p{color:var(--courseSub236);margin:0}
+ #coursePortal .portal-course-card{color:#18273f;border-radius:17px;box-shadow:0 3px 10px #18273f05}
+ #coursePortal .portal-open-course{background:var(--courseAction236)!important;color:var(--courseText236)!important;border-color:transparent}
+ @media(max-width:700px){
+  body #coursePortal{padding:2px 14px 28px}
+  #coursePortal .portal-hero{padding:14px 16px}
+  #coursePortal .portal-hero h1{font-size:21px}
+  #coursePortal .portal-hero p{font-size:13px}
+  #coursePortal .portal-section-head h2{font-size:19px}
+  #coursePortal .filters223{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #coursePortal .filters223 label:first-child{grid-column:1/-1}
+  #coursePortal .filters223 :is(select,input){min-width:0;width:100%;min-height:44px}
+ }
+}
+@media screen{
+ #coursePortal .ex-entry{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 10px}
+ #coursePortal .ex-entry>a{margin-right:auto;font-weight:650!important;font-size:13px;color:var(--courseSub236)!important}
+ #coursePortal .ex-entry>.ex-launch{font-size:13px;background:var(--courseCard236);color:var(--courseInk236);padding:0 12px;border-color:var(--courseLine236);min-height:44px}
+ #coursePortal .ex-entry>.ex-launch:before{display:none}
+ @media(max-width:520px){
+  #coursePortal .ex-entry{gap:5px;justify-content:space-between;flex-wrap:nowrap}
+  #coursePortal .ex-entry a{font-size:0!important;min-height:44px;display:flex;align-items:center}
+  #coursePortal .ex-entry a:after{content:'＋ 講座作成';font-size:12px}
+  #coursePortal .ex-entry>.ex-launch{padding-inline:7px;font-size:12px}
+  body #coursePortal{padding-top:8px}
+  body #coursePortal .filters223 label:first-child{grid-column:1/-1!important}
+  body #coursePortal .filters223 label:not(:first-child){grid-column:auto!important}
+ }
+}

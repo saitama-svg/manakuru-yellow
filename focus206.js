@@ -15,17 +15,21 @@
  <div class="q6-shell">
   <header class="q6-top">
    <button type="button" id="back206" aria-label="中断してホームへ" title="中断してホームへ">${arrow}</button>
-   <h1>一問一答</h1><span id="level206"></span>
-   <button type="button" id="write206" aria-controls="outputHandwritingDetails">${edit}手書き</button>
-   <button type="button" id="normal206" title="集中モードを終了（Esc）">${exit}通常表示</button>
+   <h1 id="deck206"></h1>
+   <details id="tools236"><summary aria-label="学習メニュー" title="学習メニュー">…</summary>
+     <div><span id="level206"></span>
+       <button type="button" id="normal206" title="集中モードを終了（Esc）">${exit}通常表示</button>
+     </div>
+   </details>
   </header>
   <p id="warning206" role="alert" hidden></p>
-  <div class="q6-caption"><span id="deck206"></span><b id="step206"></b></div>
+  <div class="q6-caption"><span>一問一答</span><b id="step206"></b></div>
   <div class="q6-meter" role="progressbar" id="meter206" aria-label="採点済みの問題数" aria-valuemin="0"><i></i></div>
   <div class="q6-space">
    <div class="q6-task">
     <div class="q6-line">
      <span id="mode206"></span>
+     <button type="button" id="write206" aria-controls="outputHandwritingDetails">${edit}手書き</button>
      <button type="button" id="stats206" title="今回の学習記録" aria-haspopup="dialog">${fire}<span id="streak206"></span>${graph}</button>
     </div>
     <div id="prompt206"></div>
@@ -71,6 +75,7 @@
  }
  function unmount(){
   if(!active)return;
+  el("tools236").open=false;
   if(info.open)info.close();
   for(const [n,marker] of anchors)marker.replaceWith(n);
   anchors.clear();reveal.textContent=originalReveal;
@@ -154,6 +159,11 @@
   if(!on)normal.focus({preventScroll:true});
   else if(active)card.focus({preventScroll:true});
  }
+ const tools=el('tools236');
+ root.addEventListener('click',e=>{if(tools.open&&!tools.contains(e.target))tools.open=false});
+ tools.addEventListener('keydown',e=>{
+   if(e.key==='Escape'){e.stopPropagation();tools.open=false;tools.querySelector('summary').focus()}
+ });
  normal.onclick=()=>toggle(true);
  el('normal206').onclick=()=>toggle(false);
  el('back206').onclick=()=>{

@@ -56,7 +56,7 @@ function sheet(t,body,wide=false){pop.innerHTML='<div class="line"><h2 id="dt">'
 function close(){if(pop.open)pop.close()}
 function norm(s){return s.normalize('NFKC').toLowerCase().trim()}
 const heading=(t,extra='',back='')=>'<div class="line heading"><h1>'+(back?ic(back,'back','戻る'):'')+t+'</h1>'+extra+'</div>';
-const logo='<span class="brandIcon"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24V8l11 12L27 8v16" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><b>マナクル</b><em>YELLOW</em>';
+const logo='<img class="word236" src="./brand-wordmark.png" alt="マナクル YELLOW"><img class="word236 dim236" src="./brand-wordmark-dark.png" alt="マナクル YELLOW">';
 const scale=(n,d)=>'<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="'+Math.max(d,n)+'" aria-valuenow="'+n+'"><i style="width:'+Math.min(n/d*100,100)+'%"></i></div>';
 const tileRow=(a,k,t,d='',c='blue')=>B(a,tile(k,c)+'<span class="info"><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+I('right',17),'tileRow');
 const obs=()=>B('scope','<span class="starlit">'+I('scope',25)+'知識の観測所</span><span>星図・ミッション・仲間へ '+I('right',15)+'</span>','observ');
@@ -154,7 +154,7 @@ shellStyle.textContent=`
 @media screen{
  body.mk205 .app>:is(.mode-switcher-shell,.nav.nav-simplified,.mobile-appbar,#pageGuide){display:none!important}
  body.mk205 .app>#mky205{flex:none;width:100%;min-width:0;order:-5}
- body.mk205.board205 .app{background:#f6f8fb!important;border-radius:0!important;padding:0!important}
+ body.mk205.board205 .app{background:var(--m236-paper,#f6f8fb)!important;border-radius:0!important;padding:0!important}
  body.mk205.board205 .app>:is(main,.mascot,.wave,#firstUseChooser,#courseView){display:none!important}
  body.mk205.board205 .app>#mky205{min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain}
  body.mk205 .app>#autosaveIndicator{display:none!important}

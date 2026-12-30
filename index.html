@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v149-step5c-community-polish -->
+<!-- MANAKURU-YELLOW-BUILD: v236.2 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
 <meta name="application-name" content="マナクル YELLOW">
-<meta name="theme-color" content="#F7F8FA">
+<meta name="theme-color" content="#F6F8FB">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="マナクル">
@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="./announcements.css">
 <link rel="stylesheet" href="./account-auth.css">
 <link rel="stylesheet" href="./manatan-official.css">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png">
 <link rel="icon" type="image/x-icon" href="./favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
@@ -3994,6 +3996,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
 <link rel="stylesheet" href="./mobile21315.css">
 <link rel="stylesheet" href="./landscape21316.css">
 <link rel="stylesheet" href="./writing21317.css">
+<link rel="stylesheet" href="./design2362.css">
 </head>
 
 <body>
@@ -4004,7 +4007,7 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
   <div class="startup-splash-content">
     <div class="startup-splash-emblem-wrap" aria-hidden="true">
       <div class="startup-splash-burst"></div>
-      <div class="startup-splash-mark">M</div>
+      <div class="startup-splash-mark"><img src="./brand-symbol.png" alt=""></div>
     </div>
     <p class="startup-splash-title">マナクル YELLOW</p>
     <p class="startup-splash-subtitle">学びを、もっと楽しく。</p>
@@ -4816,7 +4819,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
     </section>
 
     <section id="settingsView" class="panel">
-      <h2>⚙ 学習設定</h2><nav class="settings-jump187" aria-label="設定項目への移動"><button type="button" data-setting-jump="directionSettings187">出題</button><button type="button" data-setting-jump="navigationCustomizationSettings">メニュー</button><button type="button" data-setting-jump="keyboardShortcutSettings">キー操作</button><button type="button" data-setting-jump="saveSettingsBtn">保存</button><button type="button" class="settings-cross187" data-setting-view="appearanceTab">デザイン設定へ →</button></nav>
+      <h2>学習設定</h2><nav class="settings-jump187" aria-label="設定項目への移動"><button type="button" data-setting-jump="directionSettings187">出題</button><button type="button" data-setting-jump="navigationCustomizationSettings">メニュー</button><button type="button" data-setting-jump="keyboardShortcutSettings">キー操作</button><button type="button" data-setting-jump="saveSettingsBtn">保存</button><button type="button" class="settings-cross187" data-setting-view="appearanceTab">デザイン設定へ →</button></nav>
       <p class="note" style="margin:-3px 0 14px;">出題方向や1回に解く問題数など、学習の進め方を設定します。デザインの変更は「デザイン設定」に分けています。</p>
       <div class="study-settings" style="margin-top:0;">
         <div class="study-settings-title" id="directionSettings187" tabindex="-1">出題設定</div>
@@ -4873,28 +4876,19 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
     </section>
 
 <section id="appearanceView" class="panel" style="display:none;">
-      <h2>🎨 デザイン設定</h2><nav class="settings-jump187" aria-label="設定項目への移動"><button type="button" data-setting-jump="themeSettings187">色・テーマ</button><button type="button" data-setting-jump="feedbackSettings187">判定色</button><button type="button" data-setting-jump="displaySettings187">文字・表示</button><button type="button" data-setting-jump="handwritingSettings187">手書き</button><button type="button" data-setting-jump="operationSettings187">操作</button><button type="button" data-setting-jump="soundSettings187">効果音</button><button type="button" data-setting-jump="saveDisplayPreferencesBtn">保存</button><button type="button" class="settings-cross187" data-setting-view="settingsTab">学習設定へ →</button></nav>
-      <p class="note" style="margin:-3px 0 14px;">画面の見た目・文字の読みやすさ・操作方法を自分に合わせて調整できます。変更は問題や成績には影響しません。</p>
-      <div class="appearance-preview" aria-label="デザインのプレビュー">
-        <div class="appearance-preview-card">
-          <div class="appearance-preview-top"><span>マナクル YELLOW</span><span aria-hidden="true">✦</span></div>
-          <div class="appearance-preview-body">
-            <span class="appearance-preview-eyebrow">インプット / カード学習</span>
-            <div class="appearance-preview-question">問題の見やすさを、自分好みに。</div>
-            <span class="appearance-preview-chip">プレビュー</span>
-            <button type="button" class="appearance-preview-button">答えを見る</button>
-          </div>
-        </div>
-        <div class="appearance-preview-note"><strong>デザインを試してみましょう</strong>テーマやアクセント色を変更すると、このプレビューとアプリの配色がその場で切り替わります。気に入ったら「デザイン設定を保存」を押してください。<div class="feedback-preview-row" aria-label="正解・不正解の色のプレビュー"><span class="feedback-preview-chip correct">✓ 正解</span><span class="feedback-preview-chip wrong">× 不正解</span></div></div>
-      </div>
+      <h2>デザイン設定</h2><nav class="settings-jump187" aria-label="設定項目への移動"><button type="button" data-setting-jump="themeSettings187">色・テーマ</button><button type="button" data-setting-jump="feedbackSettings187">判定色</button><button type="button" data-setting-jump="displaySettings187">文字・表示</button><button type="button" data-setting-jump="handwritingSettings187">手書き</button><button type="button" data-setting-jump="operationSettings187">操作</button><button type="button" data-setting-jump="soundSettings187">効果音</button><button type="button" data-setting-jump="saveDisplayPreferencesBtn">保存</button><button type="button" class="settings-cross187" data-setting-view="settingsTab">学習設定へ →</button></nav>
+      <p class="note" style="margin:-3px 0 14px;">テーマを選ぶと、ホームや学習画面の配色をまとめて試せます。</p>
       <div class="study-settings appearance-section">
         <div class="study-settings-title" id="themeSettings187" tabindex="-1">色とテーマ</div>
         <div class="user-preference-grid">
           <div class="user-preference-field">
             <label for="userThemeSelect">テーマ</label>
-            <select id="userThemeSelect">
-              <option value="mint">落ち着いたミント（標準）</option>
-              <option value="classic">オリジナルグリーン（v33系ターコイズ）</option>
+            <div id="themes236" role="group" aria-label="テーマを選ぶ"></div><select id="userThemeSelect">
+              <option value="yellow">イエロー（標準）</option>
+              <option value="warm">サンド</option>
+              <option value="night">夜空</option>
+              <option value="mint">ミント</option>
+              <option value="classic">ターコイズ</option>
               <option value="blue">ブルー</option>
               <option value="lavender">ラベンダー</option>
               <option value="custom">カスタムカラー</option>
@@ -4909,6 +4903,21 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           </div>
         </div>
       </div>
+      <div class="theme-save236"><span id="preview236" role="status">保存すると次回もこの設定で使えます。</span><button type="button" class="action main" id="saveTheme236">設定を保存</button></div>
+      <details class="preview236"><summary>表示サンプルを見る</summary>
+      <div class="appearance-preview" aria-label="デザインのプレビュー">
+        <div class="appearance-preview-card">
+          <div class="appearance-preview-top"><span>マナクル YELLOW</span><span aria-hidden="true">✦</span></div>
+          <div class="appearance-preview-body">
+            <span class="appearance-preview-eyebrow">インプット / カード学習</span>
+            <div class="appearance-preview-question">問題の見やすさを、自分好みに。</div>
+            <span class="appearance-preview-chip">プレビュー</span>
+            <button type="button" class="appearance-preview-button">答えを見る</button>
+          </div>
+        </div>
+        <div class="appearance-preview-note"><strong>デザインを試してみましょう</strong>テーマやアクセント色を変更すると、このプレビューとアプリの配色がその場で切り替わります。気に入ったら「デザイン設定を保存」を押してください。<div class="feedback-preview-row" aria-label="正解・不正解の色のプレビュー"><span class="feedback-preview-chip correct">✓ 正解</span><span class="feedback-preview-chip wrong">× 不正解</span></div></div>
+      </div>
+      </details>
       <div class="study-settings appearance-section">
         <div class="study-settings-title" id="feedbackSettings187" tabindex="-1">正解・不正解の表示</div>
         <div class="user-preference-grid">
@@ -5012,22 +5021,28 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
     </section>
 
     <nav id="librarySubnav" class="library-subnav" aria-label="問題集の種類" style="display:none">
-      <button type="button" class="library-subnav-button active" data-library-subview="library" aria-pressed="true">📚 自分の問題集</button>
-      <button type="button" class="library-subnav-button" data-library-subview="sharedLibrary" aria-pressed="false">🌐 みんなの問題集</button>
-      <button type="button" class="library-subnav-button" data-library-subview="officialMaterials" aria-pressed="false">🎓 公式問題集</button>
+      <button type="button" class="library-subnav-button active" data-library-subview="library" aria-pressed="true">自分の問題集</button>
+      <button type="button" class="library-subnav-button" data-library-subview="sharedLibrary" aria-pressed="false">みんなの問題集</button>
+      <button type="button" class="library-subnav-button" data-library-subview="officialMaterials" aria-pressed="false">公式問題集</button>
     </nav>
 
     <section id="libraryView" class="panel">
-      <div class="lib39-header"><h2>📚 問題集</h2>      <div class="library-actions">
+      <div class="lib39-header"><div class="count236"><h2>問題集</h2><span id="totals236"></span></div>      <div class="library-actions">
         <button class="action main" id="newDeckBtn" type="button">＋ 新しい問題集</button>
       </div>
 </div>
+      <button type="button" id="continue236" hidden>
+        <span class="book236" aria-hidden="true"></span>
+        <span class="last236"><small id="label236"></small><strong id="name236"></strong></span>
+        <span class="go236" id="go236"></span>
+      </button>
+      <div class="filter236">
       <div class="lib39-search">        <label class="library-search-wrap">検索
-          <input id="librarySearch" type="search" placeholder="問題集名・フォルダ名・問題・答え" autocomplete="off">
+          <input id="librarySearch" type="search" placeholder="問題集・問題・答えを検索" aria-label="問題集名・フォルダ・問題・答えで検索" autocomplete="off">
         </label>
 <button type="button" id="lib39Layout" aria-pressed="false">リスト表示</button></div>
       <div class="lib39-tabs" aria-label="表示条件"><button type="button" data-lib39-status="active">通常</button><button type="button" data-lib39-status="due">復習待ち</button><button type="button" data-lib39-status="archived">保管中</button></div>
-      <details class="lib39-options"><summary>絞り込み・並び順・フォルダ管理</summary>
+      <details class="lib39-options"><summary aria-label="絞り込み・並び順・フォルダ管理" title="絞り込み・並び順・フォルダ管理">絞り込み<span>・管理</span></summary>
       <div class="library-tools">
         <label>表示
           <select id="libraryStatusFilter">
@@ -5059,6 +5074,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <div class="library-folder-manager-list" id="libraryFolderManagerList"></div>
       </details>
       </details>
+      </div>
       <div id="libraryResultsCount" class="library-results-count" role="status" aria-live="polite">問題集を読み込んでいます。</div>
       <div class="library-list" id="libraryList"></div>
       <details class="lib39-options"><summary>その他の操作・使い方</summary>      <div class="library-current" id="libraryCurrent">
@@ -5801,7 +5817,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       <div class="data-note">バックアップはJSONファイルとして保存できます。ゲスト利用時は端末内保存のみですが、ログイン中はアカウントのクラウドにも同期されます。通信状況によって同期が遅れる場合があるため、重要なデータは外部バックアップも保管してください。</div>
     </section>
 
-<section id="usageView" class="panel usage-panel"><style>#usageView .ug{color:#20364a;line-height:1.55}#usageView .ug *{box-sizing:border-box} .ug-head{background:#fff4c2;border:1px solid #eed77c;border-radius:18px;padding:18px;margin-bottom:12px}.ug-head h2{margin:3px 0;font-size:26px}.ug-head p{margin:4px 0}.ug-flow,.ug-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ug-flow>div,.ug-card{background:#fff;border:1px solid #dce5e6;border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}.ug-flow b,.ug-card strong{display:block;font-size:15px}.ug-flow span,.ug-card p{font-size:13px;margin:4px 0}.ug-num{display:inline-block;background:#ffd83d;color:#24364a;border-radius:8px;padding:2px 8px;font-weight:800}.ug-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.ug-nav button{border:1px solid #d5dfe1;background:white;color:#20364a;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer}.ug-nav button[aria-pressed=true]{background:#ffd83d;border-color:#d5ac19}.ug-card small{display:block;color:#526675;font-size:12px}.ug-card i{font-style:normal;font-size:23px}.ug-demo{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ug-demo span{border:1px solid #dce5e6;background:white;border-radius:9px;padding:8px;font-size:13px}.ug h3{font-size:18px;margin:14px 0 8px}.ug-ref{margin-top:12px}.ug-ref>summary{cursor:pointer;padding:12px;background:#f3f6f7;border-radius:10px;font-weight:700}.ug [hidden]{display:none!important}@media(max-width:700px){.ug-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ug-head{padding:12px}.ug-flow>div,.ug-card{padding:9px}}@media(max-width:360px){.ug-flow{grid-template-columns:1fr}.ug-grid{grid-template-columns:1fr}}</style><div class="ug"><div class="ug-head"><h2>まずはここから</h2><p>問題集を選ぶ → カード学習で覚える → 一問一答で確認 → 今日の復習。</p></div><details class="usage-details"><summary>問題集を選ぶ・整理する</summary><div class="usage-details-body"><p>カードを押して問題集を開きます。スマホではグリッドが2列。リスト表示にも切り替えられます。名前変更・移動・複製などはカードの「…」から。検索や復習待ち、保管中の絞り込みも使えます。</p></div></details><details class="usage-details"><summary>データが見つからない・同期できないとき</summary><div class="usage-details-body"><p>まず問題集の選択、保管中の一覧、ログイン中のアカウント、通信状態を確認してください。接続が戻ると自動で再試行します。確認が必要な場合はアカウントの「今すぐ同期」を押してください。競合が残る場合は、先に「両方のデータを保護用ファイルに保存」を押し、内容を確認してから選びます。</p><p>「バックアップを確認（復元しない）」で作成日時と内容を確認できます。復元は現在のデータを置き換え、他端末にも同期される可能性があります。原因が分からない間はログアウト・ブラウザのデータ削除・復元を急がないでください。</p><p>オフラインでは保存済みの画面を利用できる場合があります。初回起動やオンライン機能には通信が必要です。</p></div></details></div><div class="ug"><div class="ug-head"><span class="ug-num">GUIDE / v213.18</span><h2>マナクルの使い方</h2><p>ホームから前回の続きへ。スマホは下のメニュー、PCは上のメニューで移動します。スマホ縦画面では学習カードと採点ボタンをコンパクトに配置しています。横向きで手書き欄を開くと左右に分割できます。「全画面」で計算欄を拡大し、「縮小して戻る」で元の画面に戻ります。手書きは一時メモです。</p><div class="ug-flow"><div><span class="ug-num">1</span><b>教材を用意</b><span>問題集・講座・問題登録</span></div><div><span class="ug-num">2</span><b>思い出す</b><span>カード学習 → 一問一答</span></div><div><span class="ug-num">3</span><b>復習する</b><span>今日の復習・成績と弱点</span></div></div></div><div class="ug-demo" aria-label="自己採点のキー"><span><b data-shortcut-action="reveal">Enter</b> 答えを見る</span><span>○ <b data-shortcut-action="correct">A</b> 自信あり</span><span>△ <b data-shortcut-action="unsure">D</b> 自信なし</span><span>× <b data-shortcut-action="wrong">S</b> 不正解</span></div><h3>目的から探す</h3><div class="ug-nav" aria-label="ガイド分類"><button type="button" aria-pressed="true" data-ug="0">学習する</button><button type="button" aria-pressed="false" data-ug="1">教材を探す・作る</button><button type="button" aria-pressed="false" data-ug="2">観測所を使う</button><button type="button" aria-pressed="false" data-ug="3">設定・交流・保存</button></div><div data-ug-panel="0"><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">🃏</i><strong>カード・一覧学習</strong><p>答えを見て覚える。まだ不安な問題を記録。</p><small>学習 → カード学習 / 一覧学習</small></article><article class="ug-card"><i aria-hidden="true">🧠</i><strong>一問一答</strong><p>思い出す → 答えを見るボタン（またはカード） → ○△×で採点。</p><small>学習 → 一問一答</small></article><article class="ug-card"><i aria-hidden="true">🔁</i><strong>今日の復習</strong><p>期限が来た問題を優先。</p><small>学習 → 今日の復習</small></article><article class="ug-card"><i aria-hidden="true">📚</i><strong>まとめて勉強</strong><p>複数の問題集を続けて学習。</p><small>その他 → まとめて勉強</small></article><article class="ug-card"><i aria-hidden="true">📝</i><strong>模擬テスト</strong><p>まとめて解いて最後に自己採点。</p><small>その他 → 模擬テスト</small></article><article class="ug-card"><i aria-hidden="true">📓</i><strong>白紙勉強法</strong><p>手掛かりから覚えた内容を書き出す。</p><small>その他 → 白紙勉強法</small></article><article class="ug-card"><i aria-hidden="true">⏱</i><strong>タイムアタック</strong><p>時間や問題数を決めて挑戦。</p><small>その他 → タイムアタック</small></article><article class="ug-card"><i aria-hidden="true">📊</i><strong>成績・弱点</strong><p>苦手や学習履歴を確認し、おまかせ学習へ。</p><small>記録 → 成績・弱点</small></article></div></div><div data-ug-panel="1" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">📚</i><strong>問題集</strong><p>公式・共有教材を自分用に追加。</p><small>問題集</small></article><article class="ug-card"><i aria-hidden="true">🎓</i><strong>講座</strong><p>「対話で学ぶ」で章を選び、2問に挑戦。迷ったら「例題を見る」「条件を確認」を開こう。2問目の後に任意の練習ができます。「詳しく」は従来の授業です。</p><small>対話の受講と従来の修了は別記録。単元テストは自力で8割以上が合格。初回合格と別日の定着確認で相棒に各15育成XP（端末内）</small></article><article class="ug-card"><i aria-hidden="true">✍</i><strong>問題登録</strong><p>問題と答えを貼り付け、確認して適用。</p><small>問題登録</small></article><article class="ug-card"><i aria-hidden="true">🏷</i><strong>問題管理・タグ</strong><p>編集・検索・分野別の整理。</p><small>その他 → 問題管理 / 分野・タグ</small></article><article class="ug-card"><i aria-hidden="true">🔗</i><strong>共有・追加</strong><p>問題集のURLを作成・読み込み。</p><small>その他 → 共有・追加</small></article><article class="ug-card"><i aria-hidden="true">🖨</i><strong>印刷</strong><p>プリントや赤シート用の教材を作る。</p><small>その他 → 印刷</small></article></div></div><div data-ug-panel="2" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">✦</i><strong>XP・レベル・MC</strong><p>学習で成長。XPとマナコインは別の記録。</p><small>ホーム → 知識の観測所</small></article><article class="ug-card"><i aria-hidden="true">🌌</i><strong>記憶の星図</strong><p>初めての○で白い星、期限後の別日の○で金色に。</p><small>観測所 → 記憶の星図</small></article><article class="ug-card"><i aria-hidden="true">🏅</i><strong>実績</strong><p>150種類の実績。条件や進捗を確認。</p><small>観測所 → 実績</small></article><article class="ug-card"><i aria-hidden="true">👤</i><strong>プロフィール</strong><p>称号を組み替え、バッジを最大3個装備。</p><small>観測所 → プロフィール</small></article><article class="ug-card"><i aria-hidden="true">📮</i><strong>ミッション</strong><p>教材数・復習予定に合わせた目標。毎日5件から3件、週5件で星空切手。</p><small>観測所 → ミッション</small></article><article class="ug-card"><i aria-hidden="true">📅</i><h4>シーズン</h4><p>2027年1月から2か月ごと。ログインして「みんなの星空」に参加すると、正解で星が光ります。マナパスは参加しなくても進みます。</p><small>観測所 → シーズン</small></article><article class="ug-card"><i aria-hidden="true">🛍</i><strong>ショップ・図鑑</strong><p>アイコン50点・枠30点・背景20点・名前装飾15点に、称号30点・正解演出10点・テーマ10点を加えた全165点。称号は「拡大」で組み替え、演出は✓で再生。ログインすると正式MCで購入でき、所持品から装備を端末に保存できます。今日のおすすめは日本時間で日替わり、月の特集は毎月更新。特集終了後も全商品から購入できます。試着から目標を設定し、収集ノートで不足MCやシリーズ完成記念章を確認できます。所持品で保存したテーマ・正解演出は、商店街で所持品を確認した後、一問一答にも反映されます。端末の視覚効果軽減設定では演出を省略します。</p><small>観測所 → ショップ・図鑑</small></article></div></div><div data-ug-panel="3" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">✦</i><strong>仲間・グループ</strong><p>観測所のフレンド→仲間から、ライバル・グループ・スタンプを切り替えます。グループは全員が承認済みフレンド。コード限定の装備は共有コードでのみ閲覧できます。管理者は権限移譲または解散ができます。</p></article><article class="ug-card"><i aria-hidden="true">🤝</i><strong>フレンド・招待</strong><p>観測所のフレンドから招待を発行。QRをカメラで読み取るかリンクを入力し、申請→相手が承認。公開設定とブロックもここから。知っている相手にだけ共有してください。</p><small>観測所 → フレンド</small></article><article class="ug-card"><i aria-hidden="true">🏆</i><strong>オンライン対戦</strong><p>公式問題で友達と対戦。</p><small>その他 → オンライン対戦</small></article><article class="ug-card"><i aria-hidden="true">⚙</i><strong>学習・デザイン設定</strong><p>出題方向、キー操作、表示などを調整。</p><small>学習設定 / デザイン設定</small></article><article class="ug-card"><i aria-hidden="true">☁</i><strong>アカウント</strong><p>問題集・相棒の育成・公式講座の受講と習熟度を自動同期。装備は端末ごとに保存します。</p><small>アカウント</small></article><article class="ug-card"><i aria-hidden="true">💾</i><strong>データ管理</strong><p>JSONバックアップを保存。復元前にも保存を。</p><small>その他 → データ管理</small></article></div></div><details class="ug-ref"><summary>詳しい操作・困ったとき（従来の詳細ガイド）</summary><details class="usage-details">
+<section id="usageView" class="panel usage-panel"><style>#usageView .ug{color:#20364a;line-height:1.55}#usageView .ug *{box-sizing:border-box} .ug-head{background:#fff4c2;border:1px solid #eed77c;border-radius:18px;padding:18px;margin-bottom:12px}.ug-head h2{margin:3px 0;font-size:26px}.ug-head p{margin:4px 0}.ug-flow,.ug-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ug-flow>div,.ug-card{background:#fff;border:1px solid #dce5e6;border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}.ug-flow b,.ug-card strong{display:block;font-size:15px}.ug-flow span,.ug-card p{font-size:13px;margin:4px 0}.ug-num{display:inline-block;background:#ffd83d;color:#24364a;border-radius:8px;padding:2px 8px;font-weight:800}.ug-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.ug-nav button{border:1px solid #d5dfe1;background:white;color:#20364a;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer}.ug-nav button[aria-pressed=true]{background:#ffd83d;border-color:#d5ac19}.ug-card small{display:block;color:#526675;font-size:12px}.ug-card i{font-style:normal;font-size:23px}.ug-demo{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ug-demo span{border:1px solid #dce5e6;background:white;border-radius:9px;padding:8px;font-size:13px}.ug h3{font-size:18px;margin:14px 0 8px}.ug-ref{margin-top:12px}.ug-ref>summary{cursor:pointer;padding:12px;background:#f3f6f7;border-radius:10px;font-weight:700}.ug [hidden]{display:none!important}@media(max-width:700px){.ug-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ug-head{padding:12px}.ug-flow>div,.ug-card{padding:9px}}@media(max-width:360px){.ug-flow{grid-template-columns:1fr}.ug-grid{grid-template-columns:1fr}}</style><div class="ug"><div class="ug-head"><h2>まずはここから</h2><p>問題集を選ぶ → カード学習で覚える → 一問一答で確認 → 今日の復習。</p></div><details class="usage-details"><summary>問題集を選ぶ・整理する</summary><div class="usage-details-body"><p>カードを押して問題集を開きます。スマホは2列表示。リストにも切り替えられます。色はフォルダ別で、バーは一度でも解答した問題の割合です。復習の数には期限を過ぎた問題も含みます。中断した学習は「続きから」で再開できます。</p><p>一問一答では「手書き」でメモを開閉できます。右上の「…」から通常表示へ戻れます。配色は「その他」→「デザイン設定」で選び、設定を保存してください。名前変更・移動・複製などはカードの「…」から。検索や復習待ち、保管中の絞り込みも使えます。</p></div></details><details class="usage-details"><summary>データが見つからない・同期できないとき</summary><div class="usage-details-body"><p>まず問題集の選択、保管中の一覧、ログイン中のアカウント、通信状態を確認してください。接続が戻ると自動で再試行します。確認が必要な場合はアカウントの「今すぐ同期」を押してください。競合が残る場合は、先に「両方のデータを保護用ファイルに保存」を押し、内容を確認してから選びます。</p><p>「バックアップを確認（復元しない）」で作成日時と内容を確認できます。復元は現在のデータを置き換え、他端末にも同期される可能性があります。原因が分からない間はログアウト・ブラウザのデータ削除・復元を急がないでください。</p><p>オフラインでは保存済みの画面を利用できる場合があります。初回起動やオンライン機能には通信が必要です。</p></div></details></div><div class="ug"><div class="ug-head"><span class="ug-num">GUIDE / v236.2</span><h2>マナクルの使い方</h2><p>ホームから前回の続きへ。スマホは下のメニュー、PCは上のメニューで移動します。スマホ縦画面では学習カードと採点ボタンをコンパクトに配置しています。横向きで手書き欄を開くと左右に分割できます。「全画面」で計算欄を拡大し、「縮小して戻る」で元の画面に戻ります。手書きは一時メモです。</p><div class="ug-flow"><div><span class="ug-num">1</span><b>教材を用意</b><span>問題集・講座・問題登録</span></div><div><span class="ug-num">2</span><b>思い出す</b><span>カード学習 → 一問一答</span></div><div><span class="ug-num">3</span><b>復習する</b><span>今日の復習・成績と弱点</span></div></div></div><div class="ug-demo" aria-label="自己採点のキー"><span><b data-shortcut-action="reveal">Enter</b> 答えを見る</span><span>○ <b data-shortcut-action="correct">A</b> 自信あり</span><span>△ <b data-shortcut-action="unsure">D</b> 自信なし</span><span>× <b data-shortcut-action="wrong">S</b> 不正解</span></div><h3>目的から探す</h3><div class="ug-nav" aria-label="ガイド分類"><button type="button" aria-pressed="true" data-ug="0">学習する</button><button type="button" aria-pressed="false" data-ug="1">教材を探す・作る</button><button type="button" aria-pressed="false" data-ug="2">観測所を使う</button><button type="button" aria-pressed="false" data-ug="3">設定・交流・保存</button></div><div data-ug-panel="0"><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">🃏</i><strong>カード・一覧学習</strong><p>答えを見て覚える。まだ不安な問題を記録。</p><small>学習 → カード学習 / 一覧学習</small></article><article class="ug-card"><i aria-hidden="true">🧠</i><strong>一問一答</strong><p>思い出す → 答えを見るボタン（またはカード） → ○△×で採点。</p><small>学習 → 一問一答</small></article><article class="ug-card"><i aria-hidden="true">🔁</i><strong>今日の復習</strong><p>期限が来た問題を優先。</p><small>学習 → 今日の復習</small></article><article class="ug-card"><i aria-hidden="true">📚</i><strong>まとめて勉強</strong><p>複数の問題集を続けて学習。</p><small>その他 → まとめて勉強</small></article><article class="ug-card"><i aria-hidden="true">📝</i><strong>模擬テスト</strong><p>まとめて解いて最後に自己採点。</p><small>その他 → 模擬テスト</small></article><article class="ug-card"><i aria-hidden="true">📓</i><strong>白紙勉強法</strong><p>手掛かりから覚えた内容を書き出す。</p><small>その他 → 白紙勉強法</small></article><article class="ug-card"><i aria-hidden="true">⏱</i><strong>タイムアタック</strong><p>時間や問題数を決めて挑戦。</p><small>その他 → タイムアタック</small></article><article class="ug-card"><i aria-hidden="true">📊</i><strong>成績・弱点</strong><p>苦手や学習履歴を確認し、おまかせ学習へ。</p><small>記録 → 成績・弱点</small></article></div></div><div data-ug-panel="1" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">📚</i><strong>問題集</strong><p>公式・共有教材を自分用に追加。</p><small>問題集</small></article><article class="ug-card"><i aria-hidden="true">🎓</i><strong>講座</strong><p>「対話で学ぶ」で章を選び、2問に挑戦。迷ったら「例題を見る」「条件を確認」を開こう。2問目の後に任意の練習ができます。「詳しく」は従来の授業です。</p><small>対話の受講と従来の修了は別記録。単元テストは自力で8割以上が合格。初回合格と別日の定着確認で相棒に各15育成XP（端末内）</small></article><article class="ug-card"><i aria-hidden="true">✍</i><strong>問題登録</strong><p>問題と答えを貼り付け、確認して適用。</p><small>問題登録</small></article><article class="ug-card"><i aria-hidden="true">🏷</i><strong>問題管理・タグ</strong><p>編集・検索・分野別の整理。</p><small>その他 → 問題管理 / 分野・タグ</small></article><article class="ug-card"><i aria-hidden="true">🔗</i><strong>共有・追加</strong><p>問題集のURLを作成・読み込み。</p><small>その他 → 共有・追加</small></article><article class="ug-card"><i aria-hidden="true">🖨</i><strong>印刷</strong><p>プリントや赤シート用の教材を作る。</p><small>その他 → 印刷</small></article></div></div><div data-ug-panel="2" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">✦</i><strong>XP・レベル・MC</strong><p>学習で成長。XPとマナコインは別の記録。</p><small>ホーム → 知識の観測所</small></article><article class="ug-card"><i aria-hidden="true">🌌</i><strong>記憶の星図</strong><p>初めての○で白い星、期限後の別日の○で金色に。</p><small>観測所 → 記憶の星図</small></article><article class="ug-card"><i aria-hidden="true">🏅</i><strong>実績</strong><p>150種類の実績。条件や進捗を確認。</p><small>観測所 → 実績</small></article><article class="ug-card"><i aria-hidden="true">👤</i><strong>プロフィール</strong><p>称号を組み替え、バッジを最大3個装備。</p><small>観測所 → プロフィール</small></article><article class="ug-card"><i aria-hidden="true">📮</i><strong>ミッション</strong><p>教材数・復習予定に合わせた目標。毎日5件から3件、週5件で星空切手。</p><small>観測所 → ミッション</small></article><article class="ug-card"><i aria-hidden="true">📅</i><h4>シーズン</h4><p>2027年1月から2か月ごと。ログインして「みんなの星空」に参加すると、正解で星が光ります。マナパスは参加しなくても進みます。</p><small>観測所 → シーズン</small></article><article class="ug-card"><i aria-hidden="true">🛍</i><strong>ショップ・図鑑</strong><p>アイコン50点・枠30点・背景20点・名前装飾15点に、称号30点・正解演出10点・テーマ10点を加えた全165点。称号は「拡大」で組み替え、演出は✓で再生。ログインすると正式MCで購入でき、所持品から装備を端末に保存できます。今日のおすすめは日本時間で日替わり、月の特集は毎月更新。特集終了後も全商品から購入できます。試着から目標を設定し、収集ノートで不足MCやシリーズ完成記念章を確認できます。所持品で保存したテーマ・正解演出は、商店街で所持品を確認した後、一問一答にも反映されます。端末の視覚効果軽減設定では演出を省略します。</p><small>観測所 → ショップ・図鑑</small></article></div></div><div data-ug-panel="3" hidden><div class="ug-grid"><article class="ug-card"><i aria-hidden="true">✦</i><strong>仲間・グループ</strong><p>観測所のフレンド→仲間から、ライバル・グループ・スタンプを切り替えます。グループは全員が承認済みフレンド。コード限定の装備は共有コードでのみ閲覧できます。管理者は権限移譲または解散ができます。</p></article><article class="ug-card"><i aria-hidden="true">🤝</i><strong>フレンド・招待</strong><p>観測所のフレンドから招待を発行。QRをカメラで読み取るかリンクを入力し、申請→相手が承認。公開設定とブロックもここから。知っている相手にだけ共有してください。</p><small>観測所 → フレンド</small></article><article class="ug-card"><i aria-hidden="true">🏆</i><strong>オンライン対戦</strong><p>公式問題で友達と対戦。</p><small>その他 → オンライン対戦</small></article><article class="ug-card"><i aria-hidden="true">⚙</i><strong>学習・デザイン設定</strong><p>出題方向、キー操作、表示などを調整。</p><small>学習設定 / デザイン設定</small></article><article class="ug-card"><i aria-hidden="true">☁</i><strong>アカウント</strong><p>問題集・相棒の育成・公式講座の受講と習熟度を自動同期。装備は端末ごとに保存します。</p><small>アカウント</small></article><article class="ug-card"><i aria-hidden="true">💾</i><strong>データ管理</strong><p>JSONバックアップを保存。復元前にも保存を。</p><small>その他 → データ管理</small></article></div></div><details class="ug-ref"><summary>詳しい操作・困ったとき（従来の詳細ガイド）</summary><details class="usage-details">
           <summary><span class="usage-details-number">01</span><span class="usage-details-label"><strong>問題を登録する</strong><small>ChatGPTの文章や表を取り込み、問題集にする</small></span></summary>
           <div class="usage-details-body">
             <ol>
@@ -6001,7 +6017,7 @@ let inputCardRevealed = false;
 let inputCardHintRevealed = false;
 let lastInputWritingKey = "";
 var handwritingPads = Object.create(null);
-let userPreferences = {theme:"mint", fontSize:"standard", density:"standard", keyboardCardControls:true, accentColor:"#126e61", showMascot:true, feedbackIntensity:"subtle", handwritingEnabled:true, soundEffectsEnabled:true, soundVolume:0.55};
+let userPreferences = {theme:"yellow", fontSize:"standard", density:"standard", keyboardCardControls:true, accentColor:"#126e61", showMascot:true, feedbackIntensity:"subtle", handwritingEnabled:true, soundEffectsEnabled:true, soundVolume:0.55};
 let inputListShowAll = false;
 let inputListRevealed = new Set();
 let inputLearningState = {};
@@ -7827,6 +7843,7 @@ function createLibraryDeckCard(deck,position,totalInGroup,reviewCounts=getDeckSp
   const summary=document.createElement("summary");summary.textContent="…";summary.setAttribute("aria-label",deck.title+"の管理操作");menu.append(summary,folderRow,actions);card.appendChild(menu);
   menu.addEventListener("toggle",()=>{if(menu.open)libraryList.querySelectorAll(".lib39-menu[open]").forEach(other=>{if(other!==menu)other.open=false;});});
   menu.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){e.preventDefault();menu.open=false;summary.focus();}});
+  window.Design2362?.card(open,deck,countVal,reviewCounts);
   return card;
 }
 
@@ -7843,9 +7860,10 @@ function renderLibrary(){
   const sortMode=librarySortFilter?.value||"manual";
   const reviewNow=Date.now(), reviewCache=new Map();
   const countsFor=deck=>{
-    if(!reviewCache.has(deck))reviewCache.set(deck,getDeckSpacedCounts(deck,reviewNow));
+    if(!reviewCache.has(deck))reviewCache.set(deck,window.Design2362?.reviews(deck,reviewNow) ?? getDeckSpacedCounts(deck,reviewNow));
     return reviewCache.get(deck);
   };
+  window.Design2362?.summary(current,countsFor);
   let filtered=deckLibrary.filter(deck=>{
     const archived=deck.archived===true;
     if(status==="active" && archived) return false;
@@ -7892,6 +7910,7 @@ function renderLibrary(){
     const count=document.createElement("span");count.className="count";count.textContent=`${items.length}件`;
     const toggle=document.createElement("button");toggle.type="button";toggle.className="library-fold211";toggle.textContent="折りたたむ";toggle.setAttribute("aria-expanded","true");
     heading.append(icon,name,count,toggle);group.appendChild(heading);
+    window.Design2362?.group(group,icon,folderName);
     const cards=document.createElement("div");cards.className="library-group-cards";
     items.forEach(deck=>{
       const position=positions.get(deck);
@@ -7986,7 +8005,7 @@ function resetLearningForDeck(){
   resetStudyStats(); resetStudyMode(); resetVisualState();
   document.querySelector(".display .hint").textContent=window.getManakuruShortcutText?window.getManakuruShortcutText("question"):"カードをクリック / タップ　・　Enterで次に";
   resetQuestionDisplayFit();
-  screen.innerHTML='<span class="placeholder">カードをクリック / タップ</span>';
+  screen.innerHTML='<span class="placeholder ready236">カードをクリック / タップ</span>';
 }
 
 function openDeck(deck,autoSwitch=true){
@@ -8776,12 +8795,12 @@ function remapSpacedStatePreservingUnchanged(oldPairs,newPairs){
   saveSpacedState();
 }
 
-function getDeckSpacedCounts(deck,now=Date.now()){
+function getDeckSpacedCounts(deck,now=Date.now(),saved=undefined){
   if(!deck || !deck.id || !deck.words || deck.spacedReviewEnabled===false) return {due:0,overdue:0,today:0};
   const lines=String(deck.words).split(/\r?\n/).filter(Boolean);
   let items={};
   try{
-    const raw=localStorage.getItem(getSpacedStorageKey(deck.id));
+    const raw=saved===undefined?localStorage.getItem(getSpacedStorageKey(deck.id)):saved;
     const parsed=raw?JSON.parse(raw):null;
     if(parsed?.items && typeof parsed.items === "object") items=parsed.items;
   }catch(e){}
@@ -10671,6 +10690,7 @@ function showAnswer(){
 function recordAnswer(result){
   if(showingQuestion || index===-1 || roundComplete) return;
   const outcome=result==="unsure" ? "unsure" : (result===true);
+  if(outcome!==true)document.dispatchEvent(new Event("manakuru:resetFeedback2362"));
   playSoundEffect(outcome===true?"correct":outcome==="unsure"?"unsure":"wrong");
   if(outcome===true) window.ManakuruShop?.studyCorrect?.();
   clearRoundCheckpointForDeck(currentDeckId);
@@ -10701,6 +10721,7 @@ function recordAnswer(result){
       saveProblemStats();
     }
     bumpStreakCard();
+    document.dispatchEvent(new CustomEvent("manakuru:correct2362",{detail:currentStreak}));
   }else if(outcome==="unsure"){
     // 内容としては正解だが、定着度の指標である連続正解はここで区切る。
     roundCorrectIndices.push(index);
@@ -12916,7 +12937,7 @@ document.getElementById("resetStudyBtn").onclick=(e)=>{
 
   resetVisualState();
   document.querySelector(".display .hint").textContent=window.getManakuruShortcutText?window.getManakuruShortcutText("question"):"カードをクリック / タップ　・　Enterで次に";
-  screen.innerHTML='<span class="placeholder">カードをクリック / タップ</span>';
+  screen.innerHTML='<span class="placeholder ready236">カードをクリック / タップ</span>';
   updateRouletteContext();
   switchView("roulette");
 };
@@ -13100,7 +13121,7 @@ document.getElementById("applyBtn").onclick=()=>{
   roundCorrectIndices=[];roundUnsureIndices=[];roundWrongIndices=[];roundComplete=false;presentationModes={};showingQuestion=true;
   resetStudyStats();resetStudyMode();resetVisualState();
   document.querySelector(".display .hint").textContent=window.getManakuruShortcutText?window.getManakuruShortcutText("question"):"カードをクリック / タップ　・　Enterで答えを表示";
-  screen.innerHTML='<span class="placeholder">カードをクリック / タップ</span>';
+  screen.innerHTML='<span class="placeholder ready236">カードをクリック / タップ</span>';
   updateRouletteContext();renderLibrary();switchView("roulette");
 };
 
@@ -13445,7 +13466,7 @@ function loadURL(){
     resetVisualState();
     showingQuestion=true;
     if(pairs.length){
-      screen.innerHTML='<span class="placeholder">カードをクリック / タップ</span>';
+      screen.innerHTML='<span class="placeholder ready236">カードをクリック / タップ</span>';
     }
     return;
   }
@@ -13484,7 +13505,7 @@ function loadURL(){
       roundComplete=false;
             showingQuestion=true;
       if(pairs.length){
-        screen.innerHTML='<span class="placeholder">カードをクリック / タップ</span>';
+        screen.innerHTML='<span class="placeholder ready236">カードをクリック / タップ</span>';
       }
     }catch{
       // JSON形式でない古い形式も念のため試す
@@ -13685,7 +13706,7 @@ function getUserPreferencesStorageKey(){return `${STORAGE_PREFIX}:userPreference
 function normalizeAccentColor(value){return /^#[0-9a-fA-F]{6}$/.test(String(value||""))?String(value).toLowerCase():"#126e61";}
 function normalizeUserPreferences(raw){
   return {
-    theme:["mint","classic","blue","lavender","custom"].includes(raw?.theme)?raw.theme:"mint",
+    theme:["yellow","mint","classic","blue","lavender","warm","night","custom"].includes(raw?.theme)?raw.theme:"yellow",
     fontSize:["small","standard","large"].includes(raw?.fontSize)?raw.fontSize:"standard",
     density:["standard","compact"].includes(raw?.density)?raw.density:"standard",
     keyboardCardControls:raw?.keyboardCardControls!==false,
@@ -13809,6 +13830,7 @@ function applyUserPreferences(){
   document.body.dataset.userFeedbackIntensity=userPreferences.feedbackIntensity;
   document.body.dataset.userHandwriting=userPreferences.handwritingEnabled?"on":"off";
   applyCustomAccent();
+  window.Design2362?.theme();
   const theme=document.getElementById("userThemeSelect");if(theme)theme.value=userPreferences.theme;
   const color=document.getElementById("userAccentColorSelect");if(color)color.value=userPreferences.accentColor;
   const colorField=document.getElementById("userCustomAccentField");if(colorField)colorField.hidden=userPreferences.theme!=="custom";
@@ -13854,7 +13876,7 @@ function saveUserPreferencesFromUI(){
   }
 }
 function resetUserPreferencesFromUI(){
-  const defaults={theme:"mint",fontSize:"standard",density:"standard",keyboardCardControls:true,accentColor:"#126e61",showMascot:true,feedbackIntensity:"subtle",handwritingEnabled:true,soundEffectsEnabled:true,soundVolume:0.55};
+  const defaults={theme:"yellow",fontSize:"standard",density:"standard",keyboardCardControls:true,accentColor:"#126e61",showMascot:true,feedbackIntensity:"subtle",handwritingEnabled:true,soundEffectsEnabled:true,soundVolume:0.55};
   userPreferences=normalizeUserPreferences(defaults);
   applyUserPreferences();
   const status=document.getElementById("displayPreferencesStatus");
@@ -16965,7 +16987,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   <section class="mk-account-dialog" role="dialog" aria-modal="true" aria-labelledby="mkAccountTitle">
     <header class="mk-account-header">
       <div>
-        <p class="mk-account-eyebrow">MANAKURU YELLOW</p>
+        <p class="mk-account-eyebrow"><img src="./brand-wordmark.png" width="157" alt="マナクル YELLOW"></p>
         <h2 id="mkAccountTitle">アカウント</h2>
       </div>
       <button type="button" class="mk-account-close" id="mkAccountClose" aria-label="閉じる">×</button>
@@ -17149,5 +17171,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <script src="./focus206.js"></script>
 <script src="./review209.js"></script>
 <script src="./writing21317.js"></script>
+<script src="./design2362.js"></script>
 </body>
 </html>
