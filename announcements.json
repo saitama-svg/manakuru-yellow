@@ -1,9 +1,17 @@
 {
   "format": "manakuru-announcements",
   "version": 1,
-  "updatedAt": "2026-12-30T15:00:00+09:00",
+  "updatedAt": "2026-12-30T18:00:00+09:00",
   "note": "過去の履歴は削除せず historyOnly を指定。今後の主要更新は新規IDで追加。",
   "announcements": [
+    {
+      "id": "2026-12-30-v236-performance",
+      "date": "2026-12-30",
+      "type": "update",
+      "title": "問題集一覧の処理を軽くしました",
+      "body": "問題集一覧を開いていない間の不要な画面更新を減らし、検索やフォルダ集計を効率化しました。学習方法や同期の使い方は変わりません。",
+      "historyOnly": true
+    },
     {
       "id": "2026-12-30-v235-sync",
       "date": "2026-12-30",

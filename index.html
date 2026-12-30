@@ -7744,9 +7744,10 @@ function compareLibraryDecks(a,b,mode){
   return libraryDeckSort(a,b);
 }
 
-function libraryDeckMatchesQuery(deck,rawQuery){
+function libraryDeckMatchesQuery(deck,rawQuery,preparedTerms){
   const normalize=value=>String(value||"").normalize("NFKC").toLocaleLowerCase();
-  const terms=normalize(rawQuery).trim().split(/\s+/).filter(Boolean);
+  const terms=preparedTerms||normalize(rawQuery).trim().split(/\s+/).filter(Boolean);
+  if(!terms.length)return true;
   const searchable=normalize(`${deck.title} ${deck.folder||""} ${deck.words||""}`);
   return terms.every(term=>searchable.includes(term));
 }
@@ -7766,10 +7767,12 @@ function renderLibraryFolderControls(){
   if(!libraryFolders.length){
     const empty=document.createElement("div");empty.className="library-folder-manager-empty";empty.textContent="フォルダはまだありません。「＋ フォルダ作成」から追加できます。";libraryFolderManagerList.appendChild(empty);return;
   }
+  const folderCounts=new Map();
+  for(const deck of deckLibrary)folderCounts.set(deck.folder,(folderCounts.get(deck.folder)||0)+1);
   for(const name of libraryFolders){
     const row=document.createElement("div");row.className="library-folder-manager-row";
     const title=document.createElement("div");title.className="library-folder-manager-name";title.textContent=`📁 ${name}`;
-    const count=document.createElement("span");count.className="library-folder-manager-count";count.textContent=`${deckLibrary.filter(d=>d.folder===name).length}問題集`;
+    const count=document.createElement("span");count.className="library-folder-manager-count";count.textContent=`${folderCounts.get(name)||0}問題集`;
     const rename=document.createElement("button");rename.type="button";rename.dataset.folderAction="rename";rename.dataset.folder=name;rename.textContent="名前変更";
     const del=document.createElement("button");del.type="button";del.className="danger";del.dataset.folderAction="delete";del.dataset.folder=name;del.textContent="削除";
     row.append(title,count,rename,del);libraryFolderManagerList.appendChild(row);
@@ -7828,11 +7831,12 @@ function createLibraryDeckCard(deck,position,totalInGroup,reviewCounts=getDeckSp
 }
 
 function renderLibrary(){
-  if(!libraryList) return;
+  if(!libraryList || document.getElementById("libraryView")?.style.display==="none") return;
   const current=getCurrentDeck();
   libraryCurrentTitle.textContent=current?current.title:"未選択（まだ問題集を保存していません）";
   renderLibraryFolderControls();
   const query=(librarySearch?.value||"").trim().toLocaleLowerCase();
+  const queryTerms=query.normalize("NFKC").toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
   const status=libraryStatusFilter?.value||"active";
   document.querySelectorAll("[data-lib39-status]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lib39Status===status)));
   const folderValue=libraryFolderFilter?.value||"all";
@@ -7851,7 +7855,7 @@ function renderLibrary(){
     if(status==="due" && (archived||deck.spacedReviewEnabled===false||countsFor(deck).due<=0)) return false;
     if(folderValue==="__none" && deck.folder) return false;
     if(folderValue.startsWith("folder:") && deck.folder!==folderValue.slice(7)) return false;
-    if(query && !libraryDeckMatchesQuery(deck,query)) return false;
+    if(query && !libraryDeckMatchesQuery(deck,query,queryTerms)) return false;
     return true;
   });
   filtered.sort((a,b)=>compareLibraryDecks(a,b,sortMode));
@@ -7863,21 +7867,20 @@ function renderLibrary(){
   if(!filtered.length){
     const empty=document.createElement("div");empty.className="library-folder-empty";empty.textContent=deckLibrary.length?"条件に合う問題集がありません。検索語や表示条件を変更してください。":"まだ問題集がありません。「新しい問題集」から作成できます。";libraryList.appendChild(empty);return;
   }
-  const groupNames=[];
-  if(sortMode==="manual"){
-    for(const name of libraryFolders){if(filtered.some(d=>d.folder===name))groupNames.push(name);}
-    const extra=[...new Set(filtered.map(d=>d.folder).filter(name=>name&&!groupNames.includes(name)))].sort((a,b)=>a.localeCompare(b,"ja"));
-    groupNames.push(...extra);
-    if(filtered.some(d=>!d.folder))groupNames.push("");
-  }else{
-    for(const deck of filtered){const folder=deck.folder||"";if(!groupNames.includes(folder))groupNames.push(folder);}
-  }
-  const positions=libraryGroupIndex2133(deckLibrary);
   const grouped=new Map();
   for(const deck of filtered){
-    if(!grouped.has(deck.folder))grouped.set(deck.folder,[]);
-    grouped.get(deck.folder).push(deck);
+    const folder=deck.folder||"";
+    if(!grouped.has(folder))grouped.set(folder,[]);
+    grouped.get(folder).push(deck);
   }
+  const groupNames=[];
+  if(sortMode==="manual"){
+    const known=new Set(libraryFolders);
+    for(const name of libraryFolders)if(grouped.has(name))groupNames.push(name);
+    groupNames.push(...[...grouped.keys()].filter(name=>name&&!known.has(name)).sort((a,b)=>a.localeCompare(b,"ja")));
+    if(grouped.has(""))groupNames.push("");
+  }else groupNames.push(...grouped.keys());
+  const positions=libraryGroupIndex2133(deckLibrary);
   const fragment=document.createDocumentFragment();
   for(const folderName of groupNames){
     const items=grouped.get(folderName)||[];
@@ -12733,7 +12736,14 @@ function setLib39Layout(list){document.getElementById("libraryView").classList.t
 try{setLib39Layout(localStorage.getItem("manakuru-library-layout-2139")==="list");}catch{setLib39Layout(false);}
 lib39Layout.addEventListener("click",()=>{const list=lib39Layout.getAttribute("aria-pressed")!=="true";setLib39Layout(list);try{localStorage.setItem("manakuru-library-layout-2139",list?"list":"grid");}catch{}});
 document.querySelectorAll("[data-lib39-status]").forEach(b=>b.addEventListener("click",()=>{libraryStatusFilter.value=b.dataset.lib39Status;renderLibrary();}));
-librarySearch?.addEventListener("input",renderLibrary);
+let librarySearchTimer236;
+function scheduleLibrarySearch236(e){
+  clearTimeout(librarySearchTimer236);
+  if(e?.isComposing)return;
+  librarySearchTimer236=setTimeout(renderLibrary,120);
+}
+librarySearch?.addEventListener("input",scheduleLibrarySearch236);
+librarySearch?.addEventListener("compositionend",scheduleLibrarySearch236);
 libraryStatusFilter?.addEventListener("change",renderLibrary);
 libraryFolderFilter?.addEventListener("change",renderLibrary);
 librarySortFilter?.addEventListener("change",renderLibrary);
