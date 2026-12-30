@@ -1,0 +1,20 @@
+/* Course presentation: shared portal theme, independent lesson documents retain their readable light surfaces. */
+@media screen{
+#coursePortal .portal-course-card{background:var(--courseCard236,#fff)!important;color:var(--courseInk236,#18273f)!important;border:1px solid var(--courseLine236,#dfe6ef)!important;overflow:hidden;}
+#coursePortal .portal-course-card :is(h2,h3,p){color:var(--courseInk236,#18273f)!important;}
+#coursePortal .portal-course-card .art223{border-radius:12px;}
+#coursePortal .resume223{border-radius:16px;border:1px solid var(--courseLine236,#dfe6ef);}
+#coursePortal .filters223 :is(input,select){border-radius:10px;min-height:44px;}
+#coursePortal .portal-open-course{min-height:44px;border-radius:11px;}
+#library .hero,#home .hero{border-radius:20px;box-shadow:none;}
+#library .lesson-grid :is(article,.lesson-card),#home :is(.lesson-card,.point-card),.side-card,.quiz-card,.slide-body,.next-lesson-card{border-radius:15px;box-shadow:none;}
+.viewer-bar,.viewer-switch,.home-tabs{gap:8px;}
+:is(.viewer-bar,.viewer-switch,.home-tabs,.quiz-actions) button:focus-visible{outline:3px solid #3165cd;outline-offset:2px;}
+@media(max-width:620px){
+ #coursePortal .portal-course-card{padding:12px;}
+ #coursePortal .portal-course-card :is(h2,h3){line-height:1.4;overflow-wrap:anywhere;}
+ #library .hero,#home .hero{padding:16px;}
+ .home-tabs{overflow-x:auto;max-width:100%;}
+ .home-tabs .tab{flex-shrink:0;min-height:44px;}
+}
+}

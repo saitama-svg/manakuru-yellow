@@ -1,0 +1,48 @@
+/* v236.4: scoped presentation; no changes to game rules, storage or network. */
+@media screen {
+#mkGameHub{--g236-panel:#10223de8;--g236-line:#a7c3ed42;--g236-text:#e8efff;--g236-gold:#ffd83d;font-family:"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;border-radius:20px}
+#mkGameHub .gh-top{gap:10px;padding:12px clamp(12px,3vw,26px);background:#071126e8}
+#mkGameHub .gh-top strong{letter-spacing:.06em}
+#mkGameHub .gh-hero h2{line-height:1.3;overflow-wrap:anywhere}
+#mkGameHub .gh-grid{gap:10px}
+#mkGameHub .gh-tile{border-radius:14px;min-width:0;overflow-wrap:anywhere}
+#mkGameHub .gh-tile small{font-size:12px;line-height:1.45;color:#d1def2}
+#mkGameHub :is(.mf-card,.c218-progress,.c219-memory,.c220-growth,.gm-panel,.ga-panel,.gp-card){background:var(--g236-panel);border:1px solid var(--g236-line);border-radius:16px;padding:clamp(10px,2vw,16px);min-width:0;overflow-wrap:anywhere}
+#mkGameHub :is(.mf-body,.companion217,.gm-body){gap:12px}
+#mkGameHub :is(.mf-body h3,.c218-heading){line-height:1.45;font-weight:750}
+#mkGameHub :is(.mf-tabs,.social199-tabs,.gm-tabs,.sp-tabs){gap:6px}
+#mkGameHub :is(.mf-tabs,.social199-tabs,.gm-tabs,.sp-tabs) button{min-height:44px;border-radius:10px;white-space:normal;overflow-wrap:anywhere}
+#mkGameHub :is(.mf-actions,.mf-footer,.mf-pager,.c219-links,.ys-actions) button{min-height:44px;border-radius:10px}
+#mkGameHub .mf-body p{line-height:1.65;color:var(--g236-text)}
+#mkGameHub .mf-body small{font-size:12px;line-height:1.5}
+#mkGameHub .mf-row{gap:8px}
+#mkGameHub .mf198 input{border-radius:10px;min-height:44px}
+#mkGameHub .c218-sky{border-radius:18px}
+#mkGameHub .c218-stats span{background:#122440;border-color:var(--g236-line);line-height:1.5}
+#mkGameHub .c218-primary{background:var(--g236-gold);color:#18273f;border-radius:12px}
+#mkGameHub .c219-grid article{border-radius:12px}
+#mkGameHub .ys-products{gap:10px}
+#mkGameHub .ys-item{border-radius:14px}
+#mkGameHub .ys-filter :is(input,select){min-width:0;max-width:100%}
+#mkGameHub .sp233 .sp-tile{border-radius:12px}
+#mkGameHub :is(button,input,select,summary):focus-visible{outline:3px solid #fff;outline-offset:-3px}
+/* Online battle: preserve answer feedback colors and existing responsive game layouts. */
+body.mk205 #battleView.panel{width:min(1112px,94%);margin-inline:auto;box-sizing:border-box}
+#battleView :is(.battle-card,.battle-question-card,.battle-hero){border-radius:18px;box-shadow:0 4px 16px #18273f0a}
+#battleView :is(.battle-card,.battle-question-card){min-width:0;overflow-wrap:anywhere}
+#battleView :is(button,input,select):focus-visible{outline:3px solid #a67b00;outline-offset:2px}
+@media(max-width:520px){
+ #mkGameHub .gh-top{gap:6px;padding:9px 12px}
+ #mkGameHub .gh-main{padding-inline:12px}
+ #mkGameHub .gh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #mkGameHub .gh-tile{min-height:70px}
+ #mkGameHub .mf-row{grid-template-columns:minmax(0,1fr)}
+ #mkGameHub .mf-row .mf-actions{justify-content:flex-start}
+ #mkGameHub .mf-qr{grid-template-columns:minmax(0,1fr)}
+ #mkGameHub .mf-qr canvas{justify-self:center}
+ #mkGameHub .ys-filter{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mkGameHub .ys-filter.ys-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.mk205 #battleView.panel{width:96%;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){#mkGameHub *,#mkGameHub *::before,#battleView *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+}

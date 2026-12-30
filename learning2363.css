@@ -1,0 +1,31 @@
+/* v236.3: presentation only; existing controls, grading and storage stay intact. */
+@media screen {
+body.mk205 main > :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel).panel {
+ width:min(1112px,94%)!important; max-width:none!important; margin:16px auto 24px!important; padding:clamp(12px,2.4vw,26px)!important; box-sizing:border-box; background:var(--m236-card,#fff)!important; color:var(--m236-ink,#18273f)!important; border:1px solid var(--m236-line,#dfe6ef)!important; border-radius:20px!important;
+}
+/* Legacy inner surfaces deliberately remain light, including in night mode, so embedded charts, grading and handwriting retain contrast. */
+body.mk205 :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel) {
+ --learn-paper:#fff; --learn-ink:#18273f; --learn-sub:#57677e; --learn-line:#dfe6ef;
+}
+body.mk205 :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel).panel {background:var(--learn-paper)!important;color:var(--learn-ink)!important;}
+body.mk205 :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel) > h2 {
+ font-size:clamp(21px,2.2vw,28px)!important; font-weight:800!important; line-height:1.4!important; color:var(--learn-ink)!important; margin:0 0 10px!important; padding:0!important; border:0!important;
+}
+body.mk205 :is(#registerView,#manageView,#tagView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#sharedLibraryView) > h2:before{display:none!important}
+body.mk205 :is(.input-page-heading,.white-recall-hero,.blank-study-hero,.mock-test-hero,.official-materials-heading,.shared-library-hero) {border-radius:16px!important; border:1px solid var(--learn-line)!important; background:linear-gradient(115deg,#fff,var(--m236-tint,#fff5c9))!important; color:#18273f!important; box-shadow:none!important; padding:clamp(14px,2vw,24px)!important; margin-bottom:16px!important;}
+body.mk205 :is(.input-page-heading,.white-recall-hero,.blank-study-hero,.mock-test-hero,.official-materials-heading,.shared-library-hero) :is(h1,h2,h3,p,span){color:#18273f!important;}
+body.mk205 :is(.manage-panel-intro,.tag-panel-intro,.stats-panel-intro,.multi-study-intro,.spaced-panel-intro,.time-attack-intro){color:var(--learn-sub)!important;line-height:1.65!important;margin:0 0 18px!important;}
+body.mk205 :is(.import-box,.registration-target-box,.registration-audit,.manage-toolbar,.tag-toolbar,.smart-study-box,.test-plan-box,.spaced-schedule-box,.time-attack-card,.time-attack-history,.mock-test-setup,.mock-test-result,.input-study-toolbar,.input-list-toolbar,.input-card-stage,.multi-study-options,.multi-study-resume,.official-series-group,.shared-library-controls,.blank-study-library,.white-recall-setup,.history-section){border-radius:14px!important;border:1px solid var(--learn-line)!important;box-shadow:none!important;min-width:0;}
+body.mk205 :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel) :is(button.action.main,.input-primary-button,.mk-community-action){background:var(--m236-accent,#ffd83d)!important;color:var(--m236-on,#18273f)!important;border-color:transparent!important;border-radius:11px!important;min-height:44px;font-weight:750;box-shadow:none!important;}
+body.mk205 :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel) :is(button,input,select,textarea,summary):focus-visible{outline:3px solid #3165cd!important;outline-offset:2px;}
+body.mk205 :is(.manage-table-wrap,.tag-table-wrap,.stats-table-wrap,.history-table-wrap,.spaced-table-wrap,.time-attack-history-wrap,.registration-audit-table-wrap,.import-table-wrap){max-width:100%;overflow-x:auto;border-radius:12px;border:1px solid var(--learn-line);}
+body.mk205 :is(.manage-table-wrap,.tag-table-wrap,.stats-table-wrap,.history-table-wrap,.spaced-table-wrap,.time-attack-history-wrap,.registration-audit-table-wrap,.import-table-wrap) th{background:#edf2f8!important;color:#18273f!important;}
+body.mk205 :is(.input-card-face,.input-card-answer,.input-list-rows,.mock-test-question-list){overflow-wrap:anywhere;}
+body.mk205 :is(.input-card-stage,.mock-test-setup,.time-attack-card,.smart-study-box,.spaced-schedule-box){padding:clamp(12px,2vw,22px)!important;}
+@media(max-width:620px){
+ body.mk205 main > :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel).panel{width:calc(100% - 20px)!important;margin:8px auto 18px!important;padding:12px!important;border-radius:15px!important;}
+ body.mk205 :is(.input-page-heading,.white-recall-hero,.blank-study-hero,.mock-test-hero,.official-materials-heading,.shared-library-hero){padding:12px!important;margin-bottom:12px!important;}
+ body.mk205 :is(.manage-toolbar,.tag-toolbar,.shared-library-controls,.smart-study-controls,.mock-test-setup-controls,.time-attack-settings,.input-list-toolbar){gap:8px!important;}
+ body.mk205 :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){max-width:100%;min-width:0;font-size:16px;}
+}
+}
