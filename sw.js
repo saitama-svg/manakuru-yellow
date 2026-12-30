@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v234';
+const CACHE_NAME = 'manakuru-yellow-v235';
 const APP_SHELL = [
   './',
   './index.html',
@@ -92,6 +92,7 @@ const APP_SHELL = [
   './study-trends.css',
   './account-auth.css',
   './community-polish.css',
+  './sync235.js',
   './account-auth.js',
   './supabase-config.js',
   './mobile-ui.css',

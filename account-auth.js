@@ -87,7 +87,7 @@
     if (!node) return;
     const attention = pendingCloudConflict || pendingCloudAccountSwitch || cloudNoticeKind === "error" || cloudNoticeKind === "warning";
     const offline = navigator.onLine === false && !!cloudSyncUserId;
-    const message = pendingCloudConflict || pendingCloudAccountSwitch ? "同期の確認が必要です" : offline ? "オフライン：同期は接続回復後" : attention ? "同期状況を確認してください" : "";
+    const message = pendingCloudAccountSwitch ? "アカウント切替の確認" : pendingCloudConflict ? "同期の確認が必要です" : offline ? "オフライン · 接続後に同期" : attention ? "同期を保留中 · 詳細を確認" : "";
     node.hidden = !message;
     node.textContent = message;
     node.title = cloudNoticeMessage;
@@ -504,10 +504,13 @@
     }
   }
 
+  let accountRead235=0;
   async function refreshAccount() {
     if (initSupabase()) return;
     try {
+      const turn=++accountRead235;
       const { data, error } = await supabaseClient.auth.getSession();
+      if(turn!==accountRead235)return;
       if (error) throw error;
       const session = data?.session;
       window.dispatchEvent(new CustomEvent("manakuru-auth-state-changed", {
@@ -517,6 +520,8 @@
       signedOut.hidden = !!session || !!showingCodes;
       signedIn.hidden = !session || !!showingCodes;
       if (!session) {
+        cloudGeneration++;
+        revisionRetries=0;
         const leaderboardPanel = $("mkLeaderboardPanel");
         if (leaderboardPanel) leaderboardPanel.hidden = true;
         stopCloudRealtimeSubscription();
@@ -533,6 +538,9 @@
       }
 
       if (cloudSyncUserId !== session.user.id) {
+        cloudGeneration++; revisionRetries=0;
+        clearCloudConflict();clearCloudAccountSwitch();
+        cloudSyncStatus("ログイン状態を確認しています。","success");
         if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
         cloudSyncTimer = null;
         clearCloudSyncRetry(true);
@@ -551,6 +559,7 @@
         .select("login_id,nickname")
         .eq("user_id", session.user.id)
         .maybeSingle();
+      if(cloudSyncUserId!==session.user.id)return;
       if (profileError) throw profileError;
       $("mkAccountNickname").textContent = profile?.nickname || "ログイン中";
       $("mkAccountLoginId").textContent = profile?.login_id ? `ID：${profile.login_id}` : "プロフィールを確認できません";
@@ -662,7 +671,39 @@
     pendingCloudConflict = conflict;
     const panel = $("mkCloudSyncConflict");
     if (panel) panel.hidden = !conflict;
-    cloudSyncStatus("この端末とクラウドに異なるデータがあります。残す側を選択してください。", "warning");
+    const title=conflict?.parts?.join("・")||"学習記録";
+    cloudSyncStatus(title+"に違いがあります。両方のデータを残しています。","warning");
+    const summary=$("mkCloudCompare235");
+    if(summary) {
+      const fmt=entries=>{
+        const prefix=getCloudBridge().prefix,uid=conflict.userId;
+        const decks=JSON.parse(entries[prefix+":decks"]||"[]");
+        const keys=Object.keys(entries), c=keys.find(k=>rules.scope(k,uid)==="companion");
+        const xp=c?Object.values(JSON.parse(entries[c]).owned).reduce((sum,v)=>sum+v.xp,0):0;
+        const lessons=keys.filter(k=>rules.scope(k,uid)==="lesson").length;
+        const scores=keys.filter(k=>rules.scope(k,uid)==="test").length;
+        const count=decks.reduce((sum,deck)=>{
+          const items=JSON.parse(entries[prefix+":stats:"+deck.id]||"null")?.items||{};
+          return sum+Object.values(items).reduce((n,v)=>n+(Number(v.correct)||0)+(Number(v.wrong)||0),0);
+        },0);
+        return [decks.length+"冊",count.toLocaleString("ja-JP")+"回",xp.toLocaleString("ja-JP")+" XP",lessons+"単元",scores+"件"];
+      };
+      try {
+        const here=fmt(getCloudBridge().collect(conflict.userId));
+        const there=fmt(validateCloudSnapshot(conflict.remote.data,conflict.userId).entries);
+        summary.replaceChildren();
+        const table=document.createElement("table");
+        [["項目","端末","クラウド"],...["問題集","回答合計","育成合計","対話授業","テスト記録"].map((label,i)=>[label,here[i],there[i]])].forEach((cells,i)=>{
+          const row=table.insertRow();
+          cells.forEach((value,j)=>{
+            const cell=document.createElement(i&&j?"td":"th");
+            if(!i||!j)cell.scope=i?"row":"col";
+            cell.textContent=value;row.append(cell);
+          });
+        });
+        summary.append(table);
+      } catch {summary.textContent="記録の内訳を確認できません。上書きは保留してください。";}
+    }
   }
 
   function clearCloudConflict() {
@@ -683,7 +724,7 @@
     // Storage hooks must never break the app's normal local save operation.
     const bridge = window.MANAKURU_CLOUD_DATA_BRIDGE;
     if (!bridge || typeof bridge.isCloudKey !== "function") return false;
-    try { return bridge.isCloudKey(String(key)); }
+    try { return bridge.isCloudKey(String(key),cloudSyncUserId); }
     catch (error) {
       console.warn("Manakuru cloud storage-key check warning:", error);
       return false;
@@ -696,15 +737,24 @@
     return { format: CLOUD_DATA_FORMAT, version: CLOUD_DATA_VERSION, entries: sorted };
   }
 
-  function validateCloudSnapshot(value) {
+  function validateCloudSnapshot(value,uid) {
     if (!value || typeof value !== "object" || Array.isArray(value) || value.format !== CLOUD_DATA_FORMAT || Number(value.version) !== CLOUD_DATA_VERSION || !value.entries || typeof value.entries !== "object" || Array.isArray(value.entries)) {
       throw new Error("クラウドに保存されたデータの形式が対応していません。");
     }
     const bridge = getCloudBridge();
+    if(uid&&bridge.translate) value={...value,entries:bridge.translate(value.entries)};
     for (const [key, entry] of Object.entries(value.entries)) {
-      if (!bridge.isCloudKey(key) || typeof entry !== "string") throw new Error("クラウドデータに不正な保存項目が含まれています。");
+      if (!bridge.isCloudKey(key,uid) || typeof entry !== "string") throw new Error("クラウドデータに不正な保存項目が含まれています。");
     }
     for (const [key, entry] of Object.entries(value.entries)) {
+      if(uid) {
+        rules.validate(key,entry,uid);
+        if(key===bridge.prefix+":decks"){
+          const decks=JSON.parse(entry);
+          if(!Array.isArray(decks)||decks.some(d=>!d||typeof d.id!=="string"||typeof d.words!=="string")||
+            new Set(decks.map(d=>d.id)).size!==decks.length)throw Error("問題集の形式を確認できないため上書きを中止しました。");
+        }
+      }
       if (key.endsWith(":progression-v1")) {
         const xp = JSON.parse(entry);
         const valid = n => Number.isSafeInteger(n) && n >= 0;
@@ -726,210 +776,195 @@
     return Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, "0")).join("");
   }
 
-  function readCloudSyncMeta(userId) {
-    try {
-      const raw = localStorage.getItem(CLOUD_META_PREFIX + userId);
-      const value = raw ? JSON.parse(raw) : null;
-      if (!value || value.version !== 1 || typeof value.digest !== "string" || !Number.isFinite(Number(value.revision))) return null;
-      return { version: 1, digest: value.digest, revision: Number(value.revision), syncedAt: Number(value.syncedAt) || 0 };
-    } catch (_) { return null; }
+  const pendingKey = uid => "manakuru-yellow-pending-save:v235:"+uid;
+  const rules=window.ManakuruSync235;
+  let cloudGeneration=0;
+  let revisionRetries=0;
+  function revision(n) {
+    const value=Number(n);
+    if(!Number.isSafeInteger(value)||value<1)throw Error("同期の版番号を確認できません。上書きを停止しました。");
+    return value;
   }
-
-  function writeCloudSyncMeta(userId, revision, digest) {
-    const meta = { version: 1, revision: Number(revision) || 0, digest, syncedAt: Date.now() };
-    localStorage.setItem(CLOUD_META_PREFIX + userId, JSON.stringify(meta));
+  function readCloudSyncMeta(uid) {
+    const raw=localStorage.getItem(CLOUD_META_PREFIX+uid);
+    if(!raw)return null;
+    const m=JSON.parse(raw);
+    if(m?.version!==1||!/^[0-9a-f]{64}$/.test(m.digest))throw Error("前回の同期記録を読み取れません。");
+    revision(m.revision);
+    if(m.scope && m.scope!==getCloudBridge().prefix)return null;
+    if(m.groups && (!Object.hasOwn(m,"groups")||Array.isArray(m.groups)||typeof m.groups!=="object"||
+      Object.entries(m.groups).some(([k,h])=>(k!=="library"&&!rules.scope(k,uid))||!/^[0-9a-f]{64}$/.test(h))))throw Error("前回の同期記録の形式が不正です。");
+    return m;
   }
-
-  async function fetchCloudRow(userId) {
-    const { data, error } = await supabaseClient
-      .from("manakuru_user_cloud_data")
-      .select("data,revision,updated_at")
-      .eq("user_id", userId)
-      .maybeSingle();
-    if (error) throw error;
-    return data || null;
+  async function info(snapshot,uid){
+    const part=await rules.describe(snapshot.entries,uid,getCloudBridge().prefix,cloudDigest);
+    return {...part,snapshot,digest:await cloudDigest(snapshot)};
   }
-
-  // Capture the common version before network I/O. Other tabs share both
-  // the course data and the sync metadata, but not the in-memory sync queue.
-  function beginCloudCheck(userId) {
-    const owner = localStorage.getItem(CLOUD_LOCAL_OWNER_KEY);
-    const meta = localStorage.getItem(CLOUD_META_PREFIX + userId);
-    const snapshot = cloudSnapshot(getCloudBridge().collect());
-    const original = JSON.stringify(snapshot.entries);
-    async function check() {
-      const { data, error } = await supabaseClient.auth.getSession();
-      if (error) throw error;
-      if (data?.session?.user?.id !== userId ||
-          localStorage.getItem(CLOUD_LOCAL_OWNER_KEY) !== owner ||
-          localStorage.getItem(CLOUD_META_PREFIX + userId) !== meta ||
-          JSON.stringify(cloudSnapshot(getCloudBridge().collect()).entries) !== original) {
-        const changed = new Error("同期中に端末のデータまたはログイン状態が変わりました。端末の内容を保持しました。");
-        changed.code = "MK_SYNC_CHANGED";
-        throw changed;
-      }
+  function acknowledge(uid,rev,record) {
+    const m={version:1,scope:getCloudBridge().prefix,revision:revision(rev),digest:record.digest,groups:record.hashes,syncedAt:Date.now()};
+    const last=readCloudSyncMeta(uid);
+    if(readLocalCloudOwner()!==uid)writeLocalCloudOwner(uid);
+    if(!last||last.revision!==m.revision||last.digest!==m.digest||!last.groups){
+      localStorage.setItem(CLOUD_META_PREFIX+uid,JSON.stringify(m));
     }
-    return { snapshot, check };
+    localStorage.removeItem(pendingKey(uid));
+    clearCloudAccountSwitch();clearCloudConflict();
+    revisionRetries=0;
+    cloudSyncLastSuccessAt=Date.now();
+    clearCloudSyncRetry(true);
+    cloudSyncStatus("同期済み · "+new Date().toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"}),"success");
   }
-
-  async function saveCloudSnapshot(userId, snapshot, expectedRevision, guard, resetLocal = false) {
-    validateCloudSnapshot(snapshot);
-    const serialized = JSON.stringify(snapshot);
-    const byteLength = new TextEncoder().encode(serialized).byteLength;
-    if (byteLength > CLOUD_MAX_BYTES) throw new Error("クラウド保存上限の8MiBを超えています。白紙勉強ノートや不要なデータを整理してから再試行してください。");
-
-    await guard.check();
-    const { data, error } = await supabaseClient.rpc("manakuru_save_cloud_data", {
-      p_data: snapshot,
-      p_expected_revision: Number(expectedRevision) || 0
-    });
+  function bounded235(request) {
+    return request?.abortSignal&&window.AbortSignal?.timeout?request.abortSignal(AbortSignal.timeout(18000)):request;
+  }
+  async function fetchCloudRow(userId) {
+    const { data, error } = await bounded235(supabaseClient.from("manakuru_user_cloud_data")
+        .select("data,revision,updated_at").eq("user_id",userId)).maybeSingle();
     if (error) throw error;
-    const result = Array.isArray(data) ? data[0] : data;
-    if (!result || typeof result.result_saved !== "boolean") throw new Error("クラウド保存結果を確認できませんでした。");
-    if (!result.result_saved) {
-      const latest = await fetchCloudRow(userId);
+    if(data)revision(data.revision);
+    return data||null;
+  }
+  function changed(){
+    return Object.assign(Error("新しい変更を確認しています。"),{code:"MK_SYNC_CHANGED"});
+  }
+  function beginCloudCheck(userId) {
+    const owner=localStorage.getItem(CLOUD_LOCAL_OWNER_KEY), generation=cloudGeneration;
+    const meta=localStorage.getItem(CLOUD_META_PREFIX+userId);
+    const bridge=getCloudBridge();
+    if(!rules||!bridge.prefix)throw Error("同期の更新を読み込めません。ページを再読み込みしてください。");
+    const snapshot=cloudSnapshot(bridge.collect(userId));
+    const original=JSON.stringify(snapshot.entries);
+    function same(){
+      if(generation!==cloudGeneration||cloudSyncUserId!==userId||
+          localStorage.getItem(CLOUD_LOCAL_OWNER_KEY)!==owner||localStorage.getItem(CLOUD_META_PREFIX+userId)!==meta)throw changed();
+      return !bridge.editing()&&JSON.stringify(cloudSnapshot(bridge.collect(userId)).entries)===original;
+    }
+    async function check(allowNewer=false) {
+      const {data,error}=await supabaseClient.auth.getSession();
+      if(error)throw error;
+      if(data?.session?.user?.id!==userId)throw changed();
+      const match=same();
+      if(!match&&!allowNewer)throw changed();
+      return match;
+    }
+    return {snapshot,check,same};
+  }
+  function install(uid,snapshot) {
+    cloudSyncSuppressed=true;
+    try {getCloudBridge().replace(snapshot.entries,uid);}
+    finally {cloudSyncSuppressed=false;}
+    window.dispatchEvent(new Event("manakuru-cloud-applied"));
+  }
+  function conflict(uid,row,ids=[]) {
+    const parts=[...new Set(ids.map(k=>({companion:"相棒",lesson:"受講記録",test:"習熟度"}[rules.scope(k,uid)]||"問題集・学習記録")))];
+    setCloudConflict({userId:uid,remote:row,parts});
+  }
+  async function saveCloudSnapshot(uid,snapshot,expected,guard,resetLocal=false) {
+    validateCloudSnapshot(snapshot,uid);
+    if(new TextEncoder().encode(JSON.stringify(snapshot)).byteLength>CLOUD_MAX_BYTES)
+      throw Error("クラウド保存上限の8MiBを超えました。端末のデータを保護してください。");
+    const record=await info(snapshot,uid);
+    await guard.check();
+    // Write intent before RPC. Recover a lost acknowledgement only for the exact sent snapshot.
+    if(!resetLocal&&(!readLocalCloudOwner()||readLocalCloudOwner()===uid)){
+      localStorage.setItem(pendingKey(uid),JSON.stringify({digest:record.digest,expected,scope:getCloudBridge().prefix}));
+    }
+    const {data,error}=await bounded235(supabaseClient.rpc("manakuru_save_cloud_data",{p_data:snapshot,p_expected_revision:expected}));
+    if(error)throw error;
+    const result=Array.isArray(data)?data[0]:data;
+    if(!result||typeof result.result_saved!=="boolean")throw Error("クラウド保存結果を確認できませんでした。");
+    if(!result.result_saved){
+      const latest=await fetchCloudRow(uid);
       await guard.check();
-      if (latest) setCloudConflict({ reason: "revision", remote: latest });
-      else cloudSyncStatus("別の端末でデータが更新されました。もう一度同期してください。", "warning");
+      if(!latest)throw Error("クラウドの版を確認できません。");
+      if(!pendingCloudAccountSwitch&&!pendingCloudConflict&&revisionRetries++<2)throw changed();
+      if(pendingCloudAccountSwitch)setCloudAccountSwitch(uid,latest);
+      else conflict(uid,latest);
       return false;
     }
-    const digest = await cloudDigest(snapshot);
-    await guard.check();
-    // A new account must have a confirmed remote row before clearing this device.
-    if (resetLocal) {
-      cloudSyncSuppressed = true;
-      try { getCloudBridge().replace(snapshot.entries); }
-      finally { cloudSyncSuppressed = false; }
-    }
-    writeCloudSyncMeta(userId, result.result_revision, digest);
-    writeLocalCloudOwner(userId);
-    clearCloudAccountSwitch();
-    clearCloudConflict();
-    cloudSyncStatus(`クラウドに保存しました · ${new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })}`, "success");
+    if(revision(result.result_revision)<=expected)throw Error("保存後の版を確認できません。");
+    // A successful upload is a common ancestor even if the next answer is already local.
+    const match=await guard.check(!resetLocal);
+    if(resetLocal)install(uid,snapshot);
+    acknowledge(uid,result.result_revision,record);
+    if(!match){cloudSyncAgain=true;cloudSyncStatus("続きの学習記録を保存しています…");}
     return true;
   }
-
-  async function applyRemoteSnapshot(userId, row, guard) {
-    const snapshot = validateCloudSnapshot(row.data);
-    const digest = await cloudDigest(snapshot);
+  async function applyRemoteSnapshot(uid,row,guard){
+    const snapshot=validateCloudSnapshot(row.data,uid);
+    const record=await info(snapshot,uid);
     await guard.check();
-    cloudSyncSuppressed = true;
-    try {
-      getCloudBridge().replace(snapshot.entries);
-      writeCloudSyncMeta(userId, row.revision, digest);
-      writeLocalCloudOwner(userId);
-      clearCloudAccountSwitch();
-      clearCloudConflict();
-      cloudSyncStatus("クラウドの学習データをこの端末に反映しました。問題集・成績・講座の進捗を確認できます。", "success");
-    } finally {
-      cloudSyncSuppressed = false;
-    }
+    install(uid,snapshot);
+    acknowledge(uid,row.revision,record);
   }
-
-  async function syncCloudCore(mode = "auto") {
-    if (initSupabase()) return;
-    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
-    if (sessionError) throw sessionError;
-    const session = sessionData?.session;
-    if (!session?.user?.id) {
-      cloudSyncStatus("クラウド同期にはログインが必要です。");
+  async function syncCloudCore(mode="auto"){
+    if(initSupabase())return;
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(error)throw error;
+    const uid=data?.session?.user?.id;
+    if(!uid||cloudSyncUserId!==uid){
+      window.setTimeout(refreshAccount,0);
+      cloudSyncStatus("ログイン状態を確認しています。");
       return;
     }
-    const userId = session.user.id;
-    const guard = beginCloudCheck(userId);
-    const localOwner = readLocalCloudOwner();
-    if (localOwner && localOwner !== userId) {
-      const accountRemoteRow = await fetchCloudRow(userId);
-      await guard.check();
-      setCloudAccountSwitch(userId, accountRemoteRow);
-      return;
-    }
-    const localSnapshot = guard.snapshot;
-    const localDigest = await cloudDigest(localSnapshot);
-    const localHasData = Object.keys(localSnapshot.entries).length > 0;
-    const remoteRow = await fetchCloudRow(userId);
-
-    if (mode === "use-cloud") {
-      if (!remoteRow) throw new Error("クラウドに保存データがありません。先にこの端末のデータを保存してください。");
-      await applyRemoteSnapshot(userId, remoteRow, guard);
-      return;
-    }
-    if (mode === "use-local") {
-      const expected = remoteRow ? Number(remoteRow.revision) : 0;
-      const saved = await saveCloudSnapshot(userId, localSnapshot, expected, guard);
-      if (!saved) return;
-      return;
-    }
-
-    if (!remoteRow) {
-      const saved = await saveCloudSnapshot(userId, localSnapshot, 0, guard);
-      if (!saved) return;
-      return;
-    }
-
-    const remoteSnapshot = validateCloudSnapshot(remoteRow.data);
-    const remoteDigest = await cloudDigest(remoteSnapshot);
+    // Claim the unscoped library before the first network wait, including offline retries.
+    if(!readLocalCloudOwner())writeLocalCloudOwner(uid);
+    const guard=beginCloudCheck(uid),owner=readLocalCloudOwner();
+    const row=await fetchCloudRow(uid);
     await guard.check();
-    const meta = readCloudSyncMeta(userId);
-    const remoteHasData = Object.keys(remoteSnapshot.entries).length > 0;
-
-    if (!meta) {
-      if (localDigest === remoteDigest) {
-        writeCloudSyncMeta(userId, remoteRow.revision, localDigest);
-        writeLocalCloudOwner(userId);
-        clearCloudAccountSwitch();
-        clearCloudConflict();
-        cloudSyncStatus("この端末とクラウドは同じ状態です。", "success");
-      } else if (!localHasData && remoteHasData) {
-        await applyRemoteSnapshot(userId, remoteRow, guard);
-      } else if (localHasData && !remoteHasData) {
-        await saveCloudSnapshot(userId, localSnapshot, Number(remoteRow.revision), guard);
-      } else if (!localHasData && !remoteHasData) {
-        writeCloudSyncMeta(userId, remoteRow.revision, localDigest);
-        writeLocalCloudOwner(userId);
-        clearCloudAccountSwitch();
-        cloudSyncStatus("同期済みです。学習データはまだありません。", "success");
-      } else {
-        setCloudConflict({ reason: "first-sync", remote: remoteRow });
+    if(owner&&owner!==uid){setCloudAccountSwitch(uid,row);return;}
+    if(mode==="use-cloud"||mode==="use-local"){
+      if(!row||pendingCloudConflict?.userId!==uid||pendingCloudConflict.remote.revision!==row.revision){
+        if(row)conflict(uid,row);
+        throw Error("選択後に保存状態が変化しました。もう一度内容を確認してください。");
       }
+      if(mode==="use-cloud")await applyRemoteSnapshot(uid,row,guard);
+      else await saveCloudSnapshot(uid,guard.snapshot,revision(row.revision),guard);
       return;
     }
-
-    const localChanged = localDigest !== meta.digest;
-    const remoteChanged = remoteDigest !== meta.digest;
-
-    if (!localChanged && !remoteChanged) {
-      writeCloudSyncMeta(userId, remoteRow.revision, remoteDigest);
-      writeLocalCloudOwner(userId);
-      clearCloudAccountSwitch();
-      clearCloudConflict();
-      cloudSyncStatus("最新の状態です。", "success");
+    if(!getCloudBridge().canRead())throw Error("端末の保存状態を確認してください。自動上書きを一時停止しました。");
+    const meta=readCloudSyncMeta(uid);
+    const local=await info(validateCloudSnapshot(guard.snapshot,uid),uid);
+    if(!row){
+      if(meta)throw Error("以前のクラウド記録が見つからないため、再保存を保留しました。");
+      return saveCloudSnapshot(uid,guard.snapshot,0,guard);
+    }
+    const remote=await info(validateCloudSnapshot(row.data,uid),uid);
+    const rev=revision(row.revision);
+    const pending=JSON.parse(localStorage.getItem(pendingKey(uid))||"null");
+    let base=meta?.groups;
+    if(pending?.scope===getCloudBridge().prefix&&pending?.digest===remote.digest&&rev>pending.expected&&(!meta||meta.revision<=pending.expected)){
+      base=remote.hashes;
+    }else if(meta&&!base){
+      // v234 recorded one digest and had no companion or modern course keys.
+      const [a,b]=await Promise.all([local,remote].map(p=>cloudDigest(cloudSnapshot(p.old))));
+      const known=meta.digest===b?remote:meta.digest===a?local:null;
+      base=known?.hashes.library?{library:known.hashes.library}:{};
+    }
+    await guard.check();
+    if(meta&&rev<meta.revision)throw Error("クラウドの版が前回より古いため、同期を保留しました。");
+    if(local.digest===remote.digest){acknowledge(uid,rev,remote);return;}
+    const plan=rules.reconcile(local,remote,base,uid);
+    if(plan.conflicts){conflict(uid,row,plan.conflicts);return;}
+    const combined=cloudSnapshot(plan.entries);
+    const target=await info(combined,uid);
+    const identical=(a,b)=>Object.keys(a).length===Object.keys(b).length&&Object.entries(a).every(([k,v])=>b[k]===v);
+    await guard.check();
+    // Never turn a missing set of study records into an unattended mass deletion.
+    if((base?.library&&!target.hashes.library)||Object.keys(base||{}).some(k=>rules.scope(k,uid)&&!target.hashes[k])){
+      conflict(uid,row);return;
+    }
+    const pull=!identical(target.hashes,local.hashes);
+    const push=!identical(target.hashes,remote.hashes);
+    if(!pull&&!push){acknowledge(uid,rev,remote);return;}
+    if(pull){
+      install(uid,combined);
+      // The remote content is the common base. Any local-only additions still need a CAS upload.
+      acknowledge(uid,rev,remote);
+      if(push){cloudSyncAgain=true;cloudSyncStatus("端末に残っている続きの記録を同期しています…");}
       return;
     }
-    if (localChanged && remoteChanged) {
-      if (localDigest === remoteDigest) {
-        writeCloudSyncMeta(userId, remoteRow.revision, localDigest);
-        writeLocalCloudOwner(userId);
-        clearCloudAccountSwitch();
-        clearCloudConflict();
-        cloudSyncStatus("別の端末での変更も反映済みです。", "success");
-      } else {
-        setCloudConflict({ reason: "both-changed", remote: remoteRow });
-      }
-      return;
-    }
-    if (localChanged) {
-      // Upload only when the remote content still matches the last common version.
-      if (remoteDigest === meta.digest) {
-        await saveCloudSnapshot(userId, localSnapshot, Number(remoteRow.revision), guard);
-      } else {
-        setCloudConflict({ reason: "remote-changed", remote: remoteRow });
-      }
-      return;
-    }
-    if (remoteChanged) {
-      await applyRemoteSnapshot(userId, remoteRow, guard);
-    }
+    return saveCloudSnapshot(uid,guard.snapshot,rev,guard);
   }
 
   function clearCloudSyncRetry(resetCount = false) {
@@ -942,7 +977,7 @@
     const status = Number(error?.status || error?.context?.status || error?.cause?.status || 0);
     if (status === 408 || status === 425 || status === 429 || status >= 500) return true;
     if (navigator.onLine === false) return true;
-    if (error instanceof TypeError) return true;
+    if (error?.name==="AbortError"||error?.name==="TimeoutError") return true;
     const message = [error?.message, error?.details, error?.hint, error?.cause?.message]
       .filter(Boolean).join(" ");
     return /failed to fetch|fetch failed|network|timeout|timed out|connection|load failed|temporar|gateway|service unavailable|aborted/i.test(message);
@@ -959,7 +994,7 @@
     const baseDelay = Math.min(CLOUD_SYNC_RETRY_BASE_MS * (2 ** exponent), CLOUD_SYNC_RETRY_MAX_MS);
     const delay = Math.round(baseDelay * (0.85 + Math.random() * 0.3));
     cloudSyncRetryCount += 1;
-    cloudSyncStatus(`通信が不安定です。約${Math.max(1, Math.round(delay / 1000))}秒後に自動で再試行します（${cloudSyncRetryCount}/${CLOUD_SYNC_RETRY_LIMIT}）。`, "warning");
+    cloudSyncStatus(`通信を再確認しています。約${Math.max(1, Math.round(delay / 1000))}秒後に再試行します（${cloudSyncRetryCount}/${CLOUD_SYNC_RETRY_LIMIT}）。`,cloudSyncRetryCount>=3?"warning":"");
     cloudSyncRetryTimer = setTimeout(() => {
       cloudSyncRetryTimer = null;
       if (!cloudSyncUserId || pendingCloudConflict || pendingCloudAccountSwitch || navigator.onLine === false) return;
@@ -975,24 +1010,30 @@
       return cloudSyncPromise;
     }
     const button = $("mkCloudSyncNowBtn");
-    if (mode === "manual") clearCloudSyncRetry(true);
-    if (button && (mode === "auto" || mode === "manual")) button.disabled = true;
+    if(!cloudSyncUserId)return;
+    if(mode==="auto"&&(pendingCloudConflict||pendingCloudAccountSwitch||navigator.onLine===false))return;
+    if (mode === "manual") {revisionRetries=0;clearCloudSyncRetry(true);}
+    if(button)button.disabled=true;
     cloudSyncStatus("学習データを確認・同期しています…");
-    cloudSyncPromise = syncCloudCore(mode)
-      .then(() => {
-        cloudSyncLastSuccessAt = Date.now();
-        clearCloudSyncRetry(true);
-      })
-      .catch(error => {
-        if (error?.code === "MK_SYNC_CHANGED") {
-          cloudSyncStatus(error.message, "warning");
-          // Never repeat a destructive choice automatically.
-          cloudSyncAgain = mode === "auto" || mode === "manual";
+    const generation=cloudGeneration;
+    const run=()=>generation===cloudGeneration?syncCloudCore(mode):undefined;
+    cloudSyncPromise=Promise.resolve().then(()=>navigator.locks?.request?
+      navigator.locks.request("manakuru-cloud:"+cloudSyncUserId,run):run())
+      .catch(error=>{
+        if(generation!==cloudGeneration)return;
+        if(error?.code==="MK_SYNC_CHANGED"){
+          if((mode==="auto"||mode==="manual")&&!pendingCloudConflict&&!pendingCloudAccountSwitch){
+            cloudSyncStatus("新しい学習記録を続けて同期します。");
+            cloudSyncAgain=true;
+          }else cloudSyncStatus("確認中にデータが変わりました。再度ご確認ください。","warning");
           return;
         }
-        console.error("Manakuru cloud sync error:", error);
-        cloudSyncStatus(`同期できませんでした：${String(error?.message || "通信状態とSupabaseの設定を確認してください。")}`, "error");
-        scheduleCloudSyncRetry(error);
+        if(isRetryableCloudSyncError(error)&&(mode==="auto"||mode==="manual")&&!pendingCloudConflict&&!pendingCloudAccountSwitch){
+          scheduleCloudSyncRetry(error);
+        }else{
+          const detail=error?.name==="QuotaExceededError"?"端末の空き容量を確認してください。":String(error?.message||"通信状態を確認してください。");
+          cloudSyncStatus("同期を保留しました。"+detail,"error");
+        }
       })
       .finally(() => {
         cloudSyncPromise = null;
@@ -1051,8 +1092,10 @@
     const originalSetItem = Storage.prototype.setItem;
     const originalRemoveItem = Storage.prototype.removeItem;
     Storage.prototype.setItem = function(key, value) {
+      const tracked=this===localStorage&&isCloudStorageKey(key);
+      const before=tracked?this.getItem(key):null;
       const result = originalSetItem.call(this, key, value);
-      if (this === localStorage && isCloudStorageKey(key)) queueCloudSync();
+      if (tracked && before!==String(value)) queueCloudSync();
       return result;
     };
     Storage.prototype.removeItem = function(key) {
@@ -1069,7 +1112,10 @@
       if (!isLocalStorage) return;
       if (event.key === null || isCloudStorageKey(event.key)) queueCloudSync(700, "other-tab");
     });
-    $("mkCloudQuietNotice")?.addEventListener("click", openModal);
+    $("mkCloudQuietNotice")?.addEventListener("click", ()=>{
+      openModal();
+      setTimeout(()=>$("mkCloudSyncBox")?.scrollIntoView({block:"center"}),100);
+    });
     window.addEventListener("offline", renderCloudNotice);
     window.addEventListener("pagehide", flushPendingCloudSync);
     window.addEventListener("online", () => {
@@ -1102,7 +1148,7 @@
 
   async function handleCloudAccountSwitch(choice) {
     const pending = pendingCloudAccountSwitch;
-    if (!pending) return;
+    if (!pending||cloudSyncPromise) return;
     const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
     if (sessionError) throw sessionError;
     const userId = sessionData?.session?.user?.id;
@@ -1115,12 +1161,26 @@
     const guard = beginCloudCheck(userId);
     const latestRemote = await fetchCloudRow(userId);
     await guard.check();
+    if(pending!==pendingCloudAccountSwitch||latestRemote?.revision!==pending.remote?.revision){
+      if(pending===pendingCloudAccountSwitch)setCloudAccountSwitch(userId,latestRemote);
+      return;
+    }
+    const incoming=latestRemote?validateCloudSnapshot(latestRemote.data,userId):cloudSnapshot({});
+    // Switching the shared library must not transfer another account's scoped data.
+    const own=entries=>Object.fromEntries(Object.entries(entries).filter(([k])=>rules.scope(k,userId)));
+    const here=own(guard.snapshot.entries),there=own(incoming.entries);
+    const together=choice==="use-cloud"?{...here,...there}:{...there,...here};
     if (choice === "use-cloud") {
       if (!window.confirm("この端末には別アカウントのデータが残っています。現在の端末データを復元ポイントに保護したうえで、今回ログインしたアカウントのクラウドデータへ切り替えます。クラウドにデータがない場合は、この端末の学習データを空にします。続けますか？")) return;
       if (latestRemote) {
-        await applyRemoteSnapshot(userId, latestRemote, guard);
+        const record=await info(incoming,userId);
+        const target=validateCloudSnapshot(cloudSnapshot({...incoming.entries,...together}),userId);
+        await guard.check();
+        install(userId,target);
+        acknowledge(userId,latestRemote.revision,record);
+        queueCloudSync(350,"account-loaded");
       } else {
-        const emptySnapshot = cloudSnapshot({});
+        const emptySnapshot = cloudSnapshot(together);
         const saved = await saveCloudSnapshot(userId, emptySnapshot, 0, guard, true);
         if (!saved) return;
       }
@@ -1130,9 +1190,9 @@
 
     if (choice === "use-local") {
       if (!window.confirm("この端末に残っているデータを、今回ログインしたアカウントのクラウドへ保存します。以前のアカウントのデータを引き継ぐ操作です。続けますか？")) return;
-      const localSnapshot = guard.snapshot;
+      const localSnapshot = cloudSnapshot({...guard.snapshot.entries,...together});
       const expected = latestRemote ? Number(latestRemote.revision) : 0;
-      const saved = await saveCloudSnapshot(userId, localSnapshot, expected, guard);
+      const saved = await saveCloudSnapshot(userId, localSnapshot, expected, guard, true);
       if (saved) cloudSyncStatus("この端末のデータを現在のアカウントへ引き継ぎました。", "success");
     }
   }
@@ -1146,7 +1206,7 @@
     const guard = beginCloudCheck(uid);
     const row = await fetchCloudRow(uid);
     await guard.check();
-    const remote = row ? validateCloudSnapshot(row.data) : null;
+    const remote = row ? validateCloudSnapshot(row.data,uid) : null;
     const payload = {format:"manakuru-sync-safety-copy",version:1,savedAt:new Date().toISOString(),local:guard.snapshot,remote,remoteRevision:row?.revision??null};
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], {type:"application/json"}));
     const a = document.createElement("a");
@@ -1157,7 +1217,7 @@
   }
 
   async function handleCloudConflict(choice) {
-    if (!pendingCloudConflict) return;
+    if (!pendingCloudConflict||cloudSyncPromise) return;
     if (choice === "use-cloud") {
       if (!window.confirm("クラウドに保存されているデータで、この端末の学習データを置き換えます。置き換え前の端末データは自動復元ポイントに保護します。続けますか？")) return;
       await runCloudSync("use-cloud");
