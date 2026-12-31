@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const src=fs.readFileSync(require('node:path').join(__dirname,'../account-auth.js'),'utf8');
+const src=fs.readFileSync(require('node:path').join(__dirname,'account-auth.js'),'utf8');
 let events=[],removed=[],channels=[];
 const client={channel(name){const c={name,on(type,filter,cb){this.filter=filter;this.cb=cb;return this},subscribe(cb){this.status=cb;return this}};channels.push(c);return c},removeChannel(c){removed.push(c)}};
 const ctx=vm.createContext({supabaseClient:client,cloudRealtimeChannel:null,cloudRealtimeUserId:'',cloudSyncUserId:'a',queueCloudSync:(...args)=>events.push(args)});

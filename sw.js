@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v242';
+const CACHE_NAME = 'manakuru-yellow-v244';
 const APP_SHELL = [
   './',
   './index.html',
@@ -20,6 +20,8 @@ const APP_SHELL = [
   './guide239.js',
   './polish242.css',
   './polish242.js',
+  './journey244.css',
+  './journey244.js',
   './apple-touch-icon-180-v237.png',
   './icon-192-v237.png',
   './icon-512-v237.png',
@@ -176,7 +178,9 @@ const APP_SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const essential = new Set(['./','./index.html','./design2362.css','./design2362.js','./settings2365.css','./device237.css','./update2365.js','./brand-symbol.png']);
+    const essential = new Set(['./','./index.html','./design2362.css','./design2362.js','./settings2365.css','./device237.css','./update2365.js','./brand-symbol.png',
+      './journey244.css','./journey244.js','./game-hub.js','./companion217.js','./game-observatory.webp',
+      './tutorial238.js','./learning2363.css','./home205.js','./home205.css']);
     await cache.addAll([...essential].map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })));
     await Promise.allSettled(APP_SHELL.filter(path => !essential.has(path)).map(async path => {
       const request = new Request(new URL(path, self.registration.scope), { cache: 'reload' });

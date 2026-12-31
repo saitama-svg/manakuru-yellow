@@ -8,3 +8,9 @@ body.mk205 main>#statsView.panel{background:#fff!important;color:#18273f!importa
 body.mk205 #settingsView .update2365{margin:12px 0!important}body.mk205 #settingsView .update2365 h3{color:var(--m236-ink)!important}.update2365 .settings2365-links{margin:8px 0}.update2365 p{font-size:13px;line-height:1.6}
 @media(max-width:620px){.g239grid{grid-template-columns:1fr}.g239flow{margin:8px 0}.g239flow li{padding:7px;font-size:13px}.g239 header{padding:12px!important}}
 }
+
+@media screen {
+body.mk205 #usageView .g239 input::placeholder{color:var(--m236-sub,#57677e);opacity:1}
+body.mk205 #usageView .g239item button{white-space:normal;overflow-wrap:anywhere;min-height:44px}
+body.mk205 #usageView .g242-category>summary{overflow-wrap:anywhere}
+}

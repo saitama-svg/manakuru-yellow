@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const src=fs.readFileSync(require('node:path').join(__dirname,'../account-auth.js'),'utf8');
+const src=fs.readFileSync(require('node:path').join(__dirname,'account-auth.js'),'utf8');
 const node={hidden:true};let calls=0,clock=10000,id=0;const timers=new Map();
 const ctx=vm.createContext({$:()=>node,navigator:{onLine:true},Date:{now:()=>clock},setTimeout:(fn,ms)=>{timers.set(++id,{fn,ms});return id},clearTimeout:i=>timers.delete(i),runCloudSync:()=>calls++,clearCloudSyncRetry:()=>{},cloudSyncUserId:'u',cloudSyncSuppressed:false,pendingCloudConflict:null,pendingCloudAccountSwitch:null,cloudSyncTimer:null,cloudSyncRetryTimer:null});
 vm.runInContext(src.slice(src.indexOf('  let cloudDirtySince'),src.indexOf('  function showStatus'))+src.slice(src.indexOf('  function queueCloudSync'),src.indexOf('  function installCloudSyncWatchers')),ctx);

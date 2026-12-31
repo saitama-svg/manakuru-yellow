@@ -13,3 +13,6 @@ body.mk205 #dataManagementView .data-warning{background:var(--m236-soft)!importa
 .update2365 h3{margin:0 0 8px;color:inherit}.update2365 p{color:inherit;overflow-wrap:anywhere}
 @media(max-width:620px){.settings2365-intro,.update2365{padding:12px!important}#dataManagementView .data-actions>button{flex:1 1 140px}#dataManagementView .autosave-manage-line{flex-wrap:wrap}}
 }
+
+/* Keep pale shortcut surfaces readable in night mode. */
+body.night236 .settings2365-links button,html.night236 .settings2365-links button{background:var(--m236-card,#1b283d);color:var(--m236-ink,#f2f5ff)}

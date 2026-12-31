@@ -7,7 +7,7 @@ body.mk205 main > :is(#inputCardView,#inputListView,#registerView,#manageView,#t
 body.mk205 :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel) {
  --learn-paper:#fff; --learn-ink:#18273f; --learn-sub:#57677e; --learn-line:#dfe6ef;
 }
-body.mk205 :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel).panel {background:var(--learn-paper)!important;color:var(--learn-ink)!important;}
+body.mk205 main > :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel).panel {background:var(--learn-paper)!important;color:var(--learn-ink)!important;}
 body.mk205 :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel) > h2 {
  font-size:clamp(21px,2.2vw,28px)!important; font-weight:800!important; line-height:1.4!important; color:var(--learn-ink)!important; margin:0 0 10px!important; padding:0!important; border:0!important;
 }
