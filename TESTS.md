@@ -1,3 +1,6 @@
+## v246
+Node v22: tests/*.test.cjs 120/120 合格。旧配置を復元し、旧表示名・旧月次シーズンの期待値4件を現行仕様に修正。SW登録・更新・実機・本番DBは未検証。
+
 # テスト手順
 ## 自動テスト
 Node.js 18以上。リポジトリ最上位に tests/ を置き `node --test tests/progression.test.cjs` を実行。外部依存なし。実際の progression.js をVM内で動かす単体テスト。DOM・保存・日付・講座を模擬するため実ブラウザの代替ではない。

@@ -1,6 +1,6 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const {seasonAt}=require('../game-seasons.js');
-test('JST month boundary',()=>{assert.equal(seasonAt(Date.parse('2026-12-31T14:59:59Z')).id,'2026-12');assert.equal(seasonAt(Date.parse('2026-12-31T15:00:00Z')).id,'2027-01');});
-test('leap February',()=>{const s=seasonAt(Date.parse('2028-02-15T00:00:00Z'));assert.equal(s.end-s.start,29*86400000);});
+test('JST month boundary',()=>{assert.equal(seasonAt(Date.parse('2026-12-31T14:59:59Z')).id,'2026-12');assert.equal(seasonAt(Date.parse('2026-12-31T15:00:00Z')).id,'season-2027-01-bimonthly');});
+test('leap-year January–February',()=>{const s=seasonAt(Date.parse('2028-02-15T00:00:00Z'));assert.equal(s.end-s.start,60*86400000);});
 test('exclusive end',()=>{const s=seasonAt(Date.parse('2026-04-15T00:00:00Z'));assert.equal(seasonAt(s.end-1).id,s.id);assert.equal(seasonAt(s.end).id,'2026-05');});
 test('invalid date rejected',()=>assert.throws(()=>seasonAt(NaN)));
 const {decode,apply,progress}=require('../game-seasons.js');

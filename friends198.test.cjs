@@ -8,5 +8,5 @@ test('local QR matrix and invite payload; no remote image service',()=>{
 });
 test('friends navigation, usage, notification and cache are consistent',()=>{
  const sw=read('sw.js'),index=read('index.html');for(const name of ['public-profile.js','friends198.css','qrcode-generator.js']){assert.ok(sw.includes('./'+name));assert.ok(index.includes('./'+name));}
- assert.ok(read('game-hub.js').includes("['friends','フレンド'"));assert.ok(index.includes('相手が承認'));assert.ok(JSON.parse(read('announcements.json')).announcements.some(a=>a.id==='2026-12-28-v198-friends'));
+ assert.ok(read('game-hub.js').includes("['friends','フレンド・仲間'"));assert.ok(index.includes('相手が承認'));assert.ok(JSON.parse(read('announcements.json')).announcements.some(a=>a.id==='2026-12-28-v198-friends'));
 });
