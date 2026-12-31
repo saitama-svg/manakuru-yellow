@@ -8,6 +8,7 @@
     ['missions','ミッション','今日の目標と星空切手','M9 5H5v16h14V5h-4 M9 3h6v4H9z M8 14l3 3 5-6'],
     ['shop','ショップ・図鑑','星空の商店街で試着','M4 11v10h16V11M5 3h14l3 6a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2z M10 21v-6h4v6'],
     ['seasons','シーズン','みんなの星空とマナパス','M4 5h16v16H4z M4 9h16 M8 3v4 M16 3v4'],
+    ['friends','フレンド・仲間','招待・交流・公開設定','M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 8h5M19.5 5.5v5'],
     ['companion','相棒','学びを共にする仲間','M3 21l14-14M6 18Q4 4 21 3q0 7-3 10l-6 1 4 2q-3 3-10 2']
   ];
   const get = id => document.getElementById(id);
@@ -51,7 +52,9 @@
       } else if (id === 'companion' && window.ManakuruCompanion) {
         dispose = window.ManakuruCompanion.render(main,render);
       } else if (id === 'profile' && window.ManakuruGameProfile) {
-        dispose = window.ManakuruGameProfile.render(main,options);
+        dispose = window.ManakuruGameProfile.render(main,options,()=>render('friends'));
+      } else if (id === 'friends' && window.ManakuruPublicProfile) {
+        dispose = window.ManakuruPublicProfile.render(main,options);
       } else {
         const p = document.createElement('p');
         p.className = 'gh-pending';

@@ -1,0 +1,15 @@
+@media screen {
+.settings2365-intro,.update2365{padding:16px!important;border:1px solid var(--m236-line,#e3e8ef)!important;border-radius:16px!important;background:var(--m236-card,#fff)!important;color:var(--m236-ink,#18273f)!important;margin:0 0 16px!important;text-align:left}
+.settings2365-intro>span{font-size:12px;font-weight:700;color:var(--m236-sub,#57677e)}
+.settings2365-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin:12px 0}
+.settings2365-links button{min-height:44px;border:1px solid var(--m236-line,#e3e8ef);border-radius:10px;background:var(--m236-soft,#f6f8fb);color:var(--m236-ink,#18273f);font:inherit;padding:8px;white-space:normal}
+body.mk205 main>#dataManagementView.panel{width:min(1112px,93%)!important;max-width:none!important;margin:16px auto!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--m236-ink)!important}
+body.mk205 #dataManagementView :is(.data-section,.autosave-manage-box,.data-overview){background:var(--m236-card)!important;border:1px solid var(--m236-line)!important;border-radius:16px!important;padding:16px!important;margin:12px 0!important;color:var(--m236-ink)!important}
+body.mk205 #dataManagementView :is(h2,h3,p){color:var(--m236-ink)!important;overflow-wrap:anywhere}
+body.mk205 #dataManagementView .data-warning{background:var(--m236-soft)!important;color:var(--m236-ink)!important;border:1px solid var(--m236-line)!important}
+#dataManagementView .data-actions{display:flex;flex-wrap:wrap;gap:8px}#dataManagementView button{min-height:44px;white-space:normal}
+#manakuruAccountModal :is(.mk-account-profile-card,.mk-cloud-sync-box,.mk-ranking-box,.mk-recovery-manage){border-radius:14px;padding:14px;margin-block:12px;overflow-wrap:anywhere}
+#manakuruAccountModal button{min-height:44px;white-space:normal}
+.update2365 h3{margin:0 0 8px;color:inherit}.update2365 p{color:inherit;overflow-wrap:anywhere}
+@media(max-width:620px){.settings2365-intro,.update2365{padding:12px!important}#dataManagementView .data-actions>button{flex:1 1 140px}#dataManagementView .autosave-manage-line{flex-wrap:wrap}}
+}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v236.4';
+const CACHE_NAME = 'manakuru-yellow-v242';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,6 +12,18 @@ const APP_SHELL = [
   './course2362.css',
   './learning2363.css',
   './game2364.css',
+  './settings2365.css',
+  './device237.css',
+  './tutorial238.css',
+  './tutorial238.js',
+  './guide239.css',
+  './guide239.js',
+  './polish242.css',
+  './polish242.js',
+  './apple-touch-icon-180-v237.png',
+  './icon-192-v237.png',
+  './icon-512-v237.png',
+  './update2365.js',
   './course2363.css',
   './brand-wordmark.png',
   './brand-wordmark-dark.png',
@@ -164,7 +176,13 @@ const APP_SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })));
+    const essential = new Set(['./','./index.html','./design2362.css','./design2362.js','./settings2365.css','./device237.css','./update2365.js','./brand-symbol.png']);
+    await cache.addAll([...essential].map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })));
+    await Promise.allSettled(APP_SHELL.filter(path => !essential.has(path)).map(async path => {
+      const request = new Request(new URL(path, self.registration.scope), { cache: 'reload' });
+      const response = await fetch(request);
+      if (response.ok) await cache.put(request, response);
+    }));
     await self.skipWaiting();
   })());
 });
@@ -184,7 +202,7 @@ async function shellResponse(request, key, navigation) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 3500);
   try {
-    const response = await fetch(request, { signal: controller.signal, cache: 'no-cache' });
+    const response = await fetch(request, { signal: controller.signal, cache: 'no-store' });
     if (response.ok) {
       // A cache write failure must not hide a valid network response.
       try { await cache.put(key, response.clone()); } catch (_) {}

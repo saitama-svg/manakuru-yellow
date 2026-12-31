@@ -1,0 +1,17 @@
+/* v237: scoped responsive refinements; no global overflow hiding. */
+@media screen {
+body.mk205 main > :is(#settingsView,#appearanceView,#dataManagementView,#printView,#usageView) {box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
+body.mk205 :is(#settingsView,#appearanceView,#dataManagementView,#registerView,#manageView,#tagView,#sharedLibraryView) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){box-sizing:border-box;min-width:0;max-width:100%}
+.settings2365-links > button{min-width:0;overflow-wrap:anywhere}
+.update237-note{font-size:.875rem;line-height:1.65}
+body.mk205 :is(.manage-toolbar,.tag-toolbar,.input-list-toolbar,.data-actions,.settings2365-links) > *{min-width:0;max-width:100%}
+@media(max-width:620px){
+body.mk205 main > :is(#settingsView,#appearanceView,#printView,#usageView).panel{width:calc(100% - 20px)!important;margin-inline:auto!important;padding:12px!important}
+body.mk205 :is(#settingsView,#appearanceView,#dataManagementView) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px!important}
+body.mk205 :is(.manage-toolbar,.tag-toolbar,.input-list-toolbar,.data-actions){flex-wrap:wrap}
+.settings2365-links button{min-height:44px}
+}
+@media(max-width:360px){.settings2365-links{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:480px) and (orientation:landscape){.update2365,.settings2365-intro{padding:12px!important}}
+}
+@media(prefers-reduced-motion:reduce){.startup-splash,.startup-splash-mark,.startup-splash-title,.startup-splash-subtitle{animation:none!important;transition:none!important}}

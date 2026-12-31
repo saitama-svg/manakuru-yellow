@@ -125,7 +125,7 @@ function dashboard(){
  const choices=m.ready?quick('spacedTab','review','今日の復習',m.enabled?m.due+'問が対象':'休止中','coral',m.due)+quick('rouletteTab','bolt','一問一答','学習画面へ','blue')+quick('inputCardTab','card','カード学習','見て覚える','mint')+quick('mockTestTab','test','模擬テスト','実力を試す','lilac'):
  quick('official','book','公式問題集','選んで追加','blue')+quick('registerTab','pen','問題登録','自分で作る','coral')+quick('courseTab','study','講座','基礎を学ぶ','mint')+quick('blankStudyTab','note','白紙勉強法','自由に書く','lilac');
  return heading('今日の学習','<span class="date">'+I('calendar',17)+dd(new Date())+'</span>')+
- '<div class="layout"><div class="lead">'+hero(m)+'</div>'+goalCard(m)+'<section class="short"><div class="line"><h2>'+(m.ready?'すぐに学習':'学習を始める')+'</h2>'+sm('study','すべて見る')+'</div><div class="shortGrid">'+choices+'</div></section>'+recent()+'<section class="side">'+obs()+tileRow('star','stars','星結び','ソラと6問で対戦','peach')+'</section></div>'
+ '<div class="layout"><div class="lead">'+hero(m)+(!m.ready&&!busy()?sm('tutorial238','はじめての使い方'):'')+'</div>'+goalCard(m)+'<section class="short"><div class="line"><h2>'+(m.ready?'すぐに学習':'学習を始める')+'</h2>'+sm('study','すべて見る')+'</div><div class="shortGrid">'+choices+'</div></section>'+recent()+'<section class="side">'+obs()+tileRow('star','stars','星結び','ソラと6問で対戦','peach')+'</section></div>'
 }
 function study(){
  const m=model();
@@ -143,7 +143,7 @@ function favorites(){
 }
 function menu(){
  const box=([title,...arr])=>'<section class="box"><h2>'+title+'</h2><div class="miniGrid">'+arr.map(([a,t,k])=>B(a,I(k,18)+t)).join('')+'</div></section>';
- return heading('その他')+favorites()+'<div class="two">'+groups.map(box).join('')+'</div>'
+ return heading('その他')+sm('tutorial238','はじめての使い方')+favorites()+'<div class="two">'+groups.map(box).join('')+'</div>'
 }
 
 root.innerHTML='<header id="top"></header><main id="app" tabindex="-1"></main><nav id="dock" aria-label="メインメニュー"></nav><dialog id="sheet" aria-labelledby="dt"></dialog>';
@@ -236,6 +236,7 @@ function deckSheet(i){
 function action(code){
  const [a,n,to]=code.split(':');
  if(a==='find')return sheet('機能を検索',finder('lookup','例　白紙、マナ単、協力')+'<div id="matches">'+search('')+'</div>');
+ if(a==='tutorial238'){window.ManakuruTutorial238?.open();return;}
  if(a==='trial'||a==='answer')return tryOne(a==='answer');
  if(a==='goal'){
    const m=model();
