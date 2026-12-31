@@ -27,6 +27,7 @@
   function fillHero() {
     if(!hub || hub.dataset.page!=='home')return;
     const hero=hub.querySelector('.gh-hero');
+    if(!hero)return;
     let card=hero.querySelector('.partner244');
     if(!card) {
       card=document.createElement('button');
@@ -45,7 +46,7 @@
       title.textContent=c.name;
       caption.textContent=c.total ? (c.met===c.total ? '進化できます' : '進化条件 '+c.met+' / '+c.total) : '完全体 ・ '+c.xp+' 育成XP';
     }else{
-      if(c)for(const id of ['lunaris','lumidra','fleio'])art.append(portrait(id,1));
+      if(c)for(const id of ['lunaris','lumidra','fleio']){const img=portrait(id,1);if(img)art.append(img);}
       title.textContent=c?'最初の相棒':'相棒を見る';
       caption.textContent=c?'5体から選ぶ':'育成と記録';
     }
@@ -118,6 +119,7 @@
     });
     const toggle=by('wrongListToggle');
     if(wrong && by('wrongList').classList.contains('visible'))toggle.click();
+    else if(!wrong)by('wrongList').classList.remove('visible');
     toggle.hidden=!wrong;
     toggle.setAttribute('aria-expanded','false');
     const retry=[...new Set([...roundUnsureIndices,...roundWrongIndices])];
