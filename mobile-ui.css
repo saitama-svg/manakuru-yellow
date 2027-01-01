@@ -2358,11 +2358,6 @@
   .mk-phone-fold[aria-expanded=true]::after{content:"−"}
   body .app main .mk-phone-fold[aria-expanded=false]+* {display:none!important}
   #statsView .stats-panel-intro,#spacedView .spaced-panel-intro,#statsView .review-rule{font-size:12px;line-height:1.55;margin:6px 0 9px}
-  #statsOverview {grid-template-columns:repeat(6,minmax(0,1fr));margin:8px 0;gap:5px}
-  #statsOverview .overview-card {grid-column:span 2;padding:7px 3px;border-radius:11px;box-shadow:none;min-width:0}
-  #statsOverview .overview-card:nth-child(n+4){grid-column:span 3}
-  #statsOverview .label,#statsOverview .sub{font-size:11px;line-height:1.35;margin:0;color:#51655f}
-  #statsOverview .value{font-size:19px;margin:3px 0}
   #statsView #studyTrends{margin:8px 0}
   #statsView #studyTrends summary{padding:9px 10px;font-size:14px}
   #statsView .smart-study-box{margin-bottom:10px}

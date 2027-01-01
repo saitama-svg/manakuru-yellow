@@ -244,11 +244,11 @@
       <div class="battle-shell">
         <header class="battle-hero">
           <div class="battle-hero-mark">M</div>
-          <div class="battle-hero-copy"><span>MANAKURU YELLOW / LIVE BATTLE</span><h2>オンライン対戦</h2><p>公式の歴史・地理問題で、友達と同時にチャレンジ。</p></div>
+          <div class="battle-hero-copy"><span>MANAKURU YELLOW / LIVE BATTLE</span><h2>オンライン対戦</h2><p>歴史・地理で友達と対戦。ログインが必要です。</p></div>
         </header>
         <div class="battle-home-grid">
           <section class="battle-card battle-create-card">
-            <div class="battle-card-icon">＋</div><h3>ルームを作る</h3><p>問題・難易度・時間を選んで、対戦ルームを作成します。</p>
+            <div class="battle-card-icon">＋</div><h3>ルームを作る</h3>
             <label>教科<select id="battleSubject"><option value="history">中学歴史</option><option value="geography">中学地理</option><option value="mixed">歴史＋地理</option></select></label>
             <label>難易度<select id="battleDifficulty"><option value="all">すべて</option><option value="基本">基本</option><option value="標準">標準</option><option value="入試">入試</option></select></label>
             <div class="battle-form-row"><label>問題数<select id="battleQuestionCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label><label>制限時間<select id="battleTimeLimit"><option value="15">15秒</option><option value="20" selected>20秒</option><option value="30">30秒</option></select></label></div><p id="battleQuestionAvailability" class="battle-hint" aria-live="polite"></p>
@@ -266,7 +266,7 @@
           <button class="battle-history-open" id="battleHistoryOpenBtn" type="button"><span aria-hidden="true">↺</span><span><strong>対戦履歴を見る</strong><small>過去の結果と復習問題を確認</small></span><b aria-hidden="true">›</b></button>
         </div>
         <section class="battle-howto"><h3>対戦の流れ</h3><div class="battle-steps"><span><b>1</b> ルーム作成</span><span><b>2</b> コード共有</span><span><b>3</b> 同時に4択</span><span><b>4</b> 結果発表</span></div></section>
-        <div class="battle-note"><strong>参加条件</strong><p>オンライン対戦にはログインが必要です。初期版は2〜8人の招待コード式個人戦です。ゲスト利用や通常の学習機能には影響しません。</p></div>
+        <div class="battle-note"><strong>参加条件</strong><p>招待コードで参加する２〜８人の個人戦です。通常の学習には影響しません。</p></div>
         <p id="battleStatus" class="battle-status" role="status" aria-live="polite">対戦する教科と設定を選んでください。</p>
       </div>`;
     state.lastRenderedKey="";

@@ -6,4 +6,37 @@ test('existing device receives one summary, retains read ids',async()=>{const b=
 test('all summarized updates previously read means no new summary alert',async()=>{const b=boot({dismissedIds:data.announcements.find(n=>n.id==='2026-12-28-v199.1-summary').replaces,lastSharedSetIds:[]});await b.api.initialize();assert.ok(!b.api.unreadNotices().some(n=>n.id==='2026-12-28-v199.1-summary')); assert.equal(b.api.unreadNotices().length,b.api.latestNotices().length-1);});
 test('new same-day announcement remains visible after migration',async()=>{data.announcements.unshift({id:'new',date:'2026-12-28',type:'update',title:'new'});const b=boot({compactInitialized:true,dismissedIds:['2026-12-28-v199.1-summary'],lastSharedSetIds:[]});await b.api.initialize();assert.ok(b.api.unreadNotices().some(n=>n.id==='new'));data.announcements.shift();});
 
-test('pages preserve all unread ids and mark only displayed notices',async()=>{const b=boot({compactInitialized:true,dismissedIds:[],lastSharedSetIds:[]});await b.api.initialize();const expected=new Set(b.api.unreadNotices().map(n=>n.id));assert.ok(expected.size>3);while(b.api.unreadNotices().length){const before=b.api.unreadNotices().length;const page=b.api.noticePage();assert.ok(page.shown.length<=3);assert.equal(page.remaining.length,Math.max(0,before-3));for(const n of page.shown){if(expected.has(n.id))expected.delete(n.id);}b.api.markRead(page.shown);assert.equal(b.api.unreadNotices().length,Math.max(0,before-3));}assert.equal(expected.size,0);});
+test('digest groups by topic without dropping source ids or reading important entries',async()=>{
+ const additions=Array.from({length:100},(_,i)=>({id:'jan-'+i,date:'2027-01-02',topic:'topic-'+(i%6),title:'release '+i}));
+ additions.push({id:'urgent',type:'important',date:'2027-01-02',title:'urgent'});
+ data.announcements.unshift(...additions);
+ try {
+   const b=boot({compactInitialized:true,dismissedIds:['retained'],lastSharedSetIds:[]});
+   await b.api.initialize();
+   const {normal,shown,remaining,urgent}=b.api.noticePage();
+   assert.equal(normal.filter(n=>n.id.startsWith('jan-')).length,100);
+   assert.equal(shown.length,3);
+   const groups=[...shown,...remaining].filter(n=>n.id.startsWith('jan-'));
+   assert.deepEqual(groups.map(n=>n.id),Array.from({length:6},(_,i)=>'jan-'+i));
+   assert.equal(urgent.length,1);
+   b.api.markRead(normal);
+   assert.equal(b.api.unreadNotices().length,1);
+   assert.equal(b.api.unreadNotices()[0].id,'urgent');
+   assert.ok(b.state().dismissedIds.includes('retained'));
+   b.api.markRead(urgent);
+   assert.equal(b.api.unreadNotices().length,0);
+   assert.equal(b.api.collectNotices().length,data.announcements.length);
+ } finally {data.announcements.splice(0,additions.length);}
+});
+test('new sets share one row, history-only patches never light the bell',async()=>{
+ const b=boot({compactInitialized:true,dismissedIds:data.announcements.map(n=>n.id),lastSharedSetIds:[],
+  autoAnnouncements:[{id:'oldfix',type:'update',date:'2027-01-04',historyOnly:true},
+    ...['A','B'].map(id=>({id,type:'new-sets',source:'automatic',items:[id],date:'2027-01-03'}))]});
+ await b.api.initialize();
+ const page=b.api.noticePage();
+ assert.equal(page.normal.length,2);
+ assert.equal(page.shown.length,1);
+ assert.equal(page.shown[0].items.length,2);
+ b.api.markRead(page.normal);
+ assert.equal(b.api.unreadNotices().length,0);
+});

@@ -1,0 +1,82 @@
+"""Local guest regression, with synthetic decks only. Use qa.py's local server."""
+from qa import *
+errors=[]
+p=page(390,844)
+p.on("pageerror",lambda e:errors.append(str(e)))
+ev=p.evaluate
+def go(v):
+ ev("switchView('%s')"%v);p.wait_for_timeout(140)
+def click(s):p.locator(s).first.click()
+p.goto(origin);p.wait_for_timeout(2000)
+go('stats');assert p.locator('#statsStart256').is_visible()
+click('#statsLibrary256');assert p.locator('#libraryView').is_visible()
+go('register')
+assert not p.locator('#aiInput').is_visible()
+click('#import256 summary')
+p.fill('#aiInput','Q1. star\nA1. 星\nQ2. sky\nA2. 空')
+click('#formatAiBtn'); click('#useFormattedBtn')
+assert ev("dataInput.value.includes('star') && dataInput.value.includes('星') && !import256.open")
+print('import passed')
+go('sharedLibrary')
+p.wait_for_selector('.shared-set-card')
+click('#moreFilters256 summary')
+p.wait_for_function('sharedLibraryGrade.options.length>1')
+p.select_option('#sharedLibraryGrade',index=1)
+p.wait_for_timeout(160)
+n=p.locator('.shared-set-card:visible').count()
+assert 0<n<p.locator('.shared-set-card').count()
+click('#moreFilters256 summary')
+click('#sharedLibraryBulkBar summary')
+click('[data-shared-bulk-action=select-visible]')
+p.wait_for_timeout(160)
+assert ev('sharedLibrarySelectedCount.textContent')==str(n)
+click('[data-shared-bulk-action=clear]')
+click('.shared-set-card:visible .setInfo256 summary')
+click('.shared-set-card:visible [data-shared-action=preview]')
+p.wait_for_selector('.shared-set-preview')
+assert p.locator('.shared-set-card:visible .setInfo256[open]').count()==1
+print('filter, bulk, preview passed')
+go('settings')
+click('[data-setting-jump=keyboardShortcutSettings]')
+assert p.locator('#shortcutRevealSelect').is_visible()
+ev(r"""() => {
+ deckLibrary=[{id:'d1',title:'中学英語',words:'cat\t猫\nsky\t空\nstar\t星',updatedAt:Date.now(),direction:'forward',questionCount:'all',spacedReviewEnabled:true}];
+ openDeck(deckLibrary[0],false);
+}""")
+go('stats')
+assert p.locator('#startUnseenBtn').is_enabled()
+click('#statsFilter256 summary')
+p.select_option('#statsDifficultyFilter','unseen')
+assert '未学習' in p.locator('#activeFilter256').inner_text()
+click('#statsFilter256 summary')
+click('#studyTrends summary');p.wait_for_selector('#studyTrends .tr-result > *')
+click('#studyTrends summary')
+assert not p.locator('#startUnseenBtn').is_visible()
+click('#startWeakBtn')
+assert ev('started && activeIndices.length===3')
+print('settings, stats and round passed')
+issues=[]
+for w,h in [(320,568),(390,844),(844,390),(1366,800)]:
+ p.set_viewport_size(dict(width=w,height=h))
+ for view in ['stats','register','sharedLibrary','settings','dataManagement','usage','manage','spaced','appearance','mockTest','tag','timeAttack','multiStudy','print','inputCard','inputList','blankStudy','officialMaterials','battle']:
+  go(view)
+  width=ev('document.documentElement.scrollWidth')
+  if width>w+1:issues.append((view,w,width))
+  if os.environ.get('SURVEY') and w==390 and view in ['stats','sharedLibrary','register','usage']:p.screenshot(path='screen-'+view+'.jpg')
+ go('home205')
+ click('#mky205 [data-a=notices]')
+ assert p.locator('.mky-notice-list>.mky-brief').count()==3
+ click('.mky-brief summary')
+ p.wait_for_selector('.mky-brief-body')
+ click('.mky-notice-tabs [data-mode=history]')
+ click('.mky-notice-history-day summary')
+ click('.mky-notice-history-day .mky-brief summary')
+ p.wait_for_selector('.mky-brief-body')
+ assert ev('mkyNoticeList.scrollWidth<=mkyNoticeList.clientWidth+1')
+ p.keyboard.press('Escape')
+ assert not p.locator('.mky-notice-overlay').is_visible()
+ print(w,'done')
+b.close();pw.stop();srv.shutdown()
+assert not issues,issues
+assert not errors,errors
+print('PASS')

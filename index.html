@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v256.1.3 -->
+<!-- MANAKURU-YELLOW-BUILD: v256.3 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
@@ -4157,11 +4157,11 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
     <section id="inputCardView" class="panel input-learning-panel" aria-labelledby="inputCardHeading">
       <div class="input-page-heading">
         <div><span class="input-page-kicker">INPUT / 01</span><h2 id="inputCardHeading">カードで覚える</h2></div>
-        <p>答えを確認しながら、自分のペースで1問ずつ覚えます。</p>
+        <p>１問ずつ答えを確認しましょう。</p>
       </div>
       <div id="inputCardEmpty" class="input-empty" hidden>
         <div class="input-empty-icon">📘</div><h3>まだ問題がありません</h3>
-        <p>先に問題と答えを登録すると、ここでカード学習ができます。</p>
+        
         <button type="button" class="input-primary-button" id="inputCardGoRegister">問題を登録する</button>
       </div>
       <div id="inputCardContent">
@@ -4203,12 +4203,12 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
                   <button type="button" class="handwriting-tool-button is-clear" data-writing-action="clear">全消去</button>
                 </div>
                 <div class="handwriting-canvas-frame"><canvas id="inputHandwritingCanvas" class="handwriting-canvas" aria-label="インプット用手書きスペース。ペン、指、マウスで自由に書けます。" tabindex="0"></canvas></div>
-                <p class="handwriting-note">書いた内容は一時的なメモです。問題を切り替えると消去され、成績には記録されません。</p>
+                <p class="handwriting-note">メモは問題を切り替えると消えます。成績には残りません。</p>
               </div>
             </details>
           </div>
           <div class="input-card-marking">
-            <p>確認したら、今の理解度を記録できます。テストの正解数には加算されません。</p>
+            <p>理解度だけを記録します。テストの正解数は変わりません。</p>
             <div class="input-status-actions">
               <button type="button" id="inputMarkLearned" class="input-status-button learned">✓ 覚えた</button>
               <button type="button" id="inputMarkUnsure" class="input-status-button unsure">↻ まだ不安</button>
@@ -4228,11 +4228,11 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
     <section id="inputListView" class="panel input-learning-panel" aria-labelledby="inputListHeading">
       <div class="input-page-heading">
         <div><span class="input-page-kicker">INPUT / 02</span><h2 id="inputListHeading">一覧で覚える</h2></div>
-        <p>全体を見渡し、答えを隠したり表示したりしながら確認します。</p>
+        <p>答えを隠してまとめて確認できます。</p>
       </div>
       <div id="inputListEmpty" class="input-empty" hidden>
         <div class="input-empty-icon">📋</div><h3>まだ問題がありません</h3>
-        <p>先に問題と答えを登録すると、一覧でまとめて確認できます。</p>
+        
         <button type="button" class="input-primary-button" id="inputListGoRegister">問題を登録する</button>
       </div>
       <div id="inputListContent">
@@ -4401,26 +4401,17 @@ body.course-portal-active .mascot,html.course-portal-active .mascot{display:none
     <section id="registerView" class="panel">
       <h2>タイトル・単語登録</h2>
 
-      <div class="import-box">
-        <h3>🤖 AIで作った問題を貼り付け</h3>
-        <p class="import-lead">ChatGPTなどで作った「問題＋答え」を、整った表でなくてもそのまま貼り付けてください。自動で問題・答えの2列に整え、確認してから登録できます。</p>
-        <div class="import-example">例：
-Q1. 大化の改新が始まった年は？
-A1. 645年
-
-Q2. 鎌倉幕府を開いた人物は？ → 源頼朝</div>
-        <textarea id="aiInput" class="import-textarea" placeholder="ここにAIが作った問題と解答を貼り付けてください。
-
-Q1. 大化の改新が始まった年は？
-A1. 645年
-
-Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
+      <details class="fold256" id="import256">
+        <summary>AIで作った問題を貼り付ける</summary>
+        <div class="import-box">
+        <label for="aiInput" class="import-lead">問題と答えを貼り付けて、２列に整えます。</label>
+        <textarea id="aiInput" class="import-textarea" placeholder="Q1. 大化の改新が始まった年は？&#10;A1. 645年&#10;&#10;鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <div class="row import-actions">
           <div class="import-actions-left">
             <button class="action main" id="formatAiBtn" type="button">自動で整形する</button>
             <button class="action sub" id="clearAiBtn" type="button">貼り付け欄をクリア</button>
           </div>
-          <div class="import-format-status" id="importFormatStatus">Q/A形式・番号形式・「→」形式・タブ区切り・表形式・空白区切りに対応</div>
+          <div class="import-format-status" id="importFormatStatus">Q/A、番号、→、タブ、表、空白区切りに対応</div>
         </div>
         <div class="import-preview" id="importPreview">
           <div class="import-preview-head" id="importPreviewHead">整形結果</div>
@@ -4437,13 +4428,14 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         </div>
       </div>
 
+      </details>
       <label for="titleInput">タイトル</label>
       <input id="titleInput" type="text" placeholder="タイトルを入力（省略可）">
       <label for="dataInput">問題と答え</label>
-      <textarea id="dataInput" placeholder="言葉	意味
-開眼	何かの折に学芸などのこつを悟ること。
-面汚し	その人の属している集団の恥となること。"></textarea>
-      <div class="note">1行につき1セット。1列目が問題、2列目が答えです。Excelやスプレッドシートから2列をそのまま貼り付けできます。上限150セット。入力不備の行へ移動したり、問題と答えが完全一致する重複を整理できます。</div>
+      <textarea id="dataInput" placeholder="star	星
+sky	空
+moon	月"></textarea>
+      <div class="note">１行に１問、答えはタブで区切ります。表から２列を貼り付けてもOK。最大150問。</div>
       <div id="count" class="note">0セット</div>
       <div class="row" style="flex-wrap:wrap;gap:8px;margin:8px 0"><button type="button" class="action sub" id="regNextIssue">入力不備の行へ</button><button type="button" class="action sub" id="regRemoveDuplicates">完全一致の重複を整理</button><span id="regToolsStatus" class="note" role="status"></span></div>
 
@@ -4452,7 +4444,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           <div class="registration-audit-title">登録前チェック</div>
           <span class="registration-audit-status" id="registrationAuditStatus">入力待ち</span>
         </div>
-        <p class="registration-audit-message" id="registrationAuditMessage">問題と答えを入力すると、登録候補数と入力ミスを確認できます。</p>
+        <p class="registration-audit-message" id="registrationAuditMessage">入力すると、空欄や重複を確認できます。</p>
         <details id="registrationAuditDetails">
           <summary id="registrationAuditSummary">入力内容を一覧で確認</summary>
           <div class="registration-audit-table-wrap">
@@ -4483,7 +4475,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
 
     <section id="manageView" class="panel">
       <h2>🛠 問題管理</h2>
-      <p class="manage-panel-intro">現在の問題集の問題を検索・編集・削除・並び替えできます。ここでの変更は、その問題集だけに反映されます。</p>
+      <p class="manage-panel-intro">変更は今の問題集だけに反映されます。</p>
 
       <div class="manage-toolbar">
         <div class="manage-search-wrap">
@@ -4531,7 +4523,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
 
     <section id="tagView" class="panel">
       <h2>🏷️ 分野・タグ</h2>
-      <p class="tag-panel-intro">問題ごとにタグ（分野）を付け、1分野に絞ることも、複数の分野を選んでまとめて出題することもできます。例：江戸時代、文化史、人物</p>
+      <p class="tag-panel-intro">「江戸時代」「人物」などのタグで出題範囲を選べます。</p>
       <div class="tag-toolbar">
         <div class="tag-field"><label for="tagSearch">🔎 問題・答え・タグを検索</label><input id="tagSearch" type="search" placeholder="例：江戸、人物、645…"></div>
         <div class="tag-field"><label for="tagFilterSelect">🏷️ タグで絞る</label><select id="tagFilterSelect"><option value="">すべてのタグ</option></select></div>
@@ -4633,7 +4625,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       <div class="blank-study-hero">
         <div class="blank-study-eyebrow">RECALL · CHECK · REPEAT</div>
         <h2 id="blankStudyHeading">📝 白紙勉強法</h2>
-        <p>左側に解説・キーワード・ヒントを書き、右側の真っ白な紙に思い出した内容を書き出します。問題集と紐づけることも、自由なノートとして使うこともできます。確認して、何度でも再挑戦できます。</p>
+        <p>左にヒントを書き、思い出したことを右の白紙に書き出します。</p>
       </div>
 
       <div id="blankStudyLibrary" class="blank-study-library">
@@ -4642,7 +4634,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           <button type="button" id="blankStudyNewBtn" class="blank-study-primary">＋ 新しいノート</button>
         </div>
         <div id="blankStudyNotebookList" class="blank-study-notebook-list"></div>
-        <div class="blank-study-storage-note">ノートは現在の問題集やタグに依存しません。別のPC・別のHTMLファイルへ移す場合は、「データ管理」から全データのバックアップを作成してください。</div>
+        <div class="blank-study-storage-note">別の端末に移すときは「データ管理」で全データを保存してください。</div>
       </div>
 
       <div id="blankStudyEditor" class="blank-study-editor" hidden>
@@ -4742,7 +4734,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
 
     <section id="printView" class="panel print-panel" style="display:none;" aria-labelledby="printHeading">
       <h2 id="printHeading">🖨 印刷プリントを作る</h2>
-      <p class="print-panel-intro">問題を見ながら紙に答えを書けるプリントを作成します。語彙・英文・文章など、現在の問題集をそのまま使えます。外部サービスへの接続は不要です。</p>
+      <p class="print-panel-intro">今の問題集から、オフラインでもプリントを作れます。</p>
       <div id="printControls" class="print-controls">
         <label class="print-field">印刷形式
           <select id="printFormat">
@@ -4828,9 +4820,9 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
     </section>
 
     <section id="settingsView" class="panel">
-<div class="settings2365-intro"><span>設定・サポート</span><p>学習方法、見た目、アカウント、データを管理します。</p><div class="settings2365-links"><button type="button" data-setting-view="appearanceTab">デザイン設定</button><button type="button" data-setting-view="dataManagementTab">データ管理</button><button type="button" id="settings2365Account">アカウント・同期</button></div></div>
-      <h2>学習設定</h2><section class="study-settings update2365" aria-labelledby="update2365Heading"><h3 id="update2365Heading">アプリ情報・更新</h3><p>現在の画面：<strong>v256.1.3</strong></p><p>公開版を確認し、必要に応じて保存後に再読み込みしてください。</p><div class="settings2365-links"><button type="button" class="action main" id="update2365Check">最新版を確認・更新</button><button type="button" class="action sub" id="update2365Reload">アプリを再読み込み</button></div><p id="update2365Status" role="status" aria-live="polite">学習記録やログイン情報は削除しません。</p><p class="update237-note">アイコンが古い場合は、まず最新版に更新してアプリを閉じ、再度開いてください。端末によっては同期・バックアップを確認した上で、再インストールやホーム画面への再追加が必要です。</p></section><nav class="settings-jump187" aria-label="設定項目への移動"><button type="button" data-setting-jump="directionSettings187">出題</button><button type="button" data-setting-jump="navigationCustomizationSettings">メニュー</button><button type="button" data-setting-jump="keyboardShortcutSettings">キー操作</button><button type="button" data-setting-jump="saveSettingsBtn">保存</button><button type="button" class="settings-cross187" data-setting-view="appearanceTab">デザイン設定へ →</button></nav>
-      <p class="note" style="margin:-3px 0 14px;">出題方向や1回に解く問題数など、学習の進め方を設定します。デザインの変更は「デザイン設定」に分けています。</p>
+<div class="settings2365-intro"><span>設定・サポート</span><div class="settings2365-links"><button type="button" data-setting-view="appearanceTab">デザイン設定</button><button type="button" data-setting-view="dataManagementTab">データ管理</button><button type="button" id="settings2365Account">アカウント・同期</button></div></div>
+      <h2>学習設定</h2><nav class="settings-jump187" aria-label="設定項目への移動"><button type="button" data-setting-jump="directionSettings187">出題</button><button type="button" data-setting-jump="navigationCustomizationSettings">メニュー</button><button type="button" data-setting-jump="keyboardShortcutSettings">キー操作</button><button type="button" data-setting-jump="saveSettingsBtn">保存</button><button type="button" class="settings-cross187" data-setting-view="appearanceTab">デザイン設定へ →</button></nav>
+
       <div class="study-settings" style="margin-top:0;">
         <div class="study-settings-title" id="directionSettings187" tabindex="-1">出題設定</div>
         <div class="study-settings-grid">
@@ -4852,8 +4844,8 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
             </select>
           </div>
         </div>
-        <div class="note">「ランダム」は問題ごとに「言葉 → 意味」と「意味 → 言葉」をランダムに切り替えます。</div>
-        <div class="note" style="margin-top:5px;">※問題の途中で設定を変更した場合は、ルーレット画面の「↻ リセット」を押すと新しい設定が反映され、最初から始まります。</div>
+        <div class="note">「ランダム」は問題ごとに出題方向が変わります。</div>
+        <div class="note" style="margin-top:5px;">途中で変更したら「↻ リセット」で新しい設定を使って最初から始めます。</div>
       </div>
       <div class="study-settings" id="navigationCustomizationSettings">
         <div class="study-settings-title">上部メニューのカスタマイズ</div>
@@ -4884,11 +4876,12 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <button class="action main" id="saveSettingsBtn">設定を保存</button>
       </div>
 
+      <section class="study-settings update2365" aria-labelledby="update2365Heading"><h3 id="update2365Heading">アプリ情報・更新</h3><p>現在の画面：<strong>v256.3</strong></p><p>再読み込みの前に変更を保存してください。</p><div class="settings2365-links"><button type="button" class="action main" id="update2365Check">最新版を確認・更新</button><button type="button" class="action sub" id="update2365Reload">アプリを再読み込み</button></div><p id="update2365Status" role="status" aria-live="polite">学習記録やログイン情報は削除しません。</p><p class="update237-note">アイコンが古い場合は、まず最新版に更新してアプリを閉じ、再度開いてください。端末によっては同期・バックアップを確認した上で、再インストールやホーム画面への再追加が必要です。</p></section>
     </section>
 
 <section id="appearanceView" class="panel" style="display:none;">
       <h2>デザイン設定</h2><nav class="settings-jump187" aria-label="設定項目への移動"><button type="button" data-setting-jump="themeSettings187">色・テーマ</button><button type="button" data-setting-jump="feedbackSettings187">判定色</button><button type="button" data-setting-jump="displaySettings187">文字・表示</button><button type="button" data-setting-jump="handwritingSettings187">手書き</button><button type="button" data-setting-jump="operationSettings187">操作</button><button type="button" data-setting-jump="soundSettings187">効果音</button><button type="button" data-setting-jump="saveDisplayPreferencesBtn">保存</button><button type="button" class="settings-cross187" data-setting-view="settingsTab">学習設定へ →</button></nav>
-      <p class="note" style="margin:-3px 0 14px;">テーマを選ぶと、ホームや学習画面の配色をまとめて試せます。</p>
+      <p class="note" style="margin:-3px 0 14px;">テーマを選ぶと配色を試せます。</p>
       <div class="study-settings appearance-section">
         <div class="study-settings-title" id="themeSettings187" tabindex="-1">色とテーマ</div>
         <div class="user-preference-grid">
@@ -4926,7 +4919,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
             <button type="button" class="appearance-preview-button">答えを見る</button>
           </div>
         </div>
-        <div class="appearance-preview-note"><strong>デザインを試してみましょう</strong>テーマやアクセント色を変更すると、このプレビューとアプリの配色がその場で切り替わります。気に入ったら「デザイン設定を保存」を押してください。<div class="feedback-preview-row" aria-label="正解・不正解の色のプレビュー"><span class="feedback-preview-chip correct">✓ 正解</span><span class="feedback-preview-chip wrong">× 不正解</span></div></div>
+        <div class="appearance-preview-note"><strong>デザインを試してみましょう</strong>配色を確認したら「デザイン設定を保存」を押してください。<div class="feedback-preview-row" aria-label="正解・不正解の色のプレビュー"><span class="feedback-preview-chip correct">✓ 正解</span><span class="feedback-preview-chip wrong">× 不正解</span></div></div>
       </div>
       </details>
       <div class="study-settings appearance-section">
@@ -4939,7 +4932,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
               <option value="standard">標準</option>
               <option value="strong">強調</option>
             </select>
-            <div class="appearance-color-help" style="margin-top:6px;">控えめでも、色・記号・文字で正解と不正解を区別できます。プレビューで確認できます。</div>
+            <div class="appearance-color-help" style="margin-top:6px;">どの強さでも記号と文字で判定を示します。</div>
           </div>
         </div>
       </div>
@@ -5115,7 +5108,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           <div>
             <div class="official-materials-eyebrow">MANAKURU OFFICIAL COLLECTION</div>
             <h3 id="officialMaterialsHeading">🎓 公式問題集</h3>
-            <p>マナクルが制作する公式教材です。シリーズを開くと各教材を確認でき、自分の問題集に追加して学習できます。</p>
+            <p>シリーズから教材を選んで、自分の問題集に追加できます。</p>
           </div>
           <span class="official-materials-mark" aria-hidden="true">公式</span>
         </div>
@@ -5127,7 +5120,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
             <button type="button" class="action main" data-official-bulk-action="add" disabled>選択した公式問題集をまとめて追加</button>
           </div>
         </div>
-        <p style="margin:-8px 0 14px;color:#657064;font-size:12px;line-height:1.55;">教材カードの「まとめて追加」にチェックを入れ、まとめて自分の問題集へ追加できます。すでに追加済みの教材は重複して作成しません。</p>
+        <p style="margin:-8px 0 14px;color:#657064;font-size:12px;line-height:1.55;">「まとめて追加」にチェック。追加済みの教材は重複しません。</p>
         <div class="official-subject-label">英語</div>
         <div class="official-series-list" aria-label="英語の公式問題集">
           <details class="official-series-group" id="manatanVocabularyGroup">
@@ -5259,10 +5252,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
 
     <section id="sharedLibraryView" class="panel" aria-labelledby="sharedLibraryHeading">
       <h2 id="sharedLibraryHeading">🌐 みんなの問題集</h2>
-      <div class="shared-library-hero">
-        <div class="shared-library-hero-icon" aria-hidden="true">📚</div>
-        <div><h3>みんなの知識を、みんなの学習に。</h3><p>共有されている問題集を確認し、自分の問題集にコピーできます。コピーした後は、自分用に編集しても元の問題集には影響しません。</p></div>
-      </div>
+      <p class="sharedIntro256">コピーした問題集は、自分用に編集できます。</p>
       <div class="mk-community-tabs" role="tablist" aria-label="コミュニティの表示">
         <button type="button" class="mk-community-tab is-active" id="mkCommunitySetsTab" data-community-pane="sets" role="tab" aria-selected="true" aria-controls="mkSharedSetsPane">問題集を探す</button>
         <button type="button" class="mk-community-tab" id="mkCommunityCreatorsTab" data-community-pane="creators" role="tab" aria-selected="false" aria-controls="mkCreatorDirectoryPane">クリエイター</button>
@@ -5273,22 +5263,25 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <label>問題集を検索<input id="sharedLibrarySearch" type="search" placeholder="問題集名・単元・説明で検索" autocomplete="off"></label>
         <label>教科<select id="sharedLibrarySubject"><option value="all">すべての教科</option></select></label>
         <label>並び順<select id="sharedLibrarySort"><option value="newest" selected>新しい順</option><option value="oldest">古い順</option><option value="subject">教科ごと</option><option value="likes">いいねが多い順</option><option value="users">利用者数が多い順</option></select></label>
+        <details id="moreFilters256" class="fold256"><summary>絞り込み<span id="filtersActive256"></span></summary>
+        <div class="extraFilters256">
         <label>お気に入り<select id="sharedLibraryFavoritesFilter"><option value="all">すべて表示</option><option value="favorites">お気に入りのみ</option></select></label>
         <label>対象学年<select id="sharedLibraryGrade"><option value="all">すべての学年</option></select></label>
         <label>単元<select id="sharedLibraryTopic"><option value="all">すべての単元</option></select></label>
         <label>難易度<select id="sharedLibraryLevel"><option value="all">すべての難易度</option></select></label>
         <label>掲載区分<select id="sharedLibraryReview"><option value="all">すべての掲載区分</option></select></label>
+        </div></details>
       </div>
       <div id="sharedLibraryCount" class="shared-library-count" hidden></div>
       <div id="sharedLibraryAdvancedCount" class="shared-library-advanced-count" role="status" aria-live="polite" hidden></div>
-      <div id="sharedLibraryBulkBar" class="shared-library-bulkbar" hidden>
-        <div class="shared-library-bulkbar-info"><span class="shared-library-bulkbar-count" id="sharedLibrarySelectedCount">0</span><span id="sharedLibrarySelectedText">件の問題集を選択中</span></div>
+      <details id="sharedLibraryBulkBar" class="shared-library-bulkbar fold256" hidden>
+        <summary>まとめて追加<span class="shared-library-bulkbar-count" id="sharedLibrarySelectedCount">0</span><span id="sharedLibrarySelectedText">件選択中</span></summary>
         <div class="shared-library-bulkbar-actions">
           <button class="action sub" type="button" data-shared-bulk-action="select-visible">表示中をすべて選択</button>
           <button class="action sub" type="button" data-shared-bulk-action="clear">選択解除</button>
           <button class="action main" type="button" data-shared-bulk-action="copy" disabled>選択した問題集をまとめて追加</button>
         </div>
-      </div>
+      </details>
       <div id="sharedLibraryGrid" class="shared-library-grid"></div>
       <div class="shared-library-support-actions">
         <div><strong>問題集への評価・報告</strong><p>いいね・お気に入りはログインして利用できます。誤字・誤答・不適切な内容などを見つけた場合は、各問題集カードの「問題を報告」から運営に知らせてください。報告内容は運営者が確認します。</p><div id="sharedLibraryEngagementStatus" class="shared-library-engagement-status" role="status" aria-live="polite">評価情報を読み込んでいます。</div></div>
@@ -5374,10 +5367,43 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
 
     <section id="statsView" class="panel">
       <h2>📊 成績・弱点</h2>
-      <p class="stats-panel-intro">この問題集での正解・自信がなかった正解・不正解を問題ごとに保存します。「正解・自信なし」は正答率では正解として数えますが、定着度が低い復習候補として優先します。</p>
+      <div id="statsStart256" hidden>
+        <h3>まずは１問、解いてみよう</h3>
+        <p>答えると、正答率と復習したい問題がここに並びます。</p>
+        <button type="button" class="action main" id="statsLibrary256">問題集を選ぶ</button>
+      </div>
+      <div id="statsResults256">
       <div class="stats-overview" id="statsOverview"></div>
       <section id="mastery210" aria-label="現在の学習状況"></section>
+      <div class="stats-actions">
+        <button class="action main" id="startWeakBtn" type="button">弱点問題を解く</button>
+        <button class="action sub" id="startUnseenBtn" type="button">未学習だけ解く</button>
+      </div>
+      <details class="fold256" id="statsFilter256">
+        <summary>苦手度で絞り込む<span id="activeFilter256"></span></summary>
+      <div class="stats-difficulty-controls">
+        <div class="stats-difficulty-field">
+          <label for="statsDifficultyFilter">苦手度で表示・出題を絞り込む</label>
+          <select id="statsDifficultyFilter">
+            <option value="all">すべて表示（出題は現在の弱点）</option>
+            <option value="weak">現在の弱点だけ（優先順）</option>
+            <option value="wrong">前回 × 不正解</option>
+            <option value="unsure">前回 △ 自信なし</option>
+            <option value="legacy">以前の弱点条件（未学習を含む）</option>
+            <option value="20">😣 正答率20％以下（とても苦手）</option>
+            <option value="50">😟 正答率50％以下（苦手）</option>
+            <option value="80">😐 正答率80％以下（要復習）</option>
+            <option value="unseen">未学習の問題だけ</option>
+          </select>
+        </div>
+        <div class="stats-difficulty-summary" id="statsDifficultySummary" role="status" aria-live="polite">すべての問題を表示しています。</div>
+      </div>
+      </details>
+      <details class="fold256"><summary>正答率と弱点の見方</summary>
+      <p class="stats-panel-intro">△（自信なし）は正答率では正解に含め、復習では優先します。</p>
       <p class="review-rule">前回の×・△は弱点に。○が2回続くと弱点から外れます。未学習は別に集計します。直近の記録が2回未満なら累計正答率80％未満も弱点です。</p>
+      </details>
+      </div>
       <details id="studyTrends" hidden>
         <summary>学習の推移 <span>日別・問題集別</span></summary>
         <div class="tr-controls">
@@ -5391,10 +5417,12 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <div class="tr-result"></div>
       </details>
 
+      <div id="statsTools256">
+      <details class="fold256"><summary>おまかせ学習</summary>
       <div class="smart-study-box">
         <div class="smart-study-head">
           <div>
-            <h3 class="smart-study-title">🧠 おまかせ学習</h3>
+
             <p class="smart-study-lead">直近の結果や復習予定から、目的に合わせて問題を選びます。</p>
           </div>
         </div>
@@ -5427,36 +5455,17 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           <ol id="reviewList"></ol>
           <button type="button" id="reviewMore" hidden></button>
         </details>
-        <div class="smart-study-tip">※ おまかせ学習の結果は通常の成績・弱点判定に記録されます。タイムアタックのような別成績ではありません。</div>
+        <div class="smart-study-tip">結果は通常の成績と弱点判定に反映されます。</div>
       </div>
-      <div class="stats-actions">
-        <button class="action main" id="startWeakBtn" type="button">弱点問題を解く</button>
-        <button class="action sub" id="startUnseenBtn" type="button">未学習だけ解く</button>
-        <button class="action sub" id="resetSavedStatsBtn" type="button">この問題集の成績をリセット</button>
-      </div>
-      <div class="stats-difficulty-controls">
-        <div class="stats-difficulty-field">
-          <label for="statsDifficultyFilter">苦手度で表示・出題を絞り込む</label>
-          <select id="statsDifficultyFilter">
-            <option value="all">すべて表示（出題は現在の弱点）</option>
-            <option value="weak">現在の弱点だけ（優先順）</option>
-            <option value="wrong">前回 × 不正解</option>
-            <option value="unsure">前回 △ 自信なし</option>
-            <option value="legacy">以前の弱点条件（未学習を含む）</option>
-            <option value="20">😣 正答率20％以下（とても苦手）</option>
-            <option value="50">😟 正答率50％以下（苦手）</option>
-            <option value="80">😐 正答率80％以下（要復習）</option>
-            <option value="unseen">未学習の問題だけ</option>
-          </select>
-        </div>
-        <div class="stats-difficulty-summary" id="statsDifficultySummary" role="status" aria-live="polite">すべての問題を表示しています。</div>
-      </div>
+      </details>
+      <details class="fold256"><summary>苦手度の目安</summary>
       <div class="stats-difficulty-legend" aria-label="苦手度の目安">
         <span class="stats-difficulty-legend-item"><span class="stats-difficulty-legend-face" aria-hidden="true">😣</span>20％以下：とても苦手</span>
         <span class="stats-difficulty-legend-item"><span class="stats-difficulty-legend-face" aria-hidden="true">😟</span>20％超～50％以下：苦手</span>
         <span class="stats-difficulty-legend-item"><span class="stats-difficulty-legend-face" aria-hidden="true">😐</span>50％超～80％以下：要復習</span>
         <span class="stats-difficulty-legend-item"><span class="stats-difficulty-legend-face" aria-hidden="true">🙂</span>80％超：安定</span>
       </div>
+      </details>
       <div class="stats-table-wrap">
         <table class="stats-table">
           <thead>
@@ -5467,6 +5476,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         <div class="stats-empty" id="statsEmpty" style="display:none;">問題を登録すると、ここに成績が表示されます。</div>
       </div>
 
+      </div>
       <div class="history-section">
         <div class="history-title">🕘 学習履歴</div>
         <div class="stats-actions">
@@ -5481,15 +5491,18 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
           </table>
           <div class="history-empty" id="historyEmpty">まだ学習履歴はありません。</div>
         </div>
-        <div class="backup-note">成績データを保存すると、問題別成績・自己ベスト・学習履歴を1つのJSONファイルにまとめて持ち運べます。同じ問題集を使っている別のPCで読み込めます。</div>
+        <div class="backup-note">成績・自己ベスト・履歴をJSONで保存し、別の端末の同じ問題集で読み込めます。</div>
       </div>
-      <div class="stats-note">成績は問題集ごとにこのPC・このブラウザへ保存されます。別の問題集へ切り替えても、それぞれの成績は混ざりません。</div>
+      <details class="fold256" id="statsReset256"><summary>成績のリセット</summary>
+        <p>現在の問題集の問題別成績を削除します。実行前に確認が出ます。</p>
+        <button class="action sub" id="resetSavedStatsBtn" type="button">この問題集の成績をリセット</button>
+      </details>
     </section>
 
 
     <section id="multiStudyView" class="panel" style="display:none;">
       <h2>📚 まとめて勉強</h2>
-      <p class="multi-study-intro">複数の問題集を選び、通常の一問一答と同じ学習画面で続けて解けます。手書きスペースも使えます。キーボード操作は「学習設定」で自分の使いやすいキーに変更できます。元の問題集は変更されません。</p>
+      <p class="multi-study-intro">複数の問題集を一問一答で続けて解けます。元の問題集はそのままです。</p>
 
       <div id="multiStudyResumeNotice" class="multi-study-resume" hidden>
         <div><strong>前回の学習が途中です</strong><p id="multiStudyResumeText">保存された続きから再開できます。</p></div>
@@ -5577,7 +5590,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
 
     <section id="spacedView" class="panel">
       <h2>🧠 今日の復習</h2>
-      <p class="spaced-panel-intro">復習するタイミングはアプリが自動で管理します。まずは今日の復習を始めるだけでOKです。</p>
+      <p class="spaced-panel-intro">解いた結果から次の復習日が決まります。</p>
 
       <div class="spaced-primary-review-card" id="spacedPrimaryReviewCard" aria-live="polite">
         <div class="spaced-primary-review-copy">
@@ -5589,13 +5602,13 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
       </div>
 
       <details class="spaced-advanced-details" id="spacedAdvancedDetails">
-        <summary>⚙ 詳しい設定・記録（必要なときだけ）</summary>
+        <summary>⚙ 詳しい設定・記録</summary>
         <div class="spaced-advanced-content">
           <div class="test-plan-box">
             <div class="test-plan-head">
               <div>
                 <div class="test-plan-title">📅 テスト日と学習計画</div>
-                <p class="test-plan-lead">テスト日を設定すると、残り日数と復習状況をもとに今日の学習の目安を表示します。通常学習を制限することはありません。</p>
+                <p class="test-plan-lead">テストまでの残り日数と復習状況から、今日の学習量の目安を出します。</p>
               </div>
             </div>
             <div class="test-date-row">
@@ -5622,7 +5635,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
             <div class="spaced-pause-control" id="spacedPauseControl">
               <div class="spaced-pause-copy">
                 <div class="spaced-pause-status" id="spacedPauseStatus">反復学習：有効</div>
-                <p id="spacedPauseDescription">必要なときだけ、ここで自動復習を一時停止できます。今までの記録は消えません。</p>
+                <p id="spacedPauseDescription">自動復習を止めても記録は残ります。</p>
               </div>
               <button class="action sub" id="toggleSpacedReviewBtn" type="button">⏸ 反復学習を停止</button>
             </div>
@@ -5648,7 +5661,7 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
 
     <section id="timeAttackView" class="panel">
       <h2>⏱ タイムアタック</h2>
-      <p class="time-attack-intro">通常の学習成績とは別に、時間内に何問答えられるかへ挑戦できます。タイムアタックの結果は通常の「成績・弱点」や連続正解数には影響しません。</p>
+      <p class="time-attack-intro">速さに挑戦。通常の成績・弱点・連続正解数には影響しません。</p>
 
       <div class="time-attack-card">
         <div class="time-attack-settings">
@@ -5729,11 +5742,11 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
   <div class="mock-test-hero">
     <div class="mock-test-eyebrow">PRACTICE UNDER TEST CONDITIONS</div>
     <h2 id="mockTestHeading">📝 模擬テスト</h2>
-    <p>問題をランダムに並べて、入力または手書きで解答します。最後に答えと照らし合わせ、自分で○・×を付けると通常の成績・復習記録に反映されます。</p>
+    <p>ランダム出題に入力か手書きで解答。自己採点の結果が成績と復習記録に反映されます。</p>
   </div>
   <div id="mockTestNoDeck" class="mock-test-empty" hidden>
     <strong>問題集を選んでください</strong>
-    <p>模擬テストは選択中の問題集から出題します。先に問題を登録して、問題集を開いてください。</p>
+    <p>今の問題集から出題します。問題の登録もできます。</p>
     <button type="button" class="action main" id="mockTestGoLibraryBtn">問題集を選ぶ</button>
     <button type="button" class="action sub" id="mockTestGoRegisterBtn">問題を登録する</button>
   </div>
@@ -5780,23 +5793,23 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
 
 <section id="dataManagementView" class="panel">
       <h2>📦 データ管理</h2>
-      <p class="data-panel-intro">問題集・成績・学習履歴・タイムアタック記録を安全に持ち運ぶための機能です。問題集だけを共有する場合と、自分の学習データを全部移行する場合を分けて扱えます。</p>
-      <div class="data-warning" style="margin-top:-8px;margin-bottom:12px;">ゲスト利用時の問題集・成績などは、このブラウザ内に保存されます。アカウントにログインすると、問題集・成績・学習履歴・設定・相棒の育成・公式講座の進捗や習熟度をクラウドへ自動同期し、別のPCやスマートフォンでも引き継げます。同期が競合した場合は、アカウント画面で残すデータを選択してください。大切なデータは引き続き外部バックアップもおすすめします。</div>
+      <p class="data-panel-intro">端末を替えるときは全データ、友達に渡すときは問題集だけを保存します。</p>
+      <div class="data-warning" style="margin-top:-8px;margin-bottom:12px;">ゲストの保存先はこのブラウザだけです。ログイン中はクラウドにも自動同期します。競合時はアカウント画面で残すデータを選んでください。大切な記録は外部にも保存しましょう。</div>
 
       <div class="data-overview" id="dataOverview"></div>
 
 
       <div class="autosave-manage-box">
         <h3>🛡️ 自動保存・直前の状態への復元</h3>
-        <p>問題集・成績などの変更は、まずこのブラウザへ自動保存されます。ログイン中は変更内容をクラウドへも自動同期します。登録欄の未適用の入力も下書き保存し、変更前の状態は直前の1世代だけ自動で保護します。</p>
+        <p>登録途中の下書きも自動保存します。変更前の状態に戻せるのは直前の１世代だけです。</p>
         <div class="autosave-manage-line"><span id="autosaveBackupStatus" class="status">復元ポイントを確認中</span><button class="action sub" id="verifyStorageBtn" type="button">✓ 保存状態を確認</button><button class="action sub" id="restoreAutosaveBtn" type="button" disabled>↶ 直前の状態に復元</button></div>
-        <p id="storageVerificationResult" class="backup-note" role="status" aria-live="polite">必要なときに「保存状態を確認」を押すと、ブラウザの保存領域と現在の問題集データを読み戻して確認します。</p>
+        <p id="storageVerificationResult" class="backup-note" role="status" aria-live="polite">端末の保存領域と今の問題集を読み戻して確認できます。</p>
         <p id="autosaveBackupDescription" style="margin-top:8px;">問題集を変更する前の状態を自動保存します。</p>
       </div>
 
       <div class="data-section">
         <h3>💾 全データをバックアップ</h3>
-        <p>すべての問題集と、それぞれの成績・学習履歴・タイムアタック記録を1つのファイルにまとめます。別のPCへ移すときはこちらを使ってください。</p>
+        <p>全問題集・成績・学習履歴・タイムアタック記録を１つのファイルにまとめます。</p>
         <div class="data-actions">
           <button class="action main" id="exportAllDataBtn" type="button">📥 全データを保存</button>
           <button class="action sub" id="importAllDataBtn" type="button">📤 全データを復元</button>
@@ -5825,10 +5838,10 @@ Q2. 鎌倉幕府を開いた人物は？ → 源頼朝"></textarea>
         </div>
       </div>
 
-      <div class="data-note">バックアップはJSONファイルとして保存できます。ゲスト利用時は端末内保存のみですが、ログイン中はアカウントのクラウドにも同期されます。通信状況によって同期が遅れる場合があるため、重要なデータは外部バックアップも保管してください。</div>
+      <div class="data-note">同期が遅れる場合があります。バックアップのJSONファイルは大切に保管してください。</div>
     </section>
 
-<section id="usageView" class="panel usage-panel"><div class="g239"><header><small>MANAKURU YELLOW / GUIDE</small><h2>使い方・ヘルプ</h2><p>やりたいことから探しましょう。</p><button type="button" class="action sub" id="tutorial238Replay">はじめての使い方</button></header>
+<section id="usageView" class="panel usage-panel"><div class="g239"><header><small>MANAKURU YELLOW / GUIDE</small><h2>使い方・ヘルプ</h2><button type="button" class="action sub" id="tutorial238Replay">はじめての使い方</button></header>
 <section id="guides254" aria-labelledby="heading254">
 <h3 id="heading254">動画で使い方を見る</h3>
 <div id="guideCards254"></div>
@@ -9680,6 +9693,7 @@ function renderHistory(){
   }
 }
 
+document.getElementById("statsLibrary256").addEventListener("click",()=>document.getElementById("libraryTab").click());
 function renderStatsPage(){
   renderSmartStudySummary();
   const total=pairs.length;
@@ -9692,13 +9706,17 @@ function renderStatsPage(){
   const unseen=stats.filter(s=>getProblemAttempts(s)===0).length;
   const weak=getWeakIndices().length;
 
+  document.getElementById("statsStart256").hidden=!!total;
+  for(const id of ["statsResults256","statsTools256","statsReset256"])document.getElementById(id).hidden=!total;
+  startUnseenBtn.disabled=!unseen;
+  startUnseenBtn.hidden=statsDifficultyFilter?.value==="unseen";
   statsOverview.innerHTML="";
   const cards=[
-    ["登録問題数",total,"問","この問題集"],
-    ["学習済み",total-unseen,"問",`未学習 ${unseen}問`],
+
+    ["学習済み",total-unseen,"問",`全${total}問中`],
     ["累計正答率",accuracy===null?"—":accuracy,"%",attempts?`${attempts}回回答・自信なし ${unsureCorrect}回`:"まだ回答なし"],
     ["自己ベスト",savedBestStreak,"問",studyHistory.length?`${studyHistory.length}回学習` : "まだ学習なし"],
-    ["弱点候補",weak,"問","直近の×・△や克服途中の問題"]
+    ["弱点候補",weak,"問","×・△・克服途中"]
   ];
   for(const [label,value,unit,sub] of cards){
     const card=document.createElement("div");
@@ -9721,11 +9739,12 @@ function renderStatsPage(){
       const item=document.createElement("span");item.className=kind;item.textContent=label+" "+n+"問";legend.append(item);
     }
     if(total)mastery.append(bar);mastery.append(legend);
-    const note=document.createElement("p");note.textContent="弱点対象外は現在の判定であり、完全な定着を保証するものではありません。";mastery.append(note);
+    const note=document.createElement("p");note.textContent="弱点対象外でも、定着したとは限りません。";mastery.append(note);
     const go=document.createElement("button");go.type="button";go.className="action sub";go.textContent="今日の復習へ";go.onclick=()=>spacedTab.click();mastery.append(go);
   }
   statsTableBody.innerHTML="";
   const filterValue=statsDifficultyFilter?.value||"all";
+  document.getElementById("activeFilter256").textContent=filterValue==="all"?"":" ・ "+statsDifficultyFilter.selectedOptions[0].textContent;
   const displayedIndices=getStatsDisplayedIndices();
   const studyIndices=getStatsStudyIndices();
   if(statsDifficultySummary){
@@ -9741,7 +9760,7 @@ function renderStatsPage(){
     }
   }
   if(startWeakBtn){
-    startWeakBtn.textContent=filterValue==="all"?`弱点問題を解く（${studyIndices.length}問）`:`この条件の問題を解く（${studyIndices.length}問）`;
+    startWeakBtn.textContent=filterValue==="unseen"?`未学習だけ解く（${studyIndices.length}問）`:filterValue==="all"?`弱点問題を解く（${studyIndices.length}問）`:`この条件の問題を解く（${studyIndices.length}問）`;
     startWeakBtn.disabled=studyIndices.length===0;
     startWeakBtn.title=filterValue==="all"?"直近の不正解や自信なし、克服途中の問題を出題します。":"選択した正答率・学習状態に該当する問題だけを出題します。";
   }
@@ -10278,7 +10297,7 @@ clearAiBtn.addEventListener("click",()=>{
   importPreview.classList.remove("visible");
   importPreview.dataset.baseNote="";
   importPreviewBody.innerHTML="";
-  importFormatStatus.textContent="Q/A形式・番号形式・「→」形式・タブ区切り・表形式・空白区切りに対応";
+  importFormatStatus.textContent="Q/A、番号、→、タブ、表、空白区切りに対応";
 });
 
 document.getElementById("useFormattedBtn").addEventListener("click",()=>{
@@ -10292,9 +10311,10 @@ document.getElementById("useFormattedBtn").addEventListener("click",()=>{
   scheduleAutoDraftSave();
   parsePairs();
   renderRegistrationAudit();
-  importFormatStatus.textContent=`問題欄に${pairs.length}セットを入れました。登録前チェックも確認して「適用する」を押してください。`;
+  importFormatStatus.textContent=`問題欄に${pairs.length}セットを入れました。登録前チェックを確認してください。`;
   switchView("register");
-  // AI整形から戻ったときは、入力欄へ強制的にフォーカス/スクロールしない。
+  document.getElementById("import256").open=false;
+  document.getElementById("import256").querySelector("summary").focus({preventScroll:true});
   // これが残っていると「適用する」後にブラウザが入力欄付近へ戻し、
   // 画面上部のナビゲーションが切れたように見えることがある。
 });
@@ -13016,7 +13036,7 @@ function renderRegistrationAudit(){
   statusEl.className="registration-audit-status";
   if(report.empty){
     statusEl.textContent="入力待ち";
-    messageEl.textContent="問題と答えを入力すると、登録候補数と入力ミスを確認できます。";
+    messageEl.textContent="入力すると、空欄や重複を確認できます。";
   }else if(report.issueRows.length||report.tooMany){
     statusEl.classList.add("error");
     statusEl.textContent="要確認";
@@ -13071,7 +13091,7 @@ function updateRegistrationModeHelp(){
   const current=getCurrentDeck();
   if(mode==="append")registrationModeHelp.textContent=current?`「${current.title}」の末尾に追加します。入力欄には今回追加する問題だけを入れてください。既存の問題・成績は残します。`:"現在の問題集が選択されていないため、新しい問題集として保存します。";
   else if(mode==="replace")registrationModeHelp.textContent=current?`「${current.title}」の内容を置き換えます。実行前に確認画面を表示します。`:"現在の問題集が選択されていないため、新しい問題集として保存します。";
-  else registrationModeHelp.textContent=current?`新しい問題集として保存します。「${current.title}」とその成績は変更しません。今の問題を引き継がず新規作成するには「＋ 新しい問題集の入力を始める」を押してください。`:"新しい問題集として保存します。現在の問題集は変更しません。";
+  else registrationModeHelp.textContent=current?`「${current.title}」と成績は残ります。空欄から始めるには「＋ 新しい問題集の入力を始める」を選びます。`:"新しい問題集として保存します。現在の問題集は変更しません。";
 }
 function prepareAppendOnlyInput(){
   const current=getCurrentDeck();
@@ -13162,7 +13182,7 @@ document.getElementById("clearBtn").onclick=()=>{
     formattedImportText="";
     importPreview.classList.remove("visible");
     importPreviewBody.innerHTML="";
-    importFormatStatus.textContent="Q/A形式・番号形式・「→」形式・タブ区切り・表形式・空白区切りに対応";
+    importFormatStatus.textContent="Q/A、番号、→、タブ、表、空白区切りに対応";
   }
   clearRoundCheckpointForDeck(currentDeckId);
   pairs=[];
@@ -15415,8 +15435,12 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&blankStudyF
       card.style.display = visible ? '' : 'none';
       if (visible) shown++;
     }
+    const extra=Object.values(filters).filter(v=>v!=='all').length+Number(document.getElementById('sharedLibraryFavoritesFilter').value!=='all');
+    document.getElementById('filtersActive256').textContent=extra?' ・ '+extra+'条件':'';
+    document.getElementById('sharedLibraryCount').hidden=active && !!cards.length;
+    if (typeof updateSharedLibraryBulkBar==='function') updateSharedLibraryBulkBar();
     if (active && cards.length) {
-      count.textContent = `追加条件に一致：${shown}件（検索・教科で絞り込んだ ${cards.length}件の中）`;
+      count.textContent = `${shown}件の問題集`;
       count.hidden = false;
     } else {
       count.textContent = '';
@@ -15430,6 +15454,7 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&blankStudyF
   }
 
   for (const select of Object.values(controls)) select.addEventListener('change', scheduleApply);
+  document.getElementById('sharedLibraryFavoritesFilter').addEventListener('change', scheduleApply);
   const observer = new MutationObserver(scheduleApply);
   observer.observe(grid, {childList:true, subtree:true});
 

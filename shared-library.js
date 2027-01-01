@@ -169,7 +169,7 @@ async function loadSharedLibraryData(){
       const subjects=[...new Set(sharedLibrarySets.map(s=>String(s.subject||"その他")))].sort((a,b)=>a.localeCompare(b,"ja"));
       const select=document.getElementById("sharedLibrarySubject");
       if(select){const previous=select.value;select.innerHTML='<option value="all">すべての教科</option>'+subjects.map(s=>`<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join(""); if(subjects.includes(previous))select.value=previous;}
-      if(status){status.classList.remove("error");status.textContent=`${sharedLibrarySets.length}種類の問題集を読み込みました。気になる問題集を開いて、内容を確認できます。`;}
+      if(status){status.classList.remove("error");status.textContent="";status.hidden=true;}
       document.getElementById("sharedLibraryControls").hidden=false;
       document.getElementById("sharedLibraryCount").hidden=false;
       const bulkBar=document.getElementById("sharedLibraryBulkBar");
@@ -178,7 +178,7 @@ async function loadSharedLibraryData(){
       refreshSharedLibraryEngagement().catch(()=>{});
       return sharedLibrarySets;
     }catch(error){
-      if(status){status.classList.add("error");status.textContent=`共有ライブラリを読み込めませんでした。インターネット接続を確認して、もう一度開いてください。${String(error?.message||"")}`;}
+      if(status){status.hidden=false;status.classList.add("error");status.textContent=`共有ライブラリを読み込めませんでした。インターネット接続を確認して、もう一度開いてください。${String(error?.message||"")}`;}
       document.getElementById("sharedLibraryGrid").innerHTML='<button class="action sub" type="button" id="sharedLibraryRetryBtn">もう一度読み込む</button>';
       document.getElementById("sharedLibraryRetryBtn")?.addEventListener("click",()=>{sharedLibraryLoaded=false;sharedLibraryLoadPromise=null;document.getElementById("sharedLibraryGrid").innerHTML="";renderSharedLibrary();});
       throw error;
@@ -254,6 +254,7 @@ function renderSharedLibraryCards(){
     const message=favoritesFilter==="favorites"&&!sharedLibraryUserId?"お気に入りを使うにはログインしてください。":"条件に合う問題集がありません。検索語や教科・お気に入りの条件を変更してください。";
     grid.innerHTML=`<div class="shared-library-status">${escapeHtml(message)}</div>`;updateSharedLibraryBulkBar();return;
   }
+  const expanded = new Set([...grid.querySelectorAll(".setInfo256[open]")].map(el=>el.closest("article").dataset.sharedSet));
   grid.innerHTML=sorted.map(set=>{
     const isSelected=sharedLibrarySelectedSet===set.id;
     const isBulkSelected=sharedLibrarySelectedSetIds.has(set.id);
@@ -268,7 +269,7 @@ function renderSharedLibraryCards(){
       ? `<button class="shared-set-creator-link" type="button" data-shared-creator-public-id="${escapeHtml(creator.publicId)}">作者：${escapeHtml(creator.displayName)} ・プロフィールを見る</button>`
       : `<p class="shared-set-author">作成：${escapeHtml(set.author||"不明")}</p>`;
     const engagement=`<div class="shared-set-engagement"><div class="shared-set-engagement-metrics"><span>♥ <strong>${stats.likeCount}</strong> いいね</span><span>👤 <strong>${stats.userCount}</strong> 利用者</span></div><div class="shared-set-engagement-actions"><button class="shared-set-engagement-button" type="button" data-shared-engagement-action="like" data-set-id="${escapeHtml(set.id)}" aria-pressed="${stats.isLiked?"true":"false"}" title="${actionHint}">${stats.isLiked?"♥ いいね済み":"♡ いいね"}</button><button class="shared-set-engagement-button" type="button" data-shared-engagement-action="favorite" data-set-id="${escapeHtml(set.id)}" aria-pressed="${stats.isFavorite?"true":"false"}" title="${actionHint}">${stats.isFavorite?"★ 保存済み":"☆ お気に入り"}</button><button class="shared-set-engagement-button" type="button" data-shared-engagement-action="report" data-set-id="${escapeHtml(set.id)}" title="${actionHint}">⚑ 問題を報告</button></div></div>`;
-    return `<article class="shared-set-card" data-shared-set="${escapeHtml(set.id)}"><div class="shared-set-select-row"><label class="shared-set-select"><input type="checkbox" data-shared-select data-set-id="${escapeHtml(set.id)}" ${isBulkSelected?"checked":""}>この問題集を選択</label></div><div class="shared-set-meta"><span class="shared-set-chip">${escapeHtml(set.subject||"その他")}</span><span class="shared-set-chip">${escapeHtml(set.grade||"学年指定なし")}</span><span class="shared-set-chip">${set.questions.length}問</span><span class="shared-set-chip ${badgeClass}">${badgeText}</span></div><h3>${escapeHtml(set.title)}</h3><p>${escapeHtml(set.description||"")}</p>${creatorMarkup}<p>単元：${escapeHtml(set.topic||"未分類")} · 難易度：${escapeHtml(set.level||"標準")}</p>${engagement}<div class="shared-set-actions"><button class="action sub" type="button" data-shared-action="preview" data-set-id="${escapeHtml(set.id)}">${isSelected?"プレビューを閉じる":"内容を確認"}</button><button class="action main" type="button" data-shared-action="copy" data-set-id="${escapeHtml(set.id)}">この問題集だけ追加</button></div>${preview}</article>`;
+    return `<article class="shared-set-card" data-shared-set="${escapeHtml(set.id)}"><div class="shared-set-select-row"><label class="shared-set-select"><input type="checkbox" data-shared-select data-set-id="${escapeHtml(set.id)}" ${isBulkSelected?"checked":""}>まとめて選択</label></div><div class="shared-set-meta"><span class="shared-set-chip">${escapeHtml(set.subject||"その他")}</span><span class="shared-set-chip">${escapeHtml(set.grade||"学年指定なし")}</span><span class="shared-set-chip">${set.questions.length}問</span><span class="shared-set-chip ${badgeClass}">${badgeText}</span></div><h3>${escapeHtml(set.title)}</h3>${creatorMarkup}<details class="setInfo256" ${expanded.has(set.id)?"open":""}><summary>説明・評価・報告</summary><p>${escapeHtml(set.description||"")}</p><p>単元：${escapeHtml(set.topic||"未分類")} · 難易度：${escapeHtml(set.level||"標準")}</p>${engagement}</details><div class="shared-set-actions"><button class="action sub" type="button" data-shared-action="preview" data-set-id="${escapeHtml(set.id)}">${isSelected?"閉じる":"内容を確認"}</button><button class="action main" type="button" data-shared-action="copy" data-set-id="${escapeHtml(set.id)}">１冊追加</button></div>${preview}</article>`;
   }).join("");
   updateSharedLibraryBulkBar();
 }
@@ -283,7 +284,7 @@ function updateSharedLibraryBulkBar(){
   const clearBtn=bar.querySelector('[data-shared-bulk-action="clear"]');
   const selectVisibleBtn=bar.querySelector('[data-shared-bulk-action="select-visible"]');
   if(countEl)countEl.textContent=String(count);
-  if(textEl)textEl.textContent=count===1?"件の問題集を選択中":"件の問題集を選択中";
+  if(textEl)textEl.textContent="件選択中";
   if(copyBtn){copyBtn.disabled=count===0;copyBtn.textContent=count?`選択した${count}件をまとめて追加`:"選択した問題集をまとめて追加";}
   if(clearBtn)clearBtn.disabled=count===0;
   if(selectVisibleBtn){

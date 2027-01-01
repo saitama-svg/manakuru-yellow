@@ -29,3 +29,64 @@ body.mk205 :is(.input-card-stage,.mock-test-setup,.time-attack-card,.smart-study
  body.mk205 :is(#inputCardView,#inputListView,#registerView,#manageView,#tagView,#whiteRecallView,#blankStudyView,#officialMaterialsView,#sharedLibraryView,#statsView,#multiStudyView,#spacedView,#timeAttackView,#mockTestView,#urlPanel) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){max-width:100%;min-width:0;font-size:16px;}
 }
 }
+/* v256.3 Optional instructions stay beside the controls that use them. */
+@media screen {
+body.mk205 .fold256 {
+  margin:10px 0;padding:0 14px;min-width:0;
+  background:#f7f9fc;border:1px solid var(--learn-line,#dfe6ef);
+  color:#18273f;border-radius:13px;overflow-wrap:anywhere;
+}
+.fold256 > summary,.setInfo256 > summary {
+  cursor:pointer;display:flex;align-items:center;gap:6px;list-style:none;
+  min-height:44px;font-size:14px;font-weight:730;line-height:1.55;
+}
+.fold256 > summary::-webkit-details-marker,.setInfo256 > summary::-webkit-details-marker {display:none}
+.fold256 > summary::after,.setInfo256 > summary::after {
+  content:'＋';font-size:18px;line-height:1;margin-left:auto;color:#415570;
+}
+.fold256[open] > summary::after,.setInfo256[open] > summary::after {content:'−'}
+.fold256[open]>:last-child {margin-bottom:14px}
+body.mk205 #import256 {background:linear-gradient(105deg,#fff,#fff6d6);border-color:#eadba4}
+#import256 .import-box {margin:0 0 14px;background:white;padding:12px}
+#registerView #dataInput {height:clamp(148px,22vh,260px);min-height:138px}
+#statsStart256 {margin:14px 0;padding:20px;border-radius:16px;background:linear-gradient(120deg,#fff7d5,#fffdf5);border:1px solid #f1e6ba}
+#statsStart256 h3 {color:#18273f;margin:0;font-size:18px}
+#statsStart256 p {color:#455771;margin:8px 0 16px;font-size:14px;line-height:1.7}
+#statsOverview {grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0;gap:8px}
+#statsOverview .overview-card {min-width:0;overflow-wrap:anywhere;padding:12px 5px;background:#f6f8fb;border-color:#e4eaf1;box-shadow:none}
+#statsOverview .overview-card:nth-child(2) {background:#e6f7f3}
+#statsOverview .overview-card:last-child {background:#fff6d7}
+#statsOverview :is(.sub,.label) {font-size:12px;line-height:1.4;color:#485971}
+#statsOverview .value {font-size:22px;color:#18273f}
+#statsView #mastery210 {margin:12px 0}
+#statsResults256 .stats-actions {margin:8px 0;gap:8px}
+#statsResults256 .stats-actions button {flex:1;white-space:normal;min-height:44px}
+#statsResults256 button:disabled {opacity:.58;cursor:default}
+#statsReset256 button {color:#932d27;background:#fff0ee}
+#statsFilter256 summary {flex-wrap:wrap}
+#statsFilter256 span,#filtersActive256 {color:#08695c}
+#sharedLibraryView .sharedIntro256 {color:#51647c;margin:0 0 12px;line-height:1.6;font-size:14px}
+#sharedLibraryControls {grid-template-columns:repeat(4,minmax(0,1fr));padding:12px;margin:8px 0;gap:8px}
+#sharedLibraryControls>label:first-child {grid-column:span 2}
+#sharedLibraryControls .fold256 {grid-column:1/-1;margin:0;background:transparent;padding:0;border:0;border-radius:0}
+.extraFilters256 {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.extraFilters256>label:first-child {grid-column:auto}
+#sharedLibraryBulkBar:not([hidden]) {display:block;margin:8px 0;background:#fffbeb}
+#sharedLibraryCount,#sharedLibraryAdvancedCount {font-size:14px;font-weight:700;margin:8px 0;color:#465970}
+#sharedLibraryGrid .shared-set-card {border-radius:15px;padding:14px;gap:6px}
+#sharedLibraryGrid .shared-set-card h3 {font-size:17px;overflow-wrap:anywhere}
+#sharedLibraryGrid .shared-set-select-row {order:1;margin:0}
+#sharedLibraryGrid .shared-set-select {margin:0;min-height:36px;cursor:pointer}
+#sharedLibraryGrid .shared-set-preview {order:2}
+#sharedLibraryGrid .shared-set-actions {flex-direction:row;gap:8px}
+#sharedLibraryGrid .setInfo256 {color:#465970;border-top:1px solid #ebeff5}
+.setInfo256>summary {font-weight:650}
+@media(max-width:760px){
+ #statsOverview,#sharedLibraryControls,.extraFilters256 {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #statsOverview .overview-card{padding:9px 4px}
+ #sharedLibraryControls label:first-child {grid-column:1/-1}
+ #sharedLibraryGrid .shared-set-actions .action {padding:8px 5px;font-size:14px;min-width:0;min-height:44px}
+ #sharedLibraryControls select {padding-inline:7px}
+ #statsResults256 .stats-actions button {font-size:14px;padding:7px}
+}
+}

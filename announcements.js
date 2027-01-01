@@ -12,6 +12,8 @@
   const MIGRATION_DATE = "2026-12-28";
   let firstVisit = false;
   let manualLoaded = false;
+  let ready = false;
+  let currentDigest = null;
   let state = loadState();
   let manualAnnouncements = Array.isArray(state.manualCache) ? state.manualCache : [];
   let allNotices = [];
@@ -25,6 +27,7 @@
       firstVisit = !raw || parsed.pendingFirstVisit === true;
       return {
         pendingFirstVisit: firstVisit,
+        digestIds: Array.isArray(parsed.digestIds) ? parsed.digestIds : [],
         compactInitialized: parsed.compactInitialized === true,
         dismissedIds: Array.isArray(parsed.dismissedIds) ? parsed.dismissedIds.filter(v => typeof v === 'string') : [],
         lastSharedSetIds: Array.isArray(parsed.lastSharedSetIds) ? parsed.lastSharedSetIds.filter(v => typeof v === 'string') : null,
@@ -56,6 +59,8 @@
       type,
       date: String(item.date || '').slice(0, 10),
       title: String(item.title || 'お知らせ'),
+      topic: String(item.topic || '').trim(),
+      brief: String(item.brief || '').trim(),
       body: String(item.body || ''),
       items: Array.isArray(item.items) ? item.items.map(v => typeof v === 'string' ? { title: v } : v).filter(v => v && typeof v === 'object').map(v => ({
         title: String(v.title || v.name || ''),
@@ -89,15 +94,16 @@
           return null;
         })
       ]);
+      if (!Array.isArray(data?.announcements)) throw new Error('お知らせの形式を確認してください');
       const fetched = [
         ...(Array.isArray(data?.announcements) ? data.announcements : []),
         ...(Array.isArray(featuredData?.announcements) ? featuredData.announcements : [])
       ].map(normalizeNotice).filter(Boolean);
       const merged = new Map();
       // Keep historical entries in the local cache even if an older server file omits them.
-      [...state.manualCache, ...fetched].forEach(item => {
+      [...fetched, ...state.manualCache].forEach(item => {
         const normalized = normalizeNotice(item);
-        if (normalized) merged.set(normalized.id, normalized);
+        if (normalized && !merged.has(normalized.id)) merged.set(normalized.id, normalized);
       });
       manualAnnouncements = [...merged.values()];
       manualLoaded = true;
@@ -112,7 +118,8 @@
   async function detectNewSharedSets() {
     try {
       const data = await fetchJson('./shared-sets.json');
-      const sets = Array.isArray(data?.sets) ? data.sets : [];
+      if (!Array.isArray(data?.sets)) return;
+      const sets = data.sets;
       const validSets = sets.filter(set => set && typeof set.id === 'string' && set.id && typeof set.title === 'string' && set.title.trim());
       const currentIds = [...new Set(validSets.map(set => set.id))].sort();
 
@@ -152,34 +159,14 @@
     }
   }
 
-  function advancePromotionLaunchCounts() {
-    let changed = false;
-    for (const notice of manualAnnouncements) {
-      const limit = Number(notice.promoteForLaunches) || 0;
-      if (limit <= 0) continue;
-      const current = Math.max(0, Math.floor(Number(state.launchCounts[notice.id]) || 0));
-      state.launchCounts[notice.id] = Math.min(limit + 1, current + 1);
-      changed = true;
-    }
-    if (changed) saveState();
-  }
-
-  function isPromotionActive(notice) {
-    const limit = Number(notice.promoteForLaunches) || 0;
-    const count = Math.max(0, Math.floor(Number(state.launchCounts[notice.id]) || 0));
-    return limit > 0 && count <= limit;
-  }
-
   function collectNotices() {
     const merged = new Map();
     [...manualAnnouncements, ...state.autoAnnouncements].forEach(item => {
       const notice = normalizeNotice(item);
       if (notice) merged.set(notice.id, notice);
     });
-    return [...merged.values()].sort((a, b) => {
-      const promotionOrder = Number(b.id === SUMMARY_ID) - Number(a.id === SUMMARY_ID);
-      return promotionOrder || (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id);
-    });
+    // The feed is newest first within each date, including multiple releases on the same day.
+    return [...merged.values()].sort((a,b) => b.date.localeCompare(a.date));
   }
 
   function typeLabel(type) {
@@ -208,42 +195,20 @@
     return badge;
   }
 
-  function renderNotices(target, notices, showReadStatus) {
-    target.replaceChildren();
-    if (!notices.length) {
-      target.appendChild(makeElement('div', 'mky-notice-empty', 'まだお知らせはありません。\n新しい情報が届くと、ここに表示されます。'));
-      return;
-    }
-    const dismissed = new Set(state.dismissedIds);
-    for (const notice of notices) {
-      const card = makeElement('article', 'mky-notice-card');
-      if (notice.id === SUMMARY_ID) card.classList.add("is-compact-feature");
-      if (notice.style === 'course-launch') card.classList.add('is-course-launch');
-      if (isPromotionActive(notice)) card.classList.add('is-promoted');
-      const top = makeElement('div', 'mky-notice-card-top');
-      const type = makeElement('span', `mky-notice-type${notice.type === 'important' ? ' is-important' : notice.type === 'new-sets' ? ' is-new-sets' : ''}`, typeLabel(notice.type));
-      const date = makeElement('time', 'mky-notice-date', formatDate(notice.date));
-      if (notice.date) date.dateTime = notice.date;
-      top.append(type, date);
-      if (showReadStatus) {
-        top.appendChild(makeElement('span', 'mky-notice-history-status', dismissed.has(notice.id) ? '既読' : '未読'));
-      }
-      card.appendChild(top);
-      card.appendChild(makeElement('h3', 'mky-notice-card-title', notice.title));
-      if (notice.body) card.appendChild(makeElement('p', 'mky-notice-card-body', notice.body));
-      if (notice.items.length) {
-        const list = makeElement('ul', 'mky-notice-items');
-        for (const item of notice.items) {
-          const li = makeElement('li');
-          li.appendChild(makeElement('span', '', item.title));
-          if (notice.type === 'new-sets') li.appendChild(makeElement('span', 'mky-notice-new-chip', 'NEW'));
-          const meta = [item.subject, item.grade, item.topic].filter(Boolean).join(' ・ ');
-          if (meta) li.appendChild(makeElement('small', 'mky-notice-history-status', meta));
-          list.appendChild(li);
-        }
-        card.appendChild(list);
-      }
-      target.appendChild(card);
+  function importantCard(n) {
+    const card=makeElement('article','mky-notice-card');
+    card.append(makeElement('span','mky-notice-type',typeLabel(n.type)),
+      makeElement('time','',formatDate(n.date)),makeElement('h3','mky-notice-card-title',n.title));
+    appendContent(card,n);
+    return card;
+  }
+
+  function appendContent(body,n) {
+    if (n.body) body.append(makeElement('p','',n.body));
+    if (n.items.length) {
+      const list=makeElement('ul');
+      for (const item of n.items) list.append(makeElement('li','',[item.title,item.subject,item.grade,item.topic].filter(Boolean).join(' ・ ')));
+      body.append(list);
     }
   }
 
@@ -255,14 +220,12 @@
       <section class="mky-notice-dialog" role="dialog" aria-modal="true" aria-labelledby="mkyNoticeDialogTitle" tabindex="-1">
         <header class="mky-notice-header">
           <div>
-            <p class="mky-notice-brand">マナクル YELLOW / 新着情報</p>
-            <h2 class="mky-notice-dialog-title" id="mkyNoticeDialogTitle">アップデートのお知らせ！</h2>
-            <p class="mky-notice-summary" id="mkyNoticeSummary"></p>
+            <h2 class="mky-notice-dialog-title" id="mkyNoticeDialogTitle">お知らせ</h2>
           </div>
           <button class="mky-notice-close-x" type="button" aria-label="お知らせを閉じる">×</button>
         </header>
-        <nav class="mky-notice-tabs" aria-label="お知らせの表示"><button type="button" data-mode="latest">最新のお知らせ</button><button type="button" data-mode="history">更新履歴</button></nav>
-        <div class="mky-notice-list" id="mkyNoticeList"></div>
+        <nav class="mky-notice-tabs" aria-label="お知らせの表示"><button type="button" data-mode="latest">まとめ</button><button type="button" data-mode="history">更新履歴</button></nav>
+        <div class="mky-notice-list" id="mkyNoticeList" tabindex="0" role="region" aria-label="お知らせの内容"></div>
         <footer class="mky-notice-footer">
           <button class="mky-notice-confirm" type="button">閉じる</button>
         </footer>
@@ -275,63 +238,137 @@
     overlay.querySelector('.mky-notice-confirm').addEventListener('click', close);
     overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !overlay.hidden) close();
+      if (event.key === 'Escape' && !overlay.hidden) { event.preventDefault(); close(); }
       if (event.key === 'Tab' && !overlay.hidden) trapFocus(event);
     });
     return overlay;
   }
 
-  let activeMode = 'unread';
-  let activeNoticeIds = [];
-
+  let activeMode = 'latest';
   function trapFocus(event) {
     const dialog = overlay?.querySelector('.mky-notice-dialog');
     if (!dialog) return;
-    const focusable = [...dialog.querySelectorAll('button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')];
+    const focusable = [...dialog.querySelectorAll('summary,button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);
     if (!focusable.length) return;
     const first = focusable[0], last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }
 
   function latestNotices() {
-    return allNotices.filter(n => !n.historyOnly && (n.id === SUMMARY_ID || n.date >= MIGRATION_DATE || n.type === 'important' && n.date === MIGRATION_DATE || n.source === 'automatic' && !state.dismissedIds.includes(n.id)));
+    return allNotices.filter(n => !n.historyOnly &&
+      (!state.pendingFirstVisit || n.type==='important') &&
+      (n.date >= MIGRATION_DATE || n.source === 'automatic' || n.id === SUMMARY_ID));
   }
+
+  // One ordinary digest per visit. Important notices never share its read receipt.
   function noticePage() {
-    const latest = latestNotices();
     const unread = unreadNotices();
-    const shown = [...unread.sort((a,b) => Number(b.type === 'important')-Number(a.type === 'important')), ...latest.filter(n => !unread.includes(n))].slice(0,3);
-    return {shown, remaining: unread.filter(n => !shown.includes(n)), unread};
+    const urgent = unread.filter(n=>n.type==='important');
+    const normal = unread.filter(n=>n.type!=='important');
+    const previous = new Set(state.digestIds || []);
+    const recent = latestNotices().filter(n=>n.type!=='important');
+    const saved = recent.filter(n=>previous.has(n.id));
+    const source = normal.length ? normal : saved.length ? saved : recent;
+    const groups = new Map();
+    for (const n of source) {
+      const key = n.type==='new-sets' ? 'sets' : 'update:' + (n.topic || n.title);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(n);
+    }
+    const rows = [...groups.values()].map(group => {
+      const n = group[0];
+      if (n.type !== 'new-sets') return n;
+      const items = group.flatMap(entry=>entry.items);
+      return {...n, topic:'問題集', brief:items.length ? '新しい問題集を'+items.length+'冊追加' : n.title,
+        body:items.length ? '' : n.body, items};
+    });
+    rows.sort((a,b)=>Number(b.type==='new-sets')-Number(a.type==='new-sets'));
+    return {urgent, normal, shown:rows.slice(0,3), remaining:rows.slice(3)};
   }
+
+  function entry(n, archive=false) {
+    const row = makeElement('details','mky-brief');
+    const head = makeElement('summary');
+    const text = makeElement('span','mky-brief-text');
+    if (!archive) text.append(makeElement('small','', n.topic || typeLabel(n.type)));
+    text.append(makeElement('strong','',archive ? n.title : n.brief || n.title));
+    head.append(text);
+    row.append(head);
+    row.addEventListener('toggle',()=>{
+      if (!row.open || row.childElementCount>1) return;
+      const body = makeElement('div','mky-brief-body');
+      body.append(makeElement('time','',formatDate(n.date)));
+      appendContent(body,n);
+      row.append(body);
+    });
+    return row;
+  }
+
   function showMode(mode) {
     activeMode = mode;
-    const el = overlay;
-    const target = el.querySelector('#mkyNoticeList');
-    el.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
-    if (mode === 'history') {
-      target.replaceChildren();
-      const dates = [...new Set(allNotices.map(n => n.date))].sort().reverse();
-      for (const date of dates) {
-        const details = makeElement('details', 'mky-notice-history-day');
-        const entries = allNotices.filter(n => n.date === date);
-        details.appendChild(makeElement('summary', '', `${formatDate(date)}（${entries.length}件）`));
-        const content = makeElement('div', 'mky-notice-history-content');
-        details.appendChild(content);
-        details.addEventListener('toggle', () => { if (details.open && !content.childElementCount) renderNotices(content, entries, false); });
-        target.appendChild(details);
-      }
+    const target = overlay.querySelector('#mkyNoticeList');
+    overlay.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    target.replaceChildren();
+    target.scrollTop=0;
+    if (!ready) {
+      target.append(makeElement('p','mky-notice-empty','読み込み中…'));
       return;
     }
-    const {shown, remaining, unread} = noticePage();
-    renderNotices(target, shown, true);
-    if (!unread.length) target.prepend(makeElement('p','mky-notice-empty', '新着のお知らせはありません。'));
-    if (remaining.length) {
-      const more = makeElement('button','mky-notice-more',`残りの新着 ${remaining.length}件を表示`);
-      more.type = 'button';
-      more.addEventListener('click', () => showMode('latest')); 
-      target.appendChild(more);
+    if (!manualLoaded) target.append(makeElement('p','mky-offline','最新情報を取得できません。次回の起動時に再確認します。'));
+    if (!manualLoaded && !allNotices.length) return;
+    if (mode==='history') {
+      const days=new Map();
+      for (const n of allNotices) {
+        if (!days.has(n.date)) days.set(n.date,[]);
+        days.get(n.date).push(n);
+      }
+      for (const [date,entries] of days) {
+        const day=makeElement('details','mky-notice-history-day');
+        day.append(makeElement('summary','',formatDate(date)+'　'+entries.length+'件'));
+        day.addEventListener('toggle',()=>{
+          if (day.open && day.childElementCount===1) for (const n of entries) day.append(entry(n,true));
+        });
+        target.append(day);
+      }
+      if (!days.size) target.append(makeElement('p','mky-notice-empty','更新履歴はありません'));
+      return;
     }
-    markRead(shown);
+    const digest = currentDigest ||= noticePage();
+    const {normal,shown,remaining}=digest;
+    for (const n of digest.urgent) {
+      const box=makeElement('div','mky-important');
+      box.append(importantCard(n));
+      const confirm=makeElement('button','mky-ack','確認しました');
+      confirm.type='button';
+      confirm.addEventListener('click',()=>{
+        markRead([n]);
+        digest.urgent=digest.urgent.filter(item=>item.id!==n.id);
+        box.remove();
+        target.focus({preventScroll:true});
+        if (!target.childElementCount) showMode('latest');
+      });
+      box.append(confirm);
+      target.append(box);
+    }
+    if (!shown.length) {
+      if (!digest.urgent.length) target.append(makeElement('p','mky-notice-empty','新着はありません'));
+      return;
+    }
+    target.append(makeElement('h3','mky-digest-title',normal.length ? '前回からの主な変更' : '最近の主な変更'));
+    for (const n of shown) target.append(entry(n));
+    if (remaining.length) {
+      const more=makeElement('details','mky-others');
+      more.append(makeElement('summary','','ほかの話題を見る'));
+      more.addEventListener('toggle',()=>{
+        if (more.open && more.childElementCount===1) for (const n of remaining) more.append(entry(n));
+      });
+      target.append(more);
+    }
+    if (normal.length) {
+      state.digestIds=normal.map(n=>n.id);
+      markRead(normal);
+    }
   }
   function markRead(notices) {
     state.dismissedIds = [...new Set([...state.dismissedIds, ...notices.map(n => n.id)])];
@@ -339,9 +376,8 @@
   }
   function openDialog() {
     const el = ensureOverlay();
-    lastFocus = document.activeElement;
-    el.querySelector('.mky-notice-dialog-title').textContent = 'お知らせ';
-    el.querySelector('.mky-notice-summary').textContent = '主な更新をまとめて確認できます。';
+    lastFocus = document.activeElement?.shadowRoot?.activeElement || document.activeElement;
+    currentDigest = null;
     showMode('latest');
     el.hidden = false;
     document.body.classList.add('mky-notice-open');
@@ -351,7 +387,7 @@
     if (!overlay || overlay.hidden) return;
     overlay.hidden = true;
     document.body.classList.remove('mky-notice-open');
-    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+    if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
   }
 
   function unreadNotices() {
@@ -360,7 +396,8 @@
   }
 
   function updateBadges() {
-    const count = unreadNotices().length;
+    const fresh = unreadNotices();
+    const count = Number(fresh.some(n=>n.type!=='important')) + fresh.filter(n=>n.type==='important').length;
     document.querySelectorAll('[data-mky-notice-badge]').forEach(old => old.remove());
     document.querySelectorAll('.mky-notice-open-btn').forEach(button => {
       button.appendChild(makeCountBadge(count)).setAttribute('data-mky-notice-badge', 'true');
@@ -395,15 +432,11 @@
     if (settingsView && !document.getElementById('mkyNoticeSettingsCard')) {
       const card = makeElement('div', 'mky-notice-settings-card');
       card.id = 'mkyNoticeSettingsCard';
-      const copy = makeElement('div', 'mky-notice-settings-copy');
-      copy.append(
-        makeElement('strong', '', '🔔 お知らせ'),
-        makeElement('span', '', 'アップデート・新着問題集・重要なお知らせを確認できます。')
-      );
-      const button = makeOpenButton('mky-notice-settings-open', '', 'お知らせを見る');
+      const copy = makeElement('strong', 'mky-notice-settings-copy', 'お知らせ');
+      const button = makeOpenButton('mky-notice-settings-open', '', '更新履歴・新着');
       button.id = 'mkyNoticeSettingsButton';
       card.append(copy, button);
-      const note = settingsView.querySelector('.note');
+      const note = settingsView.querySelector('.update2365');
       if (note) note.insertAdjacentElement('afterend', card);
       else settingsView.insertBefore(card, settingsView.children[1] || null);
     }
@@ -450,8 +483,9 @@
       state.pendingFirstVisit = false;
       saveState();
     }
+    ready = true;
     updateBadges();
-
+    if (overlay && !overlay.hidden) showMode(activeMode);
   }
 
   function start() {

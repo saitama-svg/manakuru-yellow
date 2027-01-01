@@ -144,7 +144,7 @@
     el(output,"p","各問題集の直近100件までの完了履歴を集計（途中の学習は対象外）。正答率には△も含み、自信あり率は○のみです。記録時間は終了までの経過時間の合計です。","tr-caption");
   }
   panel.hidden=false;
-  panel.open=true;
+  // Let the reader expand the time series when they need it.
   panel.ontoggle=refresh;
   select.onchange=refresh;
   for(const btn of panel.querySelectorAll("[data-days]"))btn.onclick=()=>{

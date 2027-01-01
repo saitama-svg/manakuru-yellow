@@ -432,10 +432,8 @@
       }
     }
     for (const [selector, id, title] of [
-      ['#registerView .import-box', 'phoneImport', 'AIで作った問題を貼り付け'],
       ['#libraryView .library-submission-callout','phoneSubmit','みんなの問題集への投稿申請'],
       ['#libraryView .library-panel-intro','phoneLibraryHelp','問題集の管理方法'],
-      ['#statsView .stats-panel-intro','phoneStatsHelp','正答率の見方']
     ]) {
       const panel = document.querySelector(selector);
       if (!panel) continue;
