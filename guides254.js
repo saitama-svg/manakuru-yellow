@@ -243,7 +243,7 @@
     by('title').textContent=item.name;
     by('go').textContent=item.cta+' →';
     const url=new URL('./media/'+id+'254.mp4',document.baseURI);
-    url.searchParams.set('v','256.1');
+    url.searchParams.set('v','256.1.2');
     by('link').href=url.href;
     menu.replaceChildren(...item.chapters.map(([t,label],i)=>new Option(clock(t)+'　'+label,i)));
     viewer.hidden=false;
