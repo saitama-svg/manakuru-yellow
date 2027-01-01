@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v256.3';
+const CACHE_NAME = 'manakuru-yellow-v260';
 const APP_SHELL = [
   './apple-touch-icon-180-v25611.png',
   './favicon-16-v25611.png',
@@ -12,6 +12,9 @@ const APP_SHELL = [
 
   './',
   './index.html',
+  './legal260.html',
+  './core2581.css',
+  './shared-filters2582.js', './form-links2582.js', './startup2582.js', './official-words2582.js', './official-prepositions2582.js', './official-preposition-extra2582.js', './official-idioms2582.js', './official-bulk2582.js',
   './device212.css',
   './mobile21315.css',
   './landscape21316.css',
@@ -186,14 +189,18 @@ const APP_SHELL = [
   './favicon.ico'
 ];
 
+// Large decorative images are cached when first requested, not during installation.
+const ON_DEMAND = new Set(['./assets/companions/02/fleio.webp', './assets/companions/02/lumidra.webp', './assets/companions/02/lunaris.webp', './assets/companions/02/nebula.webp', './assets/companions/02/noc.webp', './assets/companions/02/steral.webp', './assets/companions/03/fleio.webp', './assets/companions/03/lumidra.webp', './assets/companions/03/lunaris.webp', './assets/companions/03/nebula.webp', './assets/companions/03/noc.webp', './assets/companions/03/steral.webp', './shop-scenes-0.webp', './shop-scenes-1.webp']);
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const essential = new Set(['./','./index.html','./design2362.css','./design2362.js','./settings2365.css','./device237.css','./update2365.js','./brand-symbol.png',
+    const essential = new Set(['./','./index.html',
+  './legal260.html','./core2581.css','./shared-filters2582.js', './form-links2582.js', './startup2582.js', './official-words2582.js', './official-prepositions2582.js', './official-preposition-extra2582.js', './official-idioms2582.js', './official-bulk2582.js','./design2362.css','./design2362.js','./settings2365.css','./device237.css','./update2365.js','./brand-symbol.png',
       './journey244.css','./journey244.js','./game-hub.js','./companion217.js','./game-observatory.webp',
       './tutorial238.css','./tutorial238.js','./guides254.css','./guides254.js','./learning2363.css','./home205.js','./home205.css']);
     await cache.addAll([...essential].map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })));
-    await Promise.allSettled(APP_SHELL.filter(path => !essential.has(path)).map(async path => {
+    await Promise.allSettled(APP_SHELL.filter(path => !essential.has(path) && !ON_DEMAND.has(path)).map(async path => {
       const request = new Request(new URL(path, self.registration.scope), { cache: 'reload' });
       const response = await fetch(request);
       if (response.ok) await cache.put(request, response);
