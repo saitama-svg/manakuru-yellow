@@ -202,7 +202,15 @@
   }
   function failure(){
     if(!current)return;
-    by('message').textContent='再生できませんでした。通信を確認して再試行するか、MP4を開いてください。';
+    const code=player.error?.code;
+    by('message').textContent=code===3?'動画のデコードに失敗しました。MP4を直接開いてください。':code===4?'動画が見つからないか、形式に対応していません。再試行してください。':'動画を読み込めませんでした。通信を確認して再試行してください。';
+    const ticket=serial, url=by('link').href;
+    fetch(url,{method:'HEAD',cache:'no-store'}).then(r=>{
+      if(ticket!==serial||!current)return;
+      if(r.status===404)by('message').textContent='動画ファイルが公開されていません（404）。管理者にお知らせください。';
+      else if(!r.ok)by('message').textContent='動画の取得に失敗しました（HTTP '+r.status+'）。';
+      else if(!/^(video\/mp4|application\/octet-stream)/i.test(r.headers.get('content-type')||''))by('message').textContent='動画の配信形式が正しくありません。管理者にお知らせください。';
+    }).catch(()=>{});
     by('retry').hidden=false;
   }
   function seek(){
@@ -234,10 +242,15 @@
     for(const card of cards.children)card.setAttribute('aria-expanded',String(card.dataset.film===id));
     by('title').textContent=item.name;
     by('go').textContent=item.cta+' →';
-    by('link').href='./media/'+id+'254.mp4';
+    const url=new URL('./media/'+id+'254.mp4',document.baseURI);
+    url.searchParams.set('v','256.1');
+    by('link').href=url.href;
     menu.replaceChildren(...item.chapters.map(([t,label],i)=>new Option(clock(t)+'　'+label,i)));
     viewer.hidden=false;
+    player.removeAttribute('src');
+    player.load();
     player.src=by('link').href;
+    player.load();
     play(index);
     const ticket=serial;
     setTimeout(()=>{

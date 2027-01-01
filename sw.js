@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v256';
+const CACHE_NAME = 'manakuru-yellow-v256.1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -224,7 +224,7 @@ async function shellResponse(request, key, navigation) {
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET' || url.origin !== self.location.origin || request.headers.has('range')) return;
   const navigation = request.mode === 'navigate';
   // Ignore query strings only for known navigation pages, not assets or APIs.
   if (navigation) { url.search = ''; url.hash = ''; }
