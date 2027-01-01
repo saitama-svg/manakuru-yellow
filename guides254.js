@@ -225,6 +225,8 @@
   }
   function open(id,index=0){
     if(!Object.hasOwn(films,id)||!films[id].chapters[index])return;
+    serial++;
+    pending=null;
     if(!document.getElementById('usageView').getClientRects().length && !switchView('usage'))return;
     pause();trailer.open=false;
     const item=films[id];
@@ -253,10 +255,10 @@
     while(n+1<list.length&&player.currentTime>=list[n+1][0])n++;
     if(menu.selectedIndex!==n)menu.selectedIndex=n;
   });
-  menu.onchange=()=>play(menu.selectedIndex);
-  by('go').onclick=()=>{pause();document.getElementById(films[current].btn)?.click()};
+  menu.onchange=()=>{if(current && menu.selectedIndex>=0)play(menu.selectedIndex)};
+  by('go').onclick=()=>{if(!current)return;pause();document.getElementById(films[current].btn)?.click()};
   by('close').onclick=()=>close(true);
-  by('retry').onclick=()=>open(current,menu.selectedIndex);
+  by('retry').onclick=()=>{if(current)open(current,Math.max(0,menu.selectedIndex))};
   pv.addEventListener('play',()=>player.pause());
   player.addEventListener('play',()=>pv.pause());
   trailer.addEventListener('toggle',()=>{
@@ -266,5 +268,6 @@
   });
   document.addEventListener('manakuru:view205',e=>{if(e.detail!=='usage' && current)close()});
   window.addEventListener('pagehide',pause);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   window.ManaGuides254={open,pause};
 })();

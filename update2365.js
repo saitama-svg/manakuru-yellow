@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const version='255', root=new URL('./',location.href), status=document.getElementById('update2365Status'), check=document.getElementById('update2365Check'), reload=document.getElementById('update2365Reload');
+const version='255.1', root=new URL('./',location.href), status=document.getElementById('update2365Status'), check=document.getElementById('update2365Check'), reload=document.getElementById('update2365Reload');
 let busy=false;
 const say=t=>status.textContent=t;
 async function latest(){const u=new URL('release2365.json',root);u.searchParams.set('check',Date.now());const r=await fetch(u,{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error('release');const d=await r.json();if(!/^\d+(\.\d+)*$/.test(d.version))throw Error('version');return d.version;}

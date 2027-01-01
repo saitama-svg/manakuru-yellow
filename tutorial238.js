@@ -7,7 +7,8 @@
   dialog.id='tutorial238';
   dialog.setAttribute('aria-labelledby','tutorial238Title');
   document.body.append(dialog);
-  const example=window.MANAKURU_OFFICIAL_GEOGRAPHY_DATA?.entries?.[55];
+  const sample=window.MANAKURU_OFFICIAL_GEOGRAPHY_DATA?.entries?.[55];
+  const example=typeof sample?.question==='string' && sample.question.trim() && typeof sample?.answer==='string' && sample.answer.trim()?sample:null;
   const feedback={
     yes:['○　自信あり','思い出せたら ○。少し日をあけて「今日の復習」で、もう一度確かめよう。'],
     unsure:['△　正解だけど、迷った','△も正解に数えます。結果画面から、迷った問題と間違えた問題だけを解き直せます。'],
@@ -66,6 +67,7 @@
   }
   function open(step='home'){
     if(dialog.open||document.querySelector('dialog[open]')||typeof dialog.showModal!=='function')return;
+    if(!by('manakuruAccountModal')?.hidden)return;
     cancelled=true;
     window.ManaGuides254?.pause();
     screen(step==='trial'?'trial':'home');
