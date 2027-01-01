@@ -1,0 +1,10 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=n=>fs.readFileSync(path.join(root,n),'utf8');
+const exists=n=>fs.existsSync(path.join(root,n));
+test('release metadata agrees',()=>{const v=JSON.parse(read('release2365.json')).version;assert.ok(read('index.html').includes('MANAKURU-YELLOW-BUILD: v'+v));assert.ok(read('sw.js').includes("manakuru-yellow-v"+v+"'"));});
+test('all app shell paths exist',()=>{const shell=read('sw.js').split('];')[0];for(const m of shell.matchAll(/'\.\/([^']*)'/g))assert.ok(exists(m[1]),m[1]);});
+test('all video files and captions remain in media',()=>{for(const n of ['basic254.mp4','course254.mp4','observatory254.mp4','basic254.vtt','course254.vtt','observatory254.vtt','manakuru-pv250.mp4','pv250-poster.jpg'])assert.ok(fs.statSync(path.join(root,'media',n)).size>0,n);});
