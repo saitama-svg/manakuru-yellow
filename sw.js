@@ -1,5 +1,15 @@
-const CACHE_NAME = 'manakuru-yellow-v256.1';
+const CACHE_NAME = 'manakuru-yellow-v256.1.1';
 const APP_SHELL = [
+  './apple-touch-icon-180-v25611.png',
+  './favicon-16-v25611.png',
+  './favicon-32-v25611.png',
+  './favicon-48-v25611.png',
+  './favicon-v25611.ico',
+  './icon-192-maskable-v25611.png',
+  './icon-192-v25611.png',
+  './icon-512-maskable-v25611.png',
+  './icon-512-v25611.png',
+
   './',
   './index.html',
   './device212.css',
