@@ -1,31 +1,112 @@
-(()=>{'use strict';
-const key='manakuru.tutorial238.seen', steps=[
- ['ようこそ、マナクルへ','問題集を用意して、解いて、復習する。まずはこの流れを体験しましょう。'],
- ['問題集を準備する','公式問題集から選ぶか、問題登録で自分の問題と答えを登録できます。'],
- ['一問一答を体験','日本の首都は？ 答えを思い出してから確認しましょう。'],
- ['復習で定着させる','実際の一問一答では○・△・×で理解度を記録します。今日の復習から復習時期の問題を確認できます。'],
- ['学習を始めよう','公式問題集を選ぶか、自分の問題を登録しましょう。講座や使い方もいつでも利用できます。']];
-let grade="",n=0,revealed=false,autoAttempted=false;
-const d=document.createElement('dialog');d.id='tutorial238';d.setAttribute('aria-labelledby','tutorial238Title');d.innerHTML='<div class="t238top"><img src="./brand-symbol.png" alt="" width="48" height="48"><span id="tutorial238Count"></span><button type="button" data-act="skip">閉じる</button></div><progress max="5" value="1" aria-label="チュートリアル進捗"></progress><h2 id="tutorial238Title"></h2><p id="tutorial238Body"></p><div id="tutorial238Extra"></div><div class="t238nav"><button type="button" data-act="back">戻る</button><button type="button" data-act="next">次へ</button></div><p class="t238note">体験問題は学習記録・報酬に反映されません。</p>';document.body.append(d);
-const q=s=>d.querySelector(s);function seen(){try{return localStorage.getItem(key)==='1'}catch{return true}}function mark(){try{localStorage.setItem(key,'1')}catch{}}
-const hints244={
- yes:['自信があれば ○','正解です。日をあけて、もう一度思い出せるか「今日の復習」で確かめましょう。'],
- unsure:['正解でも迷ったら △','△も正解に含まれます。結果画面で、迷った問題と間違えた問題だけをもう一度解けます。'],
- no:['思い出せなければ ×','答えは東京。結果画面で×を解き直したり、カードで確認したりできます。']
-};
-function render(){q('#tutorial238Count').textContent=`${n+1} / ${steps.length}`;q('progress').value=n+1;d.classList.toggle('is-trial244',n===2);q('h2').textContent=steps[n][0];q('#tutorial238Body').textContent=steps[n][1];q('#tutorial238Extra').innerHTML=n===2?(revealed?'<strong>答えは「東京」</strong><div class="trial244"><button type="button" data-act="yes">○ 自信あり</button><button type="button" data-act="unsure">△ 迷った</button><button type="button" data-act="no">× 不正解</button></div>':'<button type="button" data-act="reveal">答えを見る</button>'):n===4?'<button type="button" data-act="official">公式問題集を選ぶ</button><button type="button" data-act="register">自分の問題を登録</button><button type="button" data-act="course">講座を見る</button>':'';q('[data-act=back]').disabled=n===0;q('[data-act=next]').textContent=n===4?'完了':n===2?'体験をスキップ':'次へ';
- if(n===3 && grade){q('h2').textContent=hints244[grade][0];q('#tutorial238Body').textContent=hints244[grade][1];}
- q('h2').setAttribute('tabindex','-1');
- if(d.open){q('h2').focus({preventScroll:true});d.scrollTop=0;}
-}
-function open(){if(d.open||document.querySelector('dialog[open]'))return;grade="";n=0;revealed=false;render();if(typeof d.showModal==='function')d.showModal();else return;q('[data-act=next]').focus();}
-function close(){mark();d.close()}
-d.addEventListener('cancel',mark);d.addEventListener('click',e=>{const a=e.target.closest('button[data-act]')?.dataset.act;if(!a)return;if(a==='skip'){close();return}if(a==='back'){n=Math.max(0,n-1);render();return}if(a==='reveal'){revealed=true;render();q('[data-act=yes]').focus();return}
- if(n===2 && revealed && Object.hasOwn(hints244,a)){grade=a;n=3;render();return}
- if(n===2 && a==='next')grade='';
- if(a==='next'){if(n===4)close();else{n++;render()}return}if(['official','register','course'].includes(a)){close();if(a==='official')switchView('officialMaterials');else document.getElementById(a==='register'?'registerTab':'courseTab')?.click()}});
-window.ManakuruTutorial238={open};document.getElementById('tutorial238Replay')?.addEventListener('click',open);
-function maybe(){if(document.getElementById('mky205')?.shadowRoot?.querySelector('dialog[open],#sheet[open]')||document.querySelector('.mky-notice-overlay:not([hidden])')||autoAttempted||seen()||document.hidden||document.getElementById('startupSplash')||document.querySelector('dialog[open]')||!document.body.classList.contains('board205'))return;try{if(!libraryInitialized||storageRecoveryRequired||deckLibrary.length||!document.querySelector('#mky205')?.shadowRoot?.querySelector('main.home')||!document.getElementById('manakuruAccountModal')?.hidden||new URLSearchParams(location.search).has('data')||new URLSearchParams(location.search).has('title'))return;autoAttempted=true;open()}catch{}}
-// Only offer automatically after initial rendering, never during later study navigation.
-window.addEventListener('load',()=>{setTimeout(maybe,3500);setTimeout(maybe,6000)},{once:true});
+/* v255 | The trial reads a sample only. No deck, score or wallet API is called. */
+(() => {
+  'use strict';
+  const key='manakuru.tutorial238.seen';
+  const by=id=>document.getElementById(id);
+  const dialog=document.createElement('dialog');
+  dialog.id='tutorial238';
+  dialog.setAttribute('aria-labelledby','tutorial238Title');
+  document.body.append(dialog);
+  const example=window.MANAKURU_OFFICIAL_GEOGRAPHY_DATA?.entries?.[55];
+  const feedback={
+    yes:['○　自信あり','思い出せたら ○。少し日をあけて「今日の復習」で、もう一度確かめよう。'],
+    unsure:['△　正解だけど、迷った','△も正解に数えます。結果画面から、迷った問題と間違えた問題だけを解き直せます。'],
+    no:['×　まだ覚えていない','一問一答の結果画面で、×を付けた問題にもう一度挑戦できます。']
+  };
+  const movies={
+    start:['basic',0],create:['basic',2],quiz:['basic',5],review:['basic',7],
+    partner:['observatory',8],lesson:['course',2]
+  };
+  let cancelled=false;
+  function mark(){
+    try{localStorage.setItem(key,'1')}catch{}
+  }
+  function dismiss(){mark();dialog.close()}
+  function button(id,text,cls=''){
+    return '<button type="button" class="'+cls+'" data-act="'+id+'">'+text+'</button>';
+  }
+  function route(id,text,number){
+    return button(id,'<span>'+number+'</span><strong>'+text+'</strong><b aria-hidden="true">→</b>','route255');
+  }
+  function screen(step){
+    let title,copy,body,pet='lumidra',line,back='home',extra='';
+    if(step==='home'){
+      line='はじめての使い方';title='何から始める？';
+      copy='気になるところから、自由に試せます。';
+      body=button('trial','１問だけ試す　→','start255')+
+        '<div class="caption255">お試しの結果は学習記録に残りません</div>'+
+        route('official','公式問題集から選ぶ','01')+route('register','自分で問題を作る','02')+
+        route('course','公式講座を探す','03')+button('movies','▶　動画で使い方を見る','quiet255');
+    }else if(step==='movies'){
+      line='使い方ガイド';title='見たい場面から再生';copy='字幕・音楽付き。通信が必要です。';pet='lunaris';
+      body=[['start','基本操作を最初から'],['create','問題集を作る'],['quiz','一問一答で解く'],['review','苦手な問題を復習する'],['partner','相棒を迎える'],['lesson','対話型授業を受ける']]
+       .map(([id,text])=>route(id,text,'▶')).join('');
+    }else if(step==='trial'||step==='reveal'){
+      const revealed=step==='reveal';
+      line='お試し学習　／　中学地理';title=revealed?'思い出せた？':'答えを考えてみよう';
+      copy='この１問は記録に残りません。';pet='fleio';
+      body='<div class="question255"><strong></strong>'+(revealed?'<div>答え　<b></b></div>':'')+'</div>'+
+        (revealed?'<div class="rates255">'+button('yes','○<small>自信あり</small>')+button('unsure','△<small>迷った</small>')+button('no','×<small>わからない</small>')+'</div>':button('reveal','答えを見る','start255'));
+    }else if(Object.hasOwn(feedback,step)){
+      line='お試し完了';[title,copy]=feedback[step];pet='fleio';
+      body='<div class="caption255">お試しの結果は保存していません</div>'+
+        button(example?'geo':'official',example?'地理の問題集を見る　→':'公式問題集を開く　→','start255')+
+        button(step==='yes'?'quiz':'review',step==='yes'?'▶　一問一答の使い方を見る':'▶　復習のやり方を見る','quiet255');
+    }else return;
+    if(step!=='home')extra=button(back,'←　最初に戻る','back255');
+    dialog.innerHTML='<div class="top255"><span>'+line+'</span>'+button('skip','閉じる ×','skip255')+'</div>'+
+      '<div class="hero255"><img alt="" src="./assets/companions/01/'+pet+'-sm.webp"><h2 tabindex="-1" id="tutorial238Title">'+title+'</h2><p>'+copy+'</p></div>'+
+      '<div class="body255">'+body+extra+'</div>';
+    const card=dialog.querySelector('.question255');
+    if(card){
+      card.querySelector('strong').textContent=example?.question?.replace(/^【.+?】/,'')||'日本でいちばん高い山は？';
+      if(card.querySelector('b'))card.querySelector('b').textContent=example?.answer||'富士山';
+    }
+    if(dialog.open){by('tutorial238Title').focus({preventScroll:true});dialog.scrollTop=0}
+  }
+  function open(step='home'){
+    if(dialog.open||document.querySelector('dialog[open]')||typeof dialog.showModal!=='function')return;
+    cancelled=true;
+    window.ManaGuides254?.pause();
+    screen(step==='trial'?'trial':'home');
+    dialog.showModal();
+    by('tutorial238Title').focus({preventScroll:true});
+  }
+  dialog.addEventListener('cancel',mark);
+  dialog.addEventListener('keydown',e=>e.stopPropagation());
+  dialog.addEventListener('click',e=>{
+    const action=e.target.closest('button')?.dataset.act;
+    if(!action)return;
+    if(['home','trial','reveal','movies'].includes(action)||Object.hasOwn(feedback,action))return screen(action);
+    dismiss();
+    if(Object.hasOwn(movies,action))return window.ManaGuides254?.open(...movies[action]);
+    if(action==='course'||action==='register')by(action+'Tab')?.click();
+    if(action==='official'||action==='geo'){
+      if(!switchView('officialMaterials')||action!=='geo')return;
+      const group=by('officialGeographyGroup');
+      if(group){group.open=true;setTimeout(()=>{if(group.getClientRects().length)group.scrollIntoView({block:'start'})},130)}
+    }
+  });
+  window.ManakuruTutorial238={open};
+  by('tutorial238Replay')?.addEventListener('click',()=>open());
+  // Do not interrupt a visitor who has already begun using the app.
+  const events=['pointerdown','keydown','wheel','touchstart'];
+  function stop(){cancelled=true;for(const name of events)window.removeEventListener(name,stop,true)}
+  for(const name of events)window.addEventListener(name,stop,{once:true,capture:true,passive:true});
+  function maybe(){
+    if(cancelled||document.hidden||location.search||location.hash||by('startupSplash'))return;
+    const board=by('mky205')?.shadowRoot;
+    if(!document.body.classList.contains('board205')||!board?.querySelector('main.home')||
+       board.querySelector('dialog[open]')||!by('manakuruAccountModal')?.hidden||
+       document.querySelector('dialog[open],.mky-notice-overlay:not([hidden])'))return;
+    try{
+      if(localStorage.getItem(key)==='1'||localStorage.getItem('manakuru-yellow-auth')||
+         window.ManakuruWallet?.signed()||!libraryInitialized||storageRecoveryRequired||deckLibrary.length)return;
+    }catch{return}
+    open();
+  }
+  window.addEventListener('load',()=>{
+    setTimeout(maybe,1600);
+    setTimeout(()=>{maybe();stop()},3800);
+  },{once:true});
 })();

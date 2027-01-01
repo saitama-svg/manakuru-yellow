@@ -237,6 +237,7 @@ function action(code){
  const [a,n,to]=code.split(':');
  if(a==='find')return sheet('機能を検索',finder('lookup','例　白紙、マナ単、協力')+'<div id="matches">'+search('')+'</div>');
  if(a==='tutorial238'){window.ManakuruTutorial238?.open();return;}
+ if(a==='trial'&&window.ManakuruTutorial238)return window.ManakuruTutorial238.open('trial');
  if(a==='trial'||a==='answer')return tryOne(a==='answer');
  if(a==='goal'){
    const m=model();

@@ -184,6 +184,10 @@
   // Shortcuts use the app's own navigation, including its unsaved-work checks.
   const guide=by('usageView')?.querySelector('.g239');
   if(!guide)return;
+  by('pv250Partner')?.addEventListener('click',()=>{
+    by('pv250Player')?.pause();
+    openHub('companion');
+  });
   const flow=['libraryTab','inputCardTab','rouletteTab','spacedTab'];
   guide.querySelectorAll('.g239flow li').forEach((li,i)=>{
     const button=document.createElement('button');

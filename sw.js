@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v246';
+const CACHE_NAME = 'manakuru-yellow-v255';
 const APP_SHELL = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const APP_SHELL = [
   './game2364.css',
   './settings2365.css',
   './device237.css',
+  './guides254.css', './guides254.js',
   './tutorial238.css',
   './tutorial238.js',
   './guide239.css',
@@ -180,7 +181,7 @@ self.addEventListener('install', event => {
     const cache = await caches.open(CACHE_NAME);
     const essential = new Set(['./','./index.html','./design2362.css','./design2362.js','./settings2365.css','./device237.css','./update2365.js','./brand-symbol.png',
       './journey244.css','./journey244.js','./game-hub.js','./companion217.js','./game-observatory.webp',
-      './tutorial238.js','./learning2363.css','./home205.js','./home205.css']);
+      './tutorial238.css','./tutorial238.js','./guides254.css','./guides254.js','./learning2363.css','./home205.js','./home205.css']);
     await cache.addAll([...essential].map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })));
     await Promise.allSettled(APP_SHELL.filter(path => !essential.has(path)).map(async path => {
       const request = new Request(new URL(path, self.registration.scope), { cache: 'reload' });

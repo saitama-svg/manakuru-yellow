@@ -1,0 +1,11 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {seasonAt}=require('../game-seasons.js');
+test('JST month boundary',()=>{assert.equal(seasonAt(Date.parse('2026-12-31T14:59:59Z')).id,'2026-12');assert.equal(seasonAt(Date.parse('2026-12-31T15:00:00Z')).id,'2027-01');});
+test('leap February',()=>{const s=seasonAt(Date.parse('2028-02-15T00:00:00Z'));assert.equal(s.end-s.start,29*86400000);});
+test('exclusive end',()=>{const s=seasonAt(Date.parse('2026-04-15T00:00:00Z'));assert.equal(seasonAt(s.end-1).id,s.id);assert.equal(seasonAt(s.end).id,'2026-05');});
+test('invalid date rejected',()=>assert.throws(()=>seasonAt(NaN)));
+const {decode,apply,progress}=require('../game-seasons.js');
+const now=Date.parse('2026-12-28T04:00:00Z'), d=Math.floor((now+9*3600000)/86400000), e={id:'a-b-c',result:true,mode:'single'};
+test('pass repeat XP and daily bonus',()=>{const s=apply(decode(null),[{now,events:[e,e,e,e]}],[d]);assert.equal(progress(s,seasonAt(now)).points,31);});
+test('daily cap and mission idempotence',()=>{const s=apply(decode(null),[{now,events:Array(100).fill(e)}],[d]);apply(s,[{now,events:[e]}],[d]);assert.equal(progress(s,seasonAt(now)).points,100);});
+test('month isolation',()=>{const s=apply(decode(null),[{now,events:[e]}]);assert.equal(progress(s,seasonAt(Date.parse('2027-01-01'))).points,0);});
+test('corrupt pass rejected',()=>assert.throws(()=>decode('{"version":1,"days":{"1":{"xp":900}}}')));
