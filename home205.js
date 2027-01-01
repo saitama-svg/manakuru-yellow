@@ -59,7 +59,6 @@ const heading=(t,extra='',back='')=>'<div class="line heading"><h1>'+(back?ic(ba
 const logo='<img class="word236" src="./brand-wordmark.png" alt="マナクル YELLOW"><img class="word236 dim236" src="./brand-wordmark-dark.png" alt="マナクル YELLOW">';
 const scale=(n,d)=>'<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="'+Math.max(d,n)+'" aria-valuenow="'+n+'"><i style="width:'+Math.min(n/d*100,100)+'%"></i></div>';
 const tileRow=(a,k,t,d='',c='blue')=>B(a,tile(k,c)+'<span class="info"><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+I('right',17),'tileRow');
-const obs=()=>B('scope','<span class="starlit">'+I('scope',25)+'知識の観測所</span><span>星図・ミッション・仲間へ '+I('right',15)+'</span>','observ');
 const finder=(id,msg,v='')=>'<label class="finder">'+I('search',18)+'<input id="'+id+'" type="search" autocomplete="off" aria-label="'+msg+'" placeholder="'+msg+'" value="'+esc(v)+'"></label>';
 
 const groups=[
@@ -80,7 +79,7 @@ const busy=()=>!!storageRecoveryRequired||!libraryInitialized;
 function model(){
  const deck=getCurrentDeck(), ready=!!(deck&&pairs.length), enabled=ready&&isSpacedReviewEnabled(deck),now=Date.now();
  const due=enabled?pairs.reduce((n,p)=>{const t=spacedState[getPairKey(p)]?.nextReviewAt;return n+Number(t>0&&t<=now)},0):0;
- const cp=ready?(live()?{roundCorrectIndices,roundWrongIndices,activeIndices}:readValidRoundCheckpoint(true)):null;
+ const cp=ready?(live()?{roundCorrectIndices,roundWrongIndices,activeIndices,studyMode}:readValidRoundCheckpoint(true)):null;
  const count=cp?cp.roundCorrectIndices.length+cp.roundWrongIndices.length:0;
  const day=dailyGoalDateKey();let state;
  if(ready)try{state=JSON.parse(localStorage.getItem(getDailyGoalStorageKey()))}catch{}
@@ -95,42 +94,74 @@ function model(){
 }
 function hero(m){
  const {ready,cp,count,deck,due,achieved}=m;
- let [tag,title,tip,a,label,icon]=
- busy()?['データの確認','保存状態を確認','問題集の読み込みを確認してください。','dataManagementTab','データ管理へ','help']:
- !ready&&deck?['問題登録',deck.title,'最初の問題を登録しよう。','registerTab','問題を登録','pen']:
- !ready&&deckLibrary.length?['問題集','問題集を選ぼう。','学習する教材を選びます。','books','問題集を見る','book']:
- !ready?['初めての学習','まずは1問、試そう。','公式の地理問題に挑戦。','trial','お試し学習へ','study']:
- cp?['前回の続き ・ 一問一答',deck.title,'','resume','続きから再開','clock']:
- due?['今日の復習 ・ '+due+'問',deck.title,'思い出せるか確認しよう。','due','復習を始める','review']:
- achieved?['今日の目標を達成','おつかれさま！','今日の学習を振り返ろう。','chart','記録を見る','trophy']:
- ['一問一答',deck.title,'次の問題に挑戦しよう。','begin','学習を始める','bolt'];
- return '<section class="hero"><img src="./home-study205.webp" alt=""><div><div class="pre">'+I(icon,16)+tag+'</div><h2 title="'+esc(title)+'">'+esc(title)+'</h2>'+
- (a==='resume'?'<div class="position">'+scale(count,cp.activeIndices.length)+'<b>'+count+' / '+cp.activeIndices.length+'問</b></div>':tip)+B(a,I('play',17)+label,'btn dark')+'</div></section>';
+ // The main button always preserves an unfinished round, including saved reviews.
+ const [a,icon,tag,title,label]=
+   busy()?['dataManagementTab','help','読み込みを確認','保存データの確認','データ管理へ']:
+   !ready&&deck?['registerTab','pen','まだ問題がありません',deck.title,'問題を登録']:
+   !ready&&deckLibrary.length?['books','book','問題集','教材を選ぼう','問題集を開く']:
+   !ready?['trial','study','中学地理のお試し','まずは１問から','解いてみる']:
+   cp?['resume','clock',cp.studyMode==='spacedReview'?'復習の続き':'前回の続き',deck.title,'続きから再開']:
+   due?['due','review','今日の復習　'+due+'問',deck.title,'復習を始める']:
+   achieved?['chart','trophy','今日の目標を達成',deck.title,'記録を見る']:
+   ['begin','bolt','一問一答　'+getSelectedQuestionCount()+'問',deck.title,'学習を始める'];
+ const progress=a==='resume'?'<div class="position">'+scale(count,cp.activeIndices.length)+'<b>'+count+' / '+cp.activeIndices.length+'問</b></div>':'';
+ const art='<svg class="orbit256" viewBox="0 0 340 240" aria-hidden="true" fill="none">'+
+  '<circle cx="181" cy="152" r="139" fill="#fff" fill-opacity=".26"/><circle cx="181" cy="152" r="159" stroke="#fff" stroke-opacity=".5"/>'+
+  '<ellipse cx="179" cy="141" rx="189" ry="66" transform="rotate(-24 179 141)" stroke="white" stroke-width="2" opacity=".84"/>'+
+  '<g fill="white"><circle cx="73" cy="55" r="5"/><circle cx="302" cy="33" r="4"/><path d="M277 40Q278 54 291 54Q278 55 277 69Q276 55 263 54Q276 54 277 40M39 149Q40 158 48 159Q40 160 39 169Q38 160 30 159Q38 158 39 149"/></g></svg>';
+ return '<section class="focus256" data-next="'+a+'">'+art+'<img src="./home-study205.webp" alt="">'+
+  '<div class="copy256"><span class="tag256">'+I(icon,16)+tag+'</span><h2 title="'+esc(title)+'">'+esc(title)+'</h2>'+progress+
+  B(a,I(['begin','resume','due','trial'].includes(a)?'play':icon,16)+label,'start256')+'</div></section>';
 }
 function goalCard({ready,goal,progress,goalName,achieved}){
- const p=goal?Math.min(100,progress/goal*100):0;
- return '<section class="box goal"><div class="line"><h2>今日の目標</h2>'+ic('goal','help','目標と集計について')+'</div><div class="goalGrid"><div class="ring" style="--p:'+p+'%"><div><b>'+(ready?progress:'0')+'</b><span>'+(goal?'/ '+goal+'問':'問')+'</span></div></div><div class="goalData"><strong>'+(!ready?'学習の準備':achieved?'目標達成！':goal?'あと <em>'+(goal-progress)+'</em> 問':'設定なし')+'</strong><small>'+(ready?'この問題集 ・ '+goalName:'教材から始めよう')+'</small>'+sm(ready?'chart':'official',ready?'記録を見る':'公式を見る')+'</div></div></section>';
+ if(busy())return B('dataManagementTab',I('help')+'保存状態を確認する'+I('right'),'box help256');
+ if(!ready)return '<section class="box intro256"><h2>使い方ガイド</h2>'+
+  B('tutorial238',tile('help','mint')+'はじめての使い方'+I('right',16))+
+  B('movies256',tile('play','lilac')+'動画ガイド'+I('right',16))+'</section>';
+ const percent=goal?Math.max(0,Math.min(100,Math.floor(100*progress/goal))):0;
+ const label=achieved?'達成！':goal?'あと'+(goal-progress)+'問':'未設定';
+ return '<section class="box today256"><div class="line"><h2>今日の目標</h2>'+ic('goal','help','目標の設定と集計')+'</div>'+
+  '<div class="numbers256"><div class="gauge256" style="--pct:'+percent+'%" aria-hidden="true">'+(achieved?I('trophy',38):I('target',38))+'</div>'+
+  '<div class="count256"><span>'+goalName+'　'+label+'</span><b>'+progress+' <small>/ '+goal+'問</small></b>'+(achieved?sm('goal','目標の詳細'):sm('chart','記録を見る'))+'</div></div></section>';
 }
-function quick(a,k,t,d,c,n=0){
- return B(a,tile(k,c)+(n?'<sup>'+Math.min(n,99)+(n>99?'+':'')+'</sup>':'')+'<span class="info"><b>'+t+'</b><small>'+d+'</small></span>','quick','aria-label="'+t+' '+d+'"')
+function shortcuts(m){
+ const choices=m.ready?
+  [['rouletteTab','bolt','一問一答','blue'],['spacedTab','review','今日の復習','coral'],['inputCardTab','card','カード学習','mint'],['mockTestTab','test','模擬テスト','lilac']]:
+  [['official','book','公式問題集','blue'],['registerTab','pen','問題登録','coral'],['courseTab','study','公式講座','mint'],['blankStudyTab','note','白紙勉強法','lilac']];
+ return '<section class="links256 box" aria-label="学習メニュー">'+choices.map(([a,k,t,c])=>{
+   const note=a==='spacedTab'?(!m.enabled?'休止中':m.due&&m.cp?(m.due>99?'99+':m.due+'問'):''):'';
+   const brief={spacedTab:'復習',inputCardTab:'カード',mockTestTab:'模試',official:'公式教材',blankStudyTab:'白紙'}[a];
+   const caption=brief?'<span class="full256">'+t+'</span><span class="brief256">'+brief+'</span>':t;
+   return B(a,'<span class="badge256">'+tile(k,c)+(note?'<small>'+note+'</small>':'')+'</span><b>'+caption+'</b>','jump256','aria-label="'+t+(note?' '+note:'')+'"');
+ }).join('')+B('study',tile('menu','neutral256')+'<b>すべて</b>','jump256','aria-label="学習メニューをすべて見る"')+'</section>';
 }
 function recent(){
  const list=available().sort((a,b)=>Number(b.id===currentDeckId)-Number(a.id===currentDeckId)||b.updatedAt-a.updatedAt).slice(0,3);
- const rows=list.length?list.map(d=>['deck:'+deckLibrary.indexOf(d),d.title,(d.id===currentDeckId?'選択中 ・ ':'')+libraryDeckWordCount(d)+'問','book']):
+ const rows=list.length?list.map(d=>['deck:'+deckLibrary.indexOf(d),d.title,libraryDeckWordCount(d)+'問','book',d.id===currentDeckId]):
  [['geo','中学地理｜完全復習編','社会','globe'],['vocab','マナ単｜高校英単語','英語','languages'],['hist','中学歴史','社会','castle']];
- return '<section class="recent box"><div class="line"><h2>'+(list.length?'最近の問題集':'おすすめの公式問題集')+'</h2>'+sm(list.length?'books':'official','一覧へ')+'</div>'+rows.map(([a,title,desc,icon],i)=>B(a,'<span class="cover '+['blue','mint','coral'][i]+'">'+I(icon,21)+'</span><span class="info"><b>'+esc(title)+'</b><small>'+desc+'</small></span>'+I('right',18),'bookRow')).join('')+'</section>';
+ return '<section class="shelf256 box"><div class="line"><h2>'+(list.length?'最近の問題集':'おすすめの問題集')+'</h2>'+sm(list.length?'books':'official','一覧へ')+'</div>'+
+ rows.map(([a,title,desc,icon,active],i)=>B(a,'<span class="cover '+['blue','mint','coral'][i]+'">'+I(icon,21)+'</span><span class="info"><b>'+esc(title)+'</b></span>'+
+ (active?'<span class="active256">選択中</span>':'')+'<small>'+desc+'</small>'+I('right',16),'bookRow','title="'+esc(title)+'"')).join('')+
+ (list.length===1?'<div class="add256">'+B('registerTab',I('pen',17)+'問題登録')+B('official',I('add',18)+'公式問題集')+'</div>':'')+'</section>';
+}
+function sky256(){
+ let pet;
+ try{pet=window.ManakuruCompanion?.overview244?.()}catch{}
+ const owned=!host.classList.contains('plain')&&['lumidra','lunaris','fleio','nebula','steral','noc'].includes(pet?.active)&&[1,2,3].includes(pet.stage);
+ const note=owned?esc(pet.name||'相棒')+'と一緒に':'星図・相棒・ミッション';
+ const art=owned?'<img alt="" src="./assets/companions/0'+pet.stage+'/'+pet.active+'-sm.webp">':'';
+ return '<section class="night256">'+B('scope','<span class="skyText256"><b>'+I('scope',23)+'知識の観測所</b><small>'+note+'</small></span>'+art+I('right',18),'sky256')+
+  B('star',tile('stars','peach')+'<b>星結び</b><small>ソラと６問対戦</small>'+I('right',17),'game256 box')+'</section>';
 }
 function dashboard(){
  const m=model();
- const choices=m.ready?quick('spacedTab','review','今日の復習',m.enabled?m.due+'問が対象':'休止中','coral',m.due)+quick('rouletteTab','bolt','一問一答','学習画面へ','blue')+quick('inputCardTab','card','カード学習','見て覚える','mint')+quick('mockTestTab','test','模擬テスト','実力を試す','lilac'):
- quick('official','book','公式問題集','選んで追加','blue')+quick('registerTab','pen','問題登録','自分で作る','coral')+quick('courseTab','study','講座','基礎を学ぶ','mint')+quick('blankStudyTab','note','白紙勉強法','自由に書く','lilac');
  return heading('今日の学習','<span class="date">'+I('calendar',17)+dd(new Date())+'</span>')+
- '<div class="layout"><div class="lead">'+hero(m)+(!m.ready&&!busy()?sm('tutorial238','はじめての使い方'):'')+'</div>'+goalCard(m)+'<section class="short"><div class="line"><h2>'+(m.ready?'すぐに学習':'学習を始める')+'</h2>'+sm('study','すべて見る')+'</div><div class="shortGrid">'+choices+'</div></section>'+recent()+'<section class="side">'+obs()+tileRow('star','stars','星結び','ソラと6問で対戦','peach')+'</section></div>'
+  '<div class="grid256">'+hero(m)+goalCard(m)+shortcuts(m)+recent()+sky256()+'</div>';
 }
 function study(){
  const m=model();
  return heading('学習',ic('settingsTab','settings','学習設定'))+'<div class="line material">'+tile('book','blue')+'<span class="info"><small>使う問題集</small><b>'+esc(m.deck?.title||'問題集を選びましょう')+'</b></span>'+sm(m.deck?'books':'official',m.deck?'変更':'公式から選ぶ')+'</div><div class="two"><section class="box stack"><h2>解いて確かめる</h2>'+
- tileRow(m.cp?'resume':'rouletteTab','bolt','一問一答',m.cp?'前回の続きから':'自分の言葉で思い出す')+tileRow('spacedTab','review','今日の復習',m.ready&&!m.enabled?'休止中':m.due+'問が対象','coral')+tileRow('mockTestTab','test','模擬テスト','記述してまとめて採点','lilac')+tileRow('multiStudyTab','books','まとめて勉強','複数の問題集から出題','mint')+'</section><section class="box stack"><h2>覚える・整理する</h2>'+tileRow('inputCardTab','card','カード学習','1枚ずつめくって覚える','mint')+tileRow('inputListTab','list','一覧学習','答えを隠して確認')+tileRow('blankStudyTab','note','白紙勉強法','覚えたことを書き出す','peach')+tileRow('courseTab','study','公式講座','スライドと練習問題','lilac')+'</section></div><div class="two">'+tileRow('star','stars','星結び','ソラと6問で対戦','peach')+tileRow('menu','menu','他の機能','タイムアタック・オンライン対戦など','mint')+'</div>'
+ tileRow(m.cp?'resume':'rouletteTab','bolt','一問一答',m.cp?'続きから':'')+tileRow('spacedTab','review','今日の復習',m.ready&&!m.enabled?'休止中':m.due+'問が対象','coral')+tileRow('mockTestTab','test','模擬テスト','まとめて採点','lilac')+tileRow('multiStudyTab','books','まとめて勉強','複数の問題集','mint')+'</section><section class="box stack"><h2>覚える・整理する</h2>'+tileRow('inputCardTab','card','カード学習','','mint')+tileRow('inputListTab','list','一覧学習','答えを隠して確認')+tileRow('blankStudyTab','note','白紙勉強法','','peach')+tileRow('courseTab','study','公式講座','授業と練習','lilac')+'</section></div><div class="two">'+tileRow('star','stars','星結び','ソラと6問で対戦','peach')+tileRow('menu','menu','他の機能','対戦など','mint')+'</div>'
 }
 function favorites(){
  // The existing layout controller is the authority for saved placements.
@@ -143,7 +174,7 @@ function favorites(){
 }
 function menu(){
  const box=([title,...arr])=>'<section class="box"><h2>'+title+'</h2><div class="miniGrid">'+arr.map(([a,t,k])=>B(a,I(k,18)+t)).join('')+'</div></section>';
- return heading('その他')+sm('tutorial238','はじめての使い方')+favorites()+'<div class="two">'+groups.map(box).join('')+'</div>'
+ return heading('その他',sm('tutorial238','はじめての使い方'))+favorites()+'<div class="two">'+groups.map(box).join('')+'</div>'
 }
 
 root.innerHTML='<header id="top"></header><main id="app" tabindex="-1"></main><nav id="dock" aria-label="メインメニュー"></nav><dialog id="sheet" aria-labelledby="dt"></dialog>';
@@ -220,9 +251,12 @@ function start(a){
  const m=model();
  if(!m.ready||busy())return navigate('books');
  if(m.cp&&!live())return resumeSavedRoundCheckpoint();
+ if(a==='due'&&!m.cp){
+   if(!m.due)return navigate('spacedTab');
+   return startTodaySpacedReview();
+ }
  if(!switchView('roulette'))return;
  if(live()){fitQuestionDisplay();return}
- if(a==='due'&&m.due)return startTodaySpacedReview();
  if(a==='begin')beginRound();
 }
 function deckSheet(i){
@@ -230,18 +264,19 @@ function deckSheet(i){
  const owned=d.id===currentDeckId;
  const count=libraryDeckWordCount(d);
  sheet(esc(d.title),'<p>'+count+'問'+(owned?' ・ 選択中':'')+'</p>'+(count?
- tileRow('use:'+i+':roulette','bolt',owned&&model().cp?'続きから再開':'一問一答')+tileRow('use:'+i+':inputCard','card','カード学習','','mint')+tileRow('use:'+i+':stats','chart','成績・弱点','','lilac'):btn('use:'+i+':register','問題を登録'))+sm('books','問題集一覧へ'));
+ tileRow('use:'+i+':roulette','bolt',owned&&model().cp?'続きから再開':'一問一答を始める')+tileRow('use:'+i+':inputCard','card','カード学習','','mint')+tileRow('use:'+i+':stats','chart','成績・弱点','','lilac'):btn('use:'+i+':register','問題を登録'))+sm('books','問題集一覧へ'));
  pop._deck=d;
 }
 function action(code){
  const [a,n,to]=code.split(':');
  if(a==='find')return sheet('機能を検索',finder('lookup','例　白紙、マナ単、協力')+'<div id="matches">'+search('')+'</div>');
+ if(a==='movies256')return window.ManakuruTutorial238?window.ManakuruTutorial238.open('movies'):navigate('usageTab');
  if(a==='tutorial238'){window.ManakuruTutorial238?.open();return;}
  if(a==='trial'&&window.ManakuruTutorial238)return window.ManakuruTutorial238.open('trial');
  if(a==='trial'||a==='answer')return tryOne(a==='answer');
  if(a==='goal'){
    const m=model();
-   return sheet('今日の目標',m.ready?'<h3>'+esc(m.deck.title)+'</h3><p>'+m.goalName+'　'+m.progress+' / '+m.goal+'問</p><p>この問題集で今日完了した学習を集計します。途中の解答は一周終わると反映されます。目標は一問一答の開始前に変更できます。</p>'+btn(m.cp?'resume':'rouletteTab',m.cp?'続きから再開':'一問一答へ'):'<p>問題集を追加すると一問一答の画面で目標を設定できます。</p>'+btn('official','公式問題集を選ぶ'))
+   return sheet('今日の目標',m.ready?'<h3>'+esc(m.deck.title)+'</h3><p>'+m.goalName+'　'+m.progress+' / '+m.goal+'問</p><p>学習を一周すると反映されます。目標は「一問一答」の開始前に変更できます。</p>'+btn(m.cp?'resume':'rouletteTab',m.cp?'続きから再開':'一問一答へ'):'<p>問題集を追加すると一問一答の画面で目標を設定できます。</p>'+btn('official','公式問題集を選ぶ'))
  }
  if(a==='deck')return deckSheet(Number(n));
  close();
@@ -250,7 +285,7 @@ function action(code){
    const d=deckLibrary[Number(n)];
    if(!d||pop._deck!==d||d.archived||busy())return navigate('books');
    if(d.id!==currentDeckId)openDeck(d,false);
-   if(to==='roulette'&&model().cp)return start('resume');
+   if(to==='roulette'&&model().ready)return start('begin');
    return switchView(to);
  }
  if(['begin','resume','due'].includes(a))return start(a);
@@ -301,6 +336,17 @@ function install(){
  };
  document.addEventListener('visibilitychange',refresh);
  window.addEventListener('pageshow',refresh);
+ // Use the current account's companion after sync or leaving the observatory.
+ const refreshSky=()=>{
+   if(view!=='home205')return;
+   const old=$('.night256');
+   if(!old)return;
+   const focus=old.contains(root.activeElement)?root.activeElement.dataset.a:null;
+   old.outerHTML=sky256();
+   if(focus) $('.night256 [data-a="'+focus+'"]')?.focus({preventScroll:true});
+ };
+ by('mkGameHub')?.addEventListener('close',refreshSky);
+ for(const name of ['manakuru-auth-state-changed','manakuru-cloud-applied'])window.addEventListener(name,()=>queueMicrotask(refreshSky));
  const params=new URLSearchParams(location.search);
  const current=document.querySelector('.nav [data-view].active')?.dataset.view;
  if(params.has('data')||params.has('title')||embeddedData?.words||!['roulette','inputCard'].includes(current)){

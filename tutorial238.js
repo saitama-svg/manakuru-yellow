@@ -11,7 +11,7 @@
   const example=typeof sample?.question==='string' && sample.question.trim() && typeof sample?.answer==='string' && sample.answer.trim()?sample:null;
   const feedback={
     yes:['○　自信あり','思い出せたら ○。少し日をあけて「今日の復習」で、もう一度確かめよう。'],
-    unsure:['△　正解だけど、迷った','△も正解に数えます。結果画面から、迷った問題と間違えた問題だけを解き直せます。'],
+    unsure:['△　正解だけど迷った','△も正解に数えます。結果画面から、迷った問題と間違えた問題だけを解き直せます。'],
     no:['×　まだ覚えていない','一問一答の結果画面で、×を付けた問題にもう一度挑戦できます。']
   };
   const movies={
@@ -33,9 +33,9 @@
     let title,copy,body,pet='lumidra',line,back='home',extra='';
     if(step==='home'){
       line='はじめての使い方';title='何から始める？';
-      copy='気になるところから、自由に試せます。';
+      copy='１問試すか、教材を選びましょう。';
       body=button('trial','１問だけ試す　→','start255')+
-        '<div class="caption255">お試しの結果は学習記録に残りません</div>'+
+        '<div class="caption255">お試しは記録に残りません</div>'+
         route('official','公式問題集から選ぶ','01')+route('register','自分で問題を作る','02')+
         route('course','公式講座を探す','03')+button('movies','▶　動画で使い方を見る','quiet255');
     }else if(step==='movies'){
@@ -45,12 +45,12 @@
     }else if(step==='trial'||step==='reveal'){
       const revealed=step==='reveal';
       line='お試し学習　／　中学地理';title=revealed?'思い出せた？':'答えを考えてみよう';
-      copy='この１問は記録に残りません。';pet='fleio';
+      copy='記録には残りません。';pet='fleio';
       body='<div class="question255"><strong></strong>'+(revealed?'<div>答え　<b></b></div>':'')+'</div>'+
         (revealed?'<div class="rates255">'+button('yes','○<small>自信あり</small>')+button('unsure','△<small>迷った</small>')+button('no','×<small>わからない</small>')+'</div>':button('reveal','答えを見る','start255'));
     }else if(Object.hasOwn(feedback,step)){
       line='お試し完了';[title,copy]=feedback[step];pet='fleio';
-      body='<div class="caption255">お試しの結果は保存していません</div>'+
+      body='<div class="caption255">お試しは記録に残りません</div>'+
         button(example?'geo':'official',example?'地理の問題集を見る　→':'公式問題集を開く　→','start255')+
         button(step==='yes'?'quiz':'review',step==='yes'?'▶　一問一答の使い方を見る':'▶　復習のやり方を見る','quiet255');
     }else return;
@@ -70,7 +70,7 @@
     if(!by('manakuruAccountModal')?.hidden)return;
     cancelled=true;
     window.ManaGuides254?.pause();
-    screen(step==='trial'?'trial':'home');
+    screen(['trial','movies'].includes(step)?step:'home');
     dialog.showModal();
     by('tutorial238Title').focus({preventScroll:true});
   }

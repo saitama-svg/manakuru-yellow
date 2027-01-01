@@ -18,7 +18,9 @@ p=ctx.new_page();p.set_default_timeout(22000);p.add_init_script("localStorage.se
 p.goto(origin)
 p.wait_for_function('!!navigator.serviceWorker.controller')
 print('sw',p.evaluate('caches.keys()'))
-items=p.evaluate('async()=> (await (await caches.open("manakuru-yellow-v255")).keys()).map(x=>x.url)')
+import json
+version=json.loads((root/'release2365.json').read_text())['version']
+items=p.evaluate('async version=> (await (await caches.open("manakuru-yellow-v"+version)).keys()).map(x=>x.url)',version)
 assert not any('.mp4' in u for u in items)
 assert origin+'guides254.js' in items and origin+'tutorial238.js' in items
 ctx.set_offline(True);p.reload(wait_until='domcontentloaded');p.wait_for_timeout(2600)
