@@ -3,18 +3,23 @@
  .handwriting-card .handwriting-canvas-frame{height:clamp(240px,42dvh,420px);}
 }
 .writing21317-dialog:not([open]){display:none!important;}
-.writing21317-dialog[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:#fffdf5;color:#243746;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px;overflow:auto;overscroll-behavior:contain;}
+.writing21317-dialog[open]{box-sizing:border-box;position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:#f6f8fb;color:#243746;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px;overflow:auto;overscroll-behavior:contain;}
 .writing21317-dialog::backdrop{background:#18233399;}
 .writing21317-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;}
 .writing21317-top button,.writing21317-dialog .handwriting-tool-button,.writing21317-expand{min-height:44px;}
 .writing21317-top button{border:1px solid #d5b32b;border-radius:10px;background:#ffd83d;color:#292414;padding:6px 12px;font:inherit;}
-.writing21317-prompt{flex:none;max-height:24dvh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;background:#fff4c6;border-radius:8px;padding:8px;font-size:16px;}
-.writing21317-prompt strong{display:block;font-size:12px;}
+.writing21317-prompt{flex:none;max-height:24dvh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;background:white;border:1px solid #dfe6f0;border-radius:14px;padding:12px;font-size:18px;font-weight:700;line-height:1.6;}
+.writing21317-prompt strong{display:block;font-size:12px;color:#53657e;margin-bottom:5px;}
 .writing21317-dialog .handwriting-toolbar{flex:none;display:flex;flex-wrap:wrap;gap:5px;margin:0;}
 .writing21317-dialog .handwriting-canvas-frame{flex:1 0 160px!important;min-height:160px!important;height:auto!important;width:100%!important;box-sizing:border-box;}
 .writing21317-dialog .handwriting-canvas{width:100%;height:100%;touch-action:none;}
 .writing21317-expand[hidden]{display:none!important;}
-@media(orientation:landscape) and (max-height:500px){
- .writing21317-dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto minmax(160px,1fr);}
- .writing21317-top{grid-column:1/-1;}.writing21317-prompt{grid-column:1;grid-row:2/4;max-height:none;}.writing21317-dialog .handwriting-toolbar{grid-column:2;grid-row:2;}.writing21317-dialog .handwriting-canvas-frame{grid-column:2;grid-row:3;min-height:160px;}
+@media(orientation:landscape) and (min-width:460px){
+ .writing21317-dialog[open]{display:grid;grid-template-columns:minmax(145px,1fr) minmax(0,2fr);grid-template-rows:auto minmax(140px,1fr)}
+ .writing21317-top{grid-column:1;grid-row:1}
+ .writing21317-top button{width:100%;font-weight:700}
+ .writing21317-top strong{display:none}
+ .writing21317-prompt{grid-column:1;grid-row:2;max-height:none}
+ .writing21317-dialog .handwriting-toolbar{grid-column:2;grid-row:1}
+ .writing21317-dialog[open] .handwriting-canvas-frame{grid-column:2;grid-row:2;min-height:0!important;max-height:none!important;margin:0!important}
 }

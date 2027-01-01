@@ -17,6 +17,46 @@
   let supabaseClient = null;
   let authReady = false;
   let displayedRecoveryCodes = [];
+  let codesRequest = 0;
+  let accountOwner = "", accountEpoch = 0;
+  function sameAccount(uid,epoch) {
+    return !!uid && uid===accountOwner && epoch===accountEpoch;
+  }
+  function discardCodes() {
+    ++codesRequest;
+    displayedRecoveryCodes = [];
+    $("mkRecoveryCodesList")?.replaceChildren();
+    if (recoveryCodesPanel) recoveryCodesPanel.hidden = true;
+  }
+  // Clear account-dependent presentation immediately, including hidden DOM.
+  // A new sign-in by the same person after logout starts a new epoch.
+  function changeOwner(uid) {
+    if (uid===accountOwner) return;
+    accountOwner=uid;
+    ++accountEpoch; ++accountRead235; ++cloudGeneration; ++leaderboardRequestId;
+    rankingSummaryPromise=null; completedCourseCheckPromise=null;
+    rankingUserId=""; rankingOptIn=false; rankingSummary=null;
+    discardCodes();
+    signedIn.hidden=true;
+    if (uid) showStatus("");
+    if ($("mkRecoveryCode")) $("mkRecoveryCode").value="";
+    $("mkAccountNickname").textContent="ログイン中";
+    for (const id of ["mkAccountLoginId","mkRankingParticipationStatus","mkLeaderboardStatus","mkLeaderboardNote","mkCloudSyncStatus"]) {
+      if ($(id)) $(id).textContent="";
+    }
+    for (const id of ["mkRankingTodayPoints","mkRankingWeekPoints","mkRankingLifetimePoints"]) {
+      if ($(id)) $(id).textContent="—";
+    }
+    if ($("mkRankingOptInToggle")) {
+      $("mkRankingOptInToggle").checked=false;
+      $("mkRankingOptInToggle").disabled=true;
+    }
+    if ($("mkRefreshLeaderboardBtn")) $("mkRefreshLeaderboardBtn").disabled=false;
+    if ($("mkLeaderboardPanel")) $("mkLeaderboardPanel").hidden=true;
+    $("mkLeaderboardList")?.replaceChildren();
+    clearCloudConflict(); clearCloudAccountSwitch();
+    if (!uid) showTab("login");
+  }
 
   // STEP 5-A: ranking participation and point summary.
   let rankingUserId = "";
@@ -142,10 +182,12 @@
   }
 
   async function loadRankingSummary(userId) {
-    if (!supabaseClient || !userId) return null;
+    const epoch=accountEpoch;
+    if (!supabaseClient || !sameAccount(userId,epoch)) return null;
     if (rankingSummaryPromise) return rankingSummaryPromise;
-    rankingSummaryPromise = (async () => {
+    const request = rankingSummaryPromise = (async () => {
       const { data, error } = await supabaseClient.rpc("manakuru_get_my_learning_points");
+      if (!sameAccount(userId,epoch)) return null;
       if (error) throw error;
       const row = Array.isArray(data) ? data[0] : data;
       if (!row) throw new Error("RANKING_SUMMARY_EMPTY");
@@ -158,10 +200,11 @@
         lifetime_points: Number(row.lifetime_points) || 0
       };
       renderRankingSummary();
+      if ($("mkRankingOptInToggle")) $("mkRankingOptInToggle").disabled=false;
       return rankingSummary;
     })();
     try { return await rankingSummaryPromise; }
-    finally { rankingSummaryPromise = null; }
+    finally { if (rankingSummaryPromise===request) rankingSummaryPromise = null; }
   }
 
   function setLeaderboardStatus(message, kind = "") {
@@ -282,7 +325,7 @@
     if (rankingUserId !== session.user.id || !rankingSummary) {
       await loadRankingSummary(session.user.id);
     }
-    return session.user.id;
+    return rankingUserId===session.user.id && session.user.id===accountOwner ? session.user.id : null;
   }
 
   async function makeStableQuestionKey(pair) {
@@ -296,16 +339,29 @@
     return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
   }
 
+  // Never auto-credit the previous local library while the user chooses
+  // which data to keep. A fresh, unclaimed device still works on first sign-in.
+  function canAward(uid,epoch) {
+    if (!sameAccount(uid,epoch) || !rankingOptIn || pendingCloudAccountSwitch) return false;
+    try {
+      const owner=localStorage.getItem(CLOUD_LOCAL_OWNER_KEY);
+      return !owner || owner===uid;
+    } catch { return false; }
+  }
+
   async function awardQuestionPoints(pair, isCorrect) {
     try {
+      const epoch=accountEpoch;
       const userId = await getCurrentRankingUser();
-      if (!userId || !rankingOptIn) return null;
+      if (!canAward(userId,epoch)) return null;
       const questionKey = await makeStableQuestionKey(pair);
+      if (!canAward(userId,epoch)) return null;
       const { data, error } = await supabaseClient.rpc("manakuru_award_question_points", {
         p_question_key: questionKey,
         p_is_correct: isCorrect === true
       });
       if (error) throw error;
+      if (!sameAccount(userId,epoch)) return null;
       applyPointAwardResult(data);
       return data;
     } catch (error) {
@@ -316,13 +372,16 @@
 
   async function awardReviewCyclePoints(pair) {
     try {
+      const epoch=accountEpoch;
       const userId = await getCurrentRankingUser();
-      if (!userId || !rankingOptIn) return null;
+      if (!canAward(userId,epoch)) return null;
       const questionKey = await makeStableQuestionKey(pair);
+      if (!canAward(userId,epoch)) return null;
       const { data, error } = await supabaseClient.rpc("manakuru_award_review_cycle", {
         p_question_key: questionKey
       });
       if (error) throw error;
+      if (!sameAccount(userId,epoch)) return null;
       applyPointAwardResult(data);
       return data;
     } catch (error) {
@@ -333,12 +392,14 @@
 
   async function awardCourseCompletion(courseKey) {
     try {
+      const epoch=accountEpoch;
       const userId = await getCurrentRankingUser();
-      if (!userId || !rankingOptIn) return null;
+      if (!canAward(userId,epoch)) return null;
       const { data, error } = await supabaseClient.rpc("manakuru_award_course_completion", {
         p_course_key: courseKey
       });
       if (error) throw error;
+      if (!sameAccount(userId,epoch)) return null;
       applyPointAwardResult(data);
       return data;
     } catch (error) {
@@ -377,16 +438,20 @@
 
   async function checkCompletedOfficialCourses() {
     if (completedCourseCheckPromise) return completedCourseCheckPromise;
-    completedCourseCheckPromise = (async () => {
+    const epoch=accountEpoch;
+    const request = completedCourseCheckPromise = (async () => {
       const userId = await getCurrentRankingUser();
-      if (!userId || !rankingOptIn) return;
+      if (!canAward(userId,epoch)) return;
       const keys = getCompletedOfficialCourseKeys();
-      for (const courseKey of keys) await awardCourseCompletion(courseKey);
-      if (keys.length) await loadRankingSummary(userId);
+      for (const courseKey of keys) {
+        if (!sameAccount(userId,epoch)) return;
+        await awardCourseCompletion(courseKey);
+      }
+      if (keys.length && sameAccount(userId,epoch)) await loadRankingSummary(userId);
     })();
     try { await completedCourseCheckPromise; }
     catch (error) { console.warn("Manakuru completed-course check failed:", error); }
-    finally { completedCourseCheckPromise = null; }
+    finally { if (completedCourseCheckPromise===request) completedCourseCheckPromise = null; }
   }
 
   window.MANAKURU_RANKING = Object.freeze({
@@ -424,8 +489,7 @@
 
   function closeModal() {
     // One-time plaintext recovery codes are discarded when the dialog is closed.
-    displayedRecoveryCodes = [];
-    if (recoveryCodesPanel) recoveryCodesPanel.hidden = true;
+    discardCodes();
     modal.hidden = true;
     document.body.style.overflow = "";
     showStatus("");
@@ -493,7 +557,8 @@
           storageKey: "manakuru-yellow-auth"
         }
       });
-      supabaseClient.auth.onAuthStateChange(() => {
+      supabaseClient.auth.onAuthStateChange((event,session) => {
+        if (session?.user?.id || event==="SIGNED_OUT") changeOwner(session?.user?.id || "");
         window.setTimeout(refreshAccount, 0);
       });
       return false;
@@ -507,12 +572,14 @@
   let accountRead235=0;
   async function refreshAccount() {
     if (initSupabase()) return;
+    let turn=++accountRead235;
     try {
-      const turn=++accountRead235;
       const { data, error } = await supabaseClient.auth.getSession();
       if(turn!==accountRead235)return;
       if (error) throw error;
       const session = data?.session;
+      changeOwner(session?.user?.id || "");
+      turn=accountRead235;
       window.dispatchEvent(new CustomEvent("manakuru-auth-state-changed", {
         detail: { userId: session?.user?.id || null }
       }));
@@ -556,25 +623,44 @@
 
       const { data: profile, error: profileError } = await supabaseClient
         .from("profiles")
-        .select("login_id,nickname")
+        .select("user_id,login_id,nickname")
         .eq("user_id", session.user.id)
         .maybeSingle();
-      if(cloudSyncUserId!==session.user.id)return;
+      if(turn!==accountRead235 || cloudSyncUserId!==session.user.id)return;
+      if(profile && profile.user_id!==session.user.id) throw Error("PROFILE_OWNER_MISMATCH");
       if (profileError) throw profileError;
       $("mkAccountNickname").textContent = profile?.nickname || "ログイン中";
       $("mkAccountLoginId").textContent = profile?.login_id ? `ID：${profile.login_id}` : "プロフィールを確認できません";
       try {
         await loadRankingSummary(session.user.id);
-        if (rankingOptIn) checkCompletedOfficialCourses();
+        if (turn===accountRead235 && rankingOptIn) checkCompletedOfficialCourses();
       } catch (rankingError) {
+        if (turn!==accountRead235) return;
         console.warn("Manakuru ranking summary could not be loaded:", rankingError);
         const rankingStatus = $("mkRankingParticipationStatus");
         if (rankingStatus) rankingStatus.textContent = "ポイント情報を読み込めませんでした。通信状態を確認してください。";
       }
 
     } catch (error) {
+      if (turn!==accountRead235) return;
       console.error("Manakuru account status error:", error);
       showStatus("アカウント情報を取得できませんでした。通信状態とデータベース設定を確認してください。", "error");
+    }
+  }
+
+  async function issueCodesForCurrentAccount(uid) {
+    const epoch=accountEpoch, ticket=++codesRequest;
+    const valid=()=>sameAccount(uid,epoch) && !modal.hidden && ticket===codesRequest;
+    if (!valid()) return;
+    try {
+      const codes=await requestNewRecoveryCodes();
+      if (!valid()) return;
+      const {data,error}=await supabaseClient.auth.getSession();
+      if (!valid()) return;
+      if (error || data?.session?.user?.id!==uid) throw Error("RECOVERY_OWNER_CHANGED");
+      showRecoveryCodes(codes);
+    } catch (error) {
+      if (valid()) throw error;
     }
   }
 
@@ -613,6 +699,7 @@
 
   async function copyRecoveryCodes() {
     if (!displayedRecoveryCodes.length) return;
+    const ticket=codesRequest;
     const text = displayedRecoveryCodes.join("\n");
     try {
       if (navigator.clipboard?.writeText) {
@@ -624,12 +711,15 @@
         temporary.style.opacity = "0";
         document.body.appendChild(temporary);
         temporary.select();
-        const copied = document.execCommand("copy");
-        temporary.remove();
+        let copied;
+        try { copied = document.execCommand("copy"); }
+        finally { temporary.remove(); }
         if (!copied) throw new Error("CLIPBOARD_NOT_AVAILABLE");
       }
+      if (ticket!==codesRequest) return;
       showStatus("復旧コード10個をコピーしました。安全な場所に保管してください。", "success");
     } catch (error) {
+      if (ticket!==codesRequest) return;
       console.warn("Recovery code copy failed:", error);
       showStatus("自動コピーできませんでした。コードを1つずつ選択して保管してください。", "error");
     }
@@ -708,6 +798,7 @@
 
   function clearCloudConflict() {
     pendingCloudConflict = null;
+    $("mkCloudCompare235")?.replaceChildren();
     const panel = $("mkCloudSyncConflict");
     if (panel) panel.hidden = true;
   }
@@ -819,8 +910,9 @@
   }
   async function fetchCloudRow(userId) {
     const { data, error } = await bounded235(supabaseClient.from("manakuru_user_cloud_data")
-        .select("data,revision,updated_at").eq("user_id",userId)).maybeSingle();
+        .select("user_id,data,revision,updated_at").eq("user_id",userId)).maybeSingle();
     if (error) throw error;
+    if(data && data.user_id!==userId)throw Error("学習記録のアカウントを確認できないため、同期を停止しました。");
     if(data)revision(data.revision);
     return data||null;
   }
@@ -835,7 +927,7 @@
     const snapshot=cloudSnapshot(bridge.collect(userId));
     const original=JSON.stringify(snapshot.entries);
     function same(){
-      if(generation!==cloudGeneration||cloudSyncUserId!==userId||
+      if(generation!==cloudGeneration||accountOwner!==userId||cloudSyncUserId!==userId||
           localStorage.getItem(CLOUD_LOCAL_OWNER_KEY)!==owner||localStorage.getItem(CLOUD_META_PREFIX+userId)!==meta)throw changed();
       return !bridge.editing()&&JSON.stringify(cloudSnapshot(bridge.collect(userId)).entries)===original;
     }
@@ -902,7 +994,7 @@
     const {data,error}=await supabaseClient.auth.getSession();
     if(error)throw error;
     const uid=data?.session?.user?.id;
-    if(!uid||cloudSyncUserId!==uid){
+    if(!uid||cloudSyncUserId!==uid||accountOwner!==uid){
       window.setTimeout(refreshAccount,0);
       cloudSyncStatus("ログイン状態を確認しています。");
       return;
@@ -1241,14 +1333,15 @@
   $("mkRecoveryCancelBtn").addEventListener("click", () => showTab("login"));
   $("mkRecoveryCodesCopyBtn").addEventListener("click", copyRecoveryCodes);
   $("mkRecoveryCodesCloseBtn").addEventListener("click", async () => {
-    displayedRecoveryCodes = [];
-    recoveryCodesPanel.hidden = true;
+    discardCodes();
     await refreshAccount();
   });
   $("mkRankingOptInToggle")?.addEventListener("change", async (event) => {
     if (initSupabase()) return;
     const toggle = event.currentTarget;
     const requested = toggle.checked === true;
+    const epoch=accountEpoch, uid=rankingUserId;
+    if (!sameAccount(uid,epoch)) return;
     const previous = rankingOptIn;
     toggle.disabled = true;
     try {
@@ -1256,13 +1349,16 @@
         p_opt_in: requested
       });
       if (error) throw error;
-      rankingOptIn = data === true || requested;
-      await loadRankingSummary(rankingUserId);
+      if (!sameAccount(uid,epoch)) return;
+      rankingOptIn = typeof data==="boolean" ? data : requested;
+      await loadRankingSummary(uid);
+      if (!sameAccount(uid,epoch)) return;
       showStatus(rankingOptIn ? "ランキングへの参加を開始しました。" : "ランキングへの参加を停止しました。学習データと獲得済みポイントは保持されています。", "success");
       if (rankingOptIn) checkCompletedOfficialCourses();
       const leaderboardPanel = $("mkLeaderboardPanel");
       if (leaderboardPanel && !leaderboardPanel.hidden) loadLeaderboard(leaderboardPeriod);
     } catch (error) {
+      if (!sameAccount(uid,epoch)) return;
       console.error("Manakuru ranking setting update error:", error);
       rankingOptIn = previous;
       toggle.checked = previous;
@@ -1270,7 +1366,7 @@
       if (rankingStatus) rankingStatus.textContent = "設定を変更できませんでした。通信状態を確認してください。";
       showStatus("ランキング設定を保存できませんでした。もう一度お試しください。", "error");
     } finally {
-      toggle.disabled = false;
+      if (sameAccount(uid,epoch)) toggle.disabled = false;
     }
   });
 
@@ -1354,8 +1450,7 @@
       if (data?.session) {
         await refreshAccount();
         try {
-          const codes = await requestNewRecoveryCodes();
-          showRecoveryCodes(codes);
+          await issueCodesForCurrentAccount(data.session.user.id);
         } catch (recoveryError) {
           console.error("Recovery code issuance error:", recoveryError);
           showStatus("アカウントは作成されましたが、復旧コードを発行できませんでした。ログイン状態で「復旧コードを再発行」を実行してください。", "error");
@@ -1483,8 +1578,7 @@
     button.textContent = "発行しています…";
     showStatus("新しい復旧コードを発行しています…");
     try {
-      const codes = await requestNewRecoveryCodes();
-      showRecoveryCodes(codes);
+      await issueCodesForCurrentAccount(accountOwner);
     } catch (error) {
       console.error("Recovery code reissue error:", error);
       showStatus("復旧コードを再発行できませんでした。通信状態とSupabaseの設定を確認してください。", "error");

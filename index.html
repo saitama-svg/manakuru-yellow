@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v260 -->
+<!-- MANAKURU-YELLOW-BUILD: v262 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
@@ -2261,7 +2261,7 @@ moon	月"></textarea>
         <button class="action main" id="saveSettingsBtn">設定を保存</button>
       </div>
 
-      <section class="study-settings update2365" aria-labelledby="update2365Heading"><h3 id="update2365Heading">アプリ情報・更新</h3><p><a href="./legal260.html" target="_blank" rel="noopener">利用規約・プライバシーポリシー（別タブ）</a></p><p>現在の画面：<strong>v260</strong></p><p>再読み込みの前に変更を保存してください。</p><div class="settings2365-links"><button type="button" class="action main" id="update2365Check">最新版を確認・更新</button><button type="button" class="action sub" id="update2365Reload">アプリを再読み込み</button></div><p id="update2365Status" role="status" aria-live="polite">学習記録やログイン情報は削除しません。</p><p class="update237-note">アイコンが古い場合は、まず最新版に更新してアプリを閉じ、再度開いてください。端末によっては同期・バックアップを確認した上で、再インストールやホーム画面への再追加が必要です。</p></section>
+      <section class="study-settings update2365" aria-labelledby="update2365Heading"><h3 id="update2365Heading">アプリ情報・更新</h3><p><a href="./legal260.html" target="_blank" rel="noopener">利用規約・プライバシーポリシー（別タブ）</a></p><p>現在の画面：<strong>v262</strong></p><p>再読み込みの前に変更を保存してください。</p><div class="settings2365-links"><button type="button" class="action main" id="update2365Check">最新版を確認・更新</button><button type="button" class="action sub" id="update2365Reload">アプリを再読み込み</button></div><p id="update2365Status" role="status" aria-live="polite">学習記録やログイン情報は削除しません。</p><p class="update237-note">アイコンが古い場合は、まず最新版に更新してアプリを閉じ、再度開いてください。端末によっては同期・バックアップを確認した上で、再インストールやホーム画面への再追加が必要です。</p></section>
     </section>
 
 <section id="appearanceView" class="panel" style="display:none;">
@@ -11374,7 +11374,7 @@ function initHandwritingPad(kind, canvasId, detailsId){
     if(rect.width<=0||rect.height<=0) return;
     if(state.current&&(state.lastWidth!==rect.width||state.lastHeight!==rect.height))state.finish?.();
     state.lastWidth=rect.width;state.lastHeight=rect.height;
-    if(!state.logicalWidth){state.logicalWidth=rect.width;state.logicalHeight=rect.height;}
+    if(!state.logicalWidth||(!state.current&&!state.strokes.length&&!state.redo.length)){state.logicalWidth=rect.width;state.logicalHeight=rect.height;}
     state.scale=Math.min(rect.width/state.logicalWidth,rect.height/state.logicalHeight);
     const dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));
     const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);
@@ -11400,7 +11400,10 @@ function initHandwritingPad(kind, canvasId, detailsId){
   canvas.addEventListener("pointerdown",event=>{
     if(event.button!==undefined&&event.button!==0&&event.pointerType!="pen")return;
     if(!details.open||state.current)return;
-    event.preventDefault();if(!state.logicalWidth)redraw();const point=getPoint(event);
+    event.preventDefault();
+    const rect=getRect();
+    if(!state.logicalWidth||rect.width!==state.lastWidth||rect.height!==state.lastHeight)redraw();
+    const point=getPoint(event);
     const color=canvas.closest(".handwriting-card")?.querySelector(".handwriting-color")?.value||"#243746";
     const width=Number(canvas.closest(".handwriting-card")?.querySelector(".handwriting-width")?.value)||4;
     state.current={color,width:(state.eraser?Math.max(width*3,14):width)/state.scale,erase:state.eraser,points:[point]};

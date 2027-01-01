@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manakuru-yellow-v260';
+const CACHE_NAME = 'manakuru-yellow-v262';
 const APP_SHELL = [
   './apple-touch-icon-180-v25611.png',
   './favicon-16-v25611.png',
@@ -195,7 +195,8 @@ const ON_DEMAND = new Set(['./assets/companions/02/fleio.webp', './assets/compan
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const essential = new Set(['./','./index.html',
+    const essential = new Set(['./','./index.html','./sync235.js','./account-auth.js',
+      './focus206.css','./focus206.js','./writing21317.js','./writing21317.css',
   './legal260.html','./core2581.css','./shared-filters2582.js', './form-links2582.js', './startup2582.js', './official-words2582.js', './official-prepositions2582.js', './official-preposition-extra2582.js', './official-idioms2582.js', './official-bulk2582.js','./design2362.css','./design2362.js','./settings2365.css','./device237.css','./update2365.js','./brand-symbol.png',
       './journey244.css','./journey244.js','./game-hub.js','./companion217.js','./game-observatory.webp',
       './tutorial238.css','./tutorial238.js','./guides254.css','./guides254.js','./learning2363.css','./home205.js','./home205.css']);

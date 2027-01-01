@@ -408,25 +408,108 @@ body.quiz206 #rouletteView #focus206:not(.answering) #controls206 #studyRevealBu
  body.mk205:not(.quiz206) #rouletteView #display:has(.ready236) .study-stat{background:var(--m236-wash)!important;border:0!important}
  body.mk205:not(.quiz206) #rouletteView #display:has(.ready236) .study-stat :is(.stat-label,.stat-main,.stat-number,.stat-unit){color:var(--m236-ink)!important}
  body.mk205:not(.quiz206) #rouletteView #display:has(.ready236) .study-stat .stat-sub{color:var(--m236-sub)!important}
- @media(max-width:980px){
-  body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-toolbar{
-   gap:4px!important;justify-content:space-between!important;margin-bottom:6px!important
-  }
-  body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-toolbar :is(.handwriting-tool-button,.handwriting-control){
-   min-width:35px!important;min-height:38px!important;padding-inline:4px!important;flex:0 0 auto!important
-  }
-  body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-toolbar :is([data-writing-action=undo],[data-writing-action=redo],.writing21317-expand){
-   font-size:0!important;gap:0!important
-  }
-  #outputHandwritingDetails .handwriting-toolbar [data-writing-action=undo]:before{content:'↶'}
-  #outputHandwritingDetails .handwriting-toolbar [data-writing-action=redo]:before{content:'↷'}
-  #outputHandwritingDetails .handwriting-toolbar .writing21317-expand:before{content:'⛶'}
-  #focus206 #outputHandwritingDetails .handwriting-toolbar button:before{font-size:20px;line-height:1}
-  body:not(.quiz206) #outputHandwritingDetails .handwriting-toolbar button:before{display:none}
+ /* v261. Fit the live study card and pad together, including short viewports. */
+ #rouletteView #focus206:is(.compact261,.roomy261){
+  padding:max(0px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+  --prompt6:24px;--answer6:22px;
  }
- @media(max-width:364px){
-  body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-toolbar :is(.handwriting-tool-button,.handwriting-control){min-width:33px!important;padding-inline:2px!important}
-  body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails .handwriting-toolbar{gap:2px!important}
+ #focus206:is(.compact261,.roomy261):not([data-length=short]){--prompt6:17px;--answer6:18px}
+ #focus206:is(.compact261,.roomy261) :is(.q6-caption,.q6-footer){display:none}
+ #focus206.compact261 .q6-top{padding:0;gap:6px;flex-wrap:nowrap}
+ #focus206.compact261 .q6-top #deck206{text-align:left;font-size:15px;overflow:hidden;text-overflow:ellipsis}
+ #focus206.compact261 #back206{width:44px;padding:0}
+ #focus206:is(.compact261,.roomy261) #step206{font-size:12px;font-weight:700;color:var(--sub6);white-space:nowrap}
+ #focus206:is(.compact261,.roomy261) .q6-meter{height:5px}
+ #focus206:is(.compact261,.roomy261) .q6-space{
+   margin-top:7px;gap:8px;min-height:350px;
+   grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(198px,31%,290px) minmax(0,1fr);
+ }
+ #focus206:is(.compact261,.roomy261) .q6-task{padding:5px 9px 9px;border-radius:17px}
+ #focus206:is(.compact261,.roomy261) #notes206{padding:6px;border-radius:17px}
+ #focus206:is(.compact261,.roomy261) #prompt206{margin:2px 0 5px}
+ #focus206:is(.compact261,.roomy261) .q6-line{gap:5px}
+ #focus206:is(.compact261,.roomy261) #mode206{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;padding:4px 8px}
+ #focus206.compact261 #stats206{height:42px;font-size:11px;gap:3px;padding:0}
+ #focus206.compact261 #write206:not([hidden]){height:42px;font-size:13px;gap:4px;padding:0 8px}
+ #focus206.roomy261 :is(.q6-top,#write206:not([hidden]),#stats206){display:none}
+ #focus206.roomy261 .q6-shell{padding-top:5px;max-width:1500px;max-height:none}
+ #focus206.roomy261 .q6-space{grid-template-rows:clamp(174px,21%,230px) minmax(0,1fr)}
+ body.quiz206 #rouletteView #focus206:is(.compact261,.roomy261) #prompt206 #display{padding:2px 4px!important}
+ body.quiz206 #rouletteView #focus206:is(.compact261,.roomy261).answering #prompt206 #display #screen{
+   margin-top:5px!important;padding-top:5px!important
+ }
+ body.quiz206 #rouletteView #focus206:is(.compact261,.roomy261) #controls206 :is(kbd,.shortcut-key){display:none!important}
+ body.quiz206 #rouletteView #focus206:is(.compact261,.roomy261) #controls206 :is(#studyRevealButton,#answerControls){height:48px!important}
+ body.quiz206 #rouletteView #focus206:is(.compact261,.roomy261).answering #controls206 #answerControls.visible{gap:5px!important}
+ #focus206:is(.compact261,.roomy261) #controls206{container-type:inline-size}
+ @container (max-width:288px){
+  body.quiz206 #rouletteView #focus206 #controls206 #answerControls .check-btn{padding-inline:1px!important}
+  body.quiz206 #rouletteView #focus206 #controls206 #answerControls .check-btn>span:first-child{
+    font-size:12px!important;white-space:normal!important;text-wrap:balance;line-height:1.3!important;word-break:keep-all
+  }
+ }
+ @media (orientation:portrait) and (max-height:740px), (max-width:479px) {
+  body.quiz206 #rouletteView #focus206:is(.compact261,.roomy261) #prompt206 #display :is(#screen,#question206){line-height:1.33!important}
+ }
+ @media (min-width:480px) and (orientation:landscape), (min-width:900px) {
+  #focus206:is(.compact261,.roomy261) .q6-space{
+   grid-template-columns:minmax(200px,38fr) minmax(0,62fr);grid-template-rows:100%;min-height:194px
+  }
+  #focus206.roomy261 .q6-space{grid-template-columns:minmax(196px,31fr) minmax(0,69fr)}
+  #focus206.compact261 #stats206 svg:last-child{display:none}
+  #focus206.compact261 #stats206{font-size:11px}
+ }
+ @container (max-width:230px){
+  body.quiz206 #rouletteView #focus206 #controls206 #answerControls .check-btn>span:first-child{max-width:49px}
+ }
+ @media (orientation:landscape) and (max-width:779px) {
+  #focus206.compact261 #stats206 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #focus206.compact261 #stats206{width:38px}
+  #focus206.compact261 #stats206 svg:last-child{display:block;margin:0}
+  #focus206.compact261 #stats206 svg:first-child{display:none}
+ }
+ .writing21317-dialog[open]{--expand-column:0px}
+ /* Button names remain available to screen readers. */
+ :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-toolbar{
+  display:grid!important;grid-template-columns:1fr 1.12fr repeat(4,1fr) var(--expand-column,1.24fr);gap:3px!important;
+  margin-bottom:6px!important;container-type:inline-size
+ }
+ :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-toolbar :is(.handwriting-tool-button,.handwriting-control){
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:10px;
+  width:100%;min-width:0!important;min-height:42px!important;height:42px!important;padding:0!important;
+  font-size:0!important;gap:0!important;border-color:transparent!important;background:#f1f4f8!important;color:#223854!important;
+ }
+ :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-toolbar button:disabled{opacity:.44;cursor:default}
+ :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-toolbar button:before{
+   display:block;flex:none;content:'';width:20px;height:20px;background:currentColor;
+   -webkit-mask:var(--glyph) center/contain no-repeat;mask:var(--glyph) center/contain no-repeat
+ }
+ :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-toolbar [data-writing-action=undo]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5 3 11l6 6M4 11h11a6 6 0 0 1 6 6v2'/%3E%3C/svg%3E")}
+ :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-toolbar [data-writing-action=redo]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l6 6-6 6M20 11H9a6 6 0 0 0-6 6v2'/%3E%3C/svg%3E")}
+ :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-toolbar [data-writing-action=eraser]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 14 11-11 7 7-10 10H9l-6-6Zm5-5 7 7m-5 4h11'/%3E%3C/svg%3E")}
+ :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-toolbar [data-writing-action=clear]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7'/%3E%3C/svg%3E")}
+ :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-toolbar .writing21317-expand{
+   --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5'/%3E%3C/svg%3E");background:#ffefad!important;color:#473500!important
+ }
+ body.quiz206 #rouletteView #focus206.roomy261 #notes206 #outputHandwritingDetails .handwriting-toolbar .writing21317-expand{
+   --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4'/%3E%3C/svg%3E");background:#ffda42!important
+ }
+ :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-toolbar [data-writing-action=eraser][aria-pressed=true]{
+   background:#203954!important;color:white!important
+ }
+ :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-control :is(input,select){
+  min-width:0!important;width:100%!important;max-width:48px;height:36px!important;background:transparent;border:0;padding:2px!important;color:#223854!important;font-size:16px!important;
+ }
+ :is(#focus206,.writing21317-dialog[open]) .handwriting-color::-webkit-color-swatch{border-radius:50%;border:1px solid #0002}
+ :is(#focus206,.writing21317-dialog[open]) .handwriting-color::-webkit-color-swatch-wrapper{padding:4px;max-width:32px;margin:auto}
+ @container (min-width:334px){
+  :is(body.quiz206 #rouletteView #focus206 #notes206 #outputHandwritingDetails,.writing21317-dialog[open]) .handwriting-toolbar .writing21317-expand{
+   font-size:12px!important;gap:2px!important
+  }
+ }
+ :is(#focus206:is(.compact261,.roomy261) #outputHandwritingCanvas,.writing21317-dialog[open] canvas){
+   background:#fffef9 radial-gradient(circle,#d4dce6 1px,transparent 1.2px) 0 0/22px 22px;
+   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none
  }
  @media(max-width:374px){
   #star236{gap:1px;left:46%}

@@ -62,6 +62,45 @@
    const marker=document.createComment('v206');
    node.before(marker);anchors.set(node,marker);destination.appendChild(node);
  }
+ // Reuse the live question, canvas, and grade controls in both layouts.
+ const compact=window.matchMedia('(max-width: 760px), (max-height: 540px), (pointer: coarse) and (max-width: 1100px)');
+ const step=el('step206'),caption=root.querySelector('.q6-caption'),line=root.querySelector('.q6-line');
+ let roomy=false;
+ function arrange(){
+   const open=active&&root.classList.contains('with-pen');
+   if(!open)roomy=false;
+   const small=open&&compact.matches;
+   root.classList.toggle('compact261',small);
+   root.classList.toggle('roomy261',roomy);
+   if(roomy)line.append(step);
+   else if(small)el('tools236').before(step);
+   else caption.append(step);
+   const button=pad.querySelector('.writing21317-expand');
+   if(button){
+     if(active){
+       button.removeAttribute('aria-haspopup');
+       button.setAttribute('aria-pressed',String(roomy));
+       button.title=roomy?'手書き欄を縮小':'手書き欄を拡大';
+       button.setAttribute('aria-label',button.title);
+       button.textContent=roomy?'縮小':'拡大';
+     }else{
+       button.setAttribute('aria-haspopup','dialog');
+       button.removeAttribute('aria-pressed');
+       button.removeAttribute('aria-label');
+       button.title='全画面手書き';button.textContent='⛶ 全画面';
+     }
+   }
+ }
+ function toggleRoom(){
+   roomy=!roomy;arrange();root.scrollTop=0;
+   requestAnimationFrame(alignAnswer);
+ }
+ if(compact.addEventListener)compact.addEventListener('change',arrange);
+ else compact.addListener(arrange);
+ root.addEventListener('manakuru:expand-writing',e=>{
+   if(!active||!root.classList.contains('with-pen'))return;
+   e.preventDefault();toggleRoom();
+ });
  function mount(){
   active=true;root.hidden=false;
   document.body.classList.add('quiz206');
@@ -82,7 +121,7 @@
   labels.forEach((n,i)=>{n.textContent=texts[i]});
   prompt.hidden=true;prompt.textContent='';
   for(const a of ['tabindex','role','aria-label','aria-live'])card.removeAttribute(a);
-  root.hidden=true;active=false;
+  root.hidden=true;active=false;arrange();
   document.body.classList.remove('quiz206');
   if(live())fitQuestionDisplay();
  }
@@ -93,7 +132,7 @@
   el('write206').hidden=!allowed;
   el('write206').setAttribute('aria-expanded',String(open));
   root.classList.toggle('with-pen',open);
-  notes.hidden=!open;
+  notes.hidden=!open;arrange();
  }
  function saveStatus(){
   if(!active)return;
@@ -174,6 +213,7 @@
  el('write206').onclick=e=>{pen.open=!pen.open;syncPen();if(e.detail)card.focus({preventScroll:true})};
  info.addEventListener('close',()=>{if(active)card.focus({preventScroll:true})});
  pen.addEventListener('toggle',syncPen);
+ new MutationObserver(syncPen).observe(document.body,{attributes:true,attributeFilter:['data-user-handwriting']});
  el('stats206').onclick=()=>{
    const state=score();
    el('name206').textContent=el('deck206').textContent;
@@ -183,7 +223,7 @@
  };
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&active&&!e.repeat&&!e.isComposing&&!document.querySelector('dialog[open]')&&!document.body.classList.contains('mky-notice-open')&&el('manakuruAccountModal')?.hidden){
-   e.preventDefault();toggle(false);
+   e.preventDefault();if(roomy)toggleRoom();else toggle(false);
   }
  });
  // Ignore only the second tap on the same location when reveal and grading swap.
