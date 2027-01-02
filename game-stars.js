@@ -144,6 +144,9 @@
   }
   // Use the same owner and pending queue as the atlas. Reward failures never cancel a grade.
   function write(batch){
+    // The stars, missions, season, achievements and companion share this entry point.
+    if(owner?.startsWith('user:') &&
+       root.ManakuruAccountBridge?.canRecordStudyReward?.(owner.slice(5))===false)return true;
     try{
       const grades=batch.map(({events,now})=>({now,events:events
         .filter(e=>validPair(e.pair))

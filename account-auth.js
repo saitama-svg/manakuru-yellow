@@ -342,7 +342,13 @@
   // Never auto-credit the previous local library while the user chooses
   // which data to keep. A fresh, unclaimed device still works on first sign-in.
   function canAward(uid,epoch) {
-    if (!sameAccount(uid,epoch) || !rankingOptIn || pendingCloudAccountSwitch) return false;
+    return sameAccount(uid,epoch) && rankingOptIn && canRecordStudyReward(uid);
+  }
+
+  // Formal MC and observatory progress are independent of leaderboard participation.
+  // Check at event creation. Existing receipts stay bound to their original owner.
+  function canRecordStudyReward(uid) {
+    if (!uid || uid!==accountOwner || pendingCloudAccountSwitch) return false;
     try {
       const owner=localStorage.getItem(CLOUD_LOCAL_OWNER_KEY);
       return !owner || owner===uid;
@@ -742,11 +748,11 @@
   }
 
   function setCloudAccountSwitch(userId, remoteRow) {
-    pendingCloudAccountSwitch = { userId, remote: remoteRow || null };
+    pendingCloudAccountSwitch = { userId, remote: remoteRow || null, owner:readLocalCloudOwner() };
     const panel = $("mkCloudAccountSwitch");
     if (panel) panel.hidden = false;
     clearCloudConflict();
-    cloudSyncStatus("この端末には別のアカウントの学習データが残っています。自動で混ぜず、引き継ぎ方法を選んでください。", "warning");
+    cloudSyncStatus("学習データの切り替え先を選んでください。", "warning");
   }
 
   function cloudSyncStatus(message, kind = "") {
@@ -1101,14 +1107,24 @@
       if (mode === "auto") cloudSyncAgain = true;
       return cloudSyncPromise;
     }
+    const switching=mode==="switch-cloud" || mode==="switch-local";
+    const pending=switching ? pendingCloudAccountSwitch : null;
+    if(switching && !pending)return;
+    const choices=[$("mkCloudSwitchToThisAccountBtn"),$("mkCloudAdoptLocalForThisAccountBtn")].filter(Boolean);
     const button = $("mkCloudSyncNowBtn");
     if(!cloudSyncUserId)return;
     if(mode==="auto"&&(pendingCloudConflict||pendingCloudAccountSwitch||navigator.onLine===false))return;
     if (mode === "manual") {revisionRetries=0;clearCloudSyncRetry(true);}
     if(button)button.disabled=true;
+    for(const choice of choices)choice.disabled=true;
     cloudSyncStatus("学習データを確認・同期しています…");
     const generation=cloudGeneration;
-    const run=()=>generation===cloudGeneration?syncCloudCore(mode):undefined;
+    const run=()=>{
+      if(generation!==cloudGeneration)return;
+      if(!switching)return syncCloudCore(mode);
+      if(pending!==pendingCloudAccountSwitch)return;
+      return handleCloudAccountSwitch(mode==="switch-cloud"?"use-cloud":"use-local",pending);
+    };
     cloudSyncPromise=Promise.resolve().then(()=>navigator.locks?.request?
       navigator.locks.request("manakuru-cloud:"+cloudSyncUserId,run):run())
       .catch(error=>{
@@ -1130,6 +1146,7 @@
       .finally(() => {
         cloudSyncPromise = null;
         if (button) button.disabled = false;
+        for(const choice of choices)choice.disabled=false;
         if (cloudSyncAgain) {
           cloudSyncAgain = false;
           queueCloudSync(250, "queued-change");
@@ -1238,13 +1255,13 @@
     }
   }
 
-  async function handleCloudAccountSwitch(choice) {
-    const pending = pendingCloudAccountSwitch;
-    if (!pending||cloudSyncPromise) return;
+  async function handleCloudAccountSwitch(choice,pending) {
     const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
     if (sessionError) throw sessionError;
     const userId = sessionData?.session?.user?.id;
-    if (!userId || userId !== pending.userId) {
+    if (pending!==pendingCloudAccountSwitch) return;
+    if (!userId || userId !== pending.userId || userId!==accountOwner ||
+        userId!==cloudSyncUserId || pending.owner!==readLocalCloudOwner()) {
       clearCloudAccountSwitch();
       cloudSyncStatus("ログイン状態が変わりました。もう一度同期してください。", "warning");
       return;
@@ -1262,6 +1279,7 @@
     const own=entries=>Object.fromEntries(Object.entries(entries).filter(([k])=>rules.scope(k,userId)));
     const here=own(guard.snapshot.entries),there=own(incoming.entries);
     const together=choice==="use-cloud"?{...here,...there}:{...there,...here};
+    cloudSyncStatus("引き継ぎ方法を選んでください。","warning");
     if (choice === "use-cloud") {
       if (!window.confirm("この端末には別アカウントのデータが残っています。現在の端末データを復元ポイントに保護したうえで、今回ログインしたアカウントのクラウドデータへ切り替えます。クラウドにデータがない場合は、この端末の学習データを空にします。続けますか？")) return;
       if (latestRemote) {
@@ -1394,14 +1412,8 @@
   $("mkCloudSyncNowBtn")?.addEventListener("click", () => runCloudSync("manual"));
   $("mkCloudUseRemoteBtn")?.addEventListener("click", () => handleCloudConflict("use-cloud"));
   $("mkCloudUseLocalBtn")?.addEventListener("click", () => handleCloudConflict("use-local"));
-  $("mkCloudSwitchToThisAccountBtn")?.addEventListener("click", () => handleCloudAccountSwitch("use-cloud").catch(error => {
-    console.error("Manakuru cloud account switch error:", error);
-    cloudSyncStatus("アカウントの切り替えに失敗しました。現在の端末データは保持しています。", "error");
-  }));
-  $("mkCloudAdoptLocalForThisAccountBtn")?.addEventListener("click", () => handleCloudAccountSwitch("use-local").catch(error => {
-    console.error("Manakuru cloud account adoption error:", error);
-    cloudSyncStatus("データの引き継ぎに失敗しました。現在の端末データは保持しています。", "error");
-  }));
+  $("mkCloudSwitchToThisAccountBtn")?.addEventListener("click", () => runCloudSync("switch-cloud"));
+  $("mkCloudAdoptLocalForThisAccountBtn")?.addEventListener("click", () => runCloudSync("switch-local"));
 
   registerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -1621,6 +1633,7 @@
   // Only the public Supabase client (Publishable Key + current session) is exposed;
   // no service-role key or server secret is ever available in browser code.
   window.ManakuruAccountBridge = Object.freeze({
+    canRecordStudyReward,
     getSupabaseClient() {
       if (!supabaseClient) initSupabase();
       return supabaseClient;

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- MANAKURU-YELLOW-BUILD: v262 -->
+<!-- MANAKURU-YELLOW-BUILD: v263 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="一問一答、復習、問題集、講座学習、成績・弱点分析などをまとめた学習ツール「マナクル YELLOW」です。">
@@ -2261,7 +2261,7 @@ moon	月"></textarea>
         <button class="action main" id="saveSettingsBtn">設定を保存</button>
       </div>
 
-      <section class="study-settings update2365" aria-labelledby="update2365Heading"><h3 id="update2365Heading">アプリ情報・更新</h3><p><a href="./legal260.html" target="_blank" rel="noopener">利用規約・プライバシーポリシー（別タブ）</a></p><p>現在の画面：<strong>v262</strong></p><p>再読み込みの前に変更を保存してください。</p><div class="settings2365-links"><button type="button" class="action main" id="update2365Check">最新版を確認・更新</button><button type="button" class="action sub" id="update2365Reload">アプリを再読み込み</button></div><p id="update2365Status" role="status" aria-live="polite">学習記録やログイン情報は削除しません。</p><p class="update237-note">アイコンが古い場合は、まず最新版に更新してアプリを閉じ、再度開いてください。端末によっては同期・バックアップを確認した上で、再インストールやホーム画面への再追加が必要です。</p></section>
+      <section class="study-settings update2365" aria-labelledby="update2365Heading"><h3 id="update2365Heading">アプリ情報・更新</h3><p><a href="./legal260.html" target="_blank" rel="noopener">利用規約・プライバシーポリシー（別タブ）</a></p><p>現在の画面：<strong>v263</strong></p><p>再読み込みの前に変更を保存してください。</p><div class="settings2365-links"><button type="button" class="action main" id="update2365Check">最新版を確認・更新</button><button type="button" class="action sub" id="update2365Reload">アプリを再読み込み</button></div><p id="update2365Status" role="status" aria-live="polite">学習記録やログイン情報は削除しません。</p><p class="update237-note">アイコンが古い場合は、まず最新版に更新してアプリを閉じ、再度開いてください。端末によっては同期・バックアップを確認した上で、再インストールやホーム画面への再追加が必要です。</p></section>
     </section>
 
 <section id="appearanceView" class="panel" style="display:none;">
@@ -6824,7 +6824,10 @@ function getUnseenIndices(){
 }
 
 function recordProblemStat(indexValue,result){
-  const stat=getProblemStat(indexValue);
+  // Keep the previous value intact until the storage read-back succeeds.
+  const key=getPairKey(pairs[indexValue]);
+  const before=problemStats[key];
+  const stat={...(before||emptyProblemStat())};
   stat.recent=nextAnswerTrail(stat,result);
   if(result==="unsure"){
     stat.correct += 1; // 正答率では正解として数える
@@ -6838,7 +6841,11 @@ function recordProblemStat(indexValue,result){
     stat.lastCorrect=false;
   }
   stat.lastAnswered=Date.now();
-  return saveProblemStats();
+  problemStats[key]=stat;
+  if(saveProblemStats())return true;
+  if(before)problemStats[key]=before;
+  else delete problemStats[key];
+  return false;
 }
 
 function clearSavedProblemStats(){
@@ -8124,17 +8131,20 @@ function showAnswer(){
 function recordAnswer(result){
   if(showingQuestion || index===-1 || roundComplete) return;
   const outcome=result==="unsure" ? "unsure" : (result===true);
+  const xpWasWeak=isWeakProblem(index);
+  const xpDue=isSpacedReviewEnabled() && getSpacedItem(index).nextReviewAt>0 && getSpacedItem(index).nextReviewAt<=Date.now();
+  const xpBest=outcome===true && currentStreak+1>savedBestStreak;
+  if(!recordProblemStat(index,outcome)){
+    alert("成績を保存できませんでした。空き容量や保存設定を確認してから、もう一度採点してください。");
+    return;
+  }
   if(outcome!==true)document.dispatchEvent(new Event("manakuru:resetFeedback2362"));
   playSoundEffect(outcome===true?"correct":outcome==="unsure"?"unsure":"wrong");
   if(outcome===true) window.ManakuruShop?.studyCorrect?.();
   clearRoundCheckpointForDeck(currentDeckId);
 
-  const xpWasWeak=isWeakProblem(index);
-  const xpDue=isSpacedReviewEnabled() && getSpacedItem(index).nextReviewAt>0 && getSpacedItem(index).nextReviewAt<=Date.now();
-  const xpBest=outcome===true && currentStreak+1>savedBestStreak;
-  const xpSaved=recordProblemStat(index,outcome);
-  if(xpSaved) window.ManakuruXP?.answer({pair:pairs[index],result:outcome,recovered:xpWasWeak&&!isWeakProblem(index),due:xpDue,best:xpBest});
-  if(xpSaved) window.ManakuruStars?.record([{mode:'single',recovered:xpWasWeak&&!isWeakProblem(index),deck:getCurrentDeck(),pair:pairs[index],result:outcome,due:xpDue,reviewDisabled:!isSpacedReviewEnabled()}]);
+  window.ManakuruXP?.answer({pair:pairs[index],result:outcome,recovered:xpWasWeak&&!isWeakProblem(index),due:xpDue,best:xpBest});
+  window.ManakuruStars?.record([{mode:'single',recovered:xpWasWeak&&!isWeakProblem(index),deck:getCurrentDeck(),pair:pairs[index],result:outcome,due:xpDue,reviewDisabled:!isSpacedReviewEnabled()}]);
   recordSpacedAnswer(index,outcome);
 
   // STEP 5-A: 初回挑戦・正解・×直しのポイント。通信に失敗しても学習処理は止めない。
@@ -8959,6 +8969,14 @@ function verifyRestoredBackup(payload,expectedDecks,targetId){
   return true;
 }
 function rehydrateAfterStorageReplace(){
+  // This is a replacement, not a deck switch. Never checkpoint the outgoing
+  // in-memory round or flush a delayed draft into the incoming library.
+  clearInMemoryRoundState();
+  clearTimeout(mockTestSaveTimer);
+  mockTestSaveTimer=null;
+  mockTestState=null;
+  for(const id of ["mockTestQuestionList","mockTestGradeList","mockTestWrongList",
+      "mockTestSessionTitle","mockTestResultTitle"])document.getElementById(id)?.replaceChildren();
   // Restore account-synced UI preferences as well as the study data.
   userPreferences=readUserPreferences();
   applyUserPreferences();
@@ -8974,6 +8992,8 @@ function rehydrateAfterStorageReplace(){
   }
   loadTimeAttackRecords();renderDataManagement();renderStatsPage();renderTagPage();
   try{if(typeof loadBlankStudyNotebooks==="function")loadBlankStudyNotebooks();}catch(_e){}
+  renderMockTestPage();
+  window.resetMultiStudyAfterReplace?.();
   queueMicrotask(()=>window.ManakuruXP?.initialize());
 }
 
@@ -13213,6 +13233,15 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&blankStudyF
     $("multiStudyAgainBtn")?.addEventListener("click",()=>{session=null;savedDraftAvailable=false;renderMultiStudyPage();});
     $("multiStudyLibraryBtn")?.addEventListener("click",()=>switchView("library"));
   }
+  window.resetMultiStudyAfterReplace=()=>{
+    session=null;
+    initialized=false;
+    savedDraftAvailable=false;
+    $("multiStudySearch").value="";
+    for(const id of ["multiStudyQuestion","multiStudySourceLabel","multiStudyResultsBody",
+        "multiStudyOverallResult","multiStudyResumeText"])$(id)?.replaceChildren();
+    renderMultiStudyPage();
+  };
   window.renderMultiStudyPage=renderMultiStudyPage;
   bind();
 })();
@@ -13445,10 +13474,16 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&blankStudyF
 
     const mainKeys=new Set([...Object.keys(mainBefore),...Object.keys(entries).filter(k=>k.startsWith(STORAGE_PREFIX+":"))]);
     const mainChanged=Array.from(mainKeys).some(k=>before[k]!==entries[k]);
-    if(mainChanged && autosaveDraftSaveTimer)throw Object.assign(Error("入力を保存してから同期します。"),{code:"MK_SYNC_CHANGED"});
+    if(mainChanged && (autosaveDraftSaveTimer||mockTestSaveTimer))throw Object.assign(Error("入力を保存してから同期します。"),{code:"MK_SYNC_CHANGED"});
     // Preserve the main app's established one-generation recovery point before replacing data.
     if (mainChanged && Object.keys(mainBefore).length && typeof storeAutosaveSnapshot === "function" && !storeAutosaveSnapshot(mainBefore, Date.now())) {
       throw new Error("置き換え前の自動バックアップを作成できなかったため、同期を中止しました。");
+    }
+    // The pre-replacement snapshot is the recovery point for this task. Opening
+    // the incoming deck writes its active ID and may initialize XP in a microtask.
+    if(mainChanged && Object.keys(mainBefore).length && !autosaveSnapshotCapturedInTask){
+      autosaveSnapshotCapturedInTask=true;
+      setTimeout(()=>{autosaveSnapshotCapturedInTask=false;},0);
     }
     // Official-course state uses separate legacy keys, so keep a small companion rollback copy too.
     try {
@@ -13499,7 +13534,7 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&blankStudyF
     return Object.fromEntries(Object.entries(entries).map(([k,v])=>[k.startsWith(alias)?STORAGE_PREFIX+":"+k.slice(alias.length):k,v]));
   }
   window.MANAKURU_CLOUD_DATA_BRIDGE = { collect, replace, isCloudKey, translate, prefix:STORAGE_PREFIX,
-    editing:()=>!!autosaveDraftSaveTimer, canRead:()=>!storageRecoveryRequired && !autosaveDataSaveFailed };
+    editing:()=>!!(autosaveDraftSaveTimer||mockTestSaveTimer), canRead:()=>!storageRecoveryRequired && !autosaveDataSaveFailed };
 })();
 </script>
 
@@ -13631,7 +13666,7 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&blankStudyF
         <p id="mkCloudSyncStatus" role="status" aria-live="polite">ログイン状態を確認しています。</p>
         <button class="mk-account-secondary" type="button" id="mkCloudSyncNowBtn">今すぐ同期</button>
         <div id="mkCloudAccountSwitch" class="mk-cloud-sync-conflict" hidden>
-          <p>この端末には別のアカウントの学習データが残っています。データが別アカウントへ勝手に混ざらないよう、引き継ぎ方法を選んでください。</p>
+          <p>別のアカウントの記録が残っています。選ぶ前の学習は正式MC・ランキング・観測所に反映されません。</p>
           <button class="mk-account-primary" type="button" id="mkCloudSwitchSafetyCopyBtn">両方のデータを保護用ファイルに保存</button>
           <button class="mk-account-secondary" type="button" id="mkCloudSwitchToThisAccountBtn">このアカウントのクラウドデータに切り替える</button>
           <button class="mk-account-secondary" type="button" id="mkCloudAdoptLocalForThisAccountBtn">この端末のデータをこのアカウントへ引き継ぐ</button>

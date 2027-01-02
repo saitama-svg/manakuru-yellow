@@ -1,3 +1,7 @@
+## v263（2027年1月2日）
+
+A01 の再現手順・検査結果・未確認範囲は manakuru-v263-A01.md を参照。tests/guide255/integration263.py を追加。tests/access262.cjs に正式MCの再送、同じ講座の修了、レベル報酬、利用者間の分離を追加。実データ・本番認証・本番DBへの接続は不要。
+
 ## v262（2027年1月2日）
 
 - Node の既存134件、test-sync2131 の9組、test-sync2132 の5組、offline2134 の11項目、performance2133 に合格。

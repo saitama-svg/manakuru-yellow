@@ -41,6 +41,32 @@ const run=async()=>{
    }
  }
  console.log('wallet, shop and season own access allowed, other owner refused both ways');
+ // A01: actual receipt rules on a disposable DB. MC is counted in tenths.
+ await as(0);
+ const event=(n,grade='C',key='b'.repeat(64))=>({
+   id:'11111111-0000-4000-8000-'+String(n).padStart(12,'0'),grade,key,due:true
+ });
+ const send=(events,owner=ids[0])=>rpc('wallet_v164',owner,JSON.stringify(events));
+ const first=await send([event(1)]);
+ assert.equal(first.balance,20);
+ const retry=await send([event(1)]);
+ assert.equal(retry.balance,20);
+ assert.equal(retry.receipts[0].status,'duplicate');
+ const repeated=await send([event(2),event(3),event(4)]);
+ assert.deepEqual(repeated.receipts.map(r=>r.amount),[12,8,4]);
+ const course=n=>event(n,'F','manakuru-trigonometry-v1');
+ const earned=await send([course(5)]);
+ assert.equal(earned.balance,744); // 44 + 500 course + 200 for level 2
+ const replay=await send([course(6)]);
+ assert.equal(replay.balance,earned.balance);
+ assert.equal(replay.receipts[0].status,'claimed');
+ await as(1);
+ await denied(()=>send([event(7)],ids[0]));
+ assert.equal((await send([],ids[1])).balance,0);
+ assert.equal((await send([event(1)],ids[1])).balance,20);
+ await as(0);
+ assert.equal((await send([])).balance,earned.balance);
+ console.log('A01 wallet: retries, daily scaling, level, course and two owners passed');
  await as(0);const token=(await rpc('friend198','invite')).invite;
  await as(1);const relation=(await rpc('friend198','request',token)).relations[0].id;
  await as(0);await rpc('friend198','accept',null,relation);

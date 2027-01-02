@@ -89,7 +89,7 @@
   }
   // Bind ownership before hashing. A later login cannot take over earlier events.
   function record(events){
-    if(!user)return;
+    if(!user || window.ManakuruAccountBridge?.canRecordStudyReward?.(user)===false)return;
     const uid=user,at=Date.now(),token=epoch;
     chain=chain.then(async()=>{
       let order=0;

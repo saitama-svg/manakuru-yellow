@@ -1,9 +1,19 @@
 {
   "format": "manakuru-announcements",
   "version": 1,
-  "updatedAt": "2027-01-02T07:00:00+09:00",
+  "updatedAt": "2027-01-02T18:00:00+09:00",
   "note": "新しい順。主要変更に topic と brief、軽微な修正に historyOnly を指定。内部作業は CHANGELOG のみ。",
   "announcements": [
+    {
+      "id": "2027-01-02-v263",
+      "date": "2027-01-02",
+      "type": "update",
+      "topic": "アカウント",
+      "historyOnly": true,
+      "brief": "学習記録と報酬の扱いを修正",
+      "title": "アカウント切り替えと採点時の保存を改善しました",
+      "body": "別の人の記録が残っているときは、学習前にアカウント画面で引き継ぎ方法を選んでください。一問一答で保存に失敗したときは、同じ問題で採点をやり直せます。"
+    },
     {
       "id": "2027-01-02-v262",
       "date": "2027-01-02",
